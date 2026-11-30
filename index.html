@@ -750,6 +750,7 @@ const UPDATED = "November 30, 2026";
 const L = {
   kb: "https://app.notion.com/p/416417ee1e9b81db890ac6524a2c85c8",
   glossary: "https://app.notion.com/p/416417ee1e9b81cfabeae0f9a29da0f9",
+  skillCheck: "https://claude.ai/artifact/X87GCuueyD724TZECHAJoc",
   date: "https://app.notion.com/p/416417ee1e9b81bbbd84d2bdd72d52ec",
   directions: "https://app.notion.com/p/416417ee1e9b81feb5bbe02cf9fd9201",
   limits: "https://app.notion.com/p/416417ee1e9b810f8e9fec4091545f55",
@@ -1769,7 +1770,7 @@ function renderHome(){
   const done = getDone();
   const wrap = el("div","home");
   wrap.append(el("div","stack hero",`<h1>AI Basics Course</h1>
-    <p class="lede">The whole course takes about <b>an hour and a half</b> from start to finish. You can open any lesson in any order, so skip what you already know. You learn to talk about AI with confidence, choose the right app and model, catch and fix wrong AI answers, and follow Fredrickson’s AI rules.</p>
+    <p class="lede">The whole course takes about <b>an hour and a half</b> from start to finish. You can open any lesson in any order, so skip what you already know. To find out which lessons you can skip, take the AI Skill Check first. You learn to talk about AI with confidence, choose the right app and model, catch and fix wrong AI answers, and follow Fredrickson’s AI rules.</p>
     <p><b>Last updated ${UPDATED}.</b> AI apps change every few months, so your app may look different from this course.</p>`));
   wrap.append(el("div","stack",`<h2>Level up your AI workflow and speak confidently about AI with our clients.</h2>
     <p>This course assumes no previous background in using AI. It is intended to help you compare the four major applications (Claude, ChatGPT, Gemini, Copilot) on the market right now, strategically set up your AI workflow in your app of choice, and learn the language you need to speak about AI with our clients.</p><ul class="list"><li><b>Before you start:</b> You will spend a few minutes turning on a few settings you need active for the rest of the course.</li><li><b>Lesson 1: Start in the right place.</b> Choose the right app and model for your task, and identify when to adjust the model's thinking level to optimize performance.</li><li><b>Lesson 2: Give the AI what it needs.</b> Put your directions and files where the AI reads them. Learn how to prevent forgetting and inaccurate replies.</li><li><b>Lesson 3: Let an agent do the work.</b> An agent is AI that does a whole task by itself, such as opening files and building a document. Learn how to brief an agent, work with agents safely, and verify work created by agents.</li><li><b>Lesson 4: Make it repeatable.</b> Save a method that works as a skill, a set of directions the AI reuses. Share your skills with colleagues and run tasks on a schedule, so you stop typing the same directions.</li><li><b>Lesson 5: Follow the Fredrickson AI rules.</b> Learn which AI apps Fredrickson approves, when you may add client content, what you tell a client and how to ask for a new tool.</li></ul>`));
@@ -1783,8 +1784,13 @@ function renderHome(){
   pre.append(el("div","txt",`<span class="t">Before you start: ${SETUP.title}</span><span class="b">${SETUP.builds}</span><span class="pm">${SETUP.min} minutes.</span>`));
   const pgo = el("div","go"); const pb = el("a","btn"+(sDone?" ghost":""), sDone?"Review":"Start"); pb.href = "#setup";
   pb.setAttribute("aria-label",(sDone?"Review":"Start")+" the setup"); pgo.append(pb); pre.append(pgo);
+  const chk = el("li","lrow pre");
+  chk.append(el("span","num",""));
+  chk.append(el("div","txt",`<span class="t">Optional: Find out which lessons you can skip</span><span class="b">Answer seven short questions about how you use AI at work. Claude reads your answers and lists each lesson as Take or You can skip.</span><span class="pm">About 7 minutes. Opens in claude.ai, so sign in with your Fredrickson Claude account.</span>`));
+  const cgo = el("div","go"); const cb = el("a","btn ghost","Take the check"); cb.href = L.skillCheck; cb.target = "_blank"; cb.rel = "noopener";
+  cb.setAttribute("aria-label","Take the AI Skill Check in claude.ai, opens in a new tab"); cgo.append(cb); chk.append(cgo);
   const list = el("ol","lessons");
-  list.append(pre);
+  list.append(chk, pre);
   LESSONS.forEach((ls,i)=>{
     const isDone = done.includes(i);
     const li = el("li","lrow"+(isDone?" done":""));
