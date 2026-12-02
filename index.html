@@ -1001,6 +1001,7 @@ const LESSONS = [
 <div class="reach-cell mem mem2"><span class="cl">Chats 2 and 3</span><ul class="reach-facts" aria-label="What memory saved"><li>Prefers a table when comparing options<b>Saved by the app</b></li><li>Job aids fit on one page<b>Saved because you asked</b></li></ul></div>
 </div><p class="reach-end">Memory is another way to save how you work. The app saves some details on its own. To save one on purpose, start a message with “Remember that.” In the app’s settings, you can see every saved memory, delete one or turn memory off. ${a(L.directions,"Get AI to Follow Your Directions")} shows where each app keeps them.</p><p class="reach-end">Sometimes a memory disagrees with your custom instructions. For example, memory saved “Wants detailed reports,” and your custom instructions say “Keep replies short.” The AI may follow either one, so the replies change from chat to chat. Delete the memory, or update your custom instructions, so only one direction is left.</p></figure>`},
     {t:"note", html:`<b>Easy to mix up.</b> Ask: do I want this in every chat, or only now? Every chat: custom instructions. Only now: the prompt. A rule for only one client goes in a project, which Part 2 covers.`},
+    {t:"note", html:`<b>Watch for one-sided answers too.</b> A model learned from text people wrote, so its replies can repeat their blind spots. For example, a scenario can make every manager a man, or every learner a native English speaker. Read the names, roles and examples in a reply as a learner from a different background would. To guard against it once, add a custom instruction: vary the names, roles and backgrounds in examples.`},
     {t:"sh", text:"Write strong prompts"},
     {t:"p", html:`A good prompt holds four parts: the <b>goal</b>, the <b>reader</b>, the <b>format</b> and an <b>example</b> when you have one. Your custom instructions already say who you are, so the prompt holds what changes with each task.`},
     {t:"tabs", tabs:[
@@ -1634,7 +1635,88 @@ const LESSONS = [
       ["Work account","A login to an AI tool that the company set up for you, under a company contract."],
       ["Your own account","A login to an AI tool that you pay for or sign up for yourself. Use it only for work with no client content."],
       ["Client content","Anything that comes from an organization we do work for or describes its business, such as documents, data, names and call notes."]]},
-    {t:"end", html:`That finishes the course. You can now choose the right app, model and place to work, give the AI what it needs, check an agent’s work, save a method as a skill and follow Fredrickson’s AI rules.<ul class="list"><li><b>Keep your setup list.</b> <a href="${SETUP_PDF}" download>Download the PDF</a> and keep it next to your work.</li><li><b>Start in the ${a(L.kb,"AI Knowledge Base")} when a question comes up.</b> It holds the job aids from this course, the glossary and examples from colleagues.</li><li><b>Share what you try.</b> Post a question or something that worked in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams.</li></ul>`}
+    {t:"end", html:`You can now use an approved app in your work account, get client permission, tell clients how you used AI and ask Luke before you use a new tool. Your setup list is complete. <a href="${SETUP_PDF}" download>Download the PDF</a> and keep it next to your work. Lesson 6 shows how to put AI to work on your own tasks.`}
+  ]
+},
+{
+  title: "Put AI to work on your own tasks", min: 12, art: "home",
+  terms: "",
+  builds: "Choose a task from your own week to give the AI, do the task from start to finish, and test a new model or feature on a task you know.",
+  fits: "Lessons 1 to 5 each taught one piece, using sample tasks. Lesson 6 puts the pieces together on your own work.",
+  intro: "The course used sample tasks so far. This lesson starts from your own week. You choose which tasks to give the AI, do one task from start to finish and set up a quick way to test what’s new.",
+  blocks: [
+    {t:"h", text:"Part 1. Choose which tasks to give the AI", why:""},
+    {t:"sh", text:"Look for three signs of a good fit"},
+    {t:"p", html:`A task is a good fit for the AI when it shows all three of these signs.<ul class="list"><li><b>You do the task often, or it takes a long time.</b> Time spent setting up the AI pays back on work that repeats.</li><li><b>You can check the result quickly.</b> You can read a two-page summary against its notes in a few minutes. A number a client will sign off on takes much longer to check.</li><li><b>The AI can get what it needs.</b> The files and facts are in an approved app, a connector or something you can paste in, and Lesson 5’s rules allow you to add them.</li></ul>`},
+    {t:"p", html:`A task is a poor fit when any of these is true.<ul class="list"><li>The AI would need facts nobody wrote down.</li><li>A mistake would be costly and hard to spot.</li><li>You can do the task faster than you can explain it.</li></ul>`},
+    {t:"sh", text:"See how the three signs sort four tasks"},
+    {t:"p", html:`Most tasks are not all good or all poor. Look at each sign in turn.`},
+    {t:"table", plain:true, head:["Task","Fit","Why"], rows:[
+      ["Turn this week’s interview notes into a findings summary","Good fit","You do it often, the notes are in a file, and you can check the summary against the notes."],
+      ["Set the final price in a client proposal","Give part of it to the AI","The price depends on judgment calls the AI can’t see, and a wrong number is costly. You set the price. The AI can format the pricing table and check the math."],
+      ["Rename three files in a folder","Do it yourself","You can rename them faster than you can explain the task."],
+      ["Draft quiz questions from a client’s course content","Good fit, with the client’s permission","The task takes a long time and you can check each question against the content. Lesson 5 says you need the client’s permission first."]]},
+    {t:"note", html:`<b>Split a task when only part of it fits.</b> Give the AI the part that is slow and easy to check, such as the first draft or the formatting. Keep the part that needs your judgment, such as the decision or the final number.`},
+    {t:"sort", goal:"Practice choosing which tasks to give the AI, so you spend setup time where it pays back.", prompt:"Drag each task to the pile that fits it, or select a pile.", piles:["Give it to the AI","Give part of it to the AI","Do it yourself"],
+      cards:[["Write the weekly status email for a project, from the project’s task list",0,"You write it every week, the task list holds the facts, and you can check the email in two minutes."],
+        ["Decide which of two vendors Fredrickson hires",1,"The AI can compare the two proposals on the same points. The decision needs your judgment and facts the proposals don’t hold."],
+        ["Fix one typo in a slide",2,"Fixing it takes less time than asking."],
+        ["Summarize 40 open-ended survey answers into themes",0,"The task takes a long time, and you can check each theme against a few answers."],
+        ["Write a reply to a client who is upset about a missed deadline",1,"The AI can draft the reply. You know the client and what really happened, so you choose what to say."]]},
+    {t:"statement", text:"Give the AI tasks you do often, can check quickly and can give it what it needs."},
+    {t:"gate"},
+    {t:"h", text:"Part 2. Do one task from start to finish", why:""},
+    {t:"sh", text:"Work through every lesson on one task"},
+    {t:"p", html:`Choose one good-fit task from your own week. Then do the task with the steps below. Each step comes from an earlier lesson. Check the rules first, because the rules decide which app and files you may use.`},
+    {t:"table", plain:true, head:["Step","What to do","Lesson"], rows:[
+      ["1. Check the rules","If the task uses client content, confirm the client gave permission. Use an approved app in your work account.","Lesson 5"],
+      ["2. Start in the right place","Choose the app, the model, the thinking setting and whether to use a chat, a project or an agent.","Lesson 1"],
+      ["3. Give the AI what it needs","Write the prompt, and add the files or connect the app the AI needs.","Lesson 2"],
+      ["4. Brief and check an agent","If an agent does the task, brief the agent, then check and undo what it changed.","Lesson 3"],
+      ["5. Check the reply","Check the reply against the six kinds of wrong answers.","Lesson 2, Part 4"],
+      ["6. Save the method","If you’ll do the task again, save the method as a skill.","Lesson 4"],
+      ["7. Tell the client","If the task was client work, tell the client how you used AI.","Lesson 5"]]},
+    {t:"note", html:`<b>Try it on your own task.</b> Do your task now, or put 30 minutes on your calendar this week to do it. When you finish, answer three questions for yourself.<ul class="list"><li>How long did the task take with the AI, compared with doing it yourself?</li><li>What did you have to fix in the reply, and which step would have prevented it?</li><li>Will you do this task again? If yes, save the method as a skill.</li></ul>`},
+    {t:"p", html:`Post what you tried in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams. Say which task you chose and one thing you’d do differently next time.`},
+    {t:"statement", text:"Check the rules first, then work through the lessons in order."},
+    {t:"gate"},
+    {t:"h", text:"Part 3. Test a new model or feature on a task you know", why:""},
+    {t:"sh", text:"Keep one test task"},
+    {t:"p", html:`AI apps add new models and features often, and each app’s settings change with them. You don’t need to learn every change. You need a quick way to tell whether a change helps your work.`},
+    {t:"p", html:`Keep one <b>test task</b>: a task you’ve already done with the AI, where you know what a good result looks like. Use a task with no client content, so you can test in any approved app. When your app adds a model or a feature, run the test task with it and compare.`},
+    {t:"table", plain:true, head:["Step","What to do"], rows:[
+      ["1. Run the test task the usual way","Use your saved prompt and files, with your usual model and settings."],
+      ["2. Run the same test task the new way","Use the same prompt and files. Change only the new model or feature."],
+      ["3. Compare the two replies","Check which reply was more accurate, which needed fewer fixes and which took less time."],
+      ["4. Keep the new way only if it did better","If it did, update your skill or your custom instructions to use it."]]},
+    {t:"note", html:`<b>A new model is not a new tool.</b> A new model or feature inside Claude, ChatGPT or Copilot comes in an app Fredrickson already approves. A new AI app or website is a new tool. Ask Luke before you use a new tool, as Lesson 5, Part 4 shows.`},
+    {t:"note", html:`[unconfirmed, needs content: confirm with Luke that staff may test new models and features inside the three approved apps without a review.]`},
+    {t:"pq", title:"Practice: test a new model", intro:"Choose the best first step. This question does not count toward your score.", items:[
+      {q:"ChatGPT adds a new model, and a colleague says it writes better. You write a client newsletter every month. What do you do first?", choices:["Switch to the new model for this month’s newsletter","Run your test task with your usual model and with the new model, then compare","Ask Luke for a review of the new model"], correct:1,
+        others:["The client would see the result before you know whether the new model does better.", null, "ChatGPT is an approved app. A review is for a new AI tool."],
+        right:"Correct. Run your test task both ways and compare before you change how you work.", wrong:"Not quite. Run your test task with your usual model and with the new model. Compare the two replies before you change how you work."}]},
+    {t:"statement", text:"Test a new model or feature on a task you know before you use it for client work."},
+    {t:"gate"},
+    {t:"h", text:"Knowledge Check: apply what you learned"},
+    {t:"p", html:`Answer all four. Your score appears after the last question.`},
+    {t:"kc", check:true, others:[null, "Client work can be a good fit once the client gives permission and you use an approved app in your work account.", "A short result can still save a lot of time. The work behind it takes two hours.", "A chat or a project can summarize the results. Choose the simplest place that can do the task."], q:"You spend two hours each month turning a client’s training survey results into a one-page summary. The client has given written permission to use AI. Is this a good task to give the AI?",
+      choices:["Yes. You do it every month, you can check the summary against the results, and the client gave permission.","No. Client work is never a good fit for the AI.","No. The summary is only one page.","Only if you use an agent."], correct:0,
+      right:"Correct. You do the task often, you can check the summary quickly and the AI can get what it needs.", wrong:"Not quite. You do the task often, you can check the summary quickly, and the client’s permission lets the AI read the results."},
+    {t:"note", html:`[needs: confirm with Robin or HR whether candidate résumés may go into the approved AI apps. If not, replace the next question with a different split task.]`},
+    {t:"kc", check:true, others:["The choice needs your judgment and what you saw in the interviews.", null, "The AI can do the slow part, the side-by-side comparison, while you keep the choice.", "Clean notes don’t help you choose. The comparison does."], q:"Your manager asks which of three job candidates to hire. You have their résumés and your interview notes. How do you use the AI?",
+      choices:["Ask the AI to choose the candidate.","Ask the AI to compare the three résumés on the same points, then choose yourself.","Don’t use the AI at all.","Ask the AI to rewrite your interview notes."], correct:1,
+      right:"Correct. Give the AI the comparison and keep the decision.", wrong:"Not quite. Split the task. The AI compares the résumés on the same points, and you choose."},
+    {t:"kc", check:true, others:["You choose the model in step 2. The rules come first, because they decide which app and files you may use.", null, "Saving or reusing a skill comes later. Check the rules first.", "You tell the client when the work is done. Check the rules first."], q:"You’re about to use AI on a task for a client for the first time. What do you check first?",
+      choices:["Which model writes best","Whether the client gave permission and you’re in an approved app in your work account","Whether a skill already exists for the task","How you’ll tell the client you used AI"], correct:1,
+      right:"Correct. Check the rules first, then work through the lessons in order.", wrong:"Not quite. Check the rules first: the client’s permission and an approved app in your work account."},
+    {t:"kc", check:true, others:["The client would see the result before you know whether the feature does better.", "The announcement says what the feature is meant to do, not how it does on your work.", null, "Copilot is an approved app. A review is for a new AI tool."], q:"Copilot adds a new feature that drafts slides from a document. How do you find out whether it helps your work?",
+      choices:["Try it on your next client deck.","Read the announcement to see what it claims.","Run your test task with and without the feature, then compare.","Ask Luke for a review."], correct:2,
+      right:"Correct. Your test task shows whether the feature helps your work.", wrong:"Not quite. Run your test task with and without the feature, then compare the results."},
+    {t:"score", pass:3},
+    {t:"cards", cards:[
+      ["Good fit","A task you do often, can check quickly and can give the AI what it needs for."],
+      ["Test task","A task you’ve already done with the AI, where you know what a good result looks like. You run it to test a new model or feature."]]},
+    {t:"end", html:`That finishes the course. You can now choose the right app, model and place to work, give the AI what it needs, check an agent’s work, save a method as a skill and follow Fredrickson’s AI rules. You can also choose which of your own tasks to give the AI.<ul class="list"><li><b>Keep your setup list.</b> <a href="${SETUP_PDF}" download>Download the PDF</a> and keep it next to your work.</li><li><b>Start in the ${a(L.kb,"AI Knowledge Base")} when a question comes up.</b> It holds the job aids from this course, the glossary and examples from colleagues.</li><li><b>Run your test task when your app changes.</b> Keep the new way only if it does better.</li><li><b>Share what you try.</b> Post a question or something that worked in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams.</li></ul>`}
   ]
 }
 ];
@@ -1799,7 +1881,7 @@ function renderHome(){
     li.append(go); list.append(li);
   });
   wrap.append(list);
-  if(LESSONS.every((_,i)=>done.includes(i))) wrap.append(el("p","note","<b>You finished all five lessons.</b> Select Review on any lesson to go through it again."));
+  if(LESSONS.every((_,i)=>done.includes(i))) wrap.append(el("p","note","<b>You finished all six lessons.</b> Select Review on any lesson to go through it again."));
   wrap.append(el("p","cap",`Look up any term in the ${a(L.glossary,"Complete AI Glossary")}. Only this browser saves your progress.`));
   app.replaceChildren(where, wrap);
   syncBurger();
@@ -1821,7 +1903,7 @@ function renderLesson(n){
   const head = el("div","lesson-head");
   const hero = el("div","stack hero");
   hero.append(el("p","eyebrow",`Lesson ${n+1} of ${LESSONS.length}, ${ls.min} minutes`));
-  const h1 = el("h1",null,ls.title); hero.append(h1); heroArt(hero, `lesson-${n+1}`); head.append(hero);
+  const h1 = el("h1",null,ls.title); hero.append(h1); heroArt(hero, ls.art || `lesson-${n+1}`); head.append(hero);
   const frame = el("div","frame");
   frame.append(el("p",null,ls.intro));
   if(ls.fits) frame.append(el("p","fits",`<b>${n === 0 ? "" : ""}</b> ${ls.fits}`));
