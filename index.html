@@ -399,7 +399,7 @@ details.acc.flow-pin[open] .fp-hide{display:inline}
 }
 .pset{display:flex;flex-direction:column;gap:14px}
 
-/* Decision flowchart (Lesson 1, Part 4). Compact layout from the ChatGPT mock Emily chose (Nov 23, 2026), with our filled concept colors on the cards.
+/* Decision flowchart (Lesson 1, Part 5). Compact layout from the ChatGPT mock Emily chose (Nov 23, 2026), with our filled concept colors on the cards.
    Subgrid rows keep the two questions the same height and the dividers in all four cards on one line. */
 .flow{container-type:inline-size;font-size:14px;line-height:1.4;margin:0}
 .flow .fq{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 16px;text-align:center;font-weight:700;font-size:15.5px;line-height:1.35;color:var(--ink);display:flex;align-items:center;justify-content:center}
@@ -795,13 +795,33 @@ function setupListHtml(n){
 }
 const LESSONS = [
 {
-  title: "Start in the right place", min: 18,
+  title: "Start in the right place", min: 23,
   terms: "",
-  builds: "Choose the app, the model, how long it thinks and where in the app to work. ",
+  builds: "Choose which tasks to give the AI. Then choose the app, the model, how long it thinks and where in the app to work.",
   fits: "",
-  intro: "Many weak replies start before you type anything, because you chose the wrong app or the wrong model for the task. This lesson shows you how to choose the app and the model. Additionally, you will learn when you should adjust the model’s thinking level, and if you should begin your work in a chat, project, or with an agent.",
+  intro: "Many weak replies start before you type anything, because you chose the wrong app or the wrong model for the task. This lesson shows you how to choose which tasks to give the AI, then the app and the model. Additionally, you will learn when you should adjust the model’s thinking level, and if you should begin your work in a chat, project, or with an agent.",
   blocks: [
-    {t:"h", text:"Part 1. Choose the right app for your task", why:""},
+    {t:"h", text:"Part 1. Choose which tasks to give the AI", why:""},
+    {t:"sh", text:"Look for three signs of a good fit"},
+    {t:"p", html:`A task is a good fit for the AI when it shows all three of these signs.<ul class="list"><li><b>You do the task often, or it takes a long time.</b> Time spent setting up the AI pays back on work that repeats.</li><li><b>You can check the result quickly.</b> You can read a two-page summary against its notes in a few minutes. A number a client will sign off on takes much longer to check.</li><li><b>The AI can get what it needs.</b> The files and facts are in an approved app, a connector or something you can paste in. Lesson 5 covers the rules for client content.</li></ul>`},
+    {t:"p", html:`A task is a poor fit when any of these is true.<ul class="list"><li>The AI would need facts nobody wrote down.</li><li>A mistake would be costly and hard to spot.</li><li>You can do the task faster than you can explain it.</li></ul>`},
+    {t:"sh", text:"See how the three signs sort four tasks"},
+    {t:"p", html:`Most tasks are not all good or all poor. Look at each sign in turn.`},
+    {t:"table", plain:true, head:["Task","Fit","Why"], rows:[
+      ["Turn this week’s interview notes into a findings summary","Good fit","You do it often, the notes are in a file, and you can check the summary against the notes."],
+      ["Set the final price in a client proposal","Give part of it to the AI","The price depends on judgment calls the AI can’t see, and a wrong number is costly. You set the price. The AI can format the pricing table and check the math."],
+      ["Rename three files in a folder","Do it yourself","You can rename them faster than you can explain the task."],
+      ["Draft quiz questions from a client’s course content","Good fit, with the client’s permission","The task takes a long time and you can check each question against the content. Lesson 5 says you need the client’s permission first."]]},
+    {t:"note", html:`<b>Split a task when only part of it fits.</b> Give the AI the part that is slow and easy to check, such as the first draft or the formatting. Keep the part that needs your judgment, such as the decision or the final number.`},
+    {t:"sort", goal:"Practice choosing which tasks to give the AI, so you spend setup time where it pays back.", prompt:"Drag each task to the pile that fits it, or select a pile.", piles:["Give it to the AI","Give part of it to the AI","Do it yourself"],
+      cards:[["Write the weekly status email for a project, from the project’s task list",0,"You write it every week, the task list holds the facts, and you can check the email in two minutes."],
+        ["Decide which of two vendors Fredrickson hires",1,"The AI can compare the two proposals on the same points. The decision needs your judgment and facts the proposals don’t hold."],
+        ["Fix one typo in a slide",2,"Fixing it takes less time than asking."],
+        ["Summarize 40 open-ended survey answers into themes",0,"The task takes a long time, and you can check each theme against a few answers."],
+        ["Write a reply to a client who is upset about a missed deadline",1,"The AI can draft the reply. You know the client and what really happened, so you choose what to say."]]},
+    {t:"statement", text:"Give the AI tasks you do often, can check quickly and can give it what it needs."},
+    {t:"gate"},
+    {t:"h", text:"Part 2. Choose the right app for your task", why:""},
     {t:"sh", text:"Compare the four apps"},
     {t:"p", html:`Copilot, ChatGPT, Claude and Gemini are each an <b>app</b>: the window you sign in to, type in and upload files to. All four can write, summarize and answer questions, so most tasks can start in any of them. They differ in three ways: what each app can read with no setup, what each one does well, and how each company handles your chats.`},
     {t:"frd", html:`Fredrickson pays for Copilot, ChatGPT and Claude. Fredrickson does not pay for Gemini, so keep Fredrickson and client information out of Gemini. This course still covers Gemini, so you can talk with clients about it. Lesson 5 covers the rules for the three paid apps.<p class="sub"><b>Not everyone has a paid license for every app.</b> Copilot is the easiest to mix up. Every Fredrickson Microsoft 365 account includes Copilot Chat, but only some people also have a paid Microsoft 365 Copilot license. To check, ask Copilot, “Summarize my three most recent emails.” If Copilot can read your email, you have the paid license. If it says it can’t, you have Copilot Chat. Copilot Chat follows the same security rules when you sign in with your Fredrickson account. It just can’t read your email, meetings and files. If you aren’t sure which apps you have, ask Luke.</p>`},
@@ -820,7 +840,7 @@ const LESSONS = [
         right:"Correct. Copilot is built into Word, so it edits the file you have open. It keeps your styles and headings, and you don’t copy text back and forth. Claude or ChatGPT can still help when the task needs a larger model, such as a rewrite against a long style guide. Then you paste the result back into Word.", wrong:"Not quite. Copilot is built into Word, so it edits the file you have open. It keeps your styles and headings, and you don’t copy text back and forth."}]},
     {t:"statement", text:"Choose the app by what it can read, what it does well and how it handles your chats. Keep client information in Copilot, ChatGPT or Claude, the apps Fredrickson pays for."},
     {t:"gate"},
-    {t:"h", text:"Part 2. Choose the model", why:""},
+    {t:"h", text:"Part 3. Choose the model", why:""},
     {t:"sh", text:"Learn what a model is"},
     {t:"p", html:`The app is the window you type in. The <b>model</b> is the AI behind the app that reads your request and answers it. One app can offer several models, and you can choose which one answers. For example, ChatGPT is the app, and Sol and Astra are two of its models.`},
     {t:"acc", title:"How is a model made, and why are there so many?", html:`<p><b>How a model is made</b></p><ul class="list"><li>A model is a very large computer program <b>trained on text</b>, such as books, websites and code.</li><li>Over weeks or months, computers adjust billions of numbers inside the model until it can <b>guess the next word</b> in a sentence well.</li><li>People then train it further, so it <b>follows instructions</b> and declines harmful requests.</li><li>Training takes thousands of specialized computers running for months, so <b>only a few companies</b> make the largest models.</li></ul><p><b>Why one menu shows several models</b></p><ul class="list"><li><b>Sizes:</b> Each company makes models in several sizes. A larger model is more capable, but slower and costlier to run.</li><li><b>Versions:</b> Each company releases new models every few months, so newer and older models sit side by side for a while.</li></ul><p><b>Expect the menu to change</b></p><ul class="list"><li>Companies keep adding new models and retiring old ones.</li><li>More apps offer <b>Auto</b>, which chooses the model for you.</li><li>The choice stays the same: a <b>smaller model for quick work</b>, a <b>larger model for hard work</b>.</li></ul>`},
@@ -836,7 +856,7 @@ const LESSONS = [
     {t:"sh", text:"Find the models in your app"},
     {t:"p", html:`As of November 2026, each app’s menu lists the models below. Select an app to see its models. Companies rename and replace models every few months, so check the menu in your app.`},
     {t:"tabs", tabs:[
-      {title:"Copilot", html:`<p>Copilot has a model menu in Chat, Word, Excel, PowerPoint and Copilot Cowork. Copilot Cowork is an agent: it does whole tasks for you. Part 4 of this lesson explains agents. Your admin decides which models appear, and the list can differ by license and region.<br><br></p><p>In the Copilot app, the model menu is at the top of the chat. It says <b>Auto</b> until you choose a model.</p><p><b>Should I leave it on Auto?</b> Yes, for most work. Choose a model yourself when an Auto reply misses on hard work, such as a long document. Choosing also tells you which model wrote the reply.</p><img class="shot" src="img/copilot-model-menu.png" width="304" height="50" alt="The top of a Copilot chat, with the model menu button, Auto, outlined" loading="lazy"><!-- screenshot checked Nov 23, 2026 -->${qrows([
+      {title:"Copilot", html:`<p>Copilot has a model menu in Chat, Word, Excel, PowerPoint and Copilot Cowork. Copilot Cowork is an agent: it does whole tasks for you. Part 5 of this lesson explains agents. Your admin decides which models appear, and the list can differ by license and region.<br><br></p><p>In the Copilot app, the model menu is at the top of the chat. It says <b>Auto</b> until you choose a model.</p><p><b>Should I leave it on Auto?</b> Yes, for most work. Choose a model yourself when an Auto reply misses on hard work, such as a long document. Choosing also tells you which model wrote the reply.</p><img class="shot" src="img/copilot-model-menu.png" width="304" height="50" alt="The top of a Copilot chat, with the model menu button, Auto, outlined" loading="lazy"><!-- screenshot checked Nov 23, 2026 -->${qrows([
         ["Auto (the default)","Everyday questions, such as “What did I miss in this email thread?” Copilot chooses a model for each message.","You don’t see which model wrote the reply."],
         ["Claude Opus 5.5","Complex, high-stakes work, such as comparing two versions of a document or turning a long report into a plan with dates. Microsoft recommends it for this work.","Slower than Sonnet. Anthropic runs it outside Microsoft’s own data centers."],
         ["Claude Sonnet 5.5","Everyday work, such as drafting a reply to an email or turning meeting notes into a to-do list. It’s fast.","Less capable than Opus on the hardest work."],
@@ -844,7 +864,7 @@ const LESSONS = [
       {title:"ChatGPT", html:`<p>ChatGPT has two modes. In <b>Chat</b>, you can’t choose a model. ChatGPT chooses one for you. In <b>Work</b>, you choose the model.<br><br></p><p>In Work, select the model name in the message box, next to the microphone.</p><img class="shot" src="img/chatgpt-model-menu.png" width="768" height="44" alt="The ChatGPT message box, with the model name outlined next to the microphone" loading="lazy"><!-- screenshot checked Nov 23, 2026 -->${qrows([
         ["Sol","Most work, such as a reply to a client email or a summary of one file.","Less careful than Astra on hard work."],
         ["Astra","Hard work, such as a plan with many steps or a long report that must follow many rules.","Uses more of your usage limit than Sol."],
-        ["Luna","Quick, simple work, such as fixing the grammar in one paragraph.","Less careful than Sol, so check its replies on anything a client will read."]])}<p>Each choice also names a thinking level, such as Sol Light or Astra Medium. Part 3 covers thinking levels.</p>`},
+        ["Luna","Quick, simple work, such as fixing the grammar in one paragraph.","Less careful than Sol, so check its replies on anything a client will read."]])}<p>Each choice also names a thinking level, such as Sol Light or Astra Medium. Part 4 covers thinking levels.</p>`},
       {title:"Claude", html:`<p><b>Tip:</b> For most work, switch between Sonnet and Opus. Start with Sonnet, and switch to Opus when the task is long or hard. Save Fable for work that Opus does poorly.<br><br></p><p>Select the model name in the message box, next to the microphone. Older models are under <b>More models</b>.</p><img class="shot" src="img/claude-model-menu.png" width="598" height="40" alt="The Claude message box, with the model name outlined next to the microphone" loading="lazy"><!-- screenshot checked Nov 23, 2026 -->${qrows([
         ["Claude Fable 5.2","The hardest, longest jobs, such as checking a 100-page proposal against every requirement in the request.","The slowest model, and it uses your usage limit the fastest."],
         ["Claude Opus 5.5","Long documents, plans and agent tasks, such as a one-page summary of a long report or a project plan with steps, owners and dates.","Slower than Sonnet."],
@@ -856,7 +876,7 @@ const LESSONS = [
         ["Gemini Pro","A question with several steps, such as comparing three vendor quotes.","Older than the Gemini 4 models."],
         ["Gemini 4 Argon","Most work, such as a first draft of a report from several files in Drive. It’s Google’s top model for writing, analysis and coding.","Only on the AI Pro and AI Ultra plans."],
         ["Gemini 4 Carbon","The hardest reasoning and math, such as a budget forecast with several scenarios.","Only on AI Ultra. It uses more of your limit than Argon, and Google says Argon suits most work better."]])}`}]},
-    {t:"p", html:`You don’t have to remember which model fits each task. In Part 5, you save a line in your app’s settings that tells the AI to say when a task needs a larger model.`},
+    {t:"p", html:`You don’t have to remember which model fits each task. In Part 6, you save a line in your app’s settings that tells the AI to say when a task needs a larger model.`},
     {t:"sim", label:"Model", bestLabel:"Best model for this task", prompt:"Try each task in the sample app. Every reply is real: we sent each task to Claude’s Haiku, Sonnet and Opus, and the thinking setting stayed on Low for all three. Change the model, and the app answers again.",
       key:"In Claude, these are Haiku, Sonnet and Opus. In ChatGPT Work, Sol is the everyday model and Astra is the larger one. In Copilot, choose Claude Sonnet for everyday work and Claude Opus for larger work. In Gemini, Fast is the everyday model and Pro is the larger one.",
       settings:[["Smaller model","Low"],["Everyday model","Medium"],["Larger model","High"]], start:1,
@@ -872,10 +892,20 @@ const LESSONS = [
             ["Answered without thinking", `<p>Learn to give feedback that lands using the SBI model (situation, behavior, impact). Practice one-on-one delivery and follow-up across three realistic scenarios in 45 minutes.</p>`, "It reads well, but it’s 175 characters. The LMS cuts it off after “across three realistic.”", "poor"],
             ["Thought for 3 seconds", `<p>Learn the SBI model to give clear feedback in one-on-ones and follow up well. Practice with three scenarios in this 45-minute course for new managers.</p>`, "Exactly 150 characters, and it keeps every main point.", "good"],
             ["Thought for 4 seconds", `<p>New managers learn the SBI model to give clear feedback in one-on-ones and follow up well, then practice with three realistic scenarios. 45 minutes.</p>`, "148 characters, so it fits. The everyday model did the same job with less of your limit.", "ok"]],
-          why:"Haiku answered without thinking and wrote 175 characters. Sonnet and Opus each thought for a few seconds, counted the characters and fit the limit. Part 3 shows a second fix on this same task: more thinking time for Haiku."}]},
+          why:"Haiku answered without thinking and wrote 175 characters. Sonnet and Opus each thought for a few seconds, counted the characters and fit the limit. Part 4 shows a second fix on this same task: more thinking time for Haiku."}]},
+    {t:"sh", text:"Test a new model on a task you know"},
+    {t:"p", html:`Apps add new models and features often. You don’t need to learn every change. You need a quick way to tell whether a change helps your work.`},
+    {t:"p", html:`Keep one <b>test task</b>: a task you’ve already done with the AI, where you know what a good result looks like. Use a task with no client content, so you can test in any approved app. When your app adds a model or a feature, run the test task with it and compare.`},
+    {t:"table", plain:true, head:["Step","What to do"], rows:[
+      ["1. Run the test task the usual way","Use your saved prompt and files, with your usual model and settings."],
+      ["2. Run the same test task the new way","Use the same prompt and files. Change only the new model or feature."],
+      ["3. Compare the two replies","Check which reply was more accurate, which needed fewer fixes and which took less time."],
+      ["4. Keep the new way only if it did better","If it did, use the new model or feature for that kind of task."]]},
+    {t:"note", html:`<b>A new model is not a new tool.</b> A new model or feature inside Claude, ChatGPT or Copilot comes in an app Fredrickson already approves. A new AI app or website is a new tool. Ask Luke before you use a new tool, as Lesson 5 shows.`},
+    {t:"note", html:`[unconfirmed, needs content: confirm with Luke that staff may test new models and features inside the three approved apps without a review.]`},
     {t:"statement", text:"For a short, simple task, the smallest model often gives the same answer as the largest. When a reply misses, try a larger model."},
     {t:"gate"},
-    {t:"h", text:"Part 3. Choose how long the model thinks", why:""},
+    {t:"h", text:"Part 4. Choose how long the model thinks", why:""},
     {t:"sh", text:"Learn what thinking does"},
     {t:"p", html:`Many apps also let a model <b>think</b> before it answers. Thinking works like scrap paper on a math test. Before the model writes its answer, it writes notes to itself: it breaks the problem into steps, works through each step and checks for mistakes. Then it writes the answer you see. Many apps show a short summary of these notes above the reply.`},
     {t:"p", html:`Thinking time is a separate setting from the model, so you can give the same model more time or less. The notes take time to write and use part of your usage limit, so more thinking makes a slower reply.`},
@@ -909,13 +939,13 @@ const LESSONS = [
             ["Answered without thinking", `<p>Learn to give feedback that lands using the SBI model (situation, behavior, impact). Practice one-on-one delivery and follow-up across three realistic scenarios in 45 minutes.</p>`, "It reads well, but it’s 175 characters. The LMS cuts it off after “across three realistic.”", "poor"],
             ["Thought for 7 seconds", `<p>Learn the SBI model for giving feedback that lands. Practice in a one-on-one, work through three scenarios, and plan your follow-up. For new managers.</p>`, "Exactly 150 characters. The model counted, then trimmed until the description fit.", "good"],
             ["Thought for 7 seconds", `<p>Give feedback that lands. In 45 minutes, learn the SBI model, how to deliver feedback in a one-on-one, and how to follow up. Practice three scenarios.</p>`, "Also exactly 150 characters. More thinking gave the same result as the default here.", "ok"]],
-          why:"On Low, Haiku answered without thinking and ran over the limit. On Medium and High, Haiku thought for 7 seconds, counted and trimmed, and hit 150 exactly. Fitting an exact limit means counting, and thinking time gives the model time to count. In Part 2, a larger model fixed the same task."}]},
+          why:"On Low, Haiku answered without thinking and ran over the limit. On Medium and High, Haiku thought for 7 seconds, counted and trimmed, and hit 150 exactly. Fitting an exact limit means counting, and thinking time gives the model time to count. In Part 3, a larger model fixed the same task."}]},
     {t:"p", html:`Judge a task by how many things the AI has to weigh at once, not by how long it is.`},
     {t:"sh", text:"Let the AI help you choose"},
     {t:"p", html:`Use any of these four ways to choose the model and the thinking setting. The first three work in every app.`},
     {t:"table", head:["Way","What to do"], rows:[
       ["Ask about the task","Ask: “Before you answer, tell me whether this task needs careful step-by-step reasoning or a quick answer.” Ask about the task, not about model names. A model knows little about models released after it was trained."],
-      ["Save a rule","Save this rule in the app’s settings, so every chat follows it: “If a task needs more thinking time than this setting gives, say so before you answer.” Part 5 of this lesson shows you how."],
+      ["Save a rule","Save this rule in the app’s settings, so every chat follows it: “If a task needs more thinking time than this setting gives, say so before you answer.” Part 6 of this lesson shows you how."],
       ["Test once","For a task you repeat, send the same prompt with two settings. Compare the replies, and keep the better setting for that task."],
       ["Use Auto","In Copilot and Gemini, leave the setting on Auto. The app then chooses the setting for each message."]]},
     {t:"sh", text:"Decide whether to change the model or add thinking"},
@@ -939,7 +969,7 @@ const LESSONS = [
         right:"Correct. The reply skipped rules and lost detail from long documents, so choose a larger model.", wrong:"Not quite. The reply skipped rules and lost detail from long documents, so choose a larger model."}]},
     {t:"statement", text:"A larger model often handles harder work better, such as many rules at once or a long document. More thinking gives the same model time to work a problem through, step by step."},
     {t:"gate"},
-    {t:"h", text:"Part 4. Choose chat, a project or an agent", why:""},
+    {t:"h", text:"Part 5. Choose chat, a project or an agent", why:""},
     {t:"sh", text:"Learn the three places to work"},
     {t:"p", html:`You have the app, the model and the thinking setting. Last, choose where in the app to work. A chat, a project and an agent each take on a different share of the work. Each app offers more than one place to work.<br><br><ul class="list"><li>In a <b>chat</b>, you type a request, the AI replies, and you do the rest. </li><li>A <b>project</b> is a workspace that keeps the same files and instructions ready for every chat inside it. Claude and ChatGPT call it a project. In Copilot, look for Projects, Notebooks or Workspaces. Gemini calls it a notebook.</li><li>An <b>agent</b> is AI that takes steps outside the chat to finish a task. You give it the goal, and it works out the steps. For example, you ask for one findings report from eight sets of interview notes. The agent opens each file in the folder, writes the report in Word and checks the report against the notes. Lesson 3 covers agents in full: how they work, and how to brief them, work with them safely, and check their work.</li></ul>`},
     {t:"note", html:`<b>Same word, different meaning.</b> Most apps use these words the same way. As of November 2026, watch for two differences.<p class="sub"><b>Agent</b></p><ul class="list"><li>In this course, an agent is AI that <b>takes steps outside the chat</b> to finish a task, such as opening files, using other apps and saving a document.</li><li><b>Claude Cowork, ChatGPT Work and Copilot Cowork</b> are agents.</li><li>In Gemini, select <b>Task</b> above the message box to use its agent.</li><li>In Copilot, “agent” can also mean an <b>assistant someone set up for one job</b>. That kind mostly answers questions, like a project. For example, HR could set up a Copilot agent that answers staff questions from the employee handbook in SharePoint.</li></ul><p class="sub"><b>Connector</b></p><ul class="list"><li>ChatGPT calls connectors <b>“apps.”</b></li><li>Gemini calls them <b>“connected apps.”</b></li><li>Lesson 2 covers connectors.</li></ul>`},
@@ -950,11 +980,11 @@ const LESSONS = [
     {t:"statement", text:"Choose the simplest place that can do the task. Try chat first, then a project, then an agent."},
     {t:"frd", kind:"job", html:`${a(L.tool,"Choose the Right AI Tool for a Task")} has a table for Claude, ChatGPT and Copilot, and a checklist to follow before you start an agent.`},
     {t:"gate"},
-    {t:"h", text:"Part 5. Add to your setup list", why:""},
+    {t:"h", text:"Part 6. Add to your setup list", why:""},
     {t:"ci", n:1, intro:`<b>Custom instructions</b> are saved directions the AI follows in every chat you start. You build yours one step at a time: one step at the end of each lesson. Lesson 2 covers custom instructions in full. This first step tells the AI who you are, and asks it to say when a task needs a larger model or more thinking.`, test:`Write a two-sentence introduction of me for an email to a new client.`, lines:`About me: I work at Fredrickson Learning. My job title is [job title]. My audience is usually [who reads my work].<br>- If a task needs a larger model or more thinking time than this setting gives, say so in one line before you answer.`, where:`<p>As of November 2026, here’s where each app keeps custom instructions.</p>${CI_WHERE}<p>In Claude, Fredrickson plans a Starter Pack: shared instructions turned on for every Claude account. Until Fredrickson tells you the Starter Pack is on, add every step in this course.</p>`, look:`The first reply had to guess who you are, so it likely used blanks or made up details. The second reply names Fredrickson and your job title. On a long or hard task, the AI now tells you in one line when a larger model or more thinking would help.`},
     {t:"gate"},
     {t:"h", text:"Knowledge Check: apply what you learned"},
-    {t:"p", html:`Answer all four. Your score appears after the last question.`},
+    {t:"p", html:`Answer all six. Your score appears after the last question.`},
     {t:"kc", check:true, others:["Copilot reads your meetings only with a Copilot license. Your work sign-in alone is not enough.", null, "The model answers you, but the app decides what the AI can read. A different model cannot see the meeting either.", "Your Teams meeting is not on the web, so a web search cannot find it."], q:"You open Copilot Chat, with no Copilot license, and ask it to summarize yesterday’s Teams meeting. What happens?",
       choices:["It reads the meeting through your work sign-in.", "It cannot read the meeting until you add the transcript.", "It reads the meeting if you choose a more capable model.", "It finds the meeting with a web search."], correct:1,
       right:"Correct. Without the license, Copilot Chat reads only the web and the files you add.", wrong:"Not quite. Copilot reads your meetings only with a Copilot license. Without one, add the transcript."},
@@ -967,15 +997,23 @@ const LESSONS = [
     {t:"kc", check:true, others:["You would paste in 200 notes, then move each file yourself.", "More thinking helps the AI decide where each note goes, but in a chat you still move every file yourself.", "A project keeps files ready for your chats. It does not open or move files.", null], q:"You need 200 notes in one folder sorted into subfolders by client. What do you choose?",
       choices:["Chat, because you can paste the notes in.", "Chat with more thinking, because 200 notes take careful sorting.", "A project, because all the notes are in one folder.", "An agent, because the AI has to open and move many files itself."], correct:3,
       right:"Correct. An agent such as Claude Cowork can open and move the files.", wrong:"Not quite. The AI has to open and move 200 files, so you need an agent."},
-    {t:"score", pass:3},
+    {t:"kc", check:true, others:[null, "Renaming two files takes less time than explaining the task.", "Your manager’s budget decision needs your judgment, and a wrong number is costly. The AI can help with part of it, such as checking the math.", "A one-line reply takes less time to write than to ask for."], q:"Which task is the best fit to give the AI?",
+      choices:["A summary of every month’s training survey comments, which takes you two hours","Renaming two files in a folder","Deciding next year’s training budget","A one-line reply that says you’ll be at a meeting"], correct:0,
+      right:"Correct. You do it every month, it takes a long time and you can check the summary against the comments.", wrong:"Not quite. Look for a task you do often or that takes a long time, that you can check quickly, and that the AI can get what it needs for."},
+    {t:"kc", check:true, others:["Your clients would see the result before you know whether the new model does better.", "The announcement says what the model is meant to do, not how it does on your work.", null, "ChatGPT is an approved app. A review is for a new AI tool."], q:"ChatGPT adds a new model, and a colleague says it writes better. How do you find out whether it helps your work?",
+      choices:["Switch to it for your next client deliverable.","Read the announcement to see what it claims.","Run your test task with your usual model and with the new model, then compare.","Ask Luke for a review."], correct:2,
+      right:"Correct. The same task with one change shows whether the new model helps your work.", wrong:"Not quite. Run your test task with your usual model and with the new model, then compare the two replies."},
+    {t:"score", pass:5},
     {t:"cards", cards:[
       ["App","The window you sign in to, type in and upload files to, such as Copilot or Claude."],
       ["Model","The AI behind an app that reads your request and writes the answer. Many apps let you choose a faster one or a more capable one."],
       ["Usage limit","The amount of AI use your plan allows before you must wait or switch to a smaller model."],
       ["Thinking","A setting that makes the model work through a problem step by step before it answers. Answers take longer and are right more often on hard tasks."],
       ["Chat","A conversation where you type a request, the AI replies and you do the rest."],
-      ["Project","A workspace that keeps the same files and instructions ready for every chat inside it."]]},
-    {t:"end", html:`You can now choose an app for a task and say why, choose a model and how long it thinks, and choose chat, a project or an agent. Post a question or something you tried in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams. Lesson 2 shows how to give the AI what it needs.`}
+      ["Project","A workspace that keeps the same files and instructions ready for every chat inside it."],
+      ["Good fit","A task you do often, can check quickly and can give the AI what it needs for."],
+      ["Test task","A task you’ve already done with the AI, where you know what a good result looks like. You run it to test a new model or feature."]]},
+    {t:"end", html:`You can now choose which tasks to give the AI, choose an app for a task and say why, choose a model and how long it thinks, and choose chat, a project or an agent. Post a question or something you tried in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams. Lesson 2 shows how to give the AI what it needs.`}
   ]
 },
 {
@@ -1525,11 +1563,11 @@ const LESSONS = [
    Using AI with Client Work (sample wording) and AI License Management (steps and approval levels).
    Each [needs: ...] marks a fact from the policy that is still missing. Fill each one before staff see this lesson. */
 {
-  title: "Follow the Fredrickson AI rules", min: 11,
+  title: "Follow the Fredrickson AI rules", min: 14,
   terms: "",
-  builds: "Use an approved app in your work account, get client permission, tell clients how you used AI, and ask Luke before you use a new tool.",
+  builds: "Use an approved app in your work account, get client permission, tell clients how you used AI, and ask Luke before you use a new tool. Then do one task of your own from start to finish.",
   fits: "Lessons 1 to 4 showed what you can do with AI. Lesson 5 shows the Fredrickson rules for doing it with client work, and every earlier lesson follows these rules.",
-  intro: "Fredrickson’s AI policy sets a few rules for every staff member. This lesson shows which apps you may use, when you may add client content, what you tell a client and how to ask for a new tool.",
+  intro: "Fredrickson’s AI policy sets a few rules for every staff member. This lesson shows which apps you may use, when you may add client content, what you tell a client and how to ask for a new tool. Last, you do one task of your own from start to finish.",
   blocks: [
     {t:"h", text:"Part 1. Use an approved app in your work account", why:""},
     {t:"sh", text:"Check the app and the account"},
@@ -1616,58 +1654,9 @@ const LESSONS = [
     {t:"h", text:"Part 5. Add to your setup list", why:""},
     {t:"ci", n:5, intro:`Part 2 showed that you need the client’s permission before you add client content. This last step asks the AI to remind you. The test uses a made-up client, so no real client content goes into the chat.`, test:`Here are notes from a call with a client, Northwind Health: new hires wait three weeks for a laptop. Turn the notes into a one-line summary.`, lines:`Fredrickson rules:<br>- If I add client content, ask whether the client gave written permission before you use it.<br>- When client work is done, remind me to tell the client how I used AI.`, where:`<p>Open your custom instructions the way you did in Lesson 1.</p>`, look:`The first reply wrote the summary right away. The second reply asks whether the client gave permission first. Your custom instructions are now complete.`},
     {t:"gate"},
-    {t:"h", text:"Knowledge Check: apply the rules"},
-    {t:"p", html:`Answer all four. Your score appears after the last question.`},
-    {t:"kc", check:true, others:[null, "An account you set up yourself is your own account, even with your Fredrickson email. Your own account is not approved for client content.", "Fredrickson has not approved the tool. A promise on the tool’s website is not an approval.", "The client’s permission is one of two conditions. You also need an approved app in your work account."], q:"Your Engagement Lead has the client’s written permission to use AI. You want a summary of the client’s survey results. Where may you add the results?",
-      choices:["Claude, in your work account","ChatGPT, in an account you set up yourself with your Fredrickson email","A new AI survey tool that says it never trains on your data","Any of these, because the client gave permission"], correct:0,
-      right:"Correct. The client gave permission, and Claude is an approved app in your work account.", wrong:"Not quite. The client’s permission is one of two conditions. You also need an approved app in your work account. An account you set up yourself is your own account, even with your work email. The new tool is not approved yet."},
-    {t:"kc", check:true, others:["You may add client content only after the client gives permission, not before.", "With the name removed, the data still describes the client’s business, so it is still client content.", null, "Your own account is not approved for client content, with or without the client’s permission."], q:"You want help planning a report for a client. The Engagement Lead does not have the client’s permission yet. What may you do now?",
-      choices:["Add the client’s data, because the Engagement Lead will get permission soon.","Add the client’s data with the client’s name removed.","Ask the AI for a report layout, with no client details.","Add the client’s data in your own account, so it stays out of Fredrickson’s account."], correct:2,
-      right:"Correct. Without permission, leave client content out. You can still get help with the general task.", wrong:"Not quite. Without the client’s permission, add no client content. Data with the name removed still describes the client’s business. Ask for help with the general task instead."},
-    {t:"kc", check:true, others:["Permission lets you use the client’s content. You still tell each client how you used AI.", "The sample wording also says what you used AI for, such as drafting quiz questions, and whether you added client content.", "The last line says no proprietary content was used. You added the client’s style guide, so that line is not true.", null], q:"The project is done. You used ChatGPT to draft quiz questions, and you added the client’s style guide with the client’s permission. What do you send the client?",
-      choices:["Nothing. The client already gave permission.","A note that says only that you used ChatGPT.","The sample wording, with every line kept as written.","The sample wording, with only the lines that are true, and without “No proprietary content was used.”"], correct:3,
-      right:"Correct. Keep the lines that are true. You added the client’s style guide, so remove the last line.", wrong:"Not quite. Tell each client how you used AI, using the sample wording. Keep only the lines that are true. You added the client’s style guide, so remove “No proprietary content was used.”"},
-    {t:"kc", check:true, others:["A full review is the third step. Start with 15 minutes or less on the tool’s website.", null, "A finished client file is still client data. Test a new tool only with information unrelated to Fredrickson or client data.", "Signing up with your work email does not make an account a work account. Fredrickson still has not approved the tool."], q:"A colleague recommends an AI tool that writes quiz questions. Fredrickson has not approved it. What do you do first?",
-      choices:["Ask Luke for a full review of the tool.","Spend 15 minutes or less on the tool’s website, checking how it stores and uses your data.","Test it with a client file from a project that is already finished.","Sign up with your Fredrickson email, so a company contract covers it."], correct:1,
-      right:"Correct. That is the first step of AI License Management. If the tool passes, test it with no Fredrickson or client data, then ask Luke for a full review.", wrong:"Not quite. AI License Management starts with 15 minutes or less on the tool’s website. A finished client file is still client data. Signing up with your work email does not make an account a work account."},
-    {t:"score", pass:3},
-    {t:"cards", cards:[
-      ["Work account","A login to an AI tool that the company set up for you, under a company contract."],
-      ["Your own account","A login to an AI tool that you pay for or sign up for yourself. Use it only for work with no client content."],
-      ["Client content","Anything that comes from an organization we do work for or describes its business, such as documents, data, names and call notes."]]},
-    {t:"end", html:`You can now use an approved app in your work account, get client permission, tell clients how you used AI and ask Luke before you use a new tool. Your setup list is complete. <a href="${SETUP_PDF}" download>Download the PDF</a> and keep it next to your work. Lesson 6 shows how to put AI to work on your own tasks.`}
-  ]
-},
-{
-  title: "Put AI to work on your own tasks", min: 12, art: "home",
-  terms: "",
-  builds: "Choose a task from your own week to give the AI, do the task from start to finish, and test a new model or feature on a task you know.",
-  fits: "Lessons 1 to 5 each taught one piece, using sample tasks. Lesson 6 puts the pieces together on your own work.",
-  intro: "The course used sample tasks so far. This lesson starts from your own week. You choose which tasks to give the AI, do one task from start to finish and set up a quick way to test what’s new.",
-  blocks: [
-    {t:"h", text:"Part 1. Choose which tasks to give the AI", why:""},
-    {t:"sh", text:"Look for three signs of a good fit"},
-    {t:"p", html:`A task is a good fit for the AI when it shows all three of these signs.<ul class="list"><li><b>You do the task often, or it takes a long time.</b> Time spent setting up the AI pays back on work that repeats.</li><li><b>You can check the result quickly.</b> You can read a two-page summary against its notes in a few minutes. A number a client will sign off on takes much longer to check.</li><li><b>The AI can get what it needs.</b> The files and facts are in an approved app, a connector or something you can paste in, and Lesson 5’s rules allow you to add them.</li></ul>`},
-    {t:"p", html:`A task is a poor fit when any of these is true.<ul class="list"><li>The AI would need facts nobody wrote down.</li><li>A mistake would be costly and hard to spot.</li><li>You can do the task faster than you can explain it.</li></ul>`},
-    {t:"sh", text:"See how the three signs sort four tasks"},
-    {t:"p", html:`Most tasks are not all good or all poor. Look at each sign in turn.`},
-    {t:"table", plain:true, head:["Task","Fit","Why"], rows:[
-      ["Turn this week’s interview notes into a findings summary","Good fit","You do it often, the notes are in a file, and you can check the summary against the notes."],
-      ["Set the final price in a client proposal","Give part of it to the AI","The price depends on judgment calls the AI can’t see, and a wrong number is costly. You set the price. The AI can format the pricing table and check the math."],
-      ["Rename three files in a folder","Do it yourself","You can rename them faster than you can explain the task."],
-      ["Draft quiz questions from a client’s course content","Good fit, with the client’s permission","The task takes a long time and you can check each question against the content. Lesson 5 says you need the client’s permission first."]]},
-    {t:"note", html:`<b>Split a task when only part of it fits.</b> Give the AI the part that is slow and easy to check, such as the first draft or the formatting. Keep the part that needs your judgment, such as the decision or the final number.`},
-    {t:"sort", goal:"Practice choosing which tasks to give the AI, so you spend setup time where it pays back.", prompt:"Drag each task to the pile that fits it, or select a pile.", piles:["Give it to the AI","Give part of it to the AI","Do it yourself"],
-      cards:[["Write the weekly status email for a project, from the project’s task list",0,"You write it every week, the task list holds the facts, and you can check the email in two minutes."],
-        ["Decide which of two vendors Fredrickson hires",1,"The AI can compare the two proposals on the same points. The decision needs your judgment and facts the proposals don’t hold."],
-        ["Fix one typo in a slide",2,"Fixing it takes less time than asking."],
-        ["Summarize 40 open-ended survey answers into themes",0,"The task takes a long time, and you can check each theme against a few answers."],
-        ["Write a reply to a client who is upset about a missed deadline",1,"The AI can draft the reply. You know the client and what really happened, so you choose what to say."]]},
-    {t:"statement", text:"Give the AI tasks you do often, can check quickly and can give it what it needs."},
-    {t:"gate"},
-    {t:"h", text:"Part 2. Do one task from start to finish", why:""},
+    {t:"h", text:"Part 6. Do one task from start to finish", why:""},
     {t:"sh", text:"Work through every lesson on one task"},
-    {t:"p", html:`Choose one good-fit task from your own week. Then do the task with the steps below. Each step comes from an earlier lesson. Check the rules first, because the rules decide which app and files you may use.`},
+    {t:"p", html:`Choose one good-fit task from your own week, as Lesson 1, Part 1 shows. Then do the task with the steps below. Each step comes from a lesson in this course. Check the rules first, because the rules decide which app and files you may use.`},
     {t:"table", plain:true, head:["Step","What to do","Lesson"], rows:[
       ["1. Check the rules","If the task uses client content, confirm the client gave permission. Use an approved app in your work account.","Lesson 5"],
       ["2. Start in the right place","Choose the app, the model, the thinking setting and whether to use a chat, a project or an agent.","Lesson 1"],
@@ -1680,43 +1669,29 @@ const LESSONS = [
     {t:"p", html:`Post what you tried in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams. Say which task you chose and one thing you’d do differently next time.`},
     {t:"statement", text:"Check the rules first, then work through the lessons in order."},
     {t:"gate"},
-    {t:"h", text:"Part 3. Test a new model or feature on a task you know", why:""},
-    {t:"sh", text:"Keep one test task"},
-    {t:"p", html:`AI apps add new models and features often, and each app’s settings change with them. You don’t need to learn every change. You need a quick way to tell whether a change helps your work.`},
-    {t:"p", html:`Keep one <b>test task</b>: a task you’ve already done with the AI, where you know what a good result looks like. Use a task with no client content, so you can test in any approved app. When your app adds a model or a feature, run the test task with it and compare.`},
-    {t:"table", plain:true, head:["Step","What to do"], rows:[
-      ["1. Run the test task the usual way","Use your saved prompt and files, with your usual model and settings."],
-      ["2. Run the same test task the new way","Use the same prompt and files. Change only the new model or feature."],
-      ["3. Compare the two replies","Check which reply was more accurate, which needed fewer fixes and which took less time."],
-      ["4. Keep the new way only if it did better","If it did, update your skill or your custom instructions to use it."]]},
-    {t:"note", html:`<b>A new model is not a new tool.</b> A new model or feature inside Claude, ChatGPT or Copilot comes in an app Fredrickson already approves. A new AI app or website is a new tool. Ask Luke before you use a new tool, as Lesson 5, Part 4 shows.`},
-    {t:"note", html:`[unconfirmed, needs content: confirm with Luke that staff may test new models and features inside the three approved apps without a review.]`},
-    {t:"pq", title:"Practice: test a new model", intro:"Choose the best first step. This question does not count toward your score.", items:[
-      {q:"ChatGPT adds a new model, and a colleague says it writes better. You write a client newsletter every month. What do you do first?", choices:["Switch to the new model for this month’s newsletter","Run your test task with your usual model and with the new model, then compare","Ask Luke for a review of the new model"], correct:1,
-        others:["The client would see the result before you know whether the new model does better.", null, "ChatGPT is an approved app. A review is for a new AI tool."],
-        right:"Correct. Run your test task both ways and compare before you change how you work.", wrong:"Not quite. Run your test task with your usual model and with the new model. Compare the two replies before you change how you work."}]},
-    {t:"statement", text:"Test a new model or feature on a task you know before you use it for client work."},
-    {t:"gate"},
-    {t:"h", text:"Knowledge Check: apply what you learned"},
-    {t:"p", html:`Answer all four. Your score appears after the last question.`},
-    {t:"kc", check:true, others:[null, "Client work can be a good fit once the client gives permission and you use an approved app in your work account.", "A short result can still save a lot of time. The work behind it takes two hours.", "A chat or a project can summarize the results. Choose the simplest place that can do the task."], q:"You spend two hours each month turning a client’s training survey results into a one-page summary. The client has given written permission to use AI. Is this a good task to give the AI?",
-      choices:["Yes. You do it every month, you can check the summary against the results, and the client gave permission.","No. Client work is never a good fit for the AI.","No. The summary is only one page.","Only if you use an agent."], correct:0,
-      right:"Correct. You do the task often, you can check the summary quickly and the AI can get what it needs.", wrong:"Not quite. You do the task often, you can check the summary quickly, and the client’s permission lets the AI read the results."},
-    {t:"note", html:`[needs: confirm with Robin or HR whether candidate résumés may go into the approved AI apps. If not, replace the next question with a different split task.]`},
-    {t:"kc", check:true, others:["The choice needs your judgment and what you saw in the interviews.", null, "The AI can do the slow part, the side-by-side comparison, while you keep the choice.", "Clean notes don’t help you choose. The comparison does."], q:"Your manager asks which of three job candidates to hire. You have their résumés and your interview notes. How do you use the AI?",
-      choices:["Ask the AI to choose the candidate.","Ask the AI to compare the three résumés on the same points, then choose yourself.","Don’t use the AI at all.","Ask the AI to rewrite your interview notes."], correct:1,
-      right:"Correct. Give the AI the comparison and keep the decision.", wrong:"Not quite. Split the task. The AI compares the résumés on the same points, and you choose."},
+    {t:"h", text:"Knowledge Check: apply the rules"},
+    {t:"p", html:`Answer all five. Your score appears after the last question.`},
+    {t:"kc", check:true, others:[null, "An account you set up yourself is your own account, even with your Fredrickson email. Your own account is not approved for client content.", "Fredrickson has not approved the tool. A promise on the tool’s website is not an approval.", "The client’s permission is one of two conditions. You also need an approved app in your work account."], q:"Your Engagement Lead has the client’s written permission to use AI. You want a summary of the client’s survey results. Where may you add the results?",
+      choices:["Claude, in your work account","ChatGPT, in an account you set up yourself with your Fredrickson email","A new AI survey tool that says it never trains on your data","Any of these, because the client gave permission"], correct:0,
+      right:"Correct. The client gave permission, and Claude is an approved app in your work account.", wrong:"Not quite. The client’s permission is one of two conditions. You also need an approved app in your work account. An account you set up yourself is your own account, even with your work email. The new tool is not approved yet."},
+    {t:"kc", check:true, others:["You may add client content only after the client gives permission, not before.", "With the name removed, the data still describes the client’s business, so it is still client content.", null, "Your own account is not approved for client content, with or without the client’s permission."], q:"You want help planning a report for a client. The Engagement Lead does not have the client’s permission yet. What may you do now?",
+      choices:["Add the client’s data, because the Engagement Lead will get permission soon.","Add the client’s data with the client’s name removed.","Ask the AI for a report layout, with no client details.","Add the client’s data in your own account, so it stays out of Fredrickson’s account."], correct:2,
+      right:"Correct. Without permission, leave client content out. You can still get help with the general task.", wrong:"Not quite. Without the client’s permission, add no client content. Data with the name removed still describes the client’s business. Ask for help with the general task instead."},
+    {t:"kc", check:true, others:["Permission lets you use the client’s content. You still tell each client how you used AI.", "The sample wording also says what you used AI for, such as drafting quiz questions, and whether you added client content.", "The last line says no proprietary content was used. You added the client’s style guide, so that line is not true.", null], q:"The project is done. You used ChatGPT to draft quiz questions, and you added the client’s style guide with the client’s permission. What do you send the client?",
+      choices:["Nothing. The client already gave permission.","A note that says only that you used ChatGPT.","The sample wording, with every line kept as written.","The sample wording, with only the lines that are true, and without “No proprietary content was used.”"], correct:3,
+      right:"Correct. Keep the lines that are true. You added the client’s style guide, so remove the last line.", wrong:"Not quite. Tell each client how you used AI, using the sample wording. Keep only the lines that are true. You added the client’s style guide, so remove “No proprietary content was used.”"},
+    {t:"kc", check:true, others:["A full review is the third step. Start with 15 minutes or less on the tool’s website.", null, "A finished client file is still client data. Test a new tool only with information unrelated to Fredrickson or client data.", "Signing up with your work email does not make an account a work account. Fredrickson still has not approved the tool."], q:"A colleague recommends an AI tool that writes quiz questions. Fredrickson has not approved it. What do you do first?",
+      choices:["Ask Luke for a full review of the tool.","Spend 15 minutes or less on the tool’s website, checking how it stores and uses your data.","Test it with a client file from a project that is already finished.","Sign up with your Fredrickson email, so a company contract covers it."], correct:1,
+      right:"Correct. That is the first step of AI License Management. If the tool passes, test it with no Fredrickson or client data, then ask Luke for a full review.", wrong:"Not quite. AI License Management starts with 15 minutes or less on the tool’s website. A finished client file is still client data. Signing up with your work email does not make an account a work account."},
     {t:"kc", check:true, others:["You choose the model in step 2. The rules come first, because they decide which app and files you may use.", null, "Saving or reusing a skill comes later. Check the rules first.", "You tell the client when the work is done. Check the rules first."], q:"You’re about to use AI on a task for a client for the first time. What do you check first?",
       choices:["Which model writes best","Whether the client gave permission and you’re in an approved app in your work account","Whether a skill already exists for the task","How you’ll tell the client you used AI"], correct:1,
       right:"Correct. Check the rules first, then work through the lessons in order.", wrong:"Not quite. Check the rules first: the client’s permission and an approved app in your work account."},
-    {t:"kc", check:true, others:["The client would see the result before you know whether the feature does better.", "The announcement says what the feature is meant to do, not how it does on your work.", null, "Copilot is an approved app. A review is for a new AI tool."], q:"Copilot adds a new feature that drafts slides from a document. How do you find out whether it helps your work?",
-      choices:["Try it on your next client deck.","Read the announcement to see what it claims.","Run your test task with and without the feature, then compare.","Ask Luke for a review."], correct:2,
-      right:"Correct. Your test task shows whether the feature helps your work.", wrong:"Not quite. Run your test task with and without the feature, then compare the results."},
-    {t:"score", pass:3},
+    {t:"score", pass:4},
     {t:"cards", cards:[
-      ["Good fit","A task you do often, can check quickly and can give the AI what it needs for."],
-      ["Test task","A task you’ve already done with the AI, where you know what a good result looks like. You run it to test a new model or feature."]]},
-    {t:"end", html:`That finishes the course. You can now choose the right app, model and place to work, give the AI what it needs, check an agent’s work, save a method as a skill and follow Fredrickson’s AI rules. You can also choose which of your own tasks to give the AI.<ul class="list"><li><b>Keep your setup list.</b> <a href="${SETUP_PDF}" download>Download the PDF</a> and keep it next to your work.</li><li><b>Start in the ${a(L.kb,"AI Knowledge Base")} when a question comes up.</b> It holds the job aids from this course, the glossary and examples from colleagues.</li><li><b>Run your test task when your app changes.</b> Keep the new way only if it does better.</li><li><b>Share what you try.</b> Post a question or something that worked in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams.</li></ul>`}
+      ["Work account","A login to an AI tool that the company set up for you, under a company contract."],
+      ["Your own account","A login to an AI tool that you pay for or sign up for yourself. Use it only for work with no client content."],
+      ["Client content","Anything that comes from an organization we do work for or describes its business, such as documents, data, names and call notes."]]},
+    {t:"end", html:`That finishes the course. You can now choose the right app, model and place to work, give the AI what it needs, check an agent’s work, save a method as a skill and follow Fredrickson’s AI rules. You can also choose which of your own tasks to give the AI.<ul class="list"><li><b>Keep your setup list.</b> <a href="${SETUP_PDF}" download>Download the PDF</a> and keep it next to your work.</li><li><b>Start in the ${a(L.kb,"AI Knowledge Base")} when a question comes up.</b> It holds the job aids from this course, the glossary and examples from colleagues.</li><li><b>Run your test task when your app adds a model.</b> Keep the new model only if it does better.</li><li><b>Share what you try.</b> Post a question or something that worked in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams.</li></ul>`}
   ]
 }
 ];
@@ -1881,7 +1856,7 @@ function renderHome(){
     li.append(go); list.append(li);
   });
   wrap.append(list);
-  if(LESSONS.every((_,i)=>done.includes(i))) wrap.append(el("p","note","<b>You finished all six lessons.</b> Select Review on any lesson to go through it again."));
+  if(LESSONS.every((_,i)=>done.includes(i))) wrap.append(el("p","note","<b>You finished all five lessons.</b> Select Review on any lesson to go through it again."));
   wrap.append(el("p","cap",`Look up any term in the ${a(L.glossary,"Complete AI Glossary")}. Only this browser saves your progress.`));
   app.replaceChildren(where, wrap);
   syncBurger();
@@ -1903,7 +1878,7 @@ function renderLesson(n){
   const head = el("div","lesson-head");
   const hero = el("div","stack hero");
   hero.append(el("p","eyebrow",`Lesson ${n+1} of ${LESSONS.length}, ${ls.min} minutes`));
-  const h1 = el("h1",null,ls.title); hero.append(h1); heroArt(hero, ls.art || `lesson-${n+1}`); head.append(hero);
+  const h1 = el("h1",null,ls.title); hero.append(h1); heroArt(hero, `lesson-${n+1}`); head.append(hero);
   const frame = el("div","frame");
   frame.append(el("p",null,ls.intro));
   if(ls.fits) frame.append(el("p","fits",`<b>${n === 0 ? "" : ""}</b> ${ls.fits}`));
