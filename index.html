@@ -933,6 +933,23 @@ const LESSONS = [
       ["A quick fix, such as the grammar in one sentence or a list turned into a table","A smaller model"],
       ["Everyday work, such as an email reply or a summary of one file","The everyday model, usually the app’s default"],
       ["A long document, a plan with many steps, or writing that must follow many rules at once","A larger model"]]},
+    {t:"p", html:`You don’t have to remember which model fits each task. In Part 6, you save a line in your app’s settings that tells the AI to say when a task needs a larger model.`},
+    {t:"sim", label:"Model", bestLabel:"Best model for this task", prompt:"Try each task in the sample app. Every reply is real: we sent each task to Claude’s Haiku, Sonnet and Opus, and the thinking setting stayed on Low for all three. Change the model, and the app answers again.",
+      key:"In Claude, these are Haiku, Sonnet and Opus. In ChatGPT Work, Sol is the everyday model and Astra is the larger one. In Copilot, choose Claude Sonnet for everyday work and Claude Opus for larger work. In Gemini, Fast is the everyday model and Pro is the larger one.",
+      settings:[["Smaller model","Low"],["Everyday model","Medium"],["Larger model","High"]], start:1,
+      tasks:[
+        {ask:"Fix the grammar: “Each of the managers have their own login, and they needs to reset it by Friday.”", best:0,
+          replies:[
+            ["Answered without thinking", `<p>Each of the managers has their own login, and they need to reset it by Friday.</p><p>The subject “each” is singular, so the verb becomes “has,” and “they” pairs with the plural verb “need.”</p>`, "Right, with a one-line reason. The smallest model used the least of your limit.", "good"],
+            ["Answered without thinking", `<p>Corrected: “Each of the managers has their own login, and they need to reset it by Friday.”</p><p>Two fixes:</p><ul class="list"><li>“have” → “has”: “Each” is singular, so it takes a singular verb.</li><li>“needs” → “need”: “they” is plural, so the verb shouldn’t take an -s.</li></ul><p>If you’d like it to be consistently singular, you could also write: “Each of the managers has their own login, and each needs to reset it by Friday.” Or, to sidestep the issue entirely: “The managers each have their own logins and need to reset them by Friday.”</p>`, "Right. It also offers two other versions you didn’t ask for.", "ok"],
+            ["Answered without thinking", `<p>“Each of the managers has their own login, and they need to reset it by Friday.”</p><p>Two fixes: “Each” is singular, so it takes “has,” and “they” takes “need,” not “needs.”</p>`, "Right, the same fix. The larger model used more of your limit for the same answer.", "ok"]],
+          why:"Haiku, Sonnet and Opus all fixed the sentence without thinking. For a quick fix, the smallest model gives the same answer and uses the least of your limit."},
+        {ask:"Write the catalog description for this course in our LMS. The description field holds exactly 150 characters, including spaces, and cuts off anything longer. Use as much of the 150 as you can. Give me only the description. Course: Giving Feedback That Lands. A 45-minute e-learning course for new managers. It covers the SBI model (situation, behavior, impact), how to give feedback in a one-on-one, and how to follow up. Learners practice with three scenarios.", best:1,
+          replies:[
+            ["Answered without thinking", `<p>Learn to give feedback that lands using the SBI model (situation, behavior, impact). Practice one-on-one delivery and follow-up across three realistic scenarios in 45 minutes.</p>`, "It reads well, but it’s 175 characters. The LMS cuts it off after “across three realistic.”", "poor"],
+            ["Thought for 3 seconds", `<p>Learn the SBI model to give clear feedback in one-on-ones and follow up well. Practice with three scenarios in this 45-minute course for new managers.</p>`, "Exactly 150 characters, and it keeps every main point.", "good"],
+            ["Thought for 4 seconds", `<p>New managers learn the SBI model to give clear feedback in one-on-ones and follow up well, then practice with three realistic scenarios. 45 minutes.</p>`, "148 characters, so it fits. The everyday model did the same job with less of your limit.", "ok"]],
+          why:"Haiku answered without thinking and wrote 175 characters. Sonnet and Opus each thought for a few seconds, counted the characters and fit the limit. Part 4 shows a second fix on this same task: more thinking time for Haiku."}]},
     {t:"acc", title:"Will I reach my limit, and how do I check?", html:`<p>Probably not at first. Most early chats are one question and one answer, and those use little. Agents and long documents use far more. Matching the model to the task now builds the habit before your work grows.</p><ul class="list"><li><b>Claude:</b> Select your name in the lower left, then select <b>Settings</b> &gt; <b>Usage</b>. The page shows how much you’ve used and when your limit resets.</li><li><b>ChatGPT:</b> ChatGPT tells you in the chat when you reach a limit, and when you can use that model again.</li><li><b>Copilot:</b> Copilot tells you when you reach the limit for a model, then switches you to Auto.</li></ul>`},
     {t:"sh", text:"Find the models in your app"},
     {t:"p", html:`Select an app to see the models in its menu as of November 2026. Companies rename and replace models every few months, so check the menu in your app. The menu usually says which model is the most capable and which is the fastest.`},
@@ -957,23 +974,6 @@ const LESSONS = [
         ["Gemini Pro","A question with several steps, such as comparing three vendor quotes.","Older than the Gemini 4 models."],
         ["Gemini 4 Argon","Most work, such as a first draft of a report from several files in Drive. It’s Google’s top model for writing, analysis and coding.","Only on the AI Pro and AI Ultra plans."],
         ["Gemini 4 Carbon","The hardest reasoning and math, such as a budget forecast with several scenarios.","Only on AI Ultra. It uses more of your limit than Argon, and Google says Argon suits most work better."]])}`}]},
-    {t:"p", html:`You don’t have to remember which model fits each task. In Part 6, you save a line in your app’s settings that tells the AI to say when a task needs a larger model.`},
-    {t:"sim", label:"Model", bestLabel:"Best model for this task", prompt:"Try each task in the sample app. Every reply is real: we sent each task to Claude’s Haiku, Sonnet and Opus, and the thinking setting stayed on Low for all three. Change the model, and the app answers again.",
-      key:"In Claude, these are Haiku, Sonnet and Opus. In ChatGPT Work, Sol is the everyday model and Astra is the larger one. In Copilot, choose Claude Sonnet for everyday work and Claude Opus for larger work. In Gemini, Fast is the everyday model and Pro is the larger one.",
-      settings:[["Smaller model","Low"],["Everyday model","Medium"],["Larger model","High"]], start:1,
-      tasks:[
-        {ask:"Fix the grammar: “Each of the managers have their own login, and they needs to reset it by Friday.”", best:0,
-          replies:[
-            ["Answered without thinking", `<p>Each of the managers has their own login, and they need to reset it by Friday.</p><p>The subject “each” is singular, so the verb becomes “has,” and “they” pairs with the plural verb “need.”</p>`, "Right, with a one-line reason. The smallest model used the least of your limit.", "good"],
-            ["Answered without thinking", `<p>Corrected: “Each of the managers has their own login, and they need to reset it by Friday.”</p><p>Two fixes:</p><ul class="list"><li>“have” → “has”: “Each” is singular, so it takes a singular verb.</li><li>“needs” → “need”: “they” is plural, so the verb shouldn’t take an -s.</li></ul><p>If you’d like it to be consistently singular, you could also write: “Each of the managers has their own login, and each needs to reset it by Friday.” Or, to sidestep the issue entirely: “The managers each have their own logins and need to reset them by Friday.”</p>`, "Right. It also offers two other versions you didn’t ask for.", "ok"],
-            ["Answered without thinking", `<p>“Each of the managers has their own login, and they need to reset it by Friday.”</p><p>Two fixes: “Each” is singular, so it takes “has,” and “they” takes “need,” not “needs.”</p>`, "Right, the same fix. The larger model used more of your limit for the same answer.", "ok"]],
-          why:"Haiku, Sonnet and Opus all fixed the sentence without thinking. For a quick fix, the smallest model gives the same answer and uses the least of your limit."},
-        {ask:"Write the catalog description for this course in our LMS. The description field holds exactly 150 characters, including spaces, and cuts off anything longer. Use as much of the 150 as you can. Give me only the description. Course: Giving Feedback That Lands. A 45-minute e-learning course for new managers. It covers the SBI model (situation, behavior, impact), how to give feedback in a one-on-one, and how to follow up. Learners practice with three scenarios.", best:1,
-          replies:[
-            ["Answered without thinking", `<p>Learn to give feedback that lands using the SBI model (situation, behavior, impact). Practice one-on-one delivery and follow-up across three realistic scenarios in 45 minutes.</p>`, "It reads well, but it’s 175 characters. The LMS cuts it off after “across three realistic.”", "poor"],
-            ["Thought for 3 seconds", `<p>Learn the SBI model to give clear feedback in one-on-ones and follow up well. Practice with three scenarios in this 45-minute course for new managers.</p>`, "Exactly 150 characters, and it keeps every main point.", "good"],
-            ["Thought for 4 seconds", `<p>New managers learn the SBI model to give clear feedback in one-on-ones and follow up well, then practice with three realistic scenarios. 45 minutes.</p>`, "148 characters, so it fits. The everyday model did the same job with less of your limit.", "ok"]],
-          why:"Haiku answered without thinking and wrote 175 characters. Sonnet and Opus each thought for a few seconds, counted the characters and fit the limit. Part 4 shows a second fix on this same task: more thinking time for Haiku."}]},
     {t:"sh", text:"Test a new model on a task you know"},
     {t:"p", html:`Apps add new models and features often. To tell whether a change helps your work, keep one <b>test task</b>: a task you’ve already done with the AI, with no client content, where you know what a good result looks like.`},
     {t:"table", plain:true, head:["Step","What to do"], rows:[
@@ -1189,10 +1189,6 @@ const LESSONS = [
       ["Can the AI change your original file","<b>No.</b> It works on a copy.","<b>No.</b> It works on a copy.","<b>Only if</b> the connector allows it","<b>Yes.</b> The agent saves its changes in the folder."],
       ["Use it when","You need the file once.","You repeat a task with the same files.","The file is kept in another app and changes often.","The task uses many files, or the AI should change them."]]},
     {t:"p", html:`Each app has its own name for a project. Claude and ChatGPT call it a project. In Copilot, look for Projects for your own work or Workspaces for a team. You may still see the older name, Notebooks. Gemini calls a project a notebook.`},
-    {t:"sh", text:"Learn how connectors work"},
-    {t:"p", html:`The AI can read or change anything a connector allows. In ChatGPT, connectors are called “apps.” In Gemini, they are called “connected apps.” In Copilot, an admin sets up connectors for the whole organization.`},
-    {t:"p", html:`Many connectors are built on <b>MCP (Model Context Protocol)</b>, a shared standard for building connectors. Because of MCP, one connector can work in Claude, ChatGPT and Copilot. You may see the letters MCP when you add a connector.`},
-    {t:"acc", title:"Learn more about MCP", html:`<p>Anthropic, the company that makes Claude, released MCP in November 2024 as an open standard, so any company can use it for free. OpenAI, Google and Microsoft added MCP to their apps in 2025. In December 2025, Anthropic gave MCP to the Linux Foundation, a nonprofit group, so no single company controls it.</p><p>To make a connector, a developer builds an <b>MCP server</b>: a small program that tells the AI what it can do in one app, such as “search email” or “create a page.” Your AI app connects to the MCP server and asks for those actions when your request needs them. The MCP server runs each action in the other app and sends the result back to the AI.</p><p>Three facts matter for your work.</p><ul class="list"><li>A connector can do only the actions its MCP server offers. Before you turn a connector on, read what it can read and change.</li><li>Anyone can build an MCP server, so a connector is only as trustworthy as the company that built it. Lesson 5 shows how to check a new AI tool with Luke before you use it.</li><li>A connector can bring text from email or web pages into the chat, and that text can hide an instruction for the AI. Lesson 3 covers this risk, called prompt injection.</li></ul><p>To stay current, check your app’s list of connectors every few months. Companies add new connectors often, so a connector you need may already exist.</p>`},
     {t:"sh", text:"Put one client’s rules in its project"},
     {t:"p", html:`A project has instructions too. If the instructions apply only to chats about one client or one task, put them in the project, not in your custom instructions.`},
     {t:"sort", goal:"Before you start a task, you decide where each file goes. Practice that choice with five files.", prompt:"Drag each item to where it belongs, or select a pile.", piles:["Upload to a chat","Project","Connector"],
@@ -1201,12 +1197,10 @@ const LESSONS = [
         ["Your Outlook calendar, which changes every day",2,"It is kept in another app and changes every day."],
         ["Instructions for the weekly newsletter, used only in newsletter chats",1,"Only newsletter chats need them."],
         ["Your team’s project folder in Fredrickson’s SharePoint, updated every week",2,"The files change each week, so the connector reads the current version."]]},
-    {t:"acc", title:"See where each card goes and why", html:`<ul class="list">
-      <li>The 12-page PDF: upload it to a chat. You need it once.</li>
-      <li>The brand guide: project. Every chat about that client needs the same file.</li>
-      <li>The Outlook calendar: connector. It is kept in another app and changes every day.</li>
-      <li>The newsletter instructions: project. Only newsletter chats need them.</li>
-      <li>The SharePoint folder: connector. The files change each week, so the connector reads the current version.</li></ul>`},
+    {t:"sh", text:"Learn how connectors work"},
+    {t:"p", html:`The AI can read or change anything a connector allows. In ChatGPT, connectors are called “apps.” In Gemini, they are called “connected apps.” In Copilot, an admin sets up connectors for the whole organization.`},
+    {t:"p", html:`Many connectors are built on <b>MCP (Model Context Protocol)</b>, a shared standard for building connectors. Because of MCP, one connector can work in Claude, ChatGPT and Copilot. You may see the letters MCP when you add a connector.`},
+    {t:"acc", title:"Learn more about MCP", html:`<p>Anthropic, the company that makes Claude, released MCP in November 2024 as an open standard, so any company can use it for free. OpenAI, Google and Microsoft added MCP to their apps in 2025. In December 2025, Anthropic gave MCP to the Linux Foundation, a nonprofit group, so no single company controls it.</p><p>To make a connector, a developer builds an <b>MCP server</b>: a small program that tells the AI what it can do in one app, such as “search email” or “create a page.” Your AI app connects to the MCP server and asks for those actions when your request needs them. The MCP server runs each action in the other app and sends the result back to the AI.</p><p>Three facts matter for your work.</p><ul class="list"><li>A connector can do only the actions its MCP server offers. Before you turn a connector on, read what it can read and change.</li><li>Anyone can build an MCP server, so a connector is only as trustworthy as the company that built it. Lesson 5 shows how to check a new AI tool with Luke before you use it.</li><li>A connector can bring text from email or web pages into the chat, and that text can hide an instruction for the AI. Lesson 3 covers this risk, called prompt injection.</li></ul><p>To stay current, check your app’s list of connectors every few months. Companies add new connectors often, so a connector you need may already exist.</p>`},
     {t:"statement", text:"Custom instructions apply to every chat. A project’s files and instructions apply only to chats inside it. A connector lets the AI read another app."},
     {t:"frd", kind:"job", html:`${a(L.directions,"Get AI to Follow Your Directions")} shows how to set up projects in Claude, ChatGPT and Copilot.`},
     {t:"gate"},
@@ -1228,13 +1222,6 @@ const LESSONS = [
         ["ChatGPT summarizes a 90-page report and says nothing about the last chapter.",2,"The AI may not have read all 90 pages. Ask which pages it could read. If it missed the last chapter, give it that chapter on its own."],
         ["Your custom instructions say “Be brief.” Your client project says “Explain each step in detail.” Replies in the project are sometimes short and sometimes long.",3,"Your custom instructions and your project disagree, so the AI follows one or the other. Delete “Be brief” from custom instructions, or add “except in client projects” to it."],
         ["In a long chat that still fits in the context window, Copilot skips one rule you gave halfway through.",0,"The chat still fits, but models follow the middle of a chat less closely than the start and the end. Repeat the rule at the end of your prompt."]]},
-    {t:"acc", title:"See where each card goes and why", html:`<ul class="list">
-      <li>The client name after three hours: earlier in this chat. The chat got longer than the context window, so the app dropped the start. Start a new chat and paste a handoff note with the client name.</li>
-      <li>The paragraph instead of bullets: earlier in this chat. The AI usually follows what it read most recently, and the paragraph came last. Put “Reply in bullets” after the paragraph.</li>
-      <li>The five newsletter rules: in another chat. A new chat starts empty and reads none of your other chats. Save the rules in a newsletter project.</li>
-      <li>The missing last chapter: in a file. The AI may not have read all 90 pages. Ask which pages it could read. If it missed the last chapter, give it that chapter on its own.</li>
-      <li>Short and long replies: in another set of instructions. Your custom instructions and your project disagree. Delete “Be brief” from custom instructions, or add “except in client projects” to it.</li>
-      <li>The skipped rule from halfway through: earlier in this chat. The chat still fits, but models follow the middle of a chat less closely than the start and the end. Repeat the rule at the end of your prompt.</li></ul>`},
     {t:"sh", text:"Keep a notes file for work that runs over many chats"},
     {t:"p", html:`A long piece of work, such as a course or a proposal, can run for weeks. One chat for all of it gets longer than the context window, and writing a new handoff note each time takes work. Instead, keep one notes file in the project and update it as you go. Every chat in the project then starts from the same facts.`},
     {t:"html", html:`<figure class="pnotes" aria-labelledby="pnotes-t"><figcaption class="pnotes-t" id="pnotes-t">Example: project notes for a client course</figcaption><dl>
@@ -1251,6 +1238,13 @@ const LESSONS = [
     {t:"p", html:`When a reply fails, check the causes in this order. First, the prompt: most weak replies come from a prompt that leaves out the goal, the reader or the format. Second, what the app can read. Third, the <b>knowledge cutoff</b>: the date the model’s learning stops. The model knows nothing that happened after that date, in any chat. Change the model last, after the prompt and the files are right.`},
     {t:"note", html:`<b>Prompt or model?</b> Imagine giving the same prompt and files to a capable new hire. If the new hire would need to ask questions or guess, the prompt is missing something, so rewrite the prompt. If the new hire would get it right and the AI does not, choose a more capable model or more thinking time.`},
     {t:"p", html:`Some apps search the web when a question needs current facts. The app runs the search and lists the sources, and the model still writes the summary. Check the summary against the sources.`},
+    {t:"sort", goal:"Practice finding the cause of a wrong reply, so you change the right thing first.", prompt:"Drag each problem to the change that fixes it, or select a pile.", piles:["Rewrite the prompt","Upload the file or use a connector","Turn on web search","Choose a different model"],
+      cards:[["You ask, “Help me plan the workshop,” and the reply is generic.",0,"Add the goal, the audience, the length and what you want back."],
+        ["Claude cannot see a client email in your Outlook inbox.",1,"An email is kept in another app, so Claude needs a connector to read it. Use the Microsoft 365 connector in Claude, or ask Copilot, which already reads Outlook. A different model cannot read the email either."],
+        ["You need a press release the client posted on its public website this week.",2,"The page is newer than the model’s knowledge cutoff, and it is public, so a search can find it. A search cannot find news that is not public."],
+        ["The draft uses the wrong tone, and your prompt never said who will read it.",0,"Say who the reader is."],
+        ["ChatGPT cannot open a job aid page in Notion.",1,"Paste the page into the chat, or use the Notion connector in ChatGPT."],
+        ["Your prompt gives the goal, the reader, the format and an example. The app has every file it needs. The plan still skips steps.",3,"The prompt and the files are right, so a more capable model or more thinking time is the next change."]]},
     {t:"sh", text:"Guard against six kinds of wrong answers"},
     {t:"p", html:`A model writes each reply by guessing the next word, based on patterns in the text it learned from. It never checks whether a fact is true. So a wrong reply sounds just as sure as a right one. Wrong answers show up most often in the six kinds of answers below. You can guard against most of them once, with custom instructions, a project or a connector.`},
     {t:"accs", hint:"Select each kind of answer to see how to guard against it.", items:[
@@ -1262,20 +1256,6 @@ const LESSONS = [
       ["Questions that suggest an answer", `<p>Ask “Isn’t this the best option?” and the reply usually says yes.</p>${qrows([["Set up once","Add a custom instruction: name weaknesses, and disagree when the evidence does."],["Still up to you","Ask a neutral question. No setting can rewrite your question for you."]], true)}`]]},
     {t:"note", html:`<b>Easy to mix up.</b> A hallucination and an out-of-date answer need different guards. Ask: was this ever true? If never, the guard is a source for every fact. If it was true before the cutoff, the guard is the date and a web search.`},
     {t:"p", html:`The lines you add to your custom instructions at the end of this lesson, with web search and code from <a href="#setup">Before you start</a>, set up most of these guards. The “Still up to you” row in each kind is what no setting does for you.`},
-    {t:"sort", goal:"Practice finding the cause of a wrong reply, so you change the right thing first.", prompt:"Drag each problem to the change that fixes it, or select a pile.", piles:["Rewrite the prompt","Upload the file or use a connector","Turn on web search","Choose a different model"],
-      cards:[["You ask, “Help me plan the workshop,” and the reply is generic.",0,"Add the goal, the audience, the length and what you want back."],
-        ["Claude cannot see a client email in your Outlook inbox.",1,"An email is kept in another app, so Claude needs a connector to read it. Use the Microsoft 365 connector in Claude, or ask Copilot, which already reads Outlook. A different model cannot read the email either."],
-        ["You need a press release the client posted on its public website this week.",2,"The page is newer than the model’s knowledge cutoff, and it is public, so a search can find it. A search cannot find news that is not public."],
-        ["The draft uses the wrong tone, and your prompt never said who will read it.",0,"Say who the reader is."],
-        ["ChatGPT cannot open a job aid page in Notion.",1,"Paste the page into the chat, or use the Notion connector in ChatGPT."],
-        ["Your prompt gives the goal, the reader, the format and an example. The app has every file it needs. The plan still skips steps.",3,"The prompt and the files are right, so a more capable model or more thinking time is the next change."]]},
-    {t:"acc", title:"See where each card goes and why", html:`<ul class="list">
-      <li>The generic workshop plan: rewrite the prompt. Add the goal, the audience, the length and what you want back.</li>
-      <li>The Outlook email: use a connector. An email is kept in another app, so Claude needs a connector to read it. Use the Microsoft 365 connector in Claude, or ask Copilot, which already reads Outlook. A different model cannot read the email either.</li>
-      <li>The public press release: turn on web search. The page is newer than the model’s knowledge cutoff, and it is public, so a search can find it. A search cannot find news that is not public.</li>
-      <li>The wrong tone: rewrite the prompt. Say who the reader is.</li>
-      <li>The Notion page: upload the file or use a connector. Paste the page into the chat, or use the Notion connector in ChatGPT.</li>
-      <li>The plan that still skips steps: choose a different model. The prompt and the files are right, so a more capable model or more thinking time is the next change.</li></ul>`},
     {t:"statement", text:"Set up once what you can. Then check the facts a client will rely on."},
     {t:"gate"},
     {t:"h", text:"Part 5. Add to your setup list", why:""},
@@ -1349,12 +1329,6 @@ const LESSONS = [
       cards:[["Claude Cowork sorts a folder of notes into subfolders by client.",0,"Cowork opens and moves the files itself."],["Copilot Chat drafts a meeting agenda, and you copy it into an email.",1,"Copilot writes one reply, and you do the rest."],
         ["ChatGPT gives you code. You paste it into a file and run it yourself.",1,"You run the code yourself, so you do the work."],["ChatGPT Work researches three competitors and builds a briefing.",0,"ChatGPT Work searches, reads and builds the briefing itself."],
         ["Claude searches the web once for a definition and answers.",1,"Claude used a tool once, then stopped and waited for you."]]},
-    {t:"acc", title:"See where each card goes and why", html:`<ul class="list">
-      <li>Sorting the notes: agent. Cowork opens and moves the files itself.</li>
-      <li>The meeting agenda: chat. Copilot writes one reply, and you do the rest.</li>
-      <li>The code: chat. You run the code yourself, so you do the work.</li>
-      <li>The briefing: agent. ChatGPT Work searches, reads and builds the briefing itself.</li>
-      <li>The web search: chat. Claude used a tool once, then stopped and waited for you.</li></ul>`},
     {t:"statement", text:"A chat answers one message and waits for you. An agent keeps working between your messages."},
     {t:"gate"},
     {t:"h", text:"Part 2. Brief an agent", why:""},
@@ -1376,11 +1350,6 @@ const LESSONS = [
         ["Use only the survey results in the Q4 Survey folder.",1,"It says what the agent should use."],
         ["Write a half-page summary in Word, and save it in the same folder.",2,"It says what the finished work looks like and where it goes."],
         ["Ask me before you email the summary to anyone.",3,"It says what the agent must ask you about first."]]},
-    {t:"acc", title:"See where each line goes and why", html:`<ul class="list">
-      <li>Choosing the next workshop: goal. It says what the work is for.</li>
-      <li>The Q4 Survey folder: sources. It says what the agent should use.</li>
-      <li>The half-page Word summary: done. It says what the finished work looks like and where it goes.</li>
-      <li>Ask before you email: limits. It says what the agent must ask you about first.</li></ul>`},
     {t:"statement", text:"Give the agent a goal, the sources, what done looks like and its limits. Give it the smallest folder that holds what the task needs."},
     {t:"gate"},
     {t:"h", text:"Part 3. Use an agent safely", why:""},
@@ -1412,11 +1381,6 @@ const LESSONS = [
     {t:"sort", goal:"Practice telling a safe request from an unsafe one, before an agent acts on it.", prompt:"Drag each event to Approval prompt or Prompt injection, or select a pile.", piles:["Approval prompt","Prompt injection"],
       cards:[["Claude Cowork pauses and asks before it sends a report to a client.",0,"Cowork stopped and asked you."],["After reading a supplier’s web page, an agent tries to email a file to an address you never gave it.",1,"The address came from the web page, not from you."],
         ["Claude Code asks, “Allow this command?” before it deletes a folder.",0,"Claude Code asked before it acted."],["A shared document has white text telling the AI to rate the document 10 out of 10.",1,"The instruction was hidden in the document the AI read."]]},
-    {t:"acc", title:"See where each card goes and why", html:`<ul class="list">
-      <li>Sending the report: approval prompt. Cowork stopped and asked you.</li>
-      <li>The email address: prompt injection. The address came from the web page, not from you.</li>
-      <li>Deleting the folder: approval prompt. Claude Code asked before it acted.</li>
-      <li>The white text: prompt injection. The instruction was hidden in the document the AI read.</li></ul>`},
     {t:"statement", text:"Where did the instruction come from? If the agent stops to ask you, it is an approval prompt. If the instruction came from something the agent read, it is a prompt injection."},
     {t:"sh", text:"Choose how often the agent asks you"},
     {t:"p", html:`Each agent app has a setting for how often the agent stops to ask you first. More approvals make the work slower and catch more mistakes. Start with the setting that asks you most. Ask for fewer approvals only on a task you have watched the agent do well, with files you trust.`},
@@ -1445,11 +1409,6 @@ const LESSONS = [
     {t:"sort", goal:"Practice choosing where to save a version before an agent starts.", prompt:"Drag each project to OneDrive version history or Git, or select a pile.", piles:["OneDrive version history","Git"],
       cards:[["A Word proposal that three colleagues edit at the same time",0,"Colleagues edit an Office document together, and Git cannot combine their changes inside a Word file."],["A folder of instruction files that Claude Code will change",1,"They are text files an agent will change."],
         ["An Excel budget your manager updates each month",0,"It is an Office document a person edits in Excel."],["A script an agent will fix, where you want to see which lines changed",1,"Git shows exactly which lines the agent changed."]]},
-    {t:"acc", title:"See where each card goes and why", html:`<ul class="list">
-      <li>The Word proposal: OneDrive. Colleagues edit an Office document together, and Git cannot combine their changes inside a Word file.</li>
-      <li>The instruction files: Git. They are text files an agent will change.</li>
-      <li>The Excel budget: OneDrive. It is an Office document a person edits in Excel.</li>
-      <li>The script: Git. Git shows exactly which lines the agent changed.</li></ul>`},
     {t:"sh", text:"Step 2. See what the agent changed"},
     {t:"p", html:`Ask the agent to list every file it changed and why. Then compare that list with what your version control shows, because the agent’s summary can leave a change out.`},
     {t:"tabs", hint:"Select the tool you use.", tabs:[
@@ -1525,6 +1484,9 @@ const LESSONS = [
     {t:"tabs", tabs:[
       {title:"Skill", html:`<p>Loads when one kind of task needs it.</p><ul class="list"><li>The full Fredrickson method for building a job aid, loaded when you ask for a job aid.</li><li>The steps and checks for the weekly status report, loaded when you ask for the report.</li></ul><p>For more ideas, browse ${a("https://github.com/anthropics/skills","Anthropic’s example skills")}.</p>`},
       {title:"Custom instructions", html:`<p>Load in every chat you start.</p><ul class="list"><li>“I am an instructional designer. My audience is usually HR leaders.”</li><li>“Write in US English.”</li></ul><p>Custom instructions can also tell the AI to use a skill every time. For example: “Use the plain-writing skill for everything you write.” The custom instructions stay short, and the skill holds the full method.</p>`}]},
+    {t:"sort", goal:"Practice choosing where a saved direction belongs.", prompt:"Drag each item to Skill or Custom instructions, or select a pile.", piles:["Skill","Custom instructions"],
+      cards:[["Your job title and your usual audience",1,"They are true in every chat."],["Fredrickson’s method for building a job aid, used whenever you ask for one",0,"It loads only for job aids, and it is a full method."],
+        ["“Keep answers short unless I ask for detail,” for every chat",1,"You want it in every chat."],["The rules for writing a client proposal, which the AI loads when you ask for a proposal",0,"The AI loads them only for proposals."]]},
     {t:"sh", text:"Make a skill with the AI’s help"},
     {t:"p", html:`You don’t have to write a skill from scratch. You can ask the AI to build one with you. Claude, ChatGPT and Copilot all read the same kind of skill: a file named SKILL.md, often saved inside a .zip file.`},
     {t:"html", html:`<ol class="list"><li>Do the task once in a chat. Fix the reply until it’s right.</li><li>In the same chat, ask: “Turn what we just did into a skill. Ask me about anything you would have to guess.”</li><li>Answer the AI’s questions. The AI then writes the skill as a file.</li><li>Add the file to your app. The tabs below show where each app keeps skills.</li><li>Try the skill on two or three real tasks. When a reply misses, tell the AI what to change in the skill.</li></ol>`},
@@ -1546,14 +1508,6 @@ const LESSONS = [
       ["The skill needs source material","Attach or paste it. A good skill asks for missing facts instead of making them up."],
       ["A result misses","Change the skill, then test it again on two or three tasks."],
       ["A colleague shares a skill","Read it before you turn it on. Keep passwords and keys out of every skill."]]},
-    {t:"sort", goal:"Practice choosing where a saved direction belongs.", prompt:"Drag each item to Skill or Custom instructions, or select a pile.", piles:["Skill","Custom instructions"],
-      cards:[["Your job title and your usual audience",1,"They are true in every chat."],["Fredrickson’s method for building a job aid, used whenever you ask for one",0,"It loads only for job aids, and it is a full method."],
-        ["“Keep answers short unless I ask for detail,” for every chat",1,"You want it in every chat."],["The rules for writing a client proposal, which the AI loads when you ask for a proposal",0,"The AI loads them only for proposals."]]},
-    {t:"acc", title:"See where each card goes and why", html:`<ul class="list">
-      <li>Your job title and audience: custom instructions. They are true in every chat.</li>
-      <li>The job aid method: skill. It loads only for job aids, and it is a full method.</li>
-      <li>“Keep answers short”: custom instructions. You want it in every chat.</li>
-      <li>The proposal rules: skill. The AI loads them only for proposals.</li></ul>`},
     {t:"statement", text:"Does it load in every chat, or only for one kind of task? Every chat: custom instructions. One kind of task: a skill."},
     {t:"gate"},
     {t:"h", text:"Part 2. Share a method as a plugin", why:""},
@@ -1584,13 +1538,6 @@ const LESSONS = [
         ["Your method for the weekly status report, which only you use",0,"It does one job, and only you use it."],
         ["A method that runs a script to rename the files after each job aid is built",1,"A skill file holds only text. A script is a part that runs, so Luke reviews it first."],
         ["ChatGPT can search your company’s SharePoint files.",2,"It links ChatGPT to one app."]]},
-    {t:"acc", title:"See where each card goes and why", html:`<ul class="list">
-      <li>The proofreading checklist: skill. It does one job, holds only text, and colleagues add it one at a time.</li>
-      <li>The five design skills: plugin. They belong together, and the team gets them in one install.</li>
-      <li>The Outlook calendar: connector. It links Claude to one app.</li>
-      <li>The status report method: skill. It does one job, and only you use it.</li>
-      <li>The method that runs a script: plugin. A skill file holds only text. A script is a part that runs, so Luke reviews it first.</li>
-      <li>The SharePoint search: connector. It links ChatGPT to one app.</li></ul>`},
     {t:"statement", text:"Start with a skill. Choose a plugin when several skills should arrive together, or when the method needs a part that runs or connects to another app."},
     {t:"gate"},
     {t:"h", text:"Part 3. Run a task on a schedule", why:""},
@@ -1606,11 +1553,6 @@ const LESSONS = [
         ["One install gives three colleagues the report method and a SharePoint connector",1,"The package contains a skill and a connector."],
         ["Every Friday at 7 a.m., the app drafts the status report from the team’s notes for that week",2,"It runs at a set time without you starting it."],
         ["Every Monday at 8 a.m., the app summarizes last week’s client emails",2,"It also runs at a set time without you starting it."]]},
-    {t:"acc", title:"See where each card goes and why", html:`<ul class="list">
-      <li>The report method: skill. It loads for one kind of task.</li>
-      <li>One install for three colleagues: plugin. The package contains a skill and a connector.</li>
-      <li>The Friday draft: scheduled task. It runs at a set time without you starting it.</li>
-      <li>The Monday summary: scheduled task. It also runs at a set time without you starting it.</li></ul>`},
     {t:"statement", text:"Save the method as a skill. Install it as a plugin to share it. Schedule it when you need it at the same time each week."},
     {t:"gate"},
     {t:"h", text:"Part 4. See how the pieces work together", why:""},
@@ -1706,11 +1648,6 @@ const LESSONS = [
         ["You use Claude in your own paid account to summarize a client’s report.",1,"Your own account is not approved for client content."],
         ["You try a new AI note-taking tool that a friend recommended, on a client project.",1,"The tool is not approved. Part 4 shows how to ask for a new tool."],
         ["You use Copilot in your work account to tidy notes from an internal team meeting.",0,"You used an approved app in your work account, and the notes hold no client content."]]},
-    {t:"acc", title:"See where each card goes and why", html:`<ul class="list">
-      <li>ChatGPT with client notes: follows the rule. You used an approved app in your work account, and the client gave permission.</li>
-      <li>Claude in your own account: breaks the rule. Your own account is not approved for client content.</li>
-      <li>The new note-taking tool: breaks the rule. The tool is not approved. Part 4 shows how to ask for a new tool.</li>
-      <li>Copilot with internal notes: follows the rule. You used an approved app in your work account, and the notes hold no client content.</li></ul>`},
     {t:"statement", text:"Use an approved app, and sign in to your work account."},
     {t:"gate"},
     {t:"h", text:"Part 2. Get the client’s permission before you add client content", why:""},
@@ -1733,11 +1670,6 @@ const LESSONS = [
         ["You ask ChatGPT for a layout for a project plan, with no client details.",1,"You added no client content."],
         ["You ask Copilot to summarize notes from a client meeting.",0,"The notes describe the client’s business."],
         ["You ask Claude to define five AI terms for an internal training.",1,"The training holds no client content."]]},
-    {t:"acc", title:"See where each card goes and why", html:`<ul class="list">
-      <li>The client’s spreadsheet: needs permission. The spreadsheet came from the client.</li>
-      <li>The project plan layout: no permission needed. You added no client content.</li>
-      <li>The client meeting notes: needs permission. The notes describe the client’s business.</li>
-      <li>The AI terms: no permission needed. The training holds no client content.</li></ul>`},
     {t:"statement", text:"Get the client’s permission first. Then add client content only in an approved app, in your work account."},
     {t:"gate"},
     {t:"h", text:"Part 3. Tell clients how you used AI", why:""},
