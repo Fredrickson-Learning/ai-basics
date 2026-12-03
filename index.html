@@ -1873,6 +1873,42 @@ function renderHome(){
     <p>Every part of a lesson ends the same way: a practice, then a link to a job aid when the part has one. Every lesson ends the same way too: you add to your setup list, then you take the Knowledge Check.</p>
     <h3 class="peek-group">To help you learn</h3><p>Three kinds of activity help you learn. Try it shows you what a setting does. Practice checks that you understood each part, with no score. The Knowledge Check scores what you learned in the whole lesson.</p>${peekGrid(PEEKS_LEARN)}
     <h3 class="peek-group">To set up your AI work</h3><p>Two more parts help you set up your own AI app as you go. Your setup list tracks each setting you change. Job aid links point you to Fredrickson guides you keep using after the course.</p>${peekGrid(PEEKS_WORK)}`));
+  // The home page ends with one button. New learners go on to the AI Skill Check; anyone who has
+  // taken it, skipped it or started the course goes to the All lessons page instead.
+  const back = !!(getCheck() || ckSkipped() || setupDone() || done.length);
+  const next = el("div","stack home-next");
+  next.append(el("h2",null, back ? "Pick up where you left off" : "Find out which lessons you can skip"));
+  next.append(el("p",null, back
+    ? "The All lessons page lists every lesson and shows what you’ve finished."
+    : "Next, answer seven short questions about how you use AI at work. You’ll see which lessons are Recommended or Optional for you. The check takes about 5 minutes, and you can skip it."));
+  const nrow = el("div","ck-actions"); nrow.append(el("span"));
+  const nb = el("a","btn", back ? "Go to my lessons" : "Continue"); nb.href = back ? "#lessons" : "#check";
+  if(!back) nb.addEventListener("click", () => { ck = null; });
+  nrow.append(nb); next.append(nrow); wrap.append(next);
+  app.replaceChildren(where, wrap);
+  syncBurger();
+  // Once the title band scrolls away, the top bar turns white to match the page.
+  const hero = wrap.querySelector(".hero");
+  heroArt(hero, "home");
+  const showWhere = () => where.classList.toggle("on", hero.getBoundingClientRect().bottom < where.offsetHeight);
+  window.onscroll = () => requestAnimationFrame(showWhere);
+  window.scrollTo(0,0);
+  showWhere();
+}
+
+/* ---------- all lessons ---------- */
+// The lesson list: the AI Skill Check row, Before you start, then each lesson with its Recommended or Optional tag.
+function renderLessons(){
+  window.onscroll = null;
+  const {where, wlabel} = mountOutline(-4, [], () => {});
+  wlabel.textContent = "All lessons"; where.classList.add("on");
+  document.title = "All lessons: AI Basics Course";
+  const done = getDone();
+  const wrap = el("div","home lessons-page");
+  const ckSaved0 = getCheck();
+  wrap.append(el("div","stack hero",`<h1>All lessons</h1><p class="lede">${ckSaved0
+    ? "Start with the lessons marked Recommended. You can open any lesson in any order."
+    : "You can open any lesson in any order. To find out which lessons you can skip, take the AI Skill Check."}</p>`));
   const sDone = setupDone();
   const pre = el("li","lrow pre"+(sDone?" done":""));
   pre.append(el("span","num",sDone?"✓":""));
@@ -1911,13 +1947,7 @@ function renderHome(){
   wrap.append(el("p","cap",`Print the <a href="${TERMS_PDF}" download>AI terms sheet (PDF)</a> to keep by your computer. Only this browser saves your progress.`));
   app.replaceChildren(where, wrap);
   syncBurger();
-  // Once the title band scrolls away, the top bar turns white to match the page.
-  const hero = wrap.querySelector(".hero");
-  heroArt(hero, "home");
-  const showWhere = () => where.classList.toggle("on", hero.getBoundingClientRect().bottom < where.offsetHeight);
-  window.onscroll = () => requestAnimationFrame(showWhere);
   window.scrollTo(0,0);
-  showWhere();
 }
 
 /* ---------- lesson ---------- */
@@ -2204,6 +2234,9 @@ const CK_SKIP_BAR = 4;
 let ck = null; // answers while the check is open: step -1 is the intro, 7 is the results
 function ckReset(){ ck = { step: -1, app: "", where: "", sched: false, setup: [], first: -1, did: -1, freq: "", picks: CK_STEPS.map(() => -1) }; }
 function getCheck(){ try { return JSON.parse(localStorage.getItem(CHECK_KEY) || "null"); } catch(e){ return null; } }
+const CHECK_SKIP_KEY = "wwai-check-skip";
+function ckSkipped(){ try { return localStorage.getItem(CHECK_SKIP_KEY) === "1"; } catch(e){ return false; } }
+function setCkSkipped(){ try { localStorage.setItem(CHECK_SKIP_KEY, "1"); } catch(e){} }
 function ckNone(){ return ck.app === CK_NONE; }
 function ckStepReady(){
   if(ck.step === 0) return ckNone() || (!!ck.app && ck.first >= 0 && ck.did >= 0 && !!ck.freq);
@@ -2282,7 +2315,8 @@ function ckIntro(root){
     el("div","ck-facts",`<span class="chip">7 short questions</span><span class="chip">About 5 minutes</span><span class="chip">Saved only in this browser</span>`));
   root.append(hero, el("div","stack",`<h2>Find your place on the five stages</h2>${ckPath(0)}`));
   const acts = el("div","ck-actions");
-  const home = el("a","btn ghost","Back to the course"); home.href = "#home";
+  const home = el("a","btn ghost", saved ? "See all lessons" : "Skip the check and see all lessons"); home.href = "#lessons";
+  if(!saved) home.addEventListener("click", setCkSkipped);
   const start = el("button","btn", saved ? "Take the check again" : "Start"); start.type = "button";
   start.addEventListener("click", () => ckGo(0));
   acts.append(home, start); root.append(acts);
@@ -2393,7 +2427,7 @@ function ckResults(root){
     go.append(el("span","chip" + (p.skip ? "" : " ok"), p.required ? "Everyone" : p.skip ? "Optional" : "Recommended"));
     li.append(go); list.append(li);
   });
-  const sec = el("div","stack",`<h2>Start with the lessons marked Recommended</h2><p>An Optional lesson covers what you already do, and a quick look may still teach you something new. You can open any lesson in any order. The course home page now shows these tags too.</p>`);
+  const sec = el("div","stack",`<h2>Start with the lessons marked Recommended</h2><p>An Optional lesson covers what you already do, and a quick look may still teach you something new. You can open any lesson in any order. The All lessons page now shows these tags too.</p>`);
   sec.append(list);
   if(first){ const a = el("a","btn",`Start Lesson ${first.n}`); a.href = "#lesson-" + first.n; const row = el("div","ck-actions"); row.append(el("span"), a); sec.append(row); }
   root.append(sec);
@@ -2405,7 +2439,7 @@ function ckResults(root){
   const acts = el("div","ck-actions");
   const edit = el("button","btn ghost","Change my answers"); edit.type = "button";
   edit.addEventListener("click", () => ckGo(CK_STEPS.length - 1));
-  const home = el("a","btn ghost","Go to the course home page"); home.href = "#home";
+  const home = el("a","btn ghost","See all lessons"); home.href = "#lessons";
   acts.append(edit, home); root.append(acts);
 }
 
@@ -3463,7 +3497,7 @@ function endBlock(b, n){
   const nextOpen = LESSONS[n+1] && !LESSONS[n+1].soon;
   const last = n === LESSONS.length - 1;
   const btn = el("button","btn", nextOpen ? `Finish and start Lesson ${n+2}` : last ? "Finish the course" : "Finish this lesson"); btn.type="button";
-  btn.addEventListener("click",()=>{ setDone(n); location.hash = nextOpen ? "#lesson-"+(n+2) : "#home"; });
+  btn.addEventListener("click",()=>{ setDone(n); location.hash = nextOpen ? "#lesson-"+(n+2) : "#lessons"; });
   f.append(btn);
   w.append(f); return w;
 }
@@ -3474,6 +3508,7 @@ function route(){
   const i = m ? +m[1]-1 : -1;
   if(location.hash === "#setup"){ renderSetup(); return; }
   if(location.hash === "#check"){ renderCheck(); return; }
+  if(location.hash === "#lessons"){ renderLessons(); return; }
   if(i >= 0 && LESSONS[i] && !LESSONS[i].soon) renderLesson(i); else renderHome();
 }
 // After a new lesson or the home page loads, move focus to its title so screen readers announce the new page.
@@ -3515,8 +3550,8 @@ const saveMine = () => store.set("rv-mine", mine);
 
 const norm = s => (s || "").replace(/\s+/g, " ").trim();
 const textOf = e => norm(e.tagName === "IMG" ? e.alt : e.textContent);
-const pageKey = () => /^#(lesson-\d+|setup)$/.test(location.hash) ? location.hash : "#home";
-const pageName = k => k === "#setup" ? "Before you start" : /^#lesson-\d+$/.test(k) ? "Lesson " + k.slice(8) : "Home page";
+const pageKey = () => /^#(lesson-\d+|setup|lessons|check)$/.test(location.hash) ? location.hash : "#home";
+const pageName = k => k === "#setup" ? "Before you start" : k === "#lessons" ? "All lessons" : k === "#check" ? "AI Skill Check" : /^#lesson-\d+$/.test(k) ? "Lesson " + k.slice(8) : "Home page";
 const uid = () => "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const all = () => { const ids = new Set(shared.map(c => c.id)); return shared.concat(mine.filter(c => !ids.has(c.id))); };
 const repliesTo = id => all().filter(c => c.parent === id);
@@ -3736,7 +3771,7 @@ function openList(){
   const tops = all().filter(c => !c.parent);
   const nodes = [];
   if(!tops.length) nodes.push(mk("p", null, "No comments yet. Select Add a comment to leave the first one."));
-  const order = ["#home", "#setup", ...[...new Set(tops.map(c => c.page))].filter(k => /^#lesson-/.test(k)).sort((a, b) => +a.slice(8) - +b.slice(8))];
+  const order = ["#home", "#check", "#lessons", "#setup", ...[...new Set(tops.map(c => c.page))].filter(k => /^#lesson-/.test(k)).sort((a, b) => +a.slice(8) - +b.slice(8))];
   order.forEach(k => {
     const list = tops.filter(c => c.page === k); if(!list.length) return;
     const g = mk("section", "rv-group"); g.append(mk("h3", null, pageName(k)));
