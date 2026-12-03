@@ -2123,7 +2123,7 @@ function renderSetup(){
 }
 
 /* ---------- AI Skill Check ----------
-   Eleven choice questions on #check: five about the last time the learner used AI, then six scenarios. The page scores them, so no sign-in and no AI call.
+   Eleven choice questions on #check: five about how the learner usually uses AI, then six scenarios. The page scores them, so no sign-in and no AI call.
    Each answer carries a stage (1 to 5) for the skills it shows, from the scoring guide in
    executive-assistant-repo/ai-skill-check/drafts/v16-in-course-choices-draft.md.
    The result (stage and lesson plan) is saved in this browser only, and the All lessons page tags each lesson with it. */
@@ -2182,50 +2182,55 @@ const CK_SKILLS = [
 ];
 const CK_CHECKING = 3; // index of "checking" in CK_SKILLS
 const CK_NONE = "I haven’t used AI for work yet";
-const CK_APPS = ["Claude", "ChatGPT", "Microsoft Copilot", "Another AI tool", CK_NONE];
+const CK_APPS = ["Claude", "ChatGPT", "Microsoft Copilot", "Another AI tool"];
 const CK_PLACES = {
   "Claude": ["A chat", "A project", "Cowork", "Claude Code", "Somewhere else in Claude"],
   "ChatGPT": ["A chat", "A project", "A custom GPT", "Work", "Somewhere else in ChatGPT"],
   "Microsoft Copilot": ["Copilot Chat", "Inside Word, Outlook, Teams or another Office app", "Copilot Cowork", "Somewhere else in Copilot"]
 };
 const CK_AGENT_PLACES = ["Cowork", "Claude Code", "Work", "Copilot Cowork"];
-// s = skill stages, c = lesson check stages. Setup 0, 1 and 3 count as a saved setup; 2 as saved material.
+// s = skill stages, c = lesson check stages. Setup 0, 1, 3 and 6 count as a saved setup; 2 as saved material.
+// CK_SETUP_ORDER is the order the page shows them in.
 const CK_SETUP = [
-  "Instructions saved in the project, such as background on a client or how you like things written",
+  "Instructions saved in a project, such as background on a client or how you like things written",
   "Your own saved instructions or memory that apply to every chat",
-  "Files you attached or saved, such as notes, a transcript or a past example",
+  "Files saved in a project, such as notes, a transcript or a past example",
   "A connection to another tool, such as your email, Teams or calendar",
-  "Nothing was set up",
-  "I’m not sure"
+  "Nothing is set up",
+  "I’m not sure",
+  "A task that runs on its own on a schedule"
 ];
+const CK_SETUP_ORDER = [0, 1, 2, 3, 6, 4, 5];
+const CK_FIRST_SETUP = 5; // index of the "my setup already holds it" answer in CK_FIRST
 const CK_FIRST = [
   ["A short request, such as “Write a recap of this call.”", { material: 1, handoff: 1 }],
   ["A request with some background, such as who it’s for.", { material: 2, handoff: 2 }],
   ["A request with the source attached or pasted, such as notes or a transcript.", { material: 3, handoff: 3 }],
-  ["The source, who it’s for, the format and the length I wanted.", { material: 4, handoff: 3 }],
-  ["A task split into steps, with a point to check the work between steps.", { material: 3, handoff: 4 }]
+  ["The source, who it’s for, the format and the length I want.", { material: 4, handoff: 3 }],
+  ["The source, who it’s for and the format, with the task split into steps so I can check the work between steps.", { material: 4, handoff: 4 }],
+  ["A short request and the source. My project or saved instructions already hold who it’s for and the format.", { material: 4, handoff: 3 }]
 ];
 const CK_DID = [
-  ["I used it as it was.", { checking: 1 }],
-  ["I reread it to see whether it sounded right.", { checking: 2 }],
-  ["I checked a key fact or number against my source.", { checking: 3 }],
-  ["I checked every number, name and source against the originals.", { checking: 4 }],
-  ["I checked the facts and asked what was missing or slanted.", { checking: 5 }]
+  ["I use it as it is.", { checking: 1 }],
+  ["I reread it to see whether it sounds right.", { checking: 2 }],
+  ["I check a key fact or number against my source.", { checking: 3 }],
+  ["I check every number, name and source against the originals.", { checking: 4 }],
+  ["It depends on what’s at stake. I reread low-risk work. Before work goes to a client or colleague, I check every number, name and source, and I ask what’s missing or slanted.", { checking: 5 }]
 ];
 const CK_FREQ = ["Most days", "About once a week", "A few times a month", "Rarely"];
-// The first five steps ask about the last time the learner used AI for work. Someone who hasn't used it skips steps 2 to 5.
+// The first five steps ask how the learner usually uses AI for work. Someone who hasn't used it skips steps 2 to 5.
 const CK_STEPS = [
-  { kind: "tool", q: "Which AI tool did you use the last time you used AI for work?" },
-  { kind: "setup", q: "What did the AI already have before you typed?", hint: "Check all that apply." },
-  { kind: "first", q: "Which is closest to the first message you sent?", hint: "For a scheduled task, think of the instructions the task runs." },
-  { kind: "did", q: "What did you do with its answer?" },
+  { kind: "tool", q: "Which AI tools do you use for work?" },
+  { kind: "setup", q: "What have you set up for the AI to use?", hint: "Check all that apply." },
+  { kind: "first", q: "What do you usually give the AI when you ask for work you’ll share with someone?" },
+  { kind: "did", q: "What do you usually do with the AI’s answer before you use it?" },
   { kind: "freq", q: "How often do you use AI for work?" },
   { q: "You need a two-page summary of a 60-page industry research report. The report is a PDF on your computer. What would you do?",
     opts: [
       ["Use whichever AI app I already have open.", {}, { choose: 1 }],
-      ["Use the AI app I use most, because I know it best.", {}, { choose: 2 }],
-      ["Attach the PDF in an app that handles long documents well.", {}, { choose: 3 }],
-      ["Attach the PDF in a long-document app and choose a larger model or more thinking.", {}, { choose: 4 }]] },
+      ["Use the AI app I use most, without checking whether it can read a 60-page PDF.", {}, { choose: 2 }],
+      ["Attach the PDF in an app I know can read a 60-page PDF.", {}, { choose: 3 }],
+      ["Attach the PDF in an app I know can read a 60-page PDF, and choose a larger model or more thinking.", {}, { choose: 4 }]] },
   { q: "Your manager missed a 45-minute client call and wants a short recap. What would you give the AI tool?",
     opts: [
       ["A one-line request for a recap of today’s call.", { material: 1, handoff: 1 }],
@@ -2245,7 +2250,7 @@ const CK_STEPS = [
       ["“Make a spreadsheet from the sign-up forms.”", { handoff: 1 }, { agent: 1 }],
       ["“Put the forms in the Spring Workshop folder into one spreadsheet.”", { handoff: 3 }, { agent: 3 }],
       ["“Put the forms in the Spring Workshop folder into one spreadsheet with each name, email and session. Don’t change or delete the forms.”", { handoff: 4, risk: 4 }, { agent: 4 }],
-      ["“Do five forms from the Spring Workshop folder first, so I can check them. Then do the rest. Don’t change the forms.”", { handoff: 4, checking: 4, risk: 4 }, { agent: 5 }]] },
+      ["“Put the forms in the Spring Workshop folder into one spreadsheet with each name, email and session. Do five forms first, so I can check them. Then do the rest. Don’t change or delete the forms.”", { handoff: 4, checking: 4, risk: 4 }, { agent: 5 }]] },
   { q: "You write the same kind of update every Friday with AI’s help. What would you set up so you don’t start from scratch each week?",
     opts: [
       ["Nothing. I’d write a new request each week.", { systems: 1 }],
@@ -2259,7 +2264,7 @@ const CK_STEPS = [
       ["Whether it’s allowed, though I’m not sure who to ask.", { risk: 2 }],
       ["Whether IT has approved it.", { risk: 3 }],
       ["Whether IT approved it, what it can see and whether it can send without me.", { risk: 4 }],
-      ["Whether IT approved it, and whether AI should answer these emails at all.", { risk: 5 }]] }
+      ["Whether IT approved it, what it can see, whether it can send without me, and whether AI should answer these emails at all.", { risk: 5 }]] }
 ];
 // Which skills and lesson checks decide whether each lesson is Optional. Lesson 5 is for everyone.
 const CK_LESSONS = [
@@ -2280,23 +2285,20 @@ const CK_LESSONS = [
 const CK_SKIP_BAR = 4;
 
 let ck = null; // answers while the check is open: step -1 is the intro, CK_STEPS.length is the results
-function ckReset(){ ck = { step: -1, app: "", where: "", sched: false, setup: [], first: -1, did: -1, freq: "", picks: CK_STEPS.map(() => -1) }; }
+const CK_VERSION = 2; // the questions changed on Dec 3, 2026, so older saved answers can't be scored again
+function ckReset(){ ck = { v: CK_VERSION, step: -1, apps: [], wheres: [], none: false, setup: [], first: -1, did: -1, freq: "", picks: CK_STEPS.map(() => -1) }; }
 function getCheck(){ try { return JSON.parse(localStorage.getItem(CHECK_KEY) || "null"); } catch(e){ return null; } }
 const CHECK_SKIP_KEY = "wwai-check-skip";
 function ckSkipped(){ try { return localStorage.getItem(CHECK_SKIP_KEY) === "1"; } catch(e){ return false; } }
 function setCkSkipped(){ try { localStorage.setItem(CHECK_SKIP_KEY, "1"); } catch(e){} }
-// Answers saved before Dec 3, 2026 had seven steps, with the five "last time" questions on step 0.
-function ckLoad(a){
-  if(!a || !a.picks || a.picks.length === CK_STEPS.length) return a;
-  const old = a.picks.length;
-  return { ...a, picks: [-1, -1, -1, -1, -1, ...a.picks.slice(1)], step: a.step >= old ? CK_STEPS.length : a.step };
-}
-function ckNone(){ return ck.app === CK_NONE; }
+// Answers saved with the older questions can't be scored again. The learner keeps the saved stage and lesson tags, and the check opens at its intro.
+function ckLoad(a){ return a && a.v === CK_VERSION ? a : null; }
+function ckNone(){ return ck.none; }
 // The steps this learner sees: steps 2 to 5 drop out for someone who hasn't used AI for work.
 function ckActive(){ return CK_STEPS.map((_, i) => i).filter(i => !(ckNone() && i >= 1 && i <= 4)); }
 function ckStepReady(){
   const k = CK_STEPS[ck.step].kind;
-  if(k === "tool") return !!ck.app;
+  if(k === "tool") return ck.none || ck.apps.length > 0;
   if(k === "setup") return true;
   if(k === "first") return ck.first >= 0;
   if(k === "did") return ck.did >= 0;
@@ -2309,12 +2311,14 @@ function ckStepReady(){
 function ckScore(){
   const ev = {}, chk = {};
   const add = (s, c) => { Object.entries(s || {}).forEach(([k, v]) => (ev[k] = ev[k] || []).push(v)); Object.entries(c || {}).forEach(([k, v]) => chk[k] = v); };
-  const used = !!ck.app && !ckNone();
+  const used = ck.apps.length > 0 && !ckNone();
   if(used){
     const f = { ...CK_FIRST[ck.first][1] };
+    // The "my setup already holds it" answer counts in full only when the learner ticked saved instructions. Otherwise it scores as a request with the source.
+    if(ck.first === CK_FIRST_SETUP && !(ck.setup.includes(0) || ck.setup.includes(1))) f.material = 3;
     if(f.material < 3 && (ck.setup.includes(0) || ck.setup.includes(2))) f.material = 3; // a saved setup gave it the material
     add(f); add(CK_DID[ck.did][1]);
-    const saved = ck.sched || [0, 1, 3].some(i => ck.setup.includes(i));
+    const saved = [0, 1, 3, 6].some(i => ck.setup.includes(i));
     add({ systems: saved ? 4 : ck.setup.includes(2) ? 2 : 1 });
   }
   CK_STEPS.forEach((st, i) => { if(st.opts){ const o = st.opts[ck.picks[i]]; add(o[1], o[2]); } });
@@ -2335,7 +2339,7 @@ function ckScore(){
   else scores.forEach((s, i) => { if(s < scores[focus] || (s === scores[focus] && i === CK_CHECKING)) focus = i; });
   const top = rows.reduce((b, r) => r.stage > b.stage ? r : b, rows[0]);
   const byKey = Object.fromEntries(rows.map(r => [r.key, r]));
-  const agentUsed = CK_AGENT_PLACES.includes(ck.where);
+  const agentUsed = ck.wheres.some(w => CK_AGENT_PLACES.includes(w.split(": ")[1]));
   const plan = CK_LESSONS.map((l, i) => {
     const out = { n: i + 1, skip: false, required: !!l.never, reason: "" };
     if(l.never){ out.reason = l.reason; return out; }
@@ -2382,7 +2386,8 @@ function ckIntro(root){
   const start = el("button","btn", saved ? "Take the check again" : "Start"); start.type = "button";
   start.addEventListener("click", () => ckGo(0));
   acts.append(home, start); root.append(acts);
-  if(saved){
+  if(saved && !ckLoad(saved.answers)) root.append(el("p","note",`The questions changed after you took the check. Your lessons keep their tags from stage ${saved.overall}. Take the check again to see new results.`));
+  if(saved && ckLoad(saved.answers)){
     const see = el("button","btn ghost","See my last results"); see.type = "button";
     see.addEventListener("click", () => { ck = ckLoad(saved.answers); ckGo(CK_STEPS.length); });
     acts.insertBefore(see, start);
@@ -2414,7 +2419,7 @@ function ckStep(root){
   head.append(el("div","ck-prog",act.map((_, i) => `<span class="${i <= pos ? "on" : ""}"></span>`).join("")));
   head.lastChild.setAttribute("aria-hidden","true");
   head.append(el("p","eyebrow",`AI Skill Check, question ${pos + 1} of ${act.length}`));
-  if(["setup","first","did"].includes(st.kind)) head.append(el("p","ck-ctx","Think of the last time you used AI for work."));
+  if(["setup","first","did"].includes(st.kind)) head.append(el("p","ck-ctx","Think of how you usually work with AI."));
   const h1 = el("h1","ck-q",st.q); h1.id = "ck-h"; head.append(h1);
   root.append(head);
   const card = el("div","kc ck-card");
@@ -2440,36 +2445,39 @@ function ckStep(root){
   sync();
 }
 
-// The five "last time" questions, one per step. Radio groups take their name from the step's h1 (id ck-h).
+// The five "how you usually work" questions, one per step. Radio groups take their name from the step's h1 (id ck-h).
 function ckLast(st, card, sync){
   const none = ckNone();
   const groupFor = (body, hint) => { body.setAttribute("aria-labelledby","ck-h"); if(hint) card.append(el("p","ck-ctx",hint)); card.append(body); };
   if(st.kind === "tool"){
-    card.append(el("p","ck-ctx",`If you haven’t used AI for work yet, choose “${CK_NONE}”. That’s a real answer, and you skip ahead to the next part of the check.`));
-    const pick = (name, items, cur, onPick) => {
-      const g = ckRadios(name, items, items.indexOf(cur), i => { onPick(items[i]); });
+    card.append(el("p","ck-ctx",`Check all that apply. If you haven’t used AI for work yet, choose “${CK_NONE}”. That’s a real answer, and you skip ahead to the next part of the check.`));
+    // A group of checkboxes. Ticking a tool redraws the step, so focus goes back to the box the learner ticked.
+    const boxes = (items, isOn, onTick, labelId) => {
+      const g = el("div","opts"); g.setAttribute("role","group"); g.setAttribute("aria-labelledby", labelId);
+      items.forEach(label => {
+        const lab = el("label","opt"); const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = isOn(label); cb.dataset.ck = label;
+        cb.addEventListener("change", () => onTick(label, cb.checked));
+        lab.append(cb, el("span",null,label)); g.append(lab);
+      });
       return g;
     };
-    const tools = pick("ck-tool", CK_APPS, ck.app, v => { ck.app = v; ck.where = ""; renderCheck(); const c = document.querySelector('input[name="ck-tool"]:checked'); if(c) c.focus(); });
-    tools.setAttribute("aria-labelledby","ck-h"); card.append(tools);
-    const places = CK_PLACES[ck.app];
-    if(places){
+    const redraw = label => { renderCheck(); const c = [...document.querySelectorAll("input[data-ck]")].find(x => x.dataset.ck === label); if(c) c.focus(); };
+    card.append(boxes([...CK_APPS, CK_NONE], v => v === CK_NONE ? none : ck.apps.includes(v), (v, on) => {
+      if(v === CK_NONE){ ck.none = on; if(on){ ck.apps = []; ck.wheres = []; } }
+      else { ck.none = false; ck.apps = CK_APPS.filter(a => a === v ? on : ck.apps.includes(a)); ck.wheres = ck.wheres.filter(w => ck.apps.includes(w.split(": ")[0])); }
+      redraw(v);
+    }, "ck-h"));
+    ck.apps.filter(a => CK_PLACES[a]).forEach((a, n) => {
       const p = el("div","ck-part");
-      const h = el("p","q",`Where in ${ck.app}?`); h.id = "ck-where-h";
-      const w = pick("ck-where", places, ck.where, v => { ck.where = v; });
-      w.setAttribute("aria-labelledby","ck-where-h");
-      p.append(h, el("p","ck-ctx","Optional."), w); card.append(p);
-    }
-    if(ck.app && !none){
-      const lab = el("label","opt"); const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = ck.sched;
-      cb.addEventListener("change", () => { ck.sched = cb.checked; });
-      lab.append(cb, el("span",null,"It ran on its own as a scheduled task")); card.append(lab);
-    }
+      const h = el("p","q",`Where in ${a}?`); h.id = "ck-where-h" + n;
+      const w = boxes(CK_PLACES[a], v => ck.wheres.includes(a + ": " + v), (v, on) => { const key = a + ": " + v; ck.wheres = on ? [...new Set([...ck.wheres, key])] : ck.wheres.filter(x => x !== key); }, h.id);
+      p.append(h, el("p","ck-ctx","Optional. Check all that apply."), w); card.append(p);
+    });
     return;
   }
   if(st.kind === "setup"){
     const setup = el("div","opts"); setup.setAttribute("role","group");
-    CK_SETUP.forEach((s, i) => {
+    CK_SETUP_ORDER.forEach(i => { const s = CK_SETUP[i];
       const lab = el("label","opt"); const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = ck.setup.includes(i);
       cb.addEventListener("change", () => { ck.setup = cb.checked ? [...new Set([...ck.setup, i])] : ck.setup.filter(x => x !== i); });
       lab.append(cb, el("span",null,s)); setup.append(lab);
