@@ -2354,9 +2354,9 @@ function ckIntro(root){
   const saved = getCheck();
   const hero = el("div","stack hero");
   hero.append(el("p","eyebrow","Optional, before Lesson 1"), el("h1",null,"Where are you with AI right now?"),
-    el("p","lede","Answer up to 11 short questions about how you work with AI. If you haven’t used AI for work yet, you answer 7. Choose the answer closest to what you’d really do. You’ll see where you’re starting from and which lessons you can skip."),
+    el("p","lede","Answer a few short questions to see which lessons you can skip."),
     el("div","ck-facts",`<span class="chip">Up to 11 questions</span><span class="chip">About 6 minutes</span><span class="chip">Saved only in this browser</span>`));
-  root.append(hero, el("div","stack",`<h2>Find your place on the five stages</h2>${ckPath(0)}`));
+  root.append(hero, el("div","stack",`<h2>People build AI skill in five stages</h2>${ckPath(0)}`));
   const acts = el("div","ck-actions");
   const home = el("a","textlink", saved ? "See all lessons" : "Skip to all lessons"); home.href = "#lessons";
   if(!saved) home.addEventListener("click", setCkSkipped);
@@ -2494,7 +2494,7 @@ function ckResults(root){
   const f = r.rows[r.focus];
   root.append(el("div","stack",`<h2>Try this habit next</h2><div class="note"><p><b>${f.name}</b></p><p>${CK_SKILLS[r.focus].next[f.stage - 1]}</p></div><p class="ck-ctx">This one change should help you most right now.</p>`));
   root.append(el("div","stack",`<h2>See your stage for each skill</h2><div class="ck-skills">${r.rows.map(x => `<div class="ck-skill"><span>${x.name}</span><b>Stage ${x.stage} of 5</b><div class="ck-meter" aria-hidden="true">${[1,2,3,4,5].map(n => `<i class="${n <= x.stage ? "on" : ""}"></i>`).join("")}</div></div>`).join("")}</div>`));
-  root.append(el("div","stack",`<h2>See where you are on the five stages</h2>${ckPath(r.overall)}<p class="ck-ctx">Most people start at stage 1 or 2, and you don’t need to reach Expert.</p>`));
+  root.append(el("div","stack",`<h2>People build AI skill in five stages</h2>${ckPath(r.overall)}<p class="ck-ctx">Most people start at stage 1 or 2, and you don’t need to reach Expert.</p>`));
   const acts = el("div","ck-actions");
   const edit = el("button","btn ghost","Change my answers"); edit.type = "button";
   edit.addEventListener("click", () => ckGo(0)); // Opens question 1 with every answer kept.
