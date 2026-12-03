@@ -615,9 +615,9 @@ body.in-lesson .where{opacity:1;pointer-events:auto}
 .otag{display:block;font-size:12px;font-weight:700;color:var(--muted)}
 .otag.ok{color:var(--good)}
 .oparts{list-style:none;margin:0;padding:0 0 8px;background:var(--bg)}
-.oparts button{display:block;width:100%;text-align:left;background:none;border:0;padding:6px 20px 6px 57px;color:var(--muted);font:inherit;font-size:14px;line-height:1.35;cursor:pointer;min-height:32px}
-.oparts button:hover{color:var(--ink);text-decoration:underline}
-.oparts button[aria-current]{color:var(--brand-ink);font-weight:700}
+.oparts button,.oparts a{display:block;text-decoration:none;width:100%;text-align:left;background:none;border:0;padding:6px 20px 6px 57px;color:var(--muted);font:inherit;font-size:14px;line-height:1.35;cursor:pointer;min-height:32px}
+.oparts button:hover,.oparts a:hover{color:var(--ink);text-decoration:underline}
+.oparts button[aria-current],.oparts a[aria-current]{color:var(--brand-ink);font-weight:700}
 dialog.drawer{margin:0;inset:0 auto 0 0;height:100%;max-height:none;width:min(340px,88vw);max-width:none;padding:0;border:0;background:var(--surface);color:var(--ink);overflow-y:auto}
 dialog.drawer::backdrop{background:rgba(11,61,69,.5)}
 .drawer-top{position:sticky;top:0;z-index:1;display:flex;justify-content:flex-start;padding:10px 14px 10px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
@@ -633,7 +633,7 @@ section.seg h2:focus{outline:none}
 :root[data-theme="dark"]{--link:#8ECFDC;--on-good:#0F2427;--turn:#FFBE57;--turn-ink:#FFBE57;--brand-ink:#EEF4F4;--eyebrow:#ADD8DF;--bad:#FEDF5D;--bad-soft:#3A3108;--note-line:#34525A;--note-bg:#17353A;
   --c-chat-soft:#2A3214;--c-proj-soft:#3A2504;--c-agent-soft:#33300F}
 /* 1. Teal means "you can click this." Headings and labels go Deep Ink; only controls keep teal. */
-a,.otitle:hover,.howto>summary,details.acc>summary,.btn.ghost,.copybtn,.burger,.tab[aria-selected="true"],.oparts button[aria-current],.olesson.cur .num,.pile .pn{color:var(--link)}
+a,.otitle:hover,.howto>summary,details.acc>summary,.btn.ghost,.copybtn,.burger,.tab[aria-selected="true"],.oparts button[aria-current],.oparts a[aria-current],.olesson.cur .num,.pile .pn{color:var(--link)}
 .tab[aria-selected="true"]{border-bottom-color:var(--link)}
 .scenario,.goal{border-left-color:var(--note-line)}
 /* Callouts (Nov 23, 2026): a quiet neutral panel with a Deep Ink edge, so a note reads as a side note. No hue, because no color has this job. */
@@ -1822,7 +1822,7 @@ const LESSONS = [
 // The steps to add a custom instructions box, for one app. "open" is how to find the box, "save" is how to save it.
 const ciSteps = (open, save) => `<p><b>To add your box:</b></p><ol class="list"><li>Select <b>Copy</b> to copy the text in the box.</li><li>${open}</li><li>Paste the text at the end of anything already in the box. Replace each part in brackets, such as [job title], with your own details.</li><li>${save}</li></ol>`;
 const SETUP = {
-  title: "Set up your AI apps once", min: 6,
+  title: "Set up your AI apps", min: 6,
   builds: "Turn on web search and code, then check that both work.",
   intro: "Complete these quick steps before you start the course. They set up your AI app to follow some of the course’s best practices for you.",
   blocks: [
@@ -1841,7 +1841,7 @@ const SETUP = {
       ["No link, or a headline that’s months old","Web search is off. Go back to Step 1."],
       ["Only a number, or code with a <b>Run</b> button","The code didn’t run. Go back to Step 2."]]},
     {t:"p", html:`Still stuck? Ask the app itself, such as “Where do I turn on web search in this app?” Or post a screenshot in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams. You can start Lesson 1 while you wait for an answer.`},
-    {t:"setupend", html:`You’re set up. Lesson 1 shows you how to choose the app, the model and where in the app to work.`}
+    {t:"setupend", html:`You’re set up. Next, the AI Skill Check shows which lessons you can skip.`}
   ]
 };
 
@@ -1950,16 +1950,16 @@ function renderHome(){
   wrap.append(el("div","stack hero",`<h1>AI Basics Course</h1>
     <p class="lede">The whole course takes about <b>an hour and a half</b> from start to finish. You can open any lesson in any order, so skip what you already know. To find out which lessons you can skip, take the AI Skill Check first. You learn to talk about AI with confidence, choose the right app and model, catch and fix wrong AI answers, and follow Fredrickson’s AI rules.</p>
     <p><b>Last updated ${UPDATED}.</b> AI apps change every few months, so your app may look different from this course.</p>`));
-  // The hero's buttons: new learners go to the Skill Check; anyone who has started goes to their lessons.
+  // The hero has one text link: new learners see all lessons; anyone who took the Skill Check sees their results.
   const back = !!(getCheck() || ckSkipped() || setupDone() || done.length);
-  const hgo = el("div","hero-go");
-  const hb = el("a","btn", back ? "Go to my lessons" : "Take the AI Skill Check"); hb.href = back ? "#lessons" : "#check";
-  if(!back) hb.addEventListener("click", () => { ck = null; });
   const saved0 = getCheck();
-  const hl = el("a","textlink", back ? (saved0 ? "See my Skill Check results" : "Take the AI Skill Check") : "See all lessons");
-  hl.href = back ? "#check" : "#lessons";
-  if(back) hl.addEventListener("click", () => { ck = saved0 ? ckLoad(saved0.answers) : null; });
-  hgo.append(hb, hl); wrap.lastChild.append(hgo);
+  if(!back || saved0){
+    const hgo = el("div","hero-go");
+    const hl = el("a","textlink", back ? "See my Skill Check results" : "See all lessons");
+    hl.href = back ? "#check" : "#lessons";
+    if(back) hl.addEventListener("click", () => { ck = ckLoad(saved0.answers); });
+    hgo.append(hl); wrap.lastChild.append(hgo);
+  }
   // One description per lesson: the same text shows here, on All lessons and on the Skill Check results.
   wrap.append(el("div","stack",`<h2>See what each lesson covers</h2>
     <p>You don’t need any experience with AI to take this course.</p><ul class="list"><li><b>Before you start:</b> ${SETUP.builds}</li>${LESSONS.map((ls, i) => `<li><b>Lesson ${i + 1}: ${ls.title}.</b> ${ls.builds}</li>`).join("")}</ul>`));
@@ -1967,17 +1967,20 @@ function renderHome(){
     <p>Every part of a lesson ends the same way: a practice, then a link to a job aid when the part has one. Every lesson ends the same way too: you add to your setup list, then you take the Knowledge Check.</p>
     <h3 class="peek-group">To help you learn</h3><p>Three kinds of activity help you learn. Try it shows you what a setting does. Practice checks that you understood each part, with no score. The Knowledge Check scores what you learned in the whole lesson.</p>${peekGrid(PEEKS_LEARN)}
     <h3 class="peek-group">To set up your AI work</h3><p>Two more parts help you set up your own AI app as you go. Your setup list tracks each setting you change. Job aid links point you to Fredrickson guides you keep using after the course.</p>${peekGrid(PEEKS_WORK)}`));
-  // The home page ends with one button. New learners go on to the AI Skill Check; anyone who has
-  // taken it, skipped it or started the course goes to the All lessons page instead.
+  // New learners get one button at the end of the home page, to the AI Skill Check. Anyone who has
+  // taken it, skipped it or started the course sees no button: the course outline takes them on.
   const next = el("div","stack home-next");
   next.append(el("h2",null, back ? "Pick up where you left off" : "Find out which lessons you can skip"));
   next.append(el("p",null, back
     ? "The All lessons page lists every lesson and shows what you’ve finished."
     : "Next, answer up to 11 short questions about how you use AI at work. You’ll see which lessons are Recommended or Optional for you. The check takes about 6 minutes, and you can skip it."));
-  const nrow = el("div","ck-actions");
-  const nb = el("a","btn", back ? "Go to my lessons" : "Continue"); nb.href = back ? "#lessons" : "#check";
-  if(!back) nb.addEventListener("click", () => { ck = null; });
-  nrow.append(nb); next.append(nrow); wrap.append(next);
+  if(!back){
+    const nrow = el("div","ck-actions");
+    const nb = el("a","btn","Continue"); nb.href = "#check";
+    nb.addEventListener("click", () => { ck = null; });
+    nrow.append(nb); next.append(nrow);
+  }
+  wrap.append(next);
   app.replaceChildren(where, wrap);
   syncBurger();
   // Once the title band scrolls away, the top bar turns white to match the page.
@@ -1990,7 +1993,7 @@ function renderHome(){
 }
 
 /* ---------- all lessons ---------- */
-// The lesson list: the AI Skill Check row, Before you start, then each lesson with its Recommended or Optional tag.
+// The lesson list: Before you start (the setup row, then the AI Skill Check row), then each lesson with its Recommended or Optional tag.
 function renderLessons(){
   window.onscroll = null;
   const {where, wlabel} = mountOutline(-4, [], () => {});
@@ -2018,7 +2021,7 @@ function renderLessons(){
   const cgo = el("div","go"); const cb = el("a","btn ghost", ckSaved?"See my results":"Take the check"); cb.href = "#check";
   cb.addEventListener("click", () => { ck = ckSaved ? ckLoad(ckSaved.answers) : null; });
   cgo.append(cb); crow.append(cgo);
-  list.append(crow, pre);
+  list.append(pre, crow);
   LESSONS.forEach((ls,i)=>{
     const isDone = done.includes(i);
     const li = el("li","lrow"+(isDone?" done":""));
@@ -2154,7 +2157,7 @@ function renderSetup(){
   const root = el("div");
   const head = el("div","lesson-head");
   const hero = el("div","stack hero");
-  hero.append(el("p","eyebrow",`Before you start, ${SETUP.min} minutes`));
+  hero.append(el("p","eyebrow",`Before you start, part 1 of 2, ${SETUP.min} minutes`));
   const h1 = el("h1",null,SETUP.title); hero.append(h1); heroArt(hero, "setup"); head.append(hero);
   const steps = SETUP.blocks.filter(b => b.t === "h").map(b => `<li>${b.text.replace(/^Step \d+\. /,"")}</li>`).join("");
   const frame = el("div","frame");
@@ -2459,7 +2462,7 @@ function ckGo(step){ ck.step = step; renderCheck(); const h = app.querySelector(
 function ckIntro(root){
   const saved = getCheck();
   const hero = el("div","stack hero");
-  hero.append(el("p","eyebrow","Optional, before Lesson 1"), el("h1",null,"Where are you with AI right now?"),
+  hero.append(el("p","eyebrow","Before you start, part 2 of 2, optional"), el("h1",null,"Where are you with AI right now?"),
     el("p","lede","Answer a few short questions to see which lessons you can skip."),
     el("div","ck-facts",`<span class="chip">Up to 11 questions</span><span class="chip">About 6 minutes</span><span class="chip">Saved only in this browser</span>`));
   root.append(hero, el("div","stack",`<h2>People build AI skill in five stages</h2>${ckPath(0)}`));
@@ -2687,19 +2690,23 @@ function buildOutline(n, heads, jump){
   alink.href = "#lessons";
   if(n === -4) alink.setAttribute("aria-current","page");
   ali.append(alink); list.append(ali);
+  // Before you start: two sub-lessons, the app setup and the AI Skill Check. Both always show under it.
   const ckSaved = getCheck();
-  const cli = el("li","olesson pre" + (n === -3 ? " cur" : "") + (ckSaved ? " done" : ""));
-  const clink = el("a", null, `<span class="num" aria-hidden="true"></span><span>AI Skill Check${ckSaved ? '<span class="vh">, finished</span>' : ""}</span><span class="oring" aria-hidden="true">${ckSaved ? CHECK_SVG : ""}</span>`);
-  clink.href = "#check";
-  clink.addEventListener("click", () => { ck = ckSaved ? ckLoad(ckSaved.answers) : null; });
-  if(n === -3) clink.setAttribute("aria-current","page");
-  cli.append(clink); list.append(cli);
   const sDone = setupDone();
-  const sli = el("li","olesson pre" + (n === -2 ? " cur" : "") + (sDone ? " done" : ""));
-  const slink = el("a", null, `<span class="num" aria-hidden="true"></span><span>Before you start${sDone ? '<span class="vh">, finished</span>' : ""}</span><span class="oring" aria-hidden="true">${sDone ? CHECK_SVG : ""}</span>`);
+  const bDone = sDone && !!ckSaved;
+  const sli = el("li","olesson pre" + (n === -2 || n === -3 ? " cur" : "") + (bDone ? " done" : ""));
+  const slink = el("a", null, `<span class="num" aria-hidden="true"></span><span>Before you start${bDone ? '<span class="vh">, finished</span>' : ""}</span><span class="oring" aria-hidden="true">${bDone ? CHECK_SVG : ""}</span>`);
   slink.href = "#setup";
-  if(n === -2) slink.setAttribute("aria-current","page");
-  sli.append(slink); list.append(sli);
+  sli.append(slink);
+  const subs = el("ol","oparts");
+  [[SETUP.title, "#setup", -2, sDone], ["AI Skill Check", "#check", -3, !!ckSaved]].forEach(([t, href, k, fin]) => {
+    const a = el("a", null, t + (fin ? '<span class="vh">, finished</span>' : ""));
+    a.href = href;
+    if(k === -3) a.addEventListener("click", () => { ck = ckSaved ? ckLoad(ckSaved.answers) : null; });
+    if(n === k) a.setAttribute("aria-current","page");
+    const item = el("li"); item.append(a); subs.append(item);
+  });
+  sli.append(subs); list.append(sli);
   LESSONS.forEach((ls, i) => {
     const isDone = done.includes(i);
     const li = el("li","olesson" + (i === n ? " cur" : "") + (isDone ? " done" : ""));
@@ -2846,8 +2853,8 @@ function renderBlock(b, ctx, seg, n){
     case "setupend": {
       const w = el("div","stack"); w.append(el("p",null,b.html));
       const f = el("div","finish");
-      const btn = el("button","btn","Finish and start Lesson 1"); btn.type = "button";
-      btn.addEventListener("click",()=>{ setSetupDone(); location.hash = "#lesson-1"; });
+      const btn = el("button","btn","Finish and take the AI Skill Check"); btn.type = "button";
+      btn.addEventListener("click",()=>{ setSetupDone(); ck = null; location.hash = "#check"; });
       f.append(btn); w.append(f); return w;
     }
   }
