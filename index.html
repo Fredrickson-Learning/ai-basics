@@ -66,14 +66,15 @@ p{margin:0}
 .lrow .b{font-size:16px;margin-top:2px}
 .lrow .m{font-size:15px;color:var(--muted)}
 .lrow .pm{font-size:15px;color:var(--muted)}
-.lrow.pre:not(.done) .num{background:var(--bg);border:2px solid var(--brand)}
-.lrow.done .num{background:var(--good);color:var(--on-brand)}
+.lrow.pre:not(.done) .num{background:var(--bg);border:2px solid var(--brand);color:var(--link)}
+.lrow .num .icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.lrow.done .num{background:var(--good);color:var(--on-good)}
 /* AI Skill Check (#check) */
 .ck{display:flex;flex-direction:column;gap:28px}
 .ck h1.ck-q{font-size:26px;letter-spacing:-.3px}
 .ck-prog{display:flex;gap:6px}
 .ck-prog span{flex:1;height:6px;border-radius:3px;background:var(--line)}
-.ck-prog span.on{background:var(--brand)}
+.ck-prog span.on{background:var(--link)}
 .ck-facts{display:flex;gap:8px;flex-wrap:wrap}
 .ck-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .ck-card{gap:18px}
@@ -82,22 +83,22 @@ p{margin:0}
 .ck-pn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-size:14px;margin-right:10px;vertical-align:2px}
 .ck-sel{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1.5px solid var(--field-line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
 .ck-sub{font-weight:700;margin-top:6px}
-.ck-path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.ck-path li{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:15px}
-.ck-path li.you{border:2px solid var(--brand);background:var(--accent-soft)}
-.ck-path .chip{align-self:flex-start}
+.ck-path{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ck-path li{display:grid;grid-template-columns:5.5em 8.5em minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:12px 16px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.ck-path li.you{border:2px solid var(--link);background:var(--accent-soft)}
+.ck-path .chip{grid-column:4;grid-row:1;justify-self:end}
 .ck-num{font-size:13px;color:var(--muted)}
-@media (max-width:700px){.ck-path{grid-template-columns:1fr}}
+@media (max-width:700px){.ck-path li{grid-template-columns:auto minmax(0,1fr)}.ck-path li > span:not(.ck-num):not(.chip){grid-column:1 / -1}.ck-path .chip{grid-column:1 / -1;grid-row:auto;justify-self:start}}
 .ck-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ck-skill{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px}
 .ck-skill b{color:var(--brand-ink)}
 .ck-meter{grid-column:1 / -1;display:flex;gap:4px}
 .ck-meter i{flex:1;height:6px;border-radius:3px;background:var(--line)}
-.ck-meter i.on{background:var(--brand)}
+.ck-meter i.on{background:var(--link)}
 @media (max-width:520px){.ck-skills{grid-template-columns:1fr}}
 .lrow .go{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .lrow.ck-row .num{background:var(--bg);border:2px dashed var(--brand);color:var(--brand-ink)}
-.lrow.ck-row.done .num{background:var(--good);border:0;color:var(--on-brand)}
+.lrow.ck-row.done .num{background:var(--good);border:0;color:var(--on-good)}
 .chip{font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:3px 10px;border-radius:20px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .chip.ok{border-color:var(--good);color:var(--good);background:var(--good-soft)}
 @media (max-width:520px){.lrow{grid-template-columns:40px 1fr}.lrow .go{grid-column:1 / -1}}
@@ -106,6 +107,9 @@ p{margin:0}
 .btn:hover{filter:brightness(1.12)}
 .btn:disabled{opacity:.4;cursor:not-allowed;filter:none}
 .btn.ghost{background:transparent;color:var(--brand-ink);border:1.5px solid var(--line);box-shadow:none}
+.textlink{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--link)}
+.hero-go{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ck-ctx{font-size:16px;color:var(--ink)}
 
 /* Title band, as in Rise: a light teal band behind the page title that runs to the edges of the page. */
 .hero{background:var(--surface);padding:8px 0 36px;box-shadow:0 0 0 100vmax var(--surface);clip-path:inset(-100vmax -100vmax 0 -100vmax);margin-bottom:12px}
@@ -131,11 +135,15 @@ p{margin:0}
 .why{font-size:19px;line-height:1.5;color:var(--muted);margin-top:-4px;max-width:62ch;text-wrap:pretty}
 .where{position:sticky;top:0;z-index:20;margin:0 -16px;padding:8px 16px;background:var(--bg);border-bottom:1px solid transparent;font-size:14px;font-weight:700;color:var(--brand-ink);opacity:0;pointer-events:none;transition:opacity .15s}
 .where.on{opacity:1;border-bottom-color:var(--line)}
+/* The bar's color runs edge to edge across the page column, so it never shows as a strip over a title or practice band. The outline sits above it. */
+.where{box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+.where:not(.on){box-shadow:0 0 0 100vmax var(--surface)}
+.where:not(.on) .wlabel{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.where{transition:none}}
 .scenario{border-left:3px solid var(--accent);padding:4px 0 4px 18px;font-size:17px;margin:0}
 .goal{border-left:3px solid var(--accent);padding:4px 0 4px 18px;font-size:16.5px}
 .seg{display:flex;flex-direction:column;gap:32px;padding-top:40px}
-.gate{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed var(--line)}
+.gate{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:8px 0;border-top:1px dashed var(--line)}
 .statement{font-size:inherit;line-height:1.55;font-weight:700;color:var(--keypoint);background:none;border-top:3px solid var(--rule);border-bottom:3px solid var(--rule);border-radius:0;padding:18px 0 20px;max-width:none;text-wrap:pretty}
 .statement::before{content:"Key point";display:block;margin-bottom:4px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;font-weight:800;color:var(--keypoint)}
 .note{border-left:3px solid var(--accent);padding:4px 0 4px 18px}
@@ -546,7 +554,7 @@ body.in-lesson .where{opacity:1;pointer-events:auto}
 .burger svg{width:24px;height:24px}
 @media (min-width:1100px){
   body.in-lesson:not(.outline-closed) .shell{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}
-  body.in-lesson:not(.outline-closed) .outline{display:block;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:2;background:var(--surface);border-right:1px solid var(--line)}
+  body.in-lesson:not(.outline-closed) .outline{display:block;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:30;background:var(--surface);border-right:1px solid var(--line)}
   body.in-lesson .wrap{width:100%}
   /* The side menu already shows the course title, so the top band shrinks to its color stripe. */
   body.in-lesson:not(.outline-closed) .top-in{display:none}
@@ -576,6 +584,8 @@ body.in-lesson .where{opacity:1;pointer-events:auto}
 .olesson.cur .oring{border-color:var(--brand)}
 .olesson.done .oring{border-color:var(--brand);background:var(--brand);color:var(--on-brand)}
 .oring svg{width:10px;height:10px}
+.otag{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.otag.ok{color:var(--good)}
 .oparts{list-style:none;margin:0;padding:0 0 8px;background:var(--bg)}
 .oparts button{display:block;width:100%;text-align:left;background:none;border:0;padding:6px 20px 6px 57px;color:var(--muted);font:inherit;font-size:14px;line-height:1.35;cursor:pointer;min-height:32px}
 .oparts button:hover{color:var(--ink);text-decoration:underline}
@@ -588,11 +598,11 @@ section.seg h2{scroll-margin-top:64px}
 section.seg h2:focus{outline:none}
 .fb .why-head{margin-top:8px;font-weight:600}
 /* Color jobs (Nov 22, 2026): each color has one job, everywhere. Teal = you can click it. Tangerine = your turn. Green = right or done. Marigold = not quite or a caution. Diagram colors = one per idea. */
-:root{--link:#136977;--turn:#FF9C01;--turn-ink:#6B4200;--brand-ink:#20383E;--eyebrow:#597075;--bad:#6A5704;--bad-soft:#FFF8DD;--note-line:#D6E0DF;--note-bg:#F1F5F5;
+:root{--link:#136977;--on-good:#ffffff;--turn:#FF9C01;--turn-ink:#6B4200;--brand-ink:#20383E;--eyebrow:#597075;--bad:#6A5704;--bad-soft:#FFF8DD;--note-line:#D6E0DF;--note-bg:#F1F5F5;
   --c-chat:#8AA04A;--c-chat-soft:#F6FAEA;--c-proj:#E08109;--c-proj-soft:#FBEDDD;--c-agent:#B8AE3A;--c-agent-soft:#FFFDE7}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--link:#8ECFDC;--turn:#FFBE57;--turn-ink:#FFBE57;--brand-ink:#EEF4F4;--eyebrow:#ADD8DF;--bad:#FEDF5D;--bad-soft:#3A3108;--note-line:#34525A;--note-bg:#17353A;
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--link:#8ECFDC;--on-good:#0F2427;--turn:#FFBE57;--turn-ink:#FFBE57;--brand-ink:#EEF4F4;--eyebrow:#ADD8DF;--bad:#FEDF5D;--bad-soft:#3A3108;--note-line:#34525A;--note-bg:#17353A;
   --c-chat-soft:#2A3214;--c-proj-soft:#3A2504;--c-agent-soft:#33300F}}
-:root[data-theme="dark"]{--link:#8ECFDC;--turn:#FFBE57;--turn-ink:#FFBE57;--brand-ink:#EEF4F4;--eyebrow:#ADD8DF;--bad:#FEDF5D;--bad-soft:#3A3108;--note-line:#34525A;--note-bg:#17353A;
+:root[data-theme="dark"]{--link:#8ECFDC;--on-good:#0F2427;--turn:#FFBE57;--turn-ink:#FFBE57;--brand-ink:#EEF4F4;--eyebrow:#ADD8DF;--bad:#FEDF5D;--bad-soft:#3A3108;--note-line:#34525A;--note-bg:#17353A;
   --c-chat-soft:#2A3214;--c-proj-soft:#3A2504;--c-agent-soft:#33300F}
 /* 1. Teal means "you can click this." Headings and labels go Deep Ink; only controls keep teal. */
 a,.otitle:hover,.howto>summary,details.acc>summary,.btn.ghost,.copybtn,.burger,.tab[aria-selected="true"],.oparts button[aria-current],.olesson.cur .num,.pile .pn{color:var(--link)}
@@ -646,7 +656,9 @@ a,.otitle:hover,.howto>summary,details.acc>summary,.btn.ghost,.copybtn,.burger,.
 .peek-apps span{color:var(--muted);font-size:13px}
 .peek .btn.peek-btn{align-self:flex-start;min-height:0;padding:4px 14px;font-size:13px}
 .peek-fb{margin:0;color:var(--good);font-weight:600}
-.peek u{color:var(--link)}
+.peek u{color:var(--ink);text-decoration:none;font-weight:700}
+.peek{position:relative}
+.peek-tag{position:absolute;top:8px;right:8px;z-index:1;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:2px 8px;border-radius:20px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
 @media (max-width:640px){.peeks{grid-template-columns:1fr}.peek{height:auto;min-height:150px}}
 /* The running setup list at the end of each lesson. */
 :root{--turn-soft:#FFF1DB}
@@ -662,7 +674,7 @@ a,.otitle:hover,.howto>summary,details.acc>summary,.btn.ghost,.copybtn,.burger,.
 .sl-tag.done{background:var(--good-soft);color:var(--good)}
 .kc>.eyebrow,.sort>.eyebrow,.sim>.eyebrow,.kc .eyebrow,.ciact>.eyebrow{color:var(--turn-ink)}
 /* 3. Green means right or done; Marigold means "not quite" or a caution. Always with a word. */
-.olesson.done .oring{border-color:var(--good);background:var(--good)}
+.olesson.done .oring{border-color:var(--good);background:var(--good);color:var(--on-good)}
 .oprog-bar span{background:var(--good)}
 /* 5. Concept colors live only inside diagrams: chat, project and agent keep one color each. */
 .flow .leaf[data-leaf="chat"]{border-top-color:var(--c-chat);background:var(--c-chat-soft)}
@@ -1791,6 +1803,7 @@ const BURGER_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false
 const CHECK_SVG = `<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
 // Six icons, one per kind of block. Each sits beside its label and never stands alone. Emily drew them (Nov 22, 2026).
 const ICONS = {
+  settings: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   practice: '<path d="m5.1 18.9 1.1-4.2 9.2-9.2a2.1 2.1 0 0 1 3 3l-9.2 9.2-4.1 1.2Z"/><path d="m13.5 7.4 3.1 3.1"/><path d="M12.4 19.2h6.3"/>',
   try: '<path d="M10 4.5H6.5A2.5 2.5 0 0 0 4 7v10.5A2.5 2.5 0 0 0 6.5 20h10.3a2.5 2.5 0 0 0 2.5-2.5V14"/><path d="M13.4 4.5H20v6.6"/><path d="M10.5 14 20 4.5"/>',
   check: '<path d="M8.5 5H7a2.5 2.5 0 0 0-2.5 2.5V18A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5V7.5A2.5 2.5 0 0 0 17 5h-1.5"/><rect x="8.5" y="3.5" width="7" height="3.6" rx="1.3"/><path d="m8.6 13.6 2.6 2.6 4.5-4.7"/>',
@@ -1857,7 +1870,7 @@ const PEEKS_WORK = [
   ["Job aid and At Fredrickson", "Links to Fredrickson job aids in Notion that you keep using at work, and how each topic works at Fredrickson.",
     `<div class="frd"><p class="frd-label ico">${icon("job")}Job aid</p><div class="frd-body"><u>Choose the Right AI Tool for a Task</u></div></div>`]
 ];
-const peekGrid = list => `<div class="peeks">${list.map(([t, d, v]) => `<div class="peek-card"><h4>${t}</h4><div class="peek" aria-hidden="true" inert><div class="peek-in">${v}</div></div><p>${d}</p></div>`).join("")}</div>`;
+const peekGrid = list => `<div class="peeks">${list.map(([t, d, v]) => `<div class="peek-card"><h4>${t}</h4><div class="peek" inert><span class="peek-tag">Sample</span><div class="peek-in" aria-hidden="true">${v}</div></div><p>${d}</p></div>`).join("")}</div>`;
 function renderHome(){
   window.onscroll = null;
   const {where} = mountOutline(-1, [], () => {});
@@ -1867,21 +1880,31 @@ function renderHome(){
   wrap.append(el("div","stack hero",`<h1>AI Basics Course</h1>
     <p class="lede">The whole course takes about <b>an hour and a half</b> from start to finish. You can open any lesson in any order, so skip what you already know. To find out which lessons you can skip, take the AI Skill Check first. You learn to talk about AI with confidence, choose the right app and model, catch and fix wrong AI answers, and follow Fredrickson’s AI rules.</p>
     <p><b>Last updated ${UPDATED}.</b> AI apps change every few months, so your app may look different from this course.</p>`));
-  wrap.append(el("div","stack",`<h2>Level up your AI workflow and speak confidently about AI with our clients.</h2>
-    <p>This course assumes no previous background in using AI. It is intended to help you compare the four major applications (Claude, ChatGPT, Gemini, Copilot) on the market right now, strategically set up your AI workflow in your app of choice, and learn the language you need to speak about AI with our clients.</p><ul class="list"><li><b>Before you start:</b> You will spend a few minutes turning on a few settings you need active for the rest of the course.</li><li><b>Lesson 1: Start in the right place.</b> Choose the right app and model for your task, and identify when to adjust the model's thinking level to optimize performance.</li><li><b>Lesson 2: Give the AI what it needs.</b> Put your directions and files where the AI reads them. Learn how to prevent forgetting and inaccurate replies.</li><li><b>Lesson 3: Let an agent do the work.</b> An agent is AI that does a whole task by itself, such as opening files and building a document. Learn how to brief an agent, work with agents safely, and verify work created by agents.</li><li><b>Lesson 4: Make it repeatable.</b> Save a method that works as a skill, a set of directions the AI reuses. Share your skills with colleagues and run tasks on a schedule, so you stop typing the same directions.</li><li><b>Lesson 5: Follow the Fredrickson AI rules.</b> Learn which AI apps Fredrickson approves, when you may add client content, what you tell a client and how to ask for a new tool.</li></ul>`));
+  // The hero's buttons: new learners go to the Skill Check; anyone who has started goes to their lessons.
+  const back = !!(getCheck() || ckSkipped() || setupDone() || done.length);
+  const hgo = el("div","hero-go");
+  const hb = el("a","btn", back ? "Go to my lessons" : "Take the AI Skill Check"); hb.href = back ? "#lessons" : "#check";
+  if(!back) hb.addEventListener("click", () => { ck = null; });
+  const saved0 = getCheck();
+  const hl = el("a","textlink", back ? (saved0 ? "See my Skill Check results" : "Take the AI Skill Check") : "See all lessons");
+  hl.href = back ? "#check" : "#lessons";
+  if(back) hl.addEventListener("click", () => { ck = saved0 ? ckLoad(saved0.answers) : null; });
+  hgo.append(hb, hl); wrap.lastChild.append(hgo);
+  // One description per lesson: the same text shows here, on All lessons and on the Skill Check results.
+  wrap.append(el("div","stack",`<h2>See what each lesson covers</h2>
+    <p>You don’t need any experience with AI to take this course.</p><ul class="list"><li><b>Before you start:</b> ${SETUP.builds}</li>${LESSONS.map((ls, i) => `<li><b>Lesson ${i + 1}: ${ls.title}.</b> ${ls.builds}</li>`).join("")}</ul>`));
   wrap.append(el("div","stack",`<h2>Know what you will see in each lesson</h2>
     <p>Every part of a lesson ends the same way: a practice, then a link to a job aid when the part has one. Every lesson ends the same way too: you add to your setup list, then you take the Knowledge Check.</p>
     <h3 class="peek-group">To help you learn</h3><p>Three kinds of activity help you learn. Try it shows you what a setting does. Practice checks that you understood each part, with no score. The Knowledge Check scores what you learned in the whole lesson.</p>${peekGrid(PEEKS_LEARN)}
     <h3 class="peek-group">To set up your AI work</h3><p>Two more parts help you set up your own AI app as you go. Your setup list tracks each setting you change. Job aid links point you to Fredrickson guides you keep using after the course.</p>${peekGrid(PEEKS_WORK)}`));
   // The home page ends with one button. New learners go on to the AI Skill Check; anyone who has
   // taken it, skipped it or started the course goes to the All lessons page instead.
-  const back = !!(getCheck() || ckSkipped() || setupDone() || done.length);
   const next = el("div","stack home-next");
   next.append(el("h2",null, back ? "Pick up where you left off" : "Find out which lessons you can skip"));
   next.append(el("p",null, back
     ? "The All lessons page lists every lesson and shows what you’ve finished."
-    : "Next, answer seven short questions about how you use AI at work. You’ll see which lessons are Recommended or Optional for you. The check takes about 5 minutes, and you can skip it."));
-  const nrow = el("div","ck-actions"); nrow.append(el("span"));
+    : "Next, answer up to 11 short questions about how you use AI at work. You’ll see which lessons are Recommended or Optional for you. The check takes about 6 minutes, and you can skip it."));
+  const nrow = el("div","ck-actions");
   const nb = el("a","btn", back ? "Go to my lessons" : "Continue"); nb.href = back ? "#lessons" : "#check";
   if(!back) nb.addEventListener("click", () => { ck = null; });
   nrow.append(nb); next.append(nrow); wrap.append(next);
@@ -1901,7 +1924,7 @@ function renderHome(){
 function renderLessons(){
   window.onscroll = null;
   const {where, wlabel} = mountOutline(-4, [], () => {});
-  wlabel.textContent = "All lessons"; where.classList.add("on");
+  wlabel.textContent = "All lessons";
   document.title = "All lessons: AI Basics Course";
   const done = getDone();
   const wrap = el("div","home lessons-page");
@@ -1911,7 +1934,7 @@ function renderLessons(){
     : "You can open any lesson in any order. To find out which lessons you can skip, take the AI Skill Check."}</p>`));
   const sDone = setupDone();
   const pre = el("li","lrow pre"+(sDone?" done":""));
-  pre.append(el("span","num",sDone?"✓":""));
+  pre.append(el("span","num",sDone?"✓":icon("settings")));
   pre.append(el("div","txt",`<span class="t">Before you start: ${SETUP.title}</span><span class="b">${SETUP.builds}</span><span class="pm">${SETUP.min} minutes.</span>`));
   const pgo = el("div","go"); const pb = el("a","btn"+(sDone?" ghost":""), sDone?"Review":"Start"); pb.href = "#setup";
   pb.setAttribute("aria-label",(sDone?"Review":"Start")+" the setup"); pgo.append(pb); pre.append(pgo);
@@ -1921,9 +1944,9 @@ function renderLessons(){
   crow.append(el("span","num",ckSaved?"✓":"?"));
   crow.append(el("div","txt", ckSaved
     ? `<span class="t">AI Skill Check: you start at stage ${ckSaved.overall} of 5</span><span class="b">Each lesson below shows whether your answers made it Recommended or Optional.</span><span class="pm">Saved only in this browser.</span>`
-    : `<span class="t">Optional: Find out which lessons you can skip</span><span class="b">Answer seven short questions about how you use AI at work. Each lesson then shows as Recommended or Optional for you.</span><span class="pm">About 5 minutes.</span>`));
+    : `<span class="t">Optional: Find out which lessons you can skip</span><span class="b">Answer up to 11 short questions about how you use AI at work. Each lesson then shows as Recommended or Optional for you.</span><span class="pm">About 6 minutes.</span>`));
   const cgo = el("div","go"); const cb = el("a","btn ghost", ckSaved?"See my results":"Take the check"); cb.href = "#check";
-  cb.addEventListener("click", () => { ck = ckSaved ? ckSaved.answers : null; });
+  cb.addEventListener("click", () => { ck = ckSaved ? ckLoad(ckSaved.answers) : null; });
   cgo.append(cb); crow.append(cgo);
   list.append(crow, pre);
   LESSONS.forEach((ls,i)=>{
@@ -1948,6 +1971,7 @@ function renderLessons(){
   app.replaceChildren(where, wrap);
   syncBurger();
   window.scrollTo(0,0);
+  autoWhere(where, wrap.querySelector(".hero"));
 }
 
 /* ---------- lesson ---------- */
@@ -2080,7 +2104,7 @@ function renderSetup(){
 }
 
 /* ---------- AI Skill Check ----------
-   Seven choice questions on #check. The page scores them, so no sign-in and no AI call.
+   Eleven choice questions on #check: five about the last time the learner used AI, then six scenarios. The page scores them, so no sign-in and no AI call.
    Each answer carries a stage (1 to 5) for the skills it shows, from the scoring guide in
    executive-assistant-repo/ai-skill-check/drafts/v16-in-course-choices-draft.md.
    The result (stage and lesson plan) is saved in this browser only, and the All lessons page tags each lesson with it. */
@@ -2170,8 +2194,13 @@ const CK_DID = [
   ["I checked the facts and asked what was missing or slanted.", { checking: 5 }]
 ];
 const CK_FREQ = ["Most days", "About once a week", "A few times a month", "Rarely"];
+// The first five steps ask about the last time the learner used AI for work. Someone who hasn't used it skips steps 2 to 5.
 const CK_STEPS = [
-  { kind: "last", q: "Think of the last time you used AI for work." },
+  { kind: "tool", q: "Which AI tool did you use the last time you used AI for work?" },
+  { kind: "setup", q: "What did the AI already have before you typed?", hint: "Check all that apply." },
+  { kind: "first", q: "Which is closest to the first message you sent?", hint: "For a scheduled task, think of the instructions the task runs." },
+  { kind: "did", q: "What did you do with its answer?" },
+  { kind: "freq", q: "How often do you use AI for work?" },
   { q: "You need a two-page summary of a 60-page industry research report. The report is a PDF on your computer. What would you do?",
     opts: [
       ["Use whichever AI app I already have open.", {}, { choose: 1 }],
@@ -2231,15 +2260,28 @@ const CK_LESSONS = [
 ];
 const CK_SKIP_BAR = 4;
 
-let ck = null; // answers while the check is open: step -1 is the intro, 7 is the results
+let ck = null; // answers while the check is open: step -1 is the intro, CK_STEPS.length is the results
 function ckReset(){ ck = { step: -1, app: "", where: "", sched: false, setup: [], first: -1, did: -1, freq: "", picks: CK_STEPS.map(() => -1) }; }
 function getCheck(){ try { return JSON.parse(localStorage.getItem(CHECK_KEY) || "null"); } catch(e){ return null; } }
 const CHECK_SKIP_KEY = "wwai-check-skip";
 function ckSkipped(){ try { return localStorage.getItem(CHECK_SKIP_KEY) === "1"; } catch(e){ return false; } }
 function setCkSkipped(){ try { localStorage.setItem(CHECK_SKIP_KEY, "1"); } catch(e){} }
+// Answers saved before Dec 3, 2026 had seven steps, with the five "last time" questions on step 0.
+function ckLoad(a){
+  if(!a || !a.picks || a.picks.length === CK_STEPS.length) return a;
+  const old = a.picks.length;
+  return { ...a, picks: [-1, -1, -1, -1, -1, ...a.picks.slice(1)], step: a.step >= old ? CK_STEPS.length : a.step };
+}
 function ckNone(){ return ck.app === CK_NONE; }
+// The steps this learner sees: steps 2 to 5 drop out for someone who hasn't used AI for work.
+function ckActive(){ return CK_STEPS.map((_, i) => i).filter(i => !(ckNone() && i >= 1 && i <= 4)); }
 function ckStepReady(){
-  if(ck.step === 0) return ckNone() || (!!ck.app && ck.first >= 0 && ck.did >= 0 && !!ck.freq);
+  const k = CK_STEPS[ck.step].kind;
+  if(k === "tool") return !!ck.app;
+  if(k === "setup") return true;
+  if(k === "first") return ck.first >= 0;
+  if(k === "did") return ck.did >= 0;
+  if(k === "freq") return !!ck.freq;
   return ck.picks[ck.step] >= 0;
 }
 
@@ -2256,7 +2298,7 @@ function ckScore(){
     const saved = ck.sched || [0, 1, 3].some(i => ck.setup.includes(i));
     add({ systems: saved ? 4 : ck.setup.includes(2) ? 2 : 1 });
   }
-  CK_STEPS.forEach((st, i) => { if(i > 0){ const o = st.opts[ck.picks[i]]; add(o[1], o[2]); } });
+  CK_STEPS.forEach((st, i) => { if(st.opts){ const o = st.opts[ck.picks[i]]; add(o[1], o[2]); } });
   const rare = ["A few times a month", "Rarely"].includes(ck.freq);
   const cap = (k, v) => { if(!used) v = Math.min(v, 3); if(used && rare && ["material", "handoff", "behaves"].includes(k)) v = Math.min(v, 2); return v; };
   const rows = CK_SKILLS.map(s => {
@@ -2295,7 +2337,7 @@ function renderCheck(){
   window.onscroll = null;
   if(!ck) ckReset();
   const {where, wlabel} = mountOutline(-3, [], () => {});
-  wlabel.textContent = "AI Skill Check"; where.classList.add("on");
+  wlabel.textContent = "AI Skill Check";
   document.title = "AI Skill Check";
   const root = el("div","ck");
   if(ck.step < 0) ckIntro(root);
@@ -2304,6 +2346,7 @@ function renderCheck(){
   app.replaceChildren(where, root);
   syncBurger();
   window.scrollTo(0,0);
+  autoWhere(where, root.querySelector(".hero"));
 }
 function ckGo(step){ ck.step = step; renderCheck(); const h = app.querySelector("h1"); if(h){ h.tabIndex = -1; h.focus({preventScroll:true}); } }
 
@@ -2311,18 +2354,18 @@ function ckIntro(root){
   const saved = getCheck();
   const hero = el("div","stack hero");
   hero.append(el("p","eyebrow","Optional, before Lesson 1"), el("h1",null,"Where are you with AI right now?"),
-    el("p","lede","Answer seven short questions about how you work with AI. Choose the answer closest to what you’d really do. You’ll see where you’re starting from and which lessons you can skip."),
-    el("div","ck-facts",`<span class="chip">7 short questions</span><span class="chip">About 5 minutes</span><span class="chip">Saved only in this browser</span>`));
+    el("p","lede","Answer up to 11 short questions about how you work with AI. If you haven’t used AI for work yet, you answer 7. Choose the answer closest to what you’d really do. You’ll see where you’re starting from and which lessons you can skip."),
+    el("div","ck-facts",`<span class="chip">Up to 11 questions</span><span class="chip">About 6 minutes</span><span class="chip">Saved only in this browser</span>`));
   root.append(hero, el("div","stack",`<h2>Find your place on the five stages</h2>${ckPath(0)}`));
   const acts = el("div","ck-actions");
-  const home = el("a","btn ghost", saved ? "See all lessons" : "Skip the check and see all lessons"); home.href = "#lessons";
+  const home = el("a","textlink", saved ? "See all lessons" : "Skip to all lessons"); home.href = "#lessons";
   if(!saved) home.addEventListener("click", setCkSkipped);
   const start = el("button","btn", saved ? "Take the check again" : "Start"); start.type = "button";
   start.addEventListener("click", () => ckGo(0));
   acts.append(home, start); root.append(acts);
   if(saved){
     const see = el("button","btn ghost","See my last results"); see.type = "button";
-    see.addEventListener("click", () => { ck = saved.answers; ckGo(CK_STEPS.length); });
+    see.addEventListener("click", () => { ck = ckLoad(saved.answers); ckGo(CK_STEPS.length); });
     acts.insertBefore(see, start);
   }
 }
@@ -2347,103 +2390,126 @@ function ckPart(n, labelHtml, body, hint){
 
 function ckStep(root){
   const st = CK_STEPS[ck.step];
+  const act = ckActive(), pos = act.indexOf(ck.step);
   const head = el("div","stack");
-  head.append(el("div","ck-prog",CK_STEPS.map((_, i) => `<span class="${i <= ck.step ? "on" : ""}"></span>`).join("")));
+  head.append(el("div","ck-prog",act.map((_, i) => `<span class="${i <= pos ? "on" : ""}"></span>`).join("")));
   head.lastChild.setAttribute("aria-hidden","true");
-  head.append(el("p","eyebrow",`AI Skill Check, step ${ck.step + 1} of ${CK_STEPS.length}`), el("h1","ck-q",st.q));
+  head.append(el("p","eyebrow",`AI Skill Check, question ${pos + 1} of ${act.length}`));
+  if(["setup","first","did"].includes(st.kind)) head.append(el("p","ck-ctx","Think of the last time you used AI for work."));
+  const h1 = el("h1","ck-q",st.q); h1.id = "ck-h"; head.append(h1);
   root.append(head);
   const card = el("div","kc ck-card");
   const next = el("button","btn", ck.step === CK_STEPS.length - 1 ? "See where I am" : "Next"); next.type = "button";
   const sync = () => { next.disabled = !ckStepReady(); };
-  if(st.kind === "last") ckLast(card, sync);
+  if(st.kind) ckLast(st, card, sync);
   else {
     if(st.material) card.append(el("div","note",`<p><b>What the AI wrote</b></p><p>${st.material}</p>`));
     const opts = ckRadios("ck" + ck.step, st.opts.map(o => o[0]), ck.picks[ck.step], i => { ck.picks[ck.step] = i; sync(); });
     opts.setAttribute("aria-label","Choose the answer closest to what you’d do");
-    card.append(el("p","cap","Choose the answer closest to what you’d really do."), opts);
+    card.append(el("p","ck-ctx","Choose the answer closest to what you’d really do."), opts);
   }
   root.append(card);
   const acts = el("div","ck-actions");
   const back = el("button","btn ghost","Back"); back.type = "button";
-  back.addEventListener("click", () => ckGo(ck.step - 1));
+  back.addEventListener("click", () => { const a = ckActive(), i = a.indexOf(ck.step); ckGo(i > 0 ? a[i - 1] : -1); });
   next.addEventListener("click", () => {
     const end = ck.step === CK_STEPS.length - 1;
     if(end){ const r = ckScore(); try { localStorage.setItem(CHECK_KEY, JSON.stringify({ when: new Date().toISOString(), overall: r.overall, plan: r.plan.map(p => ({ n: p.n, skip: p.skip })), answers: { ...ck, step: CK_STEPS.length } })); } catch(e){} }
-    ckGo(ck.step + 1);
+    const a = ckActive(); ckGo(end ? CK_STEPS.length : a[a.indexOf(ck.step) + 1]);
   });
   acts.append(back, next); root.append(acts);
   sync();
 }
 
-function ckLast(card, sync){
+// The five "last time" questions, one per step. Radio groups take their name from the step's h1 (id ck-h).
+function ckLast(st, card, sync){
   const none = ckNone();
-  card.append(el("p","cap",`If you haven’t used AI for work yet, choose “${CK_NONE}” in part 1 and go to the next step. That’s a real answer.`));
-  const tool = document.createElement("select"); tool.className = "ck-sel"; tool.id = "ck-tool";
-  tool.innerHTML = `<option value="">Choose one</option>` + CK_APPS.map(a => `<option${a === ck.app ? " selected" : ""}>${a}</option>`).join("");
-  tool.addEventListener("change", () => { ck.app = tool.value; ck.where = ""; renderCheck(); document.getElementById("ck-tool").focus(); });
-  const p1 = ckPart(1, `<label for="ck-tool">Which AI tool did you use?</label>`, tool);
-  const places = CK_PLACES[ck.app];
-  if(places){
-    const w = document.createElement("select"); w.className = "ck-sel"; w.id = "ck-where";
-    w.innerHTML = `<option value="">Choose one</option>` + places.map(p => `<option${p === ck.where ? " selected" : ""}>${p}</option>`).join("");
-    w.addEventListener("change", () => { ck.where = w.value; });
-    p1.append(el("label","ck-sub",`Where in ${ck.app}?`), w); p1.lastChild.previousSibling.htmlFor = "ck-where";
+  const groupFor = (body, hint) => { body.setAttribute("aria-labelledby","ck-h"); if(hint) card.append(el("p","ck-ctx",hint)); card.append(body); };
+  if(st.kind === "tool"){
+    card.append(el("p","ck-ctx",`If you haven’t used AI for work yet, choose “${CK_NONE}”. That’s a real answer, and you skip ahead to the next part of the check.`));
+    const pick = (name, items, cur, onPick) => {
+      const g = ckRadios(name, items, items.indexOf(cur), i => { onPick(items[i]); });
+      return g;
+    };
+    const tools = pick("ck-tool", CK_APPS, ck.app, v => { ck.app = v; ck.where = ""; renderCheck(); const c = document.querySelector('input[name="ck-tool"]:checked'); if(c) c.focus(); });
+    tools.setAttribute("aria-labelledby","ck-h"); card.append(tools);
+    const places = CK_PLACES[ck.app];
+    if(places){
+      const p = el("div","ck-part");
+      const h = el("p","q",`Where in ${ck.app}?`); h.id = "ck-where-h";
+      const w = pick("ck-where", places, ck.where, v => { ck.where = v; });
+      w.setAttribute("aria-labelledby","ck-where-h");
+      p.append(h, el("p","ck-ctx","Optional."), w); card.append(p);
+    }
+    if(ck.app && !none){
+      const lab = el("label","opt"); const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = ck.sched;
+      cb.addEventListener("change", () => { ck.sched = cb.checked; });
+      lab.append(cb, el("span",null,"It ran on its own as a scheduled task")); card.append(lab);
+    }
+    return;
   }
-  if(ck.app && !none){
-    const lab = el("label","opt"); const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = ck.sched;
-    cb.addEventListener("change", () => { ck.sched = cb.checked; });
-    lab.append(cb, el("span",null,"It ran on its own as a scheduled task")); p1.append(lab);
+  if(st.kind === "setup"){
+    const setup = el("div","opts"); setup.setAttribute("role","group");
+    CK_SETUP.forEach((s, i) => {
+      const lab = el("label","opt"); const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = ck.setup.includes(i);
+      cb.addEventListener("change", () => { ck.setup = cb.checked ? [...new Set([...ck.setup, i])] : ck.setup.filter(x => x !== i); });
+      lab.append(cb, el("span",null,s)); setup.append(lab);
+    });
+    groupFor(setup, st.hint); return;
   }
-  card.append(p1);
-  if(none || !ck.app){ sync(); return; }
-  const setup = el("div","opts");
-  CK_SETUP.forEach((s, i) => {
-    const lab = el("label","opt"); const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = ck.setup.includes(i);
-    cb.addEventListener("change", () => { ck.setup = cb.checked ? [...new Set([...ck.setup, i])] : ck.setup.filter(x => x !== i); });
-    lab.append(cb, el("span",null,s)); setup.append(lab);
-  });
-  setup.setAttribute("role","group");
-  card.append(ckPart(2, "What did the AI already have before you typed?", setup, "Check all that apply."));
-  card.append(ckPart(3, "Which is closest to the first message you sent?", ckRadios("ck-first", CK_FIRST.map(x => x[0]), ck.first, i => { ck.first = i; sync(); }), "For a scheduled task, think of the instructions the task runs."));
-  card.append(ckPart(4, "What did you do with its answer?", ckRadios("ck-did", CK_DID.map(x => x[0]), ck.did, i => { ck.did = i; sync(); })));
-  card.append(ckPart(5, "How often do you use AI for work?", ckRadios("ck-freq", CK_FREQ, CK_FREQ.indexOf(ck.freq), i => { ck.freq = CK_FREQ[i]; sync(); })));
+  if(st.kind === "first") return groupFor(ckRadios("ck-first", CK_FIRST.map(x => x[0]), ck.first, i => { ck.first = i; sync(); }), st.hint);
+  if(st.kind === "did") return groupFor(ckRadios("ck-did", CK_DID.map(x => x[0]), ck.did, i => { ck.did = i; sync(); }));
+  if(st.kind === "freq") return groupFor(ckRadios("ck-freq", CK_FREQ, CK_FREQ.indexOf(ck.freq), i => { ck.freq = CK_FREQ[i]; sync(); }));
 }
 
 function ckResults(root){
   const r = ckScore();
   const st = CK_STAGES[r.overall - 1];
   const hero = el("div","stack hero");
-  hero.append(el("p","eyebrow","Your starting point"), el("h1",null,`Stage ${r.overall} of 5: ${st.name}`), el("p","lede",st.desc));
+  hero.append(el("p","eyebrow",`Your starting point: stage ${r.overall} of 5`), el("h1",null,st.name), el("p","lede",st.desc));
   root.append(hero);
   if(r.capped) root.append(el("p","note",`Your starting point is stage ${r.overall} because of how you check AI’s work. People who use AI often but check it lightly make the most mistakes.`));
-  const first = r.plan.find(p => !p.skip);
+  const first = r.plan.find(p => !p.skip && !p.required) || r.plan.find(p => !p.skip);
   const list = el("ol","lessons");
   r.plan.forEach(p => {
     const ls = LESSONS[p.n - 1];
     const li = el("li","lrow");
     li.append(el("span","num",String(p.n)));
-    li.append(el("div","txt",`<span class="t">${ls.title}</span><span class="b">${p.reason}</span><span class="m">${ls.min} minutes.</span>`));
+    const why = p.reason && p.reason !== CK_LESSONS[p.n - 1].below ? `<span class="pm">${p.reason}</span>` : "";
+    li.append(el("div","txt",`<span class="t">${ls.title}</span><span class="b">${ls.builds}</span>${why}<span class="m">${ls.min} minutes.</span>`));
     const go = el("div","go ck-go");
     go.append(el("span","chip" + (p.skip ? "" : " ok"), p.required ? "Everyone" : p.skip ? "Optional" : "Recommended"));
+    if(ls.soon) go.append(el("span","chip","Coming soon"));
+    else { const b = el("a","btn" + (p.skip ? " ghost" : ""), "Start"); b.href = "#lesson-" + p.n; b.setAttribute("aria-label","Start Lesson " + p.n); go.append(b); }
     li.append(go); list.append(li);
   });
-  const sec = el("div","stack",`<h2>Start with the lessons marked Recommended</h2><p>An Optional lesson covers what you already do, and a quick look may still teach you something new. You can open any lesson in any order. The All lessons page now shows these tags too.</p>`);
+  const allRec = r.plan.every(p => !p.skip);
+  const sec = el("div","stack", allRec
+    ? `<h2>Take all five lessons in order</h2><p>Your answers show something new for you in every lesson. You can still open any lesson in any order. The All lessons page now shows these tags too.</p>`
+    : `<h2>Start with the lessons marked Recommended</h2><p>An Optional lesson covers what you already do, and a quick look may still teach you something new. You can open any lesson in any order. The All lessons page now shows these tags too.</p>`);
   sec.append(list);
-  if(first){ const a = el("a","btn",`Start Lesson ${first.n}`); a.href = "#lesson-" + first.n; const row = el("div","ck-actions"); row.append(el("span"), a); sec.append(row); }
+  if(first){ const a = el("a","btn",`Start Lesson ${first.n}`); a.href = "#lesson-" + first.n; const row = el("div","ck-actions"); row.append(a); sec.append(row); }
   root.append(sec);
   if(r.strength) root.append(el("div","stack",`<h2>Keep doing what you already do well</h2><p>${r.strength}</p>`));
   const f = r.rows[r.focus];
-  root.append(el("div","stack",`<h2>Try this habit next</h2><div class="note"><p><b>${f.name}</b></p><p>${CK_SKILLS[r.focus].next[f.stage - 1]}</p></div><p class="cap">This one change should help you most right now.</p>`));
+  root.append(el("div","stack",`<h2>Try this habit next</h2><div class="note"><p><b>${f.name}</b></p><p>${CK_SKILLS[r.focus].next[f.stage - 1]}</p></div><p class="ck-ctx">This one change should help you most right now.</p>`));
   root.append(el("div","stack",`<h2>See your stage for each skill</h2><div class="ck-skills">${r.rows.map(x => `<div class="ck-skill"><span>${x.name}</span><b>Stage ${x.stage} of 5</b><div class="ck-meter" aria-hidden="true">${[1,2,3,4,5].map(n => `<i class="${n <= x.stage ? "on" : ""}"></i>`).join("")}</div></div>`).join("")}</div>`));
-  root.append(el("div","stack",`<h2>See where you are on the five stages</h2>${ckPath(r.overall)}<p class="cap">Most people start at stage 1 or 2, and you don’t need to reach Expert.</p>`));
+  root.append(el("div","stack",`<h2>See where you are on the five stages</h2>${ckPath(r.overall)}<p class="ck-ctx">Most people start at stage 1 or 2, and you don’t need to reach Expert.</p>`));
   const acts = el("div","ck-actions");
   const edit = el("button","btn ghost","Change my answers"); edit.type = "button";
-  edit.addEventListener("click", () => ckGo(CK_STEPS.length - 1));
+  edit.addEventListener("click", () => ckGo(0)); // Opens question 1 with every answer kept.
   const home = el("a","btn ghost","See all lessons"); home.href = "#lessons";
   acts.append(edit, home); root.append(acts);
 }
 
 /* ---------- course outline ---------- */
+// The top bar shows its label and turns page-colored only once the page's title band scrolls away.
+function autoWhere(where, band){
+  if(!band){ where.classList.add("on"); return; }
+  const show = () => where.classList.toggle("on", band.getBoundingClientRect().bottom < where.offsetHeight);
+  window.onscroll = () => requestAnimationFrame(show);
+  show();
+}
 // Builds the side menu and the phone drawer, and returns the "you are here" bar that holds the burger button.
 // The course home uses it too (n = -1), so the menu shows on every page.
 function mountOutline(n, heads, jump){
@@ -2497,6 +2563,13 @@ function buildOutline(n, heads, jump){
   alink.href = "#lessons";
   if(n === -4) alink.setAttribute("aria-current","page");
   ali.append(alink); list.append(ali);
+  const ckSaved = getCheck();
+  const cli = el("li","olesson pre" + (n === -3 ? " cur" : "") + (ckSaved ? " done" : ""));
+  const clink = el("a", null, `<span class="num" aria-hidden="true"></span><span>AI Skill Check${ckSaved ? '<span class="vh">, finished</span>' : ""}</span><span class="oring" aria-hidden="true">${ckSaved ? CHECK_SVG : ""}</span>`);
+  clink.href = "#check";
+  clink.addEventListener("click", () => { ck = ckSaved ? ckLoad(ckSaved.answers) : null; });
+  if(n === -3) clink.setAttribute("aria-current","page");
+  cli.append(clink); list.append(cli);
   const sDone = setupDone();
   const sli = el("li","olesson pre" + (n === -2 ? " cur" : "") + (sDone ? " done" : ""));
   const slink = el("a", null, `<span class="num" aria-hidden="true"></span><span>Before you start${sDone ? '<span class="vh">, finished</span>' : ""}</span><span class="oring" aria-hidden="true">${sDone ? CHECK_SVG : ""}</span>`);
@@ -2506,7 +2579,9 @@ function buildOutline(n, heads, jump){
   LESSONS.forEach((ls, i) => {
     const isDone = done.includes(i);
     const li = el("li","olesson" + (i === n ? " cur" : "") + (isDone ? " done" : ""));
-    const link = el("a", null, `<span class="num" aria-hidden="true">${i+1}</span><span><span class="vh">Lesson ${i+1}: </span>${ls.title}${isDone ? '<span class="vh">, finished</span>' : ""}</span><span class="oring" aria-hidden="true">${isDone ? CHECK_SVG : ""}</span>`);
+    const tag = !isDone && ckSaved && ckSaved.plan && ckSaved.plan[i] ? (i === LESSONS.length - 1 ? "Everyone" : ckSaved.plan[i].skip ? "Optional" : "Recommended") : "";
+    const tagHtml = tag ? `<span class="otag${tag === "Optional" ? "" : " ok"}"><span class="vh">, </span>${tag}</span>` : "";
+    const link = el("a", null, `<span class="num" aria-hidden="true">${i+1}</span><span><span class="vh">Lesson ${i+1}: </span>${ls.title}${isDone ? '<span class="vh">, finished</span>' : ""}${tagHtml}</span><span class="oring" aria-hidden="true">${isDone ? CHECK_SVG : ""}</span>`);
     link.href = "#lesson-" + (i+1);
     if(i === n) link.setAttribute("aria-current","page");
     li.append(link);
@@ -2606,6 +2681,8 @@ function renderBlock(b, ctx, seg, n){
         btn.addEventListener("click", e => { e.stopPropagation(); toggle(); });
         tr.addEventListener("click", () => { if(!tr.classList.contains("open")) toggle(); });
       });
+      // The first row starts open, so learners see the pattern before they click.
+      const r0 = w.querySelector("tbody tr"); if(r0){ r0.classList.add("open"); r0.querySelector("button").setAttribute("aria-expanded","true"); }
       const s = el("div","stack"); s.append(el("p","tabhint","Click a question to see each app’s answer."), w);
       return shade(s);
     }
