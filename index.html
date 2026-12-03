@@ -2477,7 +2477,7 @@ function ckResults(root){
   root.append(el("div","stack",`<h2>See where you are on the five stages</h2>${ckPath(r.overall)}<p class="cap">Most people start at stage 1 or 2, and you don’t need to reach Expert.</p>`));
   const acts = el("div","ck-actions");
   const edit = el("button","btn ghost","Change my answers"); edit.type = "button";
-  edit.addEventListener("click", () => ckGo(CK_STEPS.length - 1));
+  edit.addEventListener("click", () => ckGo(0)); // Opens question 1 with every answer kept.
   const home = el("a","btn ghost","See all lessons"); home.href = "#lessons";
   acts.append(edit, home); root.append(acts);
 }
