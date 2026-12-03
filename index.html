@@ -110,7 +110,8 @@ p{margin:0}
 .ck-lrow .txt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
 .ck-lrow .t{font-family:var(--font-head);font-weight:700;color:var(--link)}
 a.ck-lrow:hover .t{text-decoration:underline}
-.ck-lrow .m,.ck-lrow .ck-num{font-size:15px;color:var(--muted)}
+.ck-lrow .m,.ck-lrow .ck-num,.ck-lrow .pm{font-size:15px;color:var(--muted)}
+.ck-lrow .pm{flex-basis:100%}
 .ck-edit{background:none;border:0;padding:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
 .lrow .go{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .lrow.ck-row .num{background:var(--bg);border:2px dashed var(--brand);color:var(--brand-ink)}
@@ -2584,13 +2585,13 @@ function ckResults(root){
     + (i === topI ? `<p class="ck-tip"><b>Keep doing this.</b> ${r.strength}</p>` : "")
     + (i === r.focus ? `<div class="note ck-tip"><p><b>Try this next.</b> ${CK_SKILLS[i].next[x.stage - 1]}</p></div>` : "") + `</li>`).join("");
   root.append(el("div","stack",`<h2>Why you start at stage ${r.overall}</h2>${why}<ul class="ck-skills">${skills}</ul>`));
-  // 3. What next: one short row per lesson, and one button.
+  // 3. What next: one row per lesson with the reason for its tag, and one button.
   const first = r.plan.find(p => !p.skip && !p.required) || r.plan.find(p => !p.skip);
   const list = el("ol","ck-lessons");
   r.plan.forEach(p => {
     const ls = LESSONS[p.n - 1];
     const li = el("li");
-    const row = el(ls.soon ? "div" : "a","ck-lrow",`<span class="ck-num" aria-hidden="true">${p.n}</span><span class="txt"><span class="t"><span class="vh">Lesson ${p.n}: </span>${ls.title}</span><span class="m">${ls.min} minutes</span></span>`);
+    const row = el(ls.soon ? "div" : "a","ck-lrow",`<span class="ck-num" aria-hidden="true">${p.n}</span><span class="txt"><span class="t"><span class="vh">Lesson ${p.n}: </span>${ls.title}</span><span class="m">${ls.min} minutes</span>${p.reason ? `<span class="pm">${p.reason}</span>` : ""}</span>`);
     if(!ls.soon) row.href = "#lesson-" + p.n;
     row.append(el("span","chip" + (ls.soon || p.skip ? "" : " ok"), ls.soon ? "Coming soon" : p.required ? "Everyone" : p.skip ? "Optional" : "Recommended"));
     li.append(row); list.append(li);
