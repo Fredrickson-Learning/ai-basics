@@ -2392,7 +2392,7 @@ function ckScore(){
     const list = ev[s.key] || [];
     const raw = list.length ? Math.floor(list.reduce((a, b) => a + b, 0) / list.length) : 1;
     const stage = list.length ? cap(s.key, raw) : 1;
-    return { key: s.key, name: s.name, stage, seen: list.length > 0, held: stage < raw ? (used ? "rare" : "none") : "" };
+    return { key: s.key, name: s.name, stage, raw, seen: list.length > 0, held: stage < raw ? (used ? "rare" : "none") : "" };
   });
   Object.keys(chk).forEach(k => chk[k] = cap(k, chk[k]));
   const scores = rows.map(r => r.stage);
@@ -2574,7 +2574,8 @@ function ckResults(root){
     + (r.overall < 5 && (r.used || r.overall < 3) ? ` To start at stage ${r.overall + 1}, three of your skills need to be at stage ${r.overall + 1}${r.overall < 4 ? " or higher" : ""}. ${nextUp(r.overall + 1)}`
       + (r.rows[CK_CHECKING].stage < r.overall ? ` Your skill at checking the work also needs to reach stage ${r.overall}, because your stage can be one stage above your checking stage, and no higher.` : "") : "")
     + (!r.used && r.overall >= 3 ? ` Your skills stay at stage 3 or lower until you use AI for work.` : "") + `</p>`;
-  const whySkill = (x, i) => `<p class="ck-why">${CK_SKILLS[i].why[x.stage - 1]}`
+  // A held skill shows the sentence for the stage the answers earned, so the page never says the learner skipped something they did.
+  const whySkill = (x, i) => `<p class="ck-why">${CK_SKILLS[i].why[(x.held ? x.raw : x.stage) - 1]}`
     + (x.held === "rare" ? " You use AI a few times a month or less, so this skill stays at stage 2 for now." : "")
     + (x.held === "none" ? " You haven’t used AI for work yet, so this skill stays at stage 3 for now." : "") + `</p>`;
   const topStage = Math.max(...r.rows.map(x => x.stage));
