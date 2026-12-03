@@ -778,6 +778,7 @@ const SETUP_LIST = [
   {ci:"ask about the client’s permission, and remind you to tell the client how you used AI", habits:["Get the client’s permission before you add client content.","Tell each client how you used AI on their project.","Ask Luke before you use a new AI tool for work."]}
 ];
 const SETUP_PDF = "files/ai-setup-list.pdf";
+const TERMS_PDF = "files/ai-terms-sheet.pdf";
 function setupListHtml(n){
   const done = getDone(), sDone = setupDone();
   const tag = k => k ? `<span class="sl-tag ${k}">${k === "new" ? "New" : "Done"}</span>` : "";
@@ -1700,7 +1701,7 @@ const LESSONS = [
       ["Work account","A login to an AI tool that the company set up for you, under a company contract."],
       ["Your own account","A login to an AI tool that you pay for or sign up for yourself. Use it only for work with no client content."],
       ["Client content","Anything that comes from an organization we do work for or describes its business, such as documents, data, names and call notes."]]},
-    {t:"end", html:`That finishes the course. You can now choose the right app, model and place to work, give the AI what it needs, check an agent’s work, save a method as a skill and follow Fredrickson’s AI rules. You can also choose which of your own tasks to give the AI.<ul class="list"><li><b>Keep your setup list.</b> <a href="${SETUP_PDF}" download>Download the PDF</a> and keep it next to your work.</li><li><b>Start in the ${a(L.kb,"AI Knowledge Base")} when a question comes up.</b> It holds the job aids from this course, the glossary and examples from colleagues.</li><li><b>Run your test task when your app adds a model.</b> Keep the new model only if it does better.</li><li><b>Share what you try.</b> Post a question or something that worked in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams.</li></ul>`}
+    {t:"end", html:`That finishes the course. You can now choose the right app, model and place to work, give the AI what it needs, check an agent’s work, save a method as a skill and follow Fredrickson’s AI rules. You can also choose which of your own tasks to give the AI.<ul class="list"><li><b>Keep your setup list.</b> <a href="${SETUP_PDF}" download>Download the PDF</a> and keep it next to your work.</li><li><b>Print the AI terms sheet.</b> <a href="${TERMS_PDF}" download>Download the PDF</a> and keep it by your computer.</li><li><b>Start in the ${a(L.kb,"AI Knowledge Base")} when a question comes up.</b> It holds the job aids from this course, the glossary and examples from colleagues.</li><li><b>Run your test task when your app adds a model.</b> Keep the new model only if it does better.</li><li><b>Share what you try.</b> Post a question or something that worked in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams.</li></ul>`}
   ]
 }
 ];
@@ -1866,7 +1867,7 @@ function renderHome(){
   });
   wrap.append(list);
   if(LESSONS.every((_,i)=>done.includes(i))) wrap.append(el("p","note","<b>You finished all five lessons.</b> Select Review on any lesson to go through it again."));
-  wrap.append(el("p","cap",`Look up any term in the ${a(L.glossary,"Complete AI Glossary")}. Only this browser saves your progress.`));
+  wrap.append(el("p","cap",`Print the <a href="${TERMS_PDF}" download>AI terms sheet (PDF)</a> to keep by your computer. Look up any other term in the ${a(L.glossary,"Complete AI Glossary")}. Only this browser saves your progress.`));
   app.replaceChildren(where, wrap);
   syncBurger();
   // Once the title band scrolls away, the top bar turns white to match the page.
@@ -2694,7 +2695,7 @@ function cardsBlock(b){
   }
   const upTo = LESSONS.findIndex(L => L.blocks.includes(b));
   if(upTo >= 0) w.append(fallBlock(termsThrough(upTo), upTo));
-  w.append(el("p",null,`Look up more terms in the ${a(L.glossary,"Complete AI Glossary")} in Notion.`));
+  w.append(el("p",null,`Print the <a href="${TERMS_PDF}" download>AI terms sheet (PDF)</a> to keep by your computer. Look up more terms in the ${a(L.glossary,"Complete AI Glossary")} in Notion.`));
   start();
   return w;
 }
