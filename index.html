@@ -2083,7 +2083,7 @@ function renderSetup(){
    Seven choice questions on #check. The page scores them, so no sign-in and no AI call.
    Each answer carries a stage (1 to 5) for the skills it shows, from the scoring guide in
    executive-assistant-repo/ai-skill-check/drafts/v16-in-course-choices-draft.md.
-   The result (stage and lesson plan) is saved in this browser only, and the home page tags each lesson with it. */
+   The result (stage and lesson plan) is saved in this browser only, and the All lessons page tags each lesson with it. */
 const CHECK_KEY = "wwai-check";
 const CK_STAGES = [
   { name: "Curious", desc: "You use AI now and then to answer a question." },
@@ -2491,6 +2491,12 @@ function buildOutline(n, heads, jump){
   const pct = Math.round(LESSONS.filter((_, i) => done.includes(i)).length / LESSONS.length * 100);
   nav.append(el("div","oprog",`<span class="oprog-t">${pct}% complete</span><div class="oprog-bar" aria-hidden="true"><span style="width:${pct}%"></span></div>`));
   const list = el("ol","olessons");
+  // All lessons: the lesson list, with the AI Skill Check tags.
+  const ali = el("li","olesson pre" + (n === -4 ? " cur" : ""));
+  const alink = el("a", null, `<span class="num" aria-hidden="true"></span><span>All lessons</span><span aria-hidden="true"></span>`);
+  alink.href = "#lessons";
+  if(n === -4) alink.setAttribute("aria-current","page");
+  ali.append(alink); list.append(ali);
   const sDone = setupDone();
   const sli = el("li","olesson pre" + (n === -2 ? " cur" : "") + (sDone ? " done" : ""));
   const slink = el("a", null, `<span class="num" aria-hidden="true"></span><span>Before you start${sDone ? '<span class="vh">, finished</span>' : ""}</span><span class="oring" aria-hidden="true">${sDone ? CHECK_SVG : ""}</span>`);
