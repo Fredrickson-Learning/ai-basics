@@ -716,6 +716,12 @@ a,.otitle:hover,.howto>summary,details.acc>summary,.btn.ghost,.copybtn,.burger,.
 .ctx-list li.ctx-new{background:var(--fm-live-soft)}
 .ctx-end{margin:12px 0 0;font-size:16px;font-weight:700}
 @media (max-width:640px){.ctx{padding:14px}.ctx-list li{grid-template-columns:1fr}}
+.pnotes{margin:16px 0 24px;padding:16px 20px;border:1px solid var(--line);border-radius:10px;background:var(--bg);border-top:4px solid var(--fm-live)}
+.pnotes-t{margin:0 0 12px;font-size:13px;line-height:1.4;letter-spacing:1.1px;font-weight:700;text-transform:uppercase;color:var(--fm-label)}
+.pnotes dl{margin:0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px 16px;font-size:16px;line-height:1.45}
+.pnotes dt{font-weight:700}
+.pnotes dd{margin:0;color:var(--ink)}
+@media (max-width:640px){.pnotes{padding:14px}.pnotes dl{grid-template-columns:1fr;gap:2px}.pnotes dd{margin:0 0 10px}}
 .fmap-label{margin:24px 0 12px;font-size:13px;line-height:1.4;letter-spacing:1.1px;font-weight:700;text-transform:uppercase;color:var(--fm-label)}
 .fmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto;column-gap:20px;margin:0 0 20px}
 .fmap .fg{display:grid;grid-row:span 3;grid-template-rows:subgrid;border:1px solid var(--line);border-radius:7px;overflow:hidden;min-width:0;background:var(--bg)}
@@ -1091,7 +1097,7 @@ const LESSONS = [
   ]
 },
 {
-  title: "Give the AI what it needs", min: 21,
+  title: "Give the AI what it needs", min: 23,
   terms: "",
   builds: "Choose what to give the AI and what to leave out. Choose where to put directions and files. Find out why the AI seems to forget, and set it up to follow your directions.",
   fits: "",
@@ -1106,6 +1112,7 @@ const LESSONS = [
 <li><b>Files, connectors and web search</b><span>Files you attach, and what a connector or a web search brings back.</span></li>
 <li><b>The chat so far</b><span>Every message you sent and every reply.</span></li>
 <li class="ctx-new"><b>Your new message</b><span>The prompt you just typed.</span></li></ol><p class="ctx-end">The model reads nothing outside this list.</p></figure>`},
+    {t:"note", html:`<b>Is the AI learning from you?</b> No. Your chats don’t change the model. The model changes only when the company that makes it releases a new version. The AI seems to learn because memory and project files add facts to each new chat. Those facts sit in the context, not in the model. Some apps can use your chats to train a future version, but only if the app’s settings allow it. Lesson 5 shows how to check each app.`},
     {t:"sh", text:"Give the AI enough, and nothing extra"},
     {t:"p", html:`Too little context gives a generic reply, because the AI has to guess. Too much context also gives a worse reply. The model follows each part less closely as the context grows, and an old file can pull the reply off course.`},
     {t:"p", html:`For example, you want a summary of Tuesday’s client call for your project lead. Select each tab to compare three amounts of context.`},
@@ -1228,6 +1235,15 @@ const LESSONS = [
       <li>The missing last chapter: in a file. The AI may not have read all 90 pages. Ask which pages it could read. If it missed the last chapter, give it that chapter on its own.</li>
       <li>Short and long replies: in another set of instructions. Your custom instructions and your project disagree. Delete “Be brief” from custom instructions, or add “except in client projects” to it.</li>
       <li>The skipped rule from halfway through: earlier in this chat. The chat still fits, but models follow the middle of a chat less closely than the start and the end. Repeat the rule at the end of your prompt.</li></ul>`},
+    {t:"sh", text:"Keep a notes file for work that runs over many chats"},
+    {t:"p", html:`A long piece of work, such as a course or a proposal, can run for weeks. One chat for all of it gets longer than the context window, and writing a new handoff note each time takes work. Instead, keep one notes file in the project and update it as you go. Every chat in the project then starts from the same facts.`},
+    {t:"html", html:`<figure class="pnotes" aria-labelledby="pnotes-t"><figcaption class="pnotes-t" id="pnotes-t">Example: project notes for a client course</figcaption><dl>
+<dt>Goal</dt><dd>An onboarding course for the client’s new managers. The HR lead approves each lesson.</dd>
+<dt>Decisions</dt><dd>Five lessons of 20 minutes each, because managers have one free hour a week. No video, because the client’s learning platform can’t host it.</dd>
+<dt>Done</dt><dd>Lessons 1 and 2 are drafted, and the HR lead approved both.</dd>
+<dt>Next</dt><dd>Draft Lesson 3, on giving feedback.</dd></dl></figure>`},
+    {t:"p", html:`Use the notes file in three steps.<ol class="list"><li>Save the notes file in the project.</li><li>Start each work session in a new chat in that project.</li><li>At the end of the session, ask the AI to rewrite the notes with today’s decisions and next steps. Check the notes, then replace the file in the project.</li></ol>`},
+    {t:"p", html:`Write the reason with each decision. Then the AI is less likely to suggest something you already ruled out.`},
     {t:"statement", text:"When the AI seems to forget, ask where the information was: earlier in this chat, in another chat, in a file, or in another set of instructions. The fix depends on where it was."},
     {t:"gate"},
     {t:"h", text:"Part 4. Fix weak or false replies", why:""},
