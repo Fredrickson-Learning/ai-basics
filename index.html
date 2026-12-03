@@ -1885,7 +1885,8 @@ const ICONS = {
   web: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5s1.1-6.1 3.4-8.5Z"/>',
   loop: '<path d="M19.5 12a7.5 7.5 0 0 1-13 5.1"/><path d="M4.5 12a7.5 7.5 0 0 1 13-5.1"/><path d="M17.5 3.5v3.4h-3.4"/><path d="M6.5 20.5v-3.4h3.4"/>',
   ask: '<path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5h-7l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5Z"/><path d="M10 9.6a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4"/><path d="M12 14.6v.1"/>',
-  done: '<circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 5-5"/>'
+  done: '<circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 5-5"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'
 };
 const icon = k => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[k]}</svg>`;
 const ICON_RULES = [
@@ -1947,8 +1948,9 @@ function renderHome(){
   document.title = "AI Basics Course";
   const done = getDone();
   const wrap = el("div","home");
-  wrap.append(el("div","stack hero",`<h1>AI Basics Course</h1>
-    <p class="lede">The whole course takes about <b>an hour and a half</b> from start to finish. You can open any lesson in any order, so skip what you already know. To find out which lessons you can skip, take the AI Skill Check first. You learn to talk about AI with confidence, choose the right app and model, catch and fix wrong AI answers, and follow Fredrickson’s AI rules.</p>
+  wrap.append(el("div","stack hero",`<p class="eyebrow ico">${icon("clock")}About 1½ hours</p>
+    <h1>AI Basics Course</h1>
+    <p class="lede">You can open any lesson in any order, so skip what you already know. To find out which lessons you can skip, take the AI Skill Check first. You learn to talk about AI with confidence, choose the right app and model, catch and fix wrong AI answers, and follow Fredrickson’s AI rules.</p>
     <p><b>Last updated ${UPDATED}.</b> AI apps change every few months, so your app may look different from this course.</p>`));
   // The hero has one text link: new learners see all lessons; anyone who took the Skill Check sees their results.
   const back = !!(getCheck() || ckSkipped() || setupDone() || done.length);
