@@ -749,7 +749,6 @@ a,.otitle:hover,.howto>summary,details.acc>summary,.btn.ghost,.copybtn,.burger,.
 const UPDATED = "November 30, 2026";
 const L = {
   kb: "https://app.notion.com/p/416417ee1e9b81db890ac6524a2c85c8",
-  glossary: "https://app.notion.com/p/416417ee1e9b81cfabeae0f9a29da0f9",
   date: "https://app.notion.com/p/416417ee1e9b81bbbd84d2bdd72d52ec",
   directions: "https://app.notion.com/p/416417ee1e9b81feb5bbe02cf9fd9201",
   limits: "https://app.notion.com/p/416417ee1e9b810f8e9fec4091545f55",
@@ -803,6 +802,7 @@ const LESSONS = [
   intro: "Many weak replies start before you type anything, because you chose the wrong app or the wrong model for the task. This lesson shows you how to choose which tasks to give the AI, then the app and the model. Additionally, you will learn when you should adjust the model’s thinking level, and if you should begin your work in a chat, project, or with an agent.",
   blocks: [
     {t:"h", text:"Part 1. Choose which tasks to give the AI", why:""},
+    {t:"frd", kind:"job", html:`<p><b>Print the AI terms sheet before you start.</b> The one-page sheet defines 13 AI terms, such as app, model and agent, with an example for each. Keep it by your computer as you work through the lessons.</p><p><a class="btn" href="${TERMS_PDF}" download>Download the AI terms sheet (PDF)</a></p>`},
     {t:"sh", text:"Look for three signs of a good fit"},
     {t:"p", html:`A task is a good fit for the AI when it shows all three of these signs.<ul class="list"><li><b>You do the task often, or it takes a long time.</b> Time spent setting up the AI pays back on work that repeats.</li><li><b>You can check the result quickly.</b> You can read a two-page summary against its notes in a few minutes. A number a client will sign off on takes much longer to check.</li><li><b>The AI can get what it needs.</b> The files and facts are in an approved app, a connector or something you can paste in. Lesson 5 covers the rules for client content.</li></ul>`},
     {t:"p", html:`A task is a poor fit when any of these is true.<ul class="list"><li>The AI would need facts nobody wrote down.</li><li>A mistake would be costly and hard to spot.</li><li>You can do the task faster than you can explain it.</li></ul>`},
@@ -1701,7 +1701,7 @@ const LESSONS = [
       ["Work account","A login to an AI tool that the company set up for you, under a company contract."],
       ["Your own account","A login to an AI tool that you pay for or sign up for yourself. Use it only for work with no client content."],
       ["Client content","Anything that comes from an organization we do work for or describes its business, such as documents, data, names and call notes."]]},
-    {t:"end", html:`That finishes the course. You can now choose the right app, model and place to work, give the AI what it needs, check an agent’s work, save a method as a skill and follow Fredrickson’s AI rules. You can also choose which of your own tasks to give the AI.<ul class="list"><li><b>Keep your setup list.</b> <a href="${SETUP_PDF}" download>Download the PDF</a> and keep it next to your work.</li><li><b>Print the AI terms sheet.</b> <a href="${TERMS_PDF}" download>Download the PDF</a> and keep it by your computer.</li><li><b>Start in the ${a(L.kb,"AI Knowledge Base")} when a question comes up.</b> It holds the job aids from this course, the glossary and examples from colleagues.</li><li><b>Run your test task when your app adds a model.</b> Keep the new model only if it does better.</li><li><b>Share what you try.</b> Post a question or something that worked in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams.</li></ul>`}
+    {t:"end", html:`That finishes the course. You can now choose the right app, model and place to work, give the AI what it needs, check an agent’s work, save a method as a skill and follow Fredrickson’s AI rules. You can also choose which of your own tasks to give the AI.<ul class="list"><li><b>Keep your setup list.</b> <a href="${SETUP_PDF}" download>Download the PDF</a> and keep it next to your work.</li><li><b>Print the AI terms sheet.</b> <a href="${TERMS_PDF}" download>Download the PDF</a> and keep it by your computer.</li><li><b>Start in the ${a(L.kb,"AI Knowledge Base")} when a question comes up.</b> It holds the job aids from this course, the AI terms sheet and examples from colleagues.</li><li><b>Run your test task when your app adds a model.</b> Keep the new model only if it does better.</li><li><b>Share what you try.</b> Post a question or something that worked in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams.</li></ul>`}
   ]
 }
 ];
@@ -1867,7 +1867,7 @@ function renderHome(){
   });
   wrap.append(list);
   if(LESSONS.every((_,i)=>done.includes(i))) wrap.append(el("p","note","<b>You finished all five lessons.</b> Select Review on any lesson to go through it again."));
-  wrap.append(el("p","cap",`Print the <a href="${TERMS_PDF}" download>AI terms sheet (PDF)</a> to keep by your computer. Look up any other term in the ${a(L.glossary,"Complete AI Glossary")}. Only this browser saves your progress.`));
+  wrap.append(el("p","cap",`Print the <a href="${TERMS_PDF}" download>AI terms sheet (PDF)</a> to keep by your computer. Only this browser saves your progress.`));
   app.replaceChildren(where, wrap);
   syncBurger();
   // Once the title band scrolls away, the top bar turns white to match the page.
@@ -2695,7 +2695,7 @@ function cardsBlock(b){
   }
   const upTo = LESSONS.findIndex(L => L.blocks.includes(b));
   if(upTo >= 0) w.append(fallBlock(termsThrough(upTo), upTo));
-  w.append(el("p",null,`Print the <a href="${TERMS_PDF}" download>AI terms sheet (PDF)</a> to keep by your computer. Look up more terms in the ${a(L.glossary,"Complete AI Glossary")} in Notion.`));
+  w.append(el("p",null,`Print the <a href="${TERMS_PDF}" download>AI terms sheet (PDF)</a> to keep by your computer.`));
   start();
   return w;
 }
