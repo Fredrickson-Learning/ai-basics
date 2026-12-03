@@ -89,13 +89,30 @@ p{margin:0}
 .ck-path .chip{grid-column:4;grid-row:1;justify-self:end}
 .ck-num{font-size:13px;color:var(--muted)}
 @media (max-width:700px){.ck-path li{grid-template-columns:auto minmax(0,1fr)}.ck-path li > span:not(.ck-num):not(.chip){grid-column:1 / -1}.ck-path .chip{grid-column:1 / -1;grid-row:auto;justify-self:start}}
-.ck-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.ck-skill{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px}
-.ck-skill b{color:var(--brand-ink)}
-.ck-meter{grid-column:1 / -1;display:flex;gap:4px}
+/* Results page: rows divided by one hairline, so the page has one kind of box (the "Try this next" note). */
+.ck-steps{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:720px}
+.ck-steps li{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--muted);white-space:nowrap}
+.ck-steps li::before{content:"";height:6px;border-radius:3px;background:var(--line)}
+.ck-steps li.on::before{background:var(--link)}
+.ck-steps li.you{color:var(--ink);font-weight:700}
+@media (max-width:560px){.ck-steps li:not(.you) .nm{display:none}}
+.ck-skills,.ck-lessons{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+.ck-skill{display:grid;grid-template-columns:minmax(0,1fr) 150px 4.5em;gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.ck-skill b{color:var(--brand-ink);text-align:right}
+.ck-meter{display:flex;gap:4px}
 .ck-meter i{flex:1;height:6px;border-radius:3px;background:var(--line)}
 .ck-meter i.on{background:var(--link)}
-@media (max-width:520px){.ck-skills{grid-template-columns:1fr}}
+.ck-tip{grid-column:1 / -1;margin:0}
+.ck-why{grid-column:1 / -1;margin:0;font-size:16px;color:var(--muted)}
+@media (max-width:520px){.ck-skill{grid-template-columns:minmax(0,1fr) auto}.ck-meter{grid-column:1 / -1;grid-row:2}}
+.ck-lessons li{border-top:1px solid var(--line)}
+.ck-lrow{display:grid;grid-template-columns:1.2em minmax(0,1fr) auto;gap:14px;align-items:center;min-height:52px;padding:8px 0;text-decoration:none;color:var(--ink)}
+.ck-lrow .txt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.ck-lrow .t{font-family:var(--font-head);font-weight:700;color:var(--link)}
+a.ck-lrow:hover .t{text-decoration:underline}
+.ck-lrow .m,.ck-lrow .ck-num,.ck-lrow .pm{font-size:15px;color:var(--muted)}
+.ck-lrow .pm{flex-basis:100%}
+.ck-edit{background:none;border:0;padding:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
 .lrow .go{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .lrow.ck-row .num{background:var(--bg);border:2px dashed var(--brand);color:var(--brand-ink)}
 .lrow.ck-row.done .num{background:var(--good);border:0;color:var(--on-good)}
@@ -2155,6 +2172,12 @@ const CK_STAGES = [
 // One habit to try next for each skill, by the stage the learner is at now (index 0 = stage 1).
 const CK_SKILLS = [
   { key: "behaves", name: "Knowing how AI behaves",
+    // What a learner at each stage does, shown on the results page as the reason for the stage (index 0 = stage 1).
+    why: ["You trust an AI answer when it reads well.",
+      "You judge whether an AI answer fits the need. You don’t yet look for facts it could have made up.",
+      "You know AI can state a wrong number with confidence, so you check the number that matters most.",
+      "You expect AI to add claims with no source, and you look for each one.",
+      "You predict where AI is likely to go wrong before you start a task."],
     strength: "You know AI can sound sure and still be wrong.",
     next: ["Before you trust an AI answer, ask where it could be wrong. AI can invent facts and still sound sure.",
       "When an answer sounds sure, check one fact in it. AI states made-up facts as confidently as real ones.",
@@ -2162,6 +2185,11 @@ const CK_SKILLS = [
       "Before you start a task, name the mistake AI is most likely to make on it, and tell the AI how to avoid it.",
       "Share the mistakes you've learned to predict with a colleague who's just starting."] },
   { key: "material", name: "Giving AI the right material",
+    why: ["You give AI a short request and little else.",
+      "You give AI a request with some background, such as who it’s for. You don’t yet give it the source.",
+      "You give AI the source, such as notes or a transcript, with your request.",
+      "You give AI the source, who the work is for, the format and the length.",
+      "You give AI the source with the extra parts cut, and a past example of good work."],
     strength: "You give AI the material it needs, not only a request.",
     next: ["Paste in the source, such as your notes or a transcript, instead of asking from memory.",
       "Attach the source, such as the transcript or document, every time you ask.",
@@ -2169,6 +2197,11 @@ const CK_SKILLS = [
       "Cut what the AI doesn't need, and add a past example of what good work looks like.",
       "Save your best setup in a project, so colleagues can use it too."] },
   { key: "handoff", name: "Handing off work",
+    why: ["You ask AI for a result in one line, with no directions.",
+      "You give AI a little direction, then fix the result yourself.",
+      "You hand AI a whole task with the source and clear directions.",
+      "You split a task into steps, and you tell the AI what it must leave alone.",
+      "You decide which steps stay with you before you hand off the rest."],
     strength: "You hand AI whole tasks with clear directions.",
     next: ["Try AI on one real task this week, such as a first draft of a meeting recap.",
       "Hand off a whole task with clear directions, then edit the result.",
@@ -2176,6 +2209,11 @@ const CK_SKILLS = [
       "Decide on purpose which steps stay with you, such as anything that needs client judgment.",
       "Teach a colleague how you decide which steps to hand off."] },
   { key: "checking", name: "Checking the work",
+    why: ["You use AI’s work as it is.",
+      "You reread AI’s work to see whether it sounds right. You don’t yet check facts against the source.",
+      "You check a key fact or number against the source.",
+      "You check every number, name and source against the originals.",
+      "You match your checking to what’s at stake, and you ask what’s missing or slanted."],
     strength: "You check AI's facts against the source before you use them.",
     next: ["Before you use an AI answer, check one key fact or number against your source.",
       "Check at least one fact or number against the source, not only whether the answer sounds right.",
@@ -2183,6 +2221,11 @@ const CK_SKILLS = [
       "Ask what's missing or slanted too, and check harder when more is at stake.",
       "Show a colleague how you match your checking to what's at stake."] },
   { key: "systems", name: "Building setups that last",
+    why: ["You write a new request each time.",
+      "You reuse a request by copying it from an old chat.",
+      "You keep the requests you reuse in one place, such as a document.",
+      "You save instructions in a project, so the AI starts with what it needs.",
+      "You build setups that run on their own, and colleagues can use them too."],
     strength: "You set AI up so you don't start from scratch.",
     next: ["Save a request that worked, so you don't retype it next time.",
       "Keep your best requests in one saved document instead of searching old chats.",
@@ -2190,6 +2233,11 @@ const CK_SKILLS = [
       "Write down how your setup works, so you can fix it when it breaks.",
       "Help a colleague build a setup they can rely on."] },
   { key: "risk", name: "Judging risk and fit",
+    why: ["You try a new AI tool when it saves you time.",
+      "You ask whether a tool is allowed, but you’re not sure who decides.",
+      "You check that IT has approved a tool before you use it.",
+      "You check that IT approved a tool, what it can see and what it can do without you.",
+      "You check a tool’s approval and what it can see, and you ask whether AI should do the job at all."],
     strength: "You check whether a tool is approved and what it can do before you use it.",
     next: ["Before you paste client content into AI, check the Fredrickson AI rules in Lesson 5.",
       "Ask IT before you turn on a new AI tool or connection.",
@@ -2343,8 +2391,9 @@ function ckScore(){
   const cap = (k, v) => { if(!used) v = Math.min(v, 3); if(used && rare && ["material", "handoff", "behaves"].includes(k)) v = Math.min(v, 2); return v; };
   const rows = CK_SKILLS.map(s => {
     const list = ev[s.key] || [];
-    const stage = list.length ? cap(s.key, Math.floor(list.reduce((a, b) => a + b, 0) / list.length)) : 1;
-    return { key: s.key, name: s.name, stage, seen: list.length > 0 };
+    const raw = list.length ? Math.floor(list.reduce((a, b) => a + b, 0) / list.length) : 1;
+    const stage = list.length ? cap(s.key, raw) : 1;
+    return { key: s.key, name: s.name, stage, raw, seen: list.length > 0, held: stage < raw ? (used ? "rare" : "none") : "" };
   });
   Object.keys(chk).forEach(k => chk[k] = cap(k, chk[k]));
   const scores = rows.map(r => r.stage);
@@ -2366,7 +2415,7 @@ function ckScore(){
     if(l.needsAgent && !agentUsed){ out.reason = "Take this lesson before you run your first task in an agent, such as Cowork."; return out; }
     out.skip = true; out.reason = l.skip; return out;
   });
-  return { overall, capped: median > overall, rows, focus, strength: top.stage >= 3 ? CK_SKILLS.find(s => s.key === top.key).strength : "", plan };
+  return { overall, median, used, capped: median > overall, rows, focus, strength: top.stage >= 3 ? CK_SKILLS.find(s => s.key === top.key).strength : "", plan };
 }
 
 function ckPath(you){
@@ -2509,41 +2558,55 @@ function ckLast(st, card, sync){
 function ckResults(root){
   const r = ckScore();
   const st = CK_STAGES[r.overall - 1];
+  // The page answers three questions in order: where am I, why, and what do I do next.
+  // 1. Where am I: the stage, with the five stages as one row.
   const hero = el("div","stack hero");
-  hero.append(el("p","eyebrow",`Your starting point: stage ${r.overall} of 5`), el("h1",null,st.name), el("p","lede",st.desc));
+  hero.append(el("p","eyebrow","Your starting point"), el("h1",null,`Stage ${r.overall} of 5: ${st.name}`), el("p","lede",st.desc),
+    el("ol","ck-steps",CK_STAGES.map((s, i) => `<li class="${i < r.overall ? "on" : ""}${i + 1 === r.overall ? " you" : ""}"><span><span class="vh">Stage </span>${i + 1} <span class="nm">${s.name}</span>${i + 1 === r.overall ? '<span class="vh">, your stage</span>' : ""}</span></li>`).join("")));
   root.append(hero);
-  if(r.capped) root.append(el("p","note",`Your starting point is stage ${r.overall} because of how you check AI’s work. People who use AI often but check it lightly make the most mistakes.`));
+  // 2. Why: the stage comes from the answers. Each skill says in a sentence or two what the answers showed.
+  // The stage is the highest one that at least three of the six skills reach. Checking can hold it one stage above itself.
+  // The strength and the habit to try next sit with the skill each belongs to.
+  const atLeast = n => r.rows.filter(x => x.stage >= n).length;
+  const nextUp = n => { const m = atLeast(n); return m === 0 ? "None are there yet." : m === 1 ? "One is there now." : "Two are there now."; };
+  let why = `<p>Your stage comes from your answers. Under each skill, you can see what your answers showed.</p>`;
+  if(r.capped) why += `<p>At least three of your six skills reach stage ${r.median}. You start at stage ${r.overall} because your skill at checking the work is at stage ${r.rows[CK_CHECKING].stage}. Your stage can be one stage above your checking stage, and no higher. People who use AI often but check it lightly make the most mistakes.</p>`;
+  else why += `<p>Your starting stage is the highest stage that at least three of your six skills reach.`
+    + (r.overall < 5 && (r.used || r.overall < 3) ? ` To start at stage ${r.overall + 1}, three of your skills need to be at stage ${r.overall + 1}${r.overall < 4 ? " or higher" : ""}. ${nextUp(r.overall + 1)}`
+      + (r.rows[CK_CHECKING].stage < r.overall ? ` Your skill at checking the work also needs to reach stage ${r.overall}, because your stage can be one stage above your checking stage, and no higher.` : "") : "")
+    + (!r.used && r.overall >= 3 ? ` Your skills stay at stage 3 or lower until you use AI for work.` : "") + `</p>`;
+  // A held skill shows the sentence for the stage the answers earned, so the page never says the learner skipped something they did.
+  const whySkill = (x, i) => `<p class="ck-why">${CK_SKILLS[i].why[(x.held ? x.raw : x.stage) - 1]}`
+    + (x.held === "rare" ? " You use AI a few times a month or less, so this skill stays at stage 2 for now." : "")
+    + (x.held === "none" ? " You haven’t used AI for work yet, so this skill stays at stage 3 for now." : "") + `</p>`;
+  const topStage = Math.max(...r.rows.map(x => x.stage));
+  const topI = r.strength ? r.rows.findIndex(x => x.stage === topStage) : -1;
+  const skills = r.rows.map((x, i) => `<li class="ck-skill"><span>${x.name}</span><div class="ck-meter" aria-hidden="true">${[1,2,3,4,5].map(n => `<i class="${n <= x.stage ? "on" : ""}"></i>`).join("")}</div><b>Stage ${x.stage}</b>` + whySkill(x, i)
+    + (i === topI ? `<p class="ck-tip"><b>Keep doing this.</b> ${r.strength}</p>` : "")
+    + (i === r.focus ? `<div class="note ck-tip"><p><b>Try this next.</b> ${CK_SKILLS[i].next[x.stage - 1]}</p></div>` : "") + `</li>`).join("");
+  root.append(el("div","stack",`<h2>Why you start at stage ${r.overall}</h2>${why}<ul class="ck-skills">${skills}</ul>`));
+  // 3. What next: one row per lesson with the reason for its tag, and one button.
   const first = r.plan.find(p => !p.skip && !p.required) || r.plan.find(p => !p.skip);
-  const list = el("ol","lessons");
+  const list = el("ol","ck-lessons");
   r.plan.forEach(p => {
     const ls = LESSONS[p.n - 1];
-    const li = el("li","lrow");
-    li.append(el("span","num",String(p.n)));
-    const why = p.reason && p.reason !== CK_LESSONS[p.n - 1].below ? `<span class="pm">${p.reason}</span>` : "";
-    li.append(el("div","txt",`<span class="t">${ls.title}</span><span class="b">${ls.builds}</span>${why}<span class="m">${ls.min} minutes.</span>`));
-    const go = el("div","go ck-go");
-    go.append(el("span","chip" + (p.skip ? "" : " ok"), p.required ? "Everyone" : p.skip ? "Optional" : "Recommended"));
-    if(ls.soon) go.append(el("span","chip","Coming soon"));
-    else { const b = el("a","btn" + (p.skip ? " ghost" : ""), "Start"); b.href = "#lesson-" + p.n; b.setAttribute("aria-label","Start Lesson " + p.n); go.append(b); }
-    li.append(go); list.append(li);
+    const li = el("li");
+    const row = el(ls.soon ? "div" : "a","ck-lrow",`<span class="ck-num" aria-hidden="true">${p.n}</span><span class="txt"><span class="t"><span class="vh">Lesson ${p.n}: </span>${ls.title}</span><span class="m">${ls.min} minutes</span>${p.reason ? `<span class="pm">${p.reason}</span>` : ""}</span>`);
+    if(!ls.soon) row.href = "#lesson-" + p.n;
+    row.append(el("span","chip" + (ls.soon || p.skip ? "" : " ok"), ls.soon ? "Coming soon" : p.required ? "Everyone" : p.skip ? "Optional" : "Recommended"));
+    li.append(row); list.append(li);
   });
   const allRec = r.plan.every(p => !p.skip);
   const sec = el("div","stack", allRec
-    ? `<h2>Take all five lessons in order</h2><p>Your answers show something new for you in every lesson. You can still open any lesson in any order. The All lessons page now shows these tags too.</p>`
-    : `<h2>Start with the lessons marked Recommended</h2><p>An Optional lesson covers what you already do, and a quick look may still teach you something new. You can open any lesson in any order. The All lessons page now shows these tags too.</p>`);
+    ? `<h2>Take all five lessons in order</h2><p>Your answers show something new for you in every lesson. You can still open any lesson in any order.</p>`
+    : `<h2>Start with the lessons marked Recommended</h2><p>An Optional lesson covers what you already do. You can open any lesson in any order.</p>`);
   sec.append(list);
-  if(first){ const a = el("a","btn",`Start Lesson ${first.n}`); a.href = "#lesson-" + first.n; const row = el("div","ck-actions"); row.append(a); sec.append(row); }
-  root.append(sec);
-  if(r.strength) root.append(el("div","stack",`<h2>Keep doing what you already do well</h2><p>${r.strength}</p>`));
-  const f = r.rows[r.focus];
-  root.append(el("div","stack",`<h2>Try this habit next</h2><div class="note"><p><b>${f.name}</b></p><p>${CK_SKILLS[r.focus].next[f.stage - 1]}</p></div><p class="ck-ctx">This one change should help you most right now.</p>`));
-  root.append(el("div","stack",`<h2>See your stage for each skill</h2><div class="ck-skills">${r.rows.map(x => `<div class="ck-skill"><span>${x.name}</span><b>Stage ${x.stage} of 5</b><div class="ck-meter" aria-hidden="true">${[1,2,3,4,5].map(n => `<i class="${n <= x.stage ? "on" : ""}"></i>`).join("")}</div></div>`).join("")}</div>`));
-  root.append(el("div","stack",`<h2>People build AI skill in five stages</h2>${ckPath(r.overall)}<p class="ck-ctx">Most people start at stage 1 or 2, and you don’t need to reach Expert.</p>`));
   const acts = el("div","ck-actions");
-  const edit = el("button","btn ghost","Change my answers"); edit.type = "button";
+  if(first){ const a = el("a","btn",`Start Lesson ${first.n}`); a.href = "#lesson-" + first.n; acts.append(a); }
+  const edit = el("button","textlink ck-edit","Change my answers"); edit.type = "button";
   edit.addEventListener("click", () => ckGo(0)); // Opens question 1 with every answer kept.
-  const home = el("a","btn ghost","See all lessons"); home.href = "#lessons";
-  acts.append(edit, home); root.append(acts);
+  acts.append(edit); sec.append(acts);
+  root.append(sec);
 }
 
 /* ---------- course outline ---------- */
