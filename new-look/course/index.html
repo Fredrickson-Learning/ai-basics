@@ -1080,12 +1080,12 @@ const LESSONS = [
     {t:"sh", text:"Split a project into steps"},
     {t:"p", html:`Real work rarely arrives as one task. A project is a chain of steps, and the three signs give a different answer for each step. So decide one step at a time, and choose one of three ways to work.`},
     {t:"table", plain:true, head:["Way to work","When to choose it","What you do"], rows:[
-      ["The AI does it","All three signs are good.","Check the result in minutes, then start the next step."],
+      ["The AI does it, and you check it","All three signs are good.","Check the result in minutes, then start the next step."],
       ["The AI drafts, and you decide","The step is slow, but the decision needs your judgment or facts the AI can’t get.","Read the draft, then make the decision yourself."],
       ["You do it","You can do the step faster than you can explain it, or the AI would have to guess.","Do the step yourself."]]},
     {t:"note", html:`<b>Check early steps most carefully.</b> Every later step builds on an early step, so the AI repeats an early mistake in each step that follows.`},
     {t:"split", title:"You’re Dana: split one project into steps", intro:"This story is made up. Dana, an instructional designer at Fredrickson, has one week to write a design document for Acme, a client. The course will teach Acme’s new managers how to approve expenses. Acme agreed in writing that Fredrickson can use AI on this project. The transcripts of three interviews with Acme’s experts are saved in the project folder.", prompt:"Choose how Dana works on each step. Each choice changes what happens later in the week.",
-      choices:["The AI does it","The AI drafts, and Dana decides","Dana does it"],
+      choices:["The AI does it, and Dana checks it","The AI drafts, and Dana decides","Dana does it"],
       endOk:["Dana sends the design document on Friday","The document has the right approval limit, the themes Acme’s sponsor asked for and objectives Dana can defend. Claude did the slow steps that were quick to check, and Dana made every decision."],
       endMixed:["Dana’s week has some rework in it","Change any choice to see how the week goes with a different way to work."],
       steps:[
