@@ -2518,12 +2518,13 @@ const CK_STEPS = [
       ["A few notes from memory and a request for a recap.", { material: 2, handoff: 2 }],
       ["The call transcript and a request for a short recap.", { material: 3, handoff: 3 }],
       ["The transcript, who the recap is for and the format, such as five bullets.", { material: 4, handoff: 3 }],
-      ["The transcript with the small talk cut, who it’s for and a past recap as an example.", { material: 5, handoff: 4 }]] },
+      ["The transcript with the small talk cut, who it’s for, the format, and what they need to decide or do next.", { material: 5, handoff: 4 }]] },
   { q: "An AI tool wrote the paragraph below for a client proposal. Before the proposal goes out, what would you check?",
+    assume: "Assume the paragraph is what the client asked for.",
     material: "Remote teams that get weekly coaching are 42% more likely to stay past their first year, according to a 2024 Gallup study. Coaching also cuts onboarding time in half at most companies.",
     opts: [
       ["Nothing. The paragraph reads well, so I’d use it.", { checking: 1, behaves: 1 }],
-      ["Whether the paragraph fits what this client needs.", { checking: 2, behaves: 2 }],
+      ["Whether the numbers look about right.", { checking: 2, behaves: 2 }],
       ["Whether the 42% figure is really in the Gallup study.", { checking: 3, behaves: 3 }],
       ["The Gallup study for the 42%, and a source for the onboarding claim.", { checking: 4, behaves: 4 }]] },
   { q: "You want an agent, such as Claude Cowork, to put 30 workshop sign-up forms from one folder into a single spreadsheet. Which brief is closest to the one you’d write?",
@@ -2750,6 +2751,7 @@ function ckStep(root){
   const sync = () => { next.disabled = !ckStepReady(); };
   if(st.kind) ckLast(st, card, sync);
   else {
+    if(st.assume) card.append(el("p","ck-ctx",st.assume)); // Basics look: a line that sets what to take as given, so the answer turns on the skill
     if(st.material) card.append(el("div","note",`<p><b>What the AI wrote</b></p><p>${st.material}</p>`));
     const opts = ckRadios("ck" + ck.step, st.opts.map(o => o[0]), ck.picks[ck.step], i => { ck.picks[ck.step] = i; sync(); });
     opts.setAttribute("aria-label","Choose the answer closest to what you’d do");
