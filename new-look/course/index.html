@@ -920,6 +920,10 @@ html.motion-paused .hero::after,html.motion-paused .doodle{animation:none}
 .hero.no-art .doodle.spark{top:18px;right:8px}
 .hero.no-art .doodle.spark.s3{top:58px;right:40px}
 .hero.ck-band{padding:20px 0 72px}
+.ck-up{grid-column:1 / -1;margin-top:10px;padding:10px 14px;border-left:3px solid #8ECFDC;background:#F4FAFB;border-radius:0 10px 10px 0}
+.ck-up p{margin:0;font-size:15.5px}
+.ck-up p + p{margin-top:6px}
+.ck-up b{color:#0E4B50}
 .ck.enter .ck-qbox > *{animation:ckTextIn .4s ease-out both}
 .ck.enter .ck-qbox > * + *{animation-delay:.06s}
 .ck.enter .ck-card{animation:ckTextIn .4s .08s ease-out both}
@@ -2843,7 +2847,7 @@ function ckResults(root){
   // The strength and the habit to try next sit with the skill each belongs to.
   const atLeast = n => r.rows.filter(x => x.stage >= n).length;
   const nextUp = n => { const m = atLeast(n); return m === 0 ? "None are there yet." : m === 1 ? "One is there now." : "Two are there now."; };
-  let why = `<p>Your stage comes from your answers. Under each skill, you can see what your answers showed.</p>`;
+  let why = `<p>Your stage comes from your answers. Under each skill, you can see what your answers showed and what the next stage looks like.</p><p>A short check can’t see everything. If you already do what a skill’s next stage describes, you’re probably further along.</p>`;
   if(r.capped) why += `<p>At least three of your six skills reach stage ${r.median}. You start at stage ${r.overall} because your skill at checking the work is at stage ${r.rows[CK_CHECKING].stage}. Your stage can be one stage above your checking stage, and no higher. People who use AI often but check it lightly make the most mistakes.</p>`;
   else why += `<p>Your starting stage is the highest stage that at least three of your six skills reach.`
     + (r.overall < 5 && (r.used || r.overall < 3) ? ` To start at stage ${r.overall + 1}, three of your skills need to be at stage ${r.overall + 1}${r.overall < 4 ? " or higher" : ""}. ${nextUp(r.overall + 1)}`
@@ -2857,7 +2861,8 @@ function ckResults(root){
   const topI = r.strength ? r.rows.findIndex(x => x.stage === topStage) : -1;
   const skills = r.rows.map((x, i) => `<li class="ck-skill"><span>${x.name}</span><div class="ck-meter" aria-hidden="true">${[1,2,3,4,5].map(n => `<i class="${n <= x.stage ? "on" : ""}"></i>`).join("")}</div><b>Stage ${x.stage}</b>` + whySkill(x, i)
     + (i === topI ? `<p class="ck-tip"><b>Keep doing this.</b> ${r.strength}</p>` : "")
-    + (i === r.focus ? `<div class="note ck-tip"><p><b>Try this next.</b> ${CK_SKILLS[i].next[x.stage - 1]}</p></div>` : "") + `</li>`).join("");
+    // Basics look: every skill below stage 5 shows the way up: what the next stage looks like, and one habit to try.
+    + (x.stage < 5 ? `<div class="ck-up"><p><b>Stage ${x.stage + 1} looks like:</b> ${CK_SKILLS[i].why[x.stage]}</p><p><b>Try this next:</b> ${CK_SKILLS[i].next[x.stage - 1]}</p></div>` : "") + `</li>`).join("");
   root.append(el("div","stack",`<h2>Why you start at stage ${r.overall}</h2>${why}<ul class="ck-skills">${skills}</ul>`));
   // 3. What next: one row per lesson with the reason for its tag, and one button.
   const first = r.plan.find(p => !p.skip && !p.required) || r.plan.find(p => !p.skip);
