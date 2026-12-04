@@ -269,6 +269,13 @@ p:empty,h2:empty,h3:empty,li:empty{display:none}
 .fb{padding:12px 14px;border-radius:8px;font-size:16px}
 .fb.ok{background:var(--good-soft);color:var(--ink);border-left:4px solid var(--good)}
 .fb.no{background:var(--bad-soft);color:var(--ink);border-left:4px solid var(--bad)}
+.pcheck{border:1px solid var(--line);border-radius:24px;padding:26px;background:var(--bg);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+.pcheck .q{font-weight:700;font-size:18px}
+.pcheck .pc-ctx{margin:0}
+.fb.info{background:var(--surface);color:var(--ink);border-left:4px solid var(--brand)}
+.pc-go{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.pc-go .pc-note{margin:0;flex-basis:100%}
+.pfold{display:none!important}
 .fb b{color:inherit}
 /* Branching scenario: each choice adds a step below; the path stays on screen. */
 .branch .br-step{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
@@ -1061,6 +1068,7 @@ const LESSONS = [
   intro: "Many weak replies start before you type anything, because you chose the wrong app or the wrong model for the task. This lesson shows you how to choose which tasks to give the AI, then the app and the model. Additionally, you will learn when you should adjust the model’s thinking level, and if you should begin your work in a chat, project, or with an agent.",
   blocks: [
     {t:"h", text:"Part 1. Choose which tasks to give the AI", why:""},
+    {t:"pcheck", q:"You’re starting a client proposal. How would you use AI on it?", choices:["Ask the AI for the whole proposal, then edit its draft.","Write it yourself, then ask the AI to polish the wording.","Give the AI the slow parts you can check fast, and keep the pricing.","Ask the AI which parts of the proposal it can do for you.","I’m not sure yet."], correct:2},
     {t:"sh", text:"Look for three signs of a good fit"},
     {t:"p", html:`Check a task against three questions. A task is a good fit when all three answers fall on the good side, and a poor fit when any one falls on the poor side.`},
     {t:"fit", rows:[
@@ -1106,6 +1114,7 @@ const LESSONS = [
     {t:"statement", text:"Split a project into steps. Give the AI the steps that are slow and quick to check, and keep the steps that need your judgment or facts nobody wrote down."},
     {t:"gate"},
     {t:"h", text:"Part 2. Choose the right app for your task", why:""},
+    {t:"pcheck", q:"A client emails you a PDF of survey results and says you may use AI on it. Where do you summarize it?", choices:["In Gemini, because it reads PDFs well.","In ChatGPT, on your personal plan.","In whichever app you used last.","In Claude, on your Fredrickson account.","I’m not sure yet."], correct:3},
     {t:"sh", text:"Compare the four apps"},
     {t:"p", html:`Copilot, ChatGPT, Claude and Gemini are each an <b>app</b>: the window you sign in to, type in and upload files to. All four can write, summarize and answer questions, so most tasks can start in any of them. They differ in three ways: what each app can read with no setup, what each one does well, and how each company handles your chats.`},
     {t:"frd", html:`<ul class="list"><li><b>Fredrickson pays for Copilot, ChatGPT and Claude.</b> Lesson 5 covers the rules for these three apps.</li><li><b>Fredrickson does not pay for Gemini.</b><span> Keep Fredrickson and client information out of Gemini. This course still covers Gemini, so you can talk with clients about it.</span></li></ul>`},
@@ -1126,6 +1135,7 @@ const LESSONS = [
     {t:"statement", text:"Choose the app by what it can read, what it does well and how it handles your chats. Keep client information in Copilot, ChatGPT or Claude, the apps Fredrickson pays for."},
     {t:"gate"},
     {t:"h", text:"Part 3. Choose the model", why:""},
+    {t:"pcheck", q:"The last time you picked a model, how did you choose?", choices:["I used the largest model, to be safe.","I used a small one for a simple task, and a larger one when it missed.","I kept the app’s default model.","I switched to the newest model as soon as it came out.","I’m not sure yet."], correct:1},
     {t:"sh", text:"Learn what a model is"},
     {t:"p", html:`The app is the window you type in. The <b>model</b> is the AI behind the app that reads your request and answers it. One app can offer several models, and you can choose which one answers. For example, ChatGPT is the app, and Sol and Astra are two of its models.`},
     {t:"acc", title:"How is a model made, and why are there so many?", html:`<p><b>How a model is made</b></p><ul class="list"><li>A model is a very large computer program <b>trained on text</b>, such as books, websites and code.</li><li>Over weeks or months, computers adjust billions of numbers inside the model until it can <b>guess the next word</b> in a sentence well.</li><li>People then train it further, so it <b>follows instructions</b> and declines harmful requests.</li><li>Training takes thousands of specialized computers running for months, so <b>only a few companies</b> make the largest models.</li></ul><p><b>Why one menu shows several models</b></p><ul class="list"><li><b>Sizes:</b> Each company makes models in several sizes. A larger model is more capable, but slower and costlier to run.</li><li><b>Versions:</b> Each company releases new models every few months, so newer and older models sit side by side for a while.</li></ul><p><b>Expect the menu to change</b></p><ul class="list"><li>Companies keep adding new models and retiring old ones.</li><li>More apps offer <b>Auto</b>, which chooses the model for you. This is called <b>model routing</b>.</li><li>The choice stays the same: a <b>smaller model for quick work</b>, a <b>larger model for hard work</b>.</li></ul>`},
@@ -1188,6 +1198,7 @@ const LESSONS = [
     {t:"statement", text:"For a short, simple task, the smallest model often gives the same answer as the largest. When a reply misses, try a larger model."},
     {t:"gate"},
     {t:"h", text:"Part 4. Choose how long the model thinks", why:""},
+    {t:"pcheck", q:"You ask the AI to find a training date that fits 20 people’s calendars. It picks a date two people can’t make. What do you change first?", choices:["Choose a larger model.","Ask the same question again.","Add thinking time.","Choose a smaller model.","I’m not sure yet."], correct:2},
     {t:"sh", text:"What is “thinking”?"},
     {t:"p", html:`Many apps also let a model <b>think</b> before it answers. Thinking works like scrap paper on a math test. Before the model writes its answer, it writes notes to itself: it breaks the problem into steps, works through each step and checks for mistakes. Then it writes the answer you see. Many apps show a short summary of these notes above the reply.`},
     {t:"p", html:`Thinking time is a separate setting from the model, so you can give the same model more time or less. The notes take time to write and use part of your usage limit, so more thinking makes a slower reply.`},
@@ -1252,6 +1263,7 @@ const LESSONS = [
     {t:"statement", text:"A larger model often handles harder work better, such as many rules at once or a long document. More thinking gives the same model time to work a problem through, step by step."},
     {t:"gate"},
     {t:"h", text:"Part 5. Choose chat, a project or an agent", why:""},
+    {t:"pcheck", q:"Every month, you write a status report with the same template and rules, plus that month’s notes. Where do you do it?", choices:["In a new chat, with the template pasted in each time.","In an agent, so it opens the files itself.","In a project, with the template and rules saved.","In a chat, with more thinking time.","I’m not sure yet."], correct:2},
     {t:"sh", text:"Learn the three places to work"},
     {t:"p", html:`You have chosen the app and the model and adjusted the thinking setting. Last, choose where in the app to work: a chat, a project, or an agent. The picture shows who does each step of the same task in each place.`},
     {t:"html", html:`<figure class="tw" aria-labelledby="tw-t"><figcaption class="tw-t" id="tw-t">One task, done three ways: write one findings report from eight sets of interview notes.</figcaption><div class="tw-rows"><div class="tw-row chat" role="group" aria-label="Chat"><h4>Chat</h4><div class="tw-step you"><b>You</b>Upload the eight files.</div><div class="tw-step ai"><b>The AI</b>Writes a draft in its reply.</div><div class="tw-step you"><b>You</b>Copy the draft into Word.</div><div class="tw-step you"><b>You</b>Check the report against the notes.</div></div><div class="tw-row proj" role="group" aria-label="Project"><h4>Project</h4><div class="tw-step kept"><b>Already there</b>The files and instructions are saved in the project.</div><div class="tw-step ai"><b>The AI</b>Writes a draft in its reply.</div><div class="tw-step you"><b>You</b>Copy the draft into Word.</div><div class="tw-step you"><b>You</b>Check the report against the notes.</div></div><div class="tw-row agent" role="group" aria-label="Agent"><h4>Agent</h4><div class="tw-step you"><b>You</b>Give the goal.</div><div class="tw-step ai"><b>The AI</b>Opens each file in the folder.</div><div class="tw-step ai"><b>The AI</b>Writes the report in Word.</div><div class="tw-step ai"><b>The AI</b>Checks the report against the notes.</div></div></div><p class="tw-key">The AI does the tinted steps. You do the white steps.</p></figure>`},
@@ -2028,6 +2040,11 @@ const KEY = "wwai-done";
 function getDone(){ try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch(e){ return []; } }
 // The furthest part reached in each lesson, so a learner can pick up where they stopped.
 const PART_KEY = "wwai-part";
+// Part checks: one question at the top of a part. Saves the learner's pick, whether it was the best answer, and whether they skipped the part.
+// Saved by lesson and part, such as "1-2", so the end of the course can add them up into a result later.
+const PCHECK_KEY = "wwai-pcheck";
+function getPchecks(){ try { return JSON.parse(localStorage.getItem(PCHECK_KEY) || "{}"); } catch(e){ return {}; } }
+function setPcheck(id, v){ try { const p = getPchecks(); p[id] = { ...(p[id] || {}), ...v }; localStorage.setItem(PCHECK_KEY, JSON.stringify(p)); } catch(e){} }
 function getParts(){ try { return JSON.parse(localStorage.getItem(PART_KEY) || "{}"); } catch(e){ return {}; } }
 function setPart(n, k){ try { const p = getParts(); if(!(p[n] >= k)){ p[n] = k; localStorage.setItem(PART_KEY, JSON.stringify(p)); } } catch(e){} }
 const SETUP_KEY = "wwai-setup";
@@ -2244,7 +2261,7 @@ function renderLessons(){
 function renderLesson(n){
   const ls = LESSONS[n];
   document.title = "Lesson "+(n+1)+": "+ls.title;
-  const ctx = { interactives: [], checks: [], scoreEls: [], last: n === LESSONS.length - 1 };
+  const ctx = { interactives: [], checks: [], scoreEls: [], pfold: [], last: n === LESSONS.length - 1 };
   const root = el("div");
   const head = el("div","lesson-head");
   const hero = el("div","stack hero");
@@ -2263,6 +2280,12 @@ function renderLesson(n){
   const segs = [[]];
   ls.blocks.forEach(b => { if(b.t === "gate") segs.push([]); else segs[segs.length-1].push(b); });
   const heads = []; // every part and the check, for the outline
+  // A part check shows the part's closing statement as its summary, so a learner who skips the part still gets the main point.
+  ls.blocks.forEach((b, i) => {
+    if(b.t !== "pcheck") return;
+    for(let j = i + 1; j < ls.blocks.length && ls.blocks[j].t !== "h"; j++) if(ls.blocks[j].t === "statement") b.sum = ls.blocks[j].text;
+  });
+  ctx.lesson = n; ctx.heads = heads; ctx.root = root;
   const segEls = segs.map((blocks, si) => {
     const s = el("section","seg"); if(si > 0) s.hidden = true;
     blocks.forEach(b => {
@@ -2271,6 +2294,9 @@ function renderLesson(n){
         const h2 = node.nodeName === "H2" ? node : node.querySelector("h2");
         h2.dataset.h = heads.length; h2.id = `l${n+1}-s${heads.length+1}`; h2.tabIndex = -1;
         heads.push({text: b.text, si, h2});
+      } else if(b.t !== "pcheck" && heads.length){
+        // Tag the part's content, so a skipped part can fold away.
+        (node.nodeType === 11 ? [...node.childNodes] : [node]).forEach(c => { if(c.dataset) c.dataset.part = heads.length - 1; });
       }
       s.append(node);
     });
@@ -2313,6 +2339,8 @@ function renderLesson(n){
     rb.addEventListener("click", () => jump(savedK));
     back2.append(rb); frame.prepend(back2);
   }
+  ctx.jump = jump;
+  ctx.pfold.forEach(f => f());
   const {where, wlabel} = mountOutline(n, heads, jump);
   const nParts = ls.blocks.filter(b => b.t === "h" && /^Part \d/.test(b.text)).length;
   const lessonLabel = `Lesson ${n+1} of ${LESSONS.length}`;
@@ -3097,6 +3125,7 @@ function renderBlock(b, ctx, seg, n){
     case "ladder": { const w = el("div"); w.innerHTML = `<ol class="ladder">${b.steps.map(x => `<li><h4>${x[0]}</h4><p>${x[1]}</p><p>${x[2]}</p><p class="uses">${x[3]}</p></li>`).join("")}</ol>`; return w; }
     case "cards": return shade(cardsBlock(b));
     case "kc": return shade(kcBlock(b, ctx, seg));
+    case "pcheck": return pcheckBlock(b, ctx);
     case "sort": return shade(sortBlock(b, ctx, seg));
     case "branch": return shade(branchBlock(b, ctx, seg));
     case "split": return shade(splitBlock(b, ctx, seg));
@@ -3391,6 +3420,72 @@ function splitBlock(b, ctx, seg){
   });
   w.append(end);
   return w;
+}
+
+// Part check: one question at the top of a part. The best answer offers to skip the part and shows its main point.
+// Any other answer, including "not sure", says the part shows how. Nothing is locked: the learner can also just read on.
+function pcheckBlock(b, ctx){
+  const k = ctx.heads.length - 1, n = ctx.lesson;
+  const pm = ctx.heads[k].text.match(/^Part (\d+)\. /), pn = pm ? pm[1] : "";
+  const id = `${n+1}-${pn}`;
+  const next = ctx.heads.length; // the next heading's index, once it is rendered
+  const name = "pc" + (++uid);
+  const w = el("div","pcheck");
+  w.append(el("p","eyebrow","Do you already do this?"));
+  w.append(el("p","pc-ctx","Answer one question. If your answer shows you already do this, you can skip this part."));
+  const q = el("p","q",b.q); q.id = name + "-q"; w.append(q);
+  const fs = el("div","opts"); fs.setAttribute("role","radiogroup"); fs.setAttribute("aria-labelledby", q.id);
+  const labels = b.choices.map((c,i) => {
+    const lab = el("label","opt"); const inp = document.createElement("input");
+    inp.type = "radio"; inp.name = name; inp.value = i;
+    lab.append(inp, el("span",null,c)); fs.append(lab); return {lab, inp};
+  });
+  const submit = el("button","btn","Check my answer"); submit.type = "button"; submit.disabled = true;
+  const fb = el("div","fb"); fb.hidden = true; fb.setAttribute("aria-live","polite");
+  fs.addEventListener("change", () => { submit.disabled = false; });
+  w.append(fs, submit, fb);
+  const fold = on => {
+    ctx.root.querySelectorAll(`[data-part="${k}"]`).forEach(x => x.classList.toggle("pfold", on));
+    w.classList.toggle("folded", on);
+  };
+  const nextLabel = () => {
+    const t = ctx.heads[next] && ctx.heads[next].text, m = t && t.match(/^Part (\d+)\. /);
+    return m ? `Skip to Part ${m[1]}` : "Skip to the Knowledge Check";
+  };
+  const row = el("div","pc-go");
+  const btn = (cls, text, fn) => { const x = el("button",cls,text); x.type = "button"; x.addEventListener("click", fn); return x; };
+  const skip = () => { setPcheck(id, {skipped:true}); fold(true); drawRow(); if(ctx.heads[next]) ctx.jump(next); };
+  const read = () => { setPcheck(id, {skipped:false}); fold(false); drawRow(); };
+  function drawRow(){
+    const st = getPchecks()[id] || {};
+    if(st.skipped) row.replaceChildren(el("p","pc-note",`You skipped Part ${pn}.`), btn("btn ghost", `Open Part ${pn}`, read));
+    else if(st.skipped === false) row.replaceChildren(btn("btn ghost", nextLabel(), skip));
+    else row.replaceChildren(btn("btn", nextLabel(), skip), btn("btn ghost", `Read Part ${pn} anyway`, read));
+  }
+  function show(pick, skipped){
+    const ok = pick === b.correct;
+    labels.forEach((x,i) => { x.inp.checked = i === pick; x.inp.disabled = true; if(ok && i === pick) x.lab.classList.add("right"); });
+    submit.remove(); fb.hidden = false;
+    if(!ok){
+      fb.className = "fb info";
+      fb.replaceChildren(el("p",null, pick === b.choices.length - 1 ? `Part ${pn} shows you how. Read on.` : `Part ${pn} shows another way to do this. Read on.`));
+      return;
+    }
+    fb.className = "fb ok";
+    fb.replaceChildren(el("p",null,"<b>You already do this.</b>"));
+    if(b.sum) fb.append(el("p",null,`The main point of Part ${pn}: ${b.sum}`));
+    fb.append(row); drawRow();
+    if(skipped) fold(true);
+  }
+  submit.addEventListener("click", () => {
+    const pick = labels.findIndex(x => x.inp.checked); if(pick < 0) return;
+    setPcheck(id, {pick, ok: pick === b.correct});
+    show(pick, false);
+  });
+  // A returning learner sees their answer, and a part they skipped stays folded.
+  const saved = getPchecks()[id];
+  if(saved && saved.pick >= 0 && saved.pick < b.choices.length) ctx.pfold.push(() => show(saved.pick, !!saved.skipped));
+  return shade(w);
 }
 
 function shade(node){ if(!node) return node; const s = el("div","ishade"); s.append(node); return s; }
