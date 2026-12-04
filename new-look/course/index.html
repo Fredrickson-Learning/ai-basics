@@ -1078,42 +1078,49 @@ const LESSONS = [
       ["Can you check the result quickly?","<b>You can check the result in minutes.</b> For example, you read a two-page summary against its notes.","<b>A mistake would be costly and hard to spot.</b> For example, a number a client will sign off on."],
       ["Can the AI get what it needs?","<b>The facts are in an approved app, a connector or something you can paste in.</b> Lesson 5 covers the rules for client content.","<b>The AI would need facts nobody wrote down.</b>"]]},
     {t:"sh", text:"Split a project into steps"},
-    {t:"p", html:`Real work rarely arrives as one task. A project is a chain of steps, and the three signs give a different answer for each step. So decide one step at a time, and choose one of three ways to work.`},
+    {t:"p", html:`Real work rarely arrives as one task. A project is a chain of steps, and the three signs give a different answer for each step. So decide one step at a time, and choose one of four ways to work.`},
     {t:"table", plain:true, head:["Way to work","When to choose it","What you do"], rows:[
       ["The AI does it, and you check it","All three signs are good.","Check the result in minutes, then start the next step."],
       ["The AI drafts, and you decide","The step is slow, but the decision needs your judgment or facts the AI can’t get.","Read the draft, then make the decision yourself."],
+      ["You write it, and the AI reviews it","The step needs your expertise, and a second reader would catch what you miss.","Write it yourself first. Then ask the AI to check it against your rules or sources."],
       ["You do it","You can do the step faster than you can explain it, or the AI would have to guess.","Do the step yourself."]]},
     {t:"note", html:`<b>Check early steps most carefully.</b> Every later step builds on an early step, so the AI repeats an early mistake in each step that follows.`},
     {t:"split", title:"You’re Dana: split one project into steps", intro:"This story is made up. Dana, an instructional designer at Fredrickson, has one week to write a design document for Acme, a client. The course will teach Acme’s new managers how to approve expenses. Acme agreed in writing that Fredrickson can use AI on this project. The transcripts of three interviews with Acme’s experts are saved in the project folder.", prompt:"Choose how Dana works on each step. Each choice changes what happens later in the week.",
-      choices:["The AI does it, and Dana checks it","The AI drafts, and Dana decides","Dana does it"],
-      endOk:["Dana sends the design document on Friday","The document has the right approval limit, the themes Acme’s sponsor asked for and objectives Dana can defend. Claude did the slow steps that were quick to check, and Dana made every decision."],
+      choices:["The AI does it, and Dana checks it","The AI drafts, and Dana decides","Dana writes it, and the AI reviews it","Dana does it"],
+      endOk:["Dana sends the design document on Friday","The document has the right approval limit, the themes Acme’s sponsor asked for and objectives Dana can defend. Claude did the slow steps that were quick to check and reviewed the objectives Dana wrote. Dana made every decision."],
       endMixed:["Dana’s week has some rework in it","Change any choice to see how the week goes with a different way to work."],
       steps:[
         ["Summarize the three interview transcripts into themes.",0,[
           "Claude lists six themes, with the quotes behind each one. Dana checks each theme against its quotes in 15 minutes. She has the summary before lunch on Monday.",
           "The draft is good, and this step has no decision in it. Dana rewrites the summary anyway, and the rewrite takes her the afternoon. The summary only needed a quick check against the quotes.",
+          "Dana spends Monday writing the summary, then asks Claude to check it against the transcripts. The review helps, but Claude could have drafted the summary in minutes, and Dana could have checked it against the quotes.",
           "Dana reads three hours of transcripts and writes the summary herself. The summary takes all of Monday, so every later step starts a day late. The transcripts hold every fact and a summary is quick to check, so this step fits the AI."]],
-        ["Find out the right approval limit. In the interviews, one of Acme’s experts says a manager can approve expenses up to $500. The other says $1,000.",2,[
+        ["Find out the right approval limit. In the interviews, one of Acme’s experts says a manager can approve expenses up to $500. The other says $1,000.",3,[
           "Claude writes $1,000, because that number appears more often in the transcripts. The real limit is $500. The wrong limit goes into the objectives, the outline and the document, and Acme’s reviewer finds it on Friday.",
           "Claude lists both answers and recommends $1,000. Dana can’t check the recommendation, because no file holds the answer. She still has to ask Acme.",
+          "Dana writes $500 from memory and asks Claude to check it. Claude can only compare it to the transcripts, and the transcripts disagree. No file holds the answer, so she still has to ask Acme.",
           "Dana emails Acme’s finance lead, who confirms $500. No file held the answer, so the AI could only have guessed. Every later step now uses the right limit."]],
         ["Choose which three themes the course covers.",1,[
           "Claude picks the three themes the experts talked about most. At the kickoff meeting, Acme’s sponsor asked for a course about late approvals, and nobody wrote that down. Dana finds the gap on Thursday and rewrites the outline.",
           "Claude lists the six themes with the experts who raised each one. Dana keeps two of the most common themes and adds late approvals, which Acme’s sponsor asked for at the kickoff meeting. Claude compared the themes in a minute, and Dana made the choice.",
+          "Dana rereads the summary for an hour to compare the themes. She picks three, including late approvals, and asks Claude to review her choice. The review adds little, because the choice rests on what Acme’s sponsor asked for. Claude could have drafted the comparison in a minute.",
           "Dana chooses well, because she remembers what Acme’s sponsor asked for. She also spends an hour rereading the summary to compare the themes. Claude could have drafted that comparison in a minute."]],
-        ["Write the learning objectives for the three themes.",1,[
+        ["Write the learning objectives for the three themes.",2,[
           "Claude writes nine objectives, and Dana gives them a quick check. The objectives decide what the whole course teaches and tests, so a quick check is too light for this step. Two objectives can’t be measured, and Acme’s reviewer sends the document back.",
-          "Claude drafts nine objectives. Dana cuts three, and she rewrites two so that each one names what a manager does and how well. The draft saved her an hour, and Dana made every decision.",
-          "Dana writes good objectives in two hours. A draft from Claude would have taken two minutes, and Dana would still have made every decision."]],
+          "Claude drafts nine objectives, and Dana edits them. The draft is fast, but its wording shapes what Dana keeps, and two objectives still test what a manager remembers instead of what a manager does. Objectives show Dana’s expertise, so she should write them first.",
+          "Dana writes nine objectives. Then she asks Claude to check each one against the three themes and flag any that can’t be measured. Claude flags two, and Dana rewrites them. The objectives are hers, and the review caught what her own read missed.",
+          "Dana writes good objectives in two hours, but nobody checks them. One can’t be measured, and Acme’s reviewer sends the document back. A review from Claude would have caught it in minutes."]],
         ["Put the finished outline into Fredrickson’s design document template.",0,[
           "Claude fills in the template, and Dana compares the document to the outline in five minutes. This step repeats on every project, so Dana saves the prompt to use again.",
           "This step has no decision in it. Dana reads the formatted document line by line, as she would read a draft, and the reading takes half an hour. A five-minute comparison with the outline was enough.",
+          "Dana fills in the template by hand for an hour, then asks Claude to check it against the outline. The step repeats on every project and is quick to check, so Claude should fill it in, and Dana should check it.",
           "Dana copies and pastes for an hour. The step repeats on every project and is quick to check, so it fits the AI."]],
-        ["Change the delivery date on the cover page from March 3 to March 10.",2,[
+        ["Change the delivery date on the cover page from March 3 to March 10.",3,[
           "Dana opens a chat, uploads the document, explains the change and checks the result. The change takes five minutes. Typing the date takes ten seconds.",
           "A date change has nothing to draft and nothing to decide. Dana spends longer on the prompt than the change takes.",
+          "Dana types the date, then uploads the document so Claude can check it. The check takes longer than the change, and Dana can see the date is right at a glance.",
           "Dana types the new date in ten seconds. She can do this step faster than she can explain it."]]]},
-    {t:"statement", text:"Split a project into steps. Give the AI the steps that are slow and quick to check, and keep the steps that need your judgment or facts nobody wrote down."},
+    {t:"statement", text:"Split a project into steps. Give the AI the steps that are slow and quick to check, and keep the steps that need your judgment or facts nobody wrote down. For work that shows your expertise, write it yourself first, then ask the AI to review it."},
     {t:"gate"},
     {t:"h", text:"Part 2. Choose the right app for your task", why:""},
     {t:"pcheck", q:"A client emails you a PDF of survey results and says you may use AI on it. Where do you summarize it?", choices:["In Gemini, because it reads PDFs well.","In ChatGPT, on your personal plan.","In whichever app you used last.","In Claude, on your Fredrickson account.","I’m not sure yet."], correct:3,
