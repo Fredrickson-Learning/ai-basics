@@ -2487,8 +2487,7 @@ const CK_DID = [
   ["Most of the time, I use it as it is.", { checking: 1 }],
   ["I reread it to see whether it sounds right.", { checking: 2 }],
   ["I check the one fact or number that matters most.", { checking: 3 }],
-  ["I check every number, name and source against the originals.", { checking: 4 }],
-  ["It depends on the stakes. I give low-risk work a quick reread and check everything before it goes to a client or colleague.", { checking: 5 }]
+  ["I check every number, name and source against the originals.", { checking: 4 }]
 ];
 const CK_FREQ = ["Every day", "A few days a week", "About once a week", "A few times a month", "Rarely"];
 // The first five steps ask how the learner usually uses AI for work. Someone who hasn't used it skips steps 2 to 5.
@@ -2496,7 +2495,7 @@ const CK_STEPS = [
   { kind: "tool", q: "Which AI tools do you use for work?" },
   { kind: "setup", q: "What have you set up in your AI tools?", hint: "Check all that apply. Count it if you’ve set it up in at least one tool." },
   { kind: "first", q: "What do you usually give the AI when you ask for work you’ll share with someone?" },
-  { kind: "did", q: "What do you usually do with the AI’s answer before you use it?" },
+  { kind: "did", q: "Before an AI answer goes to a client or colleague, what do you usually do with it?" },
   { kind: "freq", q: "How often do you use AI for work?" },
   { q: "You need a two-page summary of a 60-page industry research report. The report is a PDF on your computer. What would you do?",
     opts: [
@@ -2566,7 +2565,8 @@ const CHECK_SKIP_KEY = "wwai-check-skip";
 function ckSkipped(){ try { return localStorage.getItem(CHECK_SKIP_KEY) === "1"; } catch(e){ return false; } }
 function setCkSkipped(){ try { localStorage.setItem(CHECK_SKIP_KEY, "1"); } catch(e){} }
 // Answers saved with the older questions can't be scored again. The learner keeps the saved stage and lesson tags, and the check opens at its intro.
-function ckLoad(a){ return a && a.v === CK_VERSION ? a : null; }
+// Dec 4, 2026: the "it depends on the stakes" checking answer was dropped, so a saved pick past the end is cleared (saved score unchanged).
+function ckLoad(a){ if(!a || a.v !== CK_VERSION) return null; if(a.did >= CK_DID.length) a = { ...a, did: -1 }; return a; }
 function ckNone(){ return ck.none; }
 // The steps this learner sees: steps 2 to 5 drop out for someone who hasn't used AI for work.
 function ckActive(){ return CK_STEPS.map((_, i) => i).filter(i => !(ckNone() && i >= 1 && i <= 4)); }
