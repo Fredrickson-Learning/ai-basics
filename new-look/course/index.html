@@ -920,6 +920,14 @@ html.motion-paused .hero::after,html.motion-paused .doodle{animation:none}
 .hero.no-art .doodle.spark{top:18px;right:8px}
 .hero.no-art .doodle.spark.s3{top:58px;right:40px}
 .hero.ck-band{padding:20px 0 72px}
+.ck.enter .ck-qbox > *{animation:ckTextIn .4s ease-out both}
+.ck.enter .ck-qbox > * + *{animation-delay:.06s}
+.ck.enter .ck-card{animation:ckTextIn .4s .08s ease-out both}
+@keyframes ckTextIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ck-prog span.now{transform-origin:left;animation:ckFill .45s ease-out both}
+@keyframes ckFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero.ck-band::after{animation-delay:var(--wd,0s)}
+@media (prefers-reduced-motion:reduce){.ck.enter .ck-qbox > *,.ck.enter .ck-card,.ck-prog span.now{animation:none}}
 .ck-band .ck-prog span:not(.on),.hero .ck-steps li:not(.on)::before{background:#fff}
 @media (max-width:700px){.hero.ck-band{padding-bottom:64px}}
 .where:not(.on){background:var(--band-bg);box-shadow:0 0 0 100vmax var(--band-bg)}
@@ -2658,7 +2666,11 @@ function renderCheck(){
   else ckStep(root);
   const big = root.querySelector(".hero:not(.ck-band)");
   if(big){ big.classList.add("no-art"); big.append(el("span",null,SPARK_SVG).firstChild); const sp = el("span",null,SPARK_SVG).firstChild; sp.classList.add("s3"); big.append(sp); }
+  // Basics look: the words fade in only when the screen changes, not when an answer is picked.
+  if(ck.step !== ckShownStep) root.classList.add("enter");
+  ckShownStep = ck.step;
   app.replaceChildren(where, root);
+  const qb = root.querySelector(".ck-qbox"); if(qb) ckFixQBox(qb);
   syncBurger();
   window.scrollTo(0,0);
   autoWhere(where, root.querySelector(".hero"));
@@ -2704,15 +2716,34 @@ function ckPart(n, labelHtml, body, hint){
   return p;
 }
 
+let ckPrevPos = -1, ckShownStep = null;
+// Sets the question box to the height of the longest question at this width, so the band never changes size between questions.
+function ckFixQBox(box){
+  if(!box.isConnected) return;
+  const w = box.getBoundingClientRect().width; if(!w) return;
+  const probe = el("div","ck-qbox"); probe.setAttribute("aria-hidden","true");
+  probe.style.cssText = `position:absolute;visibility:hidden;left:0;top:0;width:${w}px;min-height:0`;
+  box.parentNode.append(probe);
+  let max = 0;
+  CK_STEPS.forEach(st => { if(!st.q) return; probe.replaceChildren(el("p","ck-ctx","Think of how you usually work with AI."), el("h1","ck-q",st.q)); max = Math.max(max, probe.offsetHeight); });
+  probe.remove();
+  box.style.minHeight = max + "px";
+}
+window.addEventListener("resize", () => { const b = document.querySelector(".ck-qbox"); if(b) ckFixQBox(b); });
 function ckStep(root){
   const st = CK_STEPS[ck.step];
   const act = ckActive(), pos = act.indexOf(ck.step);
   const head = el("div","stack hero ck-band");
-  head.append(el("div","ck-prog",act.map((_, i) => `<span class="${i <= pos ? "on" : ""}"></span>`).join("")));
+  // Basics look: question screens keep one band height, so only the words change. The new segment of the bar fills in when you move forward.
+  const grew = ckPrevPos >= 0 && pos > ckPrevPos; ckPrevPos = pos;
+  head.append(el("div","ck-prog",act.map((_, i) => `<span class="${i <= pos ? "on" : ""}${grew && i === pos ? " now" : ""}"></span>`).join("")));
   head.lastChild.setAttribute("aria-hidden","true");
   head.append(el("p","eyebrow",`AI Skill Check, question ${pos + 1} of ${act.length}`));
-  if(["setup","first","did"].includes(st.kind)) head.append(el("p","ck-ctx","Think of how you usually work with AI."));
-  const h1 = el("h1","ck-q",st.q); h1.id = "ck-h"; head.append(h1);
+  const qbox = el("div","ck-qbox");
+  if(["setup","first","did"].includes(st.kind)) qbox.append(el("p","ck-ctx","Think of how you usually work with AI."));
+  const h1 = el("h1","ck-q",st.q); h1.id = "ck-h"; qbox.append(h1);
+  head.append(qbox);
+  head.style.setProperty("--wd", `-${(performance.now() % 16000) / 1000}s`); // the wave carries on where it was instead of starting over
   root.append(head);
   const card = el("div","kc ck-card");
   const next = el("button","btn", ck.step === CK_STEPS.length - 1 ? "See where I am" : "Next"); next.type = "button";
