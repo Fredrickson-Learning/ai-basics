@@ -1068,9 +1068,9 @@ const LESSONS = [
   intro: "Many weak replies start before you type anything, because you chose the wrong app or the wrong model for the task. This lesson shows you how to choose which tasks to give the AI, then the app and the model. Additionally, you will learn when you should adjust the model’s thinking level, and if you should begin your work in a chat, project, or with an agent.",
   blocks: [
     {t:"h", text:"Part 1. Choose which tasks to give the AI", why:""},
-    {t:"pcheck", q:"You give the AI a client’s request and your meeting notes, and it drafts a proposal. Where are its mistakes most likely?", choices:["In the summary of the client’s request.","In the price and the timeline.","In the headings and layout.","In the spelling and grammar.","I’m not sure yet."], correct:1,
-      why:"Your notes don’t hold the price or the timeline, so the AI fills them with guesses that sound sure. Check those first, and ask whoever knows.",
-      others:["The request is in front of the AI, so its summary is usually right, and you can check it in minutes. The price and timeline are the risk: nothing you gave it holds them, so it guesses.",null,"Layout is a strength, because the AI follows a format well. The price and timeline are the risk: nothing you gave it holds them, so it guesses.","Spelling and grammar are a strength. The price and timeline are the risk: nothing you gave it holds them, so it guesses.",null]},
+    {t:"pcheck", q:"You give the AI a client’s request and your notes on the scope, and it drafts a proposal. Where are its mistakes most likely?", choices:["In the summary of the client’s request.","In the price.","In the list of deliverables.","In the headings and layout.","I’m not sure yet."], correct:1,
+      why:"Nothing you gave the AI holds the price, so it fills the gap with a guess that sounds sure. Check the price first, and ask whoever sets it.",
+      others:["The request is in front of the AI, so its summary is usually right, and you can check it in minutes. The price is the risk: nothing you gave it holds the price, so it guesses.",null,"The deliverables are in the client’s request, so the AI lists them well, and you can check them against the request. The price is the risk, because nothing you gave it holds the price.","Layout is a strength, because the AI follows a format well. The price is the risk: nothing you gave it holds the price, so it guesses.",null]},
     {t:"sh", text:"Look for three signs of a good fit"},
     {t:"p", html:`Check a task against three questions. A task is a good fit when all three answers fall on the good side, and a poor fit when any one falls on the poor side.`},
     {t:"fit", rows:[
@@ -1088,9 +1088,9 @@ const LESSONS = [
       ["Sources that disagree","Poorly. It picks one answer, often the most common one, and may leave out the other.","Every number and name the sources give, side by side."],
       ["Work that shows your expertise","Drafts that look finished, so flaws are hard to spot.","Write the work yourself first. Then ask the AI to check it against your rules."]]},
     {t:"note", html:`<b>Check early steps most carefully.</b> Every later step builds on an early step, so the AI repeats an early mistake in each step that follows.`},
-    {t:"split", title:"You’re Dana: spot where the AI will go wrong", intro:"This story is made up. Dana, an instructional designer at Fredrickson, has one week to write a design document for Acme, a client. The course will teach Acme’s new managers how to approve expenses. Acme agreed in writing that Fredrickson can use AI on this project. The transcripts of three interviews with Acme’s experts are saved in the project folder.", prompt:"For each step, choose how the AI will do. Dana checks every result, and your choice decides what her check looks for.",
-      aria:"how the AI will do", okHead:"That’s how the AI does on this step.", noHead:"The AI does differently on this step.",
-      choices:["Well: everything it needs is in the files","Poorly: the fact it needs isn’t written down","Poorly: the files disagree, so it may pick wrong","As a reviewer: the work needs Dana’s expertise first","Not needed: Dana is faster on her own"],
+    {t:"split", title:"You’re Dana: spot where the AI will go wrong", intro:"This story is made up. Dana, an instructional designer at Fredrickson, has one week to write a design document for Acme, a client. The course will teach Acme’s new managers how to approve expenses. Acme agreed in writing that Fredrickson can use AI on this project. The transcripts of three interviews with Acme’s experts are saved in the project folder.", prompt:"For each step, choose how well the AI fits it. Dana checks every result, and your choice decides what her check looks for.",
+      aria:"how well the AI fits", okHead:"Right. That’s how well the AI fits this step.", noHead:"Not quite.",
+      choices:["Well: everything it needs is in the files","Poorly: the fact it needs isn’t written down","Poorly: the files disagree, so it may pick wrong","As a reviewer: Dana writes, then it checks","Not needed: Dana is faster on her own"],
       endOk:["Dana sends the design document on Friday","Dana knew where Claude was strong and where it was weak, so each check looked for the right thing. Claude summarized the interviews, compared the themes, filled in the template and reviewed Dana’s objectives. Dana asked Acme for the limit, added the sponsor’s request and wrote the objectives."],
       endMixed:["Dana’s week has some rework in it","Change any choice to see how the week goes."],
       steps:[
@@ -1106,11 +1106,11 @@ const LESSONS = [
           "Claude writes $1,000, the number it saw most, and leaves out $500. Dana checks every number the experts gave, sees the two answers and emails Acme’s finance lead, who confirms $500. Every later step uses the right limit.",
           "This step needs a fact, not Dana’s expertise. If Dana writes $500 from memory and asks Claude to check it, Claude can only compare it to the transcripts, and the transcripts disagree. Dana still has to ask Acme.",
           "Dana emails Acme and gets the answer, $500. Claude would have shown her both numbers in a minute, though. Seeing that the files disagree is what tells her to ask."]],
-        ["Choose which three themes the course covers. At the kickoff meeting, Acme’s sponsor asked for a course about late approvals. Nobody wrote that request down.",1,[
+        ["Choose which three themes the course covers. On the kickoff call, Acme’s sponsor asked Dana for a course about late approvals.",1,[
           "Claude picks the three themes the experts talked about most. Dana checks them against the summary, and they match. The sponsor’s request isn’t in any file, so her check can’t catch the gap. Dana finds it on Thursday and rewrites the outline.",
           "Claude lists the six themes with the experts who raised each one, in a minute. Dana knows Claude can’t see the sponsor’s request. She keeps two common themes and adds late approvals herself.",
-          "The files agree on the themes. The risk is a request that isn’t in the files at all. Claude picks the three themes the experts talked about most and leaves out late approvals.",
-          "Dana picks three themes, including late approvals, and asks Claude to check them. Claude can check them only against the transcripts, which never mention late approvals. So the review flags the one theme that matters most.",
+          "The files agree on the themes. The risk is the sponsor’s request, which isn’t in the files at all. Claude picks the three themes the experts talked about most. Dana checks them against the summary, they match, and late approvals is missing until Thursday.",
+          "Dana picks three themes, including late approvals, and asks Claude to check them. Claude can check them only against the transcripts, which never mention late approvals. So Claude flags late approvals as unsupported, and Dana has to overrule it. The sponsor’s request isn’t in any file Claude can read.",
           "Dana chooses well, because she remembers what Acme’s sponsor asked for. She also spends an hour rereading the summary to compare the themes. Claude could have listed them in a minute while Dana made the call."]],
         ["Write the learning objectives for the three themes.",3,[
           "Claude writes nine objectives that read well. Two test what a manager remembers instead of what a manager does. That flaw is hard to spot in a draft that looks finished, and Dana’s check misses it. Acme’s reviewer sends the document back.",
@@ -1125,12 +1125,12 @@ const LESSONS = [
           "Moving text into a template needs no expertise. If Dana fills it in herself and asks Claude to check it, the step takes an hour instead of five minutes.",
           "Dana copies and pastes for an hour. Claude fills in a template in a minute, and a five-minute comparison with the outline catches any slip."]],
         ["Change the delivery date on the cover page from March 3 to March 10.",4,[
-          "Claude would get the date right. But Dana spends five minutes uploading the document and explaining the change, and typing the date takes ten seconds.",
+          "Claude would get the date right, and Dana would check it. But uploading the document and explaining the change takes five minutes, and typing the date takes ten seconds.",
           "Dana already knows the new date. Typing it takes ten seconds, and explaining the change to Claude takes longer.",
           "Nothing here conflicts. Typing the date takes ten seconds, and explaining the change to Claude takes longer.",
           "A date change needs no expertise, and Dana can see it’s right at a glance. A review from Claude would take longer than the change.",
           "Dana types the new date in ten seconds and sees it’s right at a glance."]]]},
-    {t:"statement", text:"Check every step the AI works on, and know what to look for. The AI is strong at reading, sorting, filling in and checking your work against rules. It’s weak at facts nobody wrote down and at sources that disagree, so check those steps hardest."},
+    {t:"statement", text:"Check every step the AI works on, and know what to look for. The AI is strong at reading, sorting, filling in and checking your work against rules. It’s weak at facts nobody wrote down and at sources that disagree, so look hardest for those."},
     {t:"gate"},
     {t:"h", text:"Part 2. Choose the right app for your task", why:""},
     {t:"pcheck", q:"A client emails you a PDF of survey results and says you may use AI on it. Where do you summarize it?", choices:["In Gemini, because it reads PDFs well.","In ChatGPT, on your personal plan.","In whichever app you used last.","In Claude, on your Fredrickson account.","I’m not sure yet."], correct:3,
@@ -3471,7 +3471,7 @@ function splitBlock(b, ctx, seg){
         picks[si] = ci;
         opts.querySelectorAll("button").forEach(x => { const on = x === bt; x.classList.toggle("br-picked", on); x.setAttribute("aria-pressed", String(on)); });
         fb.className = "fb " + (ci === ans ? "ok" : "no");
-        fb.innerHTML = `<p><b>${ci === ans ? (b.okHead || "This way fits the step.") : (b.noHead || "Another way fits this step better.")}</b></p><p>${outs[ci]}</p>`;
+        fb.innerHTML = `<p><b>${ci === ans ? (b.okHead || "This way fits the step.") : (b.noHead ? `${b.noHead} The best answer is “${b.choices[ans]}.”` : "Another way fits this step better.")}</b></p><p>${outs[ci]}</p>`;
         fb.hidden = false; finish();
       });
       opts.append(bt);
