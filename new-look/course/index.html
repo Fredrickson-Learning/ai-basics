@@ -2408,12 +2408,12 @@ const CK_SKILLS = [
       "You give AI a request with some background, such as who it’s for. You don’t yet give it the source.",
       "You give AI the source, such as notes or a transcript, with your request.",
       "You give AI the source, who the work is for, the format and the length.",
-      "You give AI the source with the extra parts cut, and a past example of good work."],
+      "You cut what the AI doesn’t need, and your setup already holds who the work is for and how you like it."],
     strength: "You give AI the material it needs, not only a request.",
     next: ["Paste in the source, such as your notes or a transcript, instead of asking from memory.",
       "Attach the source, such as the transcript or document, every time you ask.",
       "Add who it's for, the format and the length to every request.",
-      "Cut what the AI doesn't need, and add a past example of what good work looks like.",
+      "Cut what the AI doesn’t need, and save who your work is for and how you like it in a project.",
       "Save your best setup in a project, so colleagues can use it too."] },
   { key: "handoff", name: "Handing off work",
     why: ["You ask AI for a result in one line, with no directions.",
@@ -2486,19 +2486,20 @@ const CK_SETUP = [
   "A task that runs on its own on a schedule"
 ];
 const CK_SETUP_ORDER = [0, 1, 2, 3, 6, 4, 5];
-const CK_FIRST_SETUP = 5; // index of the "my setup already holds it" answer in CK_FIRST
+const CK_FIRST_SETUP = 3; // index of the "my setup already holds it" answer in CK_FIRST
 const CK_FIRST = [
-  ["A short request, such as “Write a recap of this call.”", { material: 1, handoff: 1 }],
-  ["A request with some background, such as who it’s for.", { material: 2, handoff: 2 }],
   ["A request with the source attached or pasted, such as notes or a transcript.", { material: 3, handoff: 3 }],
-  ["The source, who it’s for, the format and the length I want.", { material: 4, handoff: 3 }],
-  ["The source, who it’s for and the format, with the task split into steps so I can check the work between steps.", { material: 4, handoff: 4 }],
-  ["A short request and the source. My project or saved instructions already hold who it’s for and the format.", { material: 4, handoff: 3 }]
+  ["The source, who it’s for and the format, with the task split into steps so I can check the work between steps.", { material: 4, handoff: 5 }],
+  ["A short request, such as “Write a recap of this call.”", { material: 1, handoff: 1 }],
+  ["A short request and the source. My project or saved instructions already hold who it’s for and the format.", { material: 5, handoff: 4 }],
+  ["A request with some background, such as who it’s for.", { material: 2, handoff: 2 }],
+  ["The source, who it’s for, the format and the length I want.", { material: 4, handoff: 3 }]
 ];
 const CK_DID = [
-  ["Most of the time, I use it as it is.", { checking: 1 }],
-  ["I reread it to see whether it sounds right.", { checking: 2 }],
   ["I check the one fact or number that matters most.", { checking: 3 }],
+  ["Most of the time, I use it as it is.", { checking: 1 }],
+  ["I check first where this kind of task usually goes wrong.", { checking: 5 }],
+  ["I reread it to see whether it sounds right.", { checking: 2 }],
   ["I check every number, name and source against the originals.", { checking: 4 }]
 ];
 const CK_FREQ = ["Every day", "A few days a week", "About once a week", "A few times a month", "Rarely"];
@@ -2511,46 +2512,48 @@ const CK_STEPS = [
   { kind: "freq", q: "How often do you use AI for work?" },
   { q: "You need a two-page summary of a 60-page industry research report. The report is a PDF on your computer. What would you do?",
     opts: [
-      ["Use whichever AI chat I already have open.", {}, { choose: 1 }],
-      ["Upload it to a project’s files.", {}, { choose: 2 }],
-      ["Give the AI the file through a connector.", {}, { choose: 2 }],
       ["Attach it to a new chat.", {}, { choose: 3 }],
-      ["Attach it to a new chat, and adjust the model or thinking for a long read.", {}, { choose: 4 }]] },
+      ["Use whichever AI chat I already have open.", {}, { choose: 1 }],
+      ["Attach it to a new chat and turn up the thinking.", {}, { choose: 4 }],
+      ["Upload it to a project’s files.", {}, { choose: 2 }],
+      ["Give the AI the file through a connector.", {}, { choose: 2 }]] },
   { q: "Your manager missed a 45-minute client call and wants a short recap. What would you give the AI tool?",
     opts: [
-      ["A one-line request for a recap of today’s call.", { material: 1, handoff: 1 }],
-      ["A few notes from memory and a request for a recap.", { material: 2, handoff: 2 }],
       ["The call transcript and a request for a short recap.", { material: 3, handoff: 3 }],
-      ["The transcript, who the recap is for and the format, such as five bullets.", { material: 4, handoff: 3 }],
-      ["The transcript with the small talk cut, who it’s for, the format, and what they need to decide or do next.", { material: 5, handoff: 4 }]] },
+      ["The trimmed transcript and what my manager must decide next.", { material: 5, handoff: 5 }],
+      ["A quick request: “Recap today’s client call.”", { material: 1, handoff: 1 }],
+      ["The transcript, who it’s for and a five-bullet format.", { material: 4, handoff: 4 }],
+      ["My notes from the call and a request for a recap.", { material: 2, handoff: 2 }]] },
   { q: "An AI tool wrote the paragraph below for a client proposal. Before the proposal goes out, what would you check?",
     assume: "Assume the paragraph is what the client asked for.",
     material: "Remote teams that get weekly coaching are 42% more likely to stay past their first year, according to a 2024 Gallup study. Coaching also cuts onboarding time in half at most companies.",
     opts: [
-      ["Nothing. The paragraph reads well, so I’d use it.", { checking: 1, behaves: 1 }],
-      ["Whether the numbers look about right.", { checking: 2, behaves: 2 }],
       ["Whether the 42% figure is really in the Gallup study.", { checking: 3, behaves: 3 }],
-      ["The Gallup study for the 42%, and a source for the onboarding claim.", { checking: 4, behaves: 4 }]] },
+      ["Nothing. The paragraph reads well, so I’d use it.", { checking: 1, behaves: 1 }],
+      ["Both claims. AI often adds a second claim with no source.", { checking: 5, behaves: 5 }],
+      ["Whether the numbers look about right.", { checking: 2, behaves: 2 }],
+      ["A source for both the 42% and the onboarding claim.", { checking: 4, behaves: 4 }]] },
   { q: "You want an agent, such as Claude Cowork, to put 30 workshop sign-up forms from one folder into a single spreadsheet. Which brief is closest to the one you’d write?",
     opts: [
-      ["“Make a spreadsheet from the sign-up forms.”", { handoff: 1 }, { agent: 1 }],
-      ["“Put the forms in the Spring Workshop folder into one spreadsheet.”", { handoff: 3 }, { agent: 3 }],
-      ["“Put the forms in the Spring Workshop folder into one spreadsheet with each name, email and session. Don’t change or delete the forms.”", { handoff: 4, risk: 4 }, { agent: 4 }],
-      ["“Put the forms in the Spring Workshop folder into one spreadsheet with each name, email and session. Do five forms first, so I can check them. Then do the rest. Don’t change or delete the forms.”", { handoff: 4, checking: 4, risk: 4 }, { agent: 5 }]] },
+      ["“Put the Spring Workshop forms into one spreadsheet with each name, email and session. Fix any typos in the forms.”", { handoff: 3, risk: 2 }, { agent: 3 }],
+      ["“Do five Spring Workshop forms first, with each name, email and session, so I can check. Then do the rest. Leave the forms as they are.”", { handoff: 5, checking: 5, risk: 5 }, { agent: 5 }],
+      ["“Make a spreadsheet of everyone who signed up for the spring workshop. Tidy up any messy names or emails as you go.”", { handoff: 1 }, { agent: 1 }],
+      ["“Put the Spring Workshop forms into one spreadsheet with each name, email and session. Leave the forms as they are.”", { handoff: 4, risk: 4 }, { agent: 4 }]] },
   { q: "You write the same kind of update every Friday with AI’s help. What would you set up so you don’t start from scratch each week?",
     opts: [
-      ["Nothing. I’d write a new request each week.", { systems: 1 }],
+      ["I’d keep my request in a document and paste it in.", { systems: 3 }],
+      ["I’d write a fresh request each week.", { systems: 1 }],
+      ["I’d schedule a task to draft it from my project each Friday.", { systems: 5 }],
       ["I’d copy my request from last week’s chat.", { systems: 2 }],
-      ["I’d keep my request in a document and paste it in each week.", { systems: 3 }],
-      ["I’d save my instructions and a past update in a project, then add this week’s notes.", { systems: 4 }],
-      ["I’d set it up to draft the update from my notes every Friday on its own.", { systems: 4 }]] },
-  { q: "A new AI tool offers to read your work email and draft replies for you. What would you want to know before you turn it on?",
+      ["I’d keep my instructions and a past update in a project.", { systems: 4 }]] },
+  { q: "The last time you tried a new AI tool or connector for work, what did you check first?",
     opts: [
-      ["Nothing. If it saves me time, I’d try it.", { risk: 1 }],
-      ["Whether it’s allowed, though I’m not sure who to ask.", { risk: 2 }],
-      ["Whether IT has approved it.", { risk: 3 }],
-      ["Whether IT approved it, what it can see and whether it can send without me.", { risk: 4 }],
-      ["Whether IT approved it, what it can see, whether it can send without me, and whether AI should answer these emails at all.", { risk: 5 }]] }
+      ["Whether it could send things without me.", { risk: 4 }],
+      ["Whether it would save me time.", { risk: 1 }],
+      ["Whether AI should do that job at all.", { risk: 5 }],
+      ["Whether IT had approved it.", { risk: 3 }],
+      ["Whether my teammates were using it.", { risk: 2 }],
+      ["I haven’t tried one yet.", {}]] }
 ];
 // Which skills and lesson checks decide whether each lesson is Optional. Lesson 5 is for everyone.
 const CK_LESSONS = [
@@ -2571,7 +2574,7 @@ const CK_LESSONS = [
 const CK_SKIP_BAR = 4;
 
 let ck = null; // answers while the check is open: step -1 is the intro, CK_STEPS.length is the results
-const CK_VERSION = 2; // the questions changed on Dec 3, 2026, so older saved answers can't be scored again
+const CK_VERSION = 3; // the questions, answer order and scores changed on Dec 4, 2026, so older saved answers can't be scored again
 function ckReset(){ ck = { v: CK_VERSION, step: -1, apps: [], wheres: [], other: "", none: false, setup: [], first: -1, did: -1, freq: "", picks: CK_STEPS.map(() => -1) }; }
 function getCheck(){ try { return JSON.parse(localStorage.getItem(CHECK_KEY) || "null"); } catch(e){ return null; } }
 const CHECK_SKIP_KEY = "wwai-check-skip";
@@ -2606,7 +2609,8 @@ function ckScore(){
     if(f.material < 3 && (ck.setup.includes(0) || ck.setup.includes(2))) f.material = 3; // a saved setup gave it the material
     add(f); add(CK_DID[ck.did][1]);
     const saved = [0, 1, 3, 6].some(i => ck.setup.includes(i));
-    add({ systems: saved ? 4 : ck.setup.includes(2) ? 2 : 1 });
+    const linked = ck.setup.includes(6) && ck.setup.includes(3) && (ck.setup.includes(0) || ck.setup.includes(1));
+    add({ systems: linked ? 5 : saved ? 4 : ck.setup.includes(2) ? 2 : 1 });
   }
   CK_STEPS.forEach((st, i) => { if(st.opts){ const o = st.opts[ck.picks[i]]; add(o[1], o[2]); } });
   const rare = ["A few times a month", "Rarely"].includes(ck.freq);
