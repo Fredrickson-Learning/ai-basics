@@ -1068,7 +1068,9 @@ const LESSONS = [
   intro: "Many weak replies start before you type anything, because you chose the wrong app or the wrong model for the task. This lesson shows you how to choose which tasks to give the AI, then the app and the model. Additionally, you will learn when you should adjust the model’s thinking level, and if you should begin your work in a chat, project, or with an agent.",
   blocks: [
     {t:"h", text:"Part 1. Choose which tasks to give the AI", why:""},
-    {t:"pcheck", q:"You’re starting a client proposal. How would you use AI on it?", choices:["Ask the AI for the whole proposal, then edit its draft.","Write it yourself, then ask the AI to polish the wording.","Give the AI the slow parts you can check fast, and keep the pricing.","Ask the AI which parts of the proposal it can do for you.","I’m not sure yet."], correct:2},
+    {t:"pcheck", q:"You’re starting a client proposal. How would you use AI on it?", choices:["Ask the AI for the whole proposal, then edit its draft.","Write it yourself, then ask the AI to polish the wording.","Give the AI the slow parts you can check fast, and keep the pricing.","Give the AI the parts you least like doing, and do the rest.","I’m not sure yet."], correct:2,
+      why:"The outline from the client’s request is slow to write and quick to check. The pricing needs your judgment and facts nobody wrote down.",
+      others:["The AI would also write the pricing, which needs your judgment, and you’d have to check every line.","You’d spend time on slow parts the AI could draft, such as the first outline.",null,"A part you dislike may still need your judgment, such as the pricing. Choose parts that are slow to do and quick to check.",null]},
     {t:"sh", text:"Look for three signs of a good fit"},
     {t:"p", html:`Check a task against three questions. A task is a good fit when all three answers fall on the good side, and a poor fit when any one falls on the poor side.`},
     {t:"fit", rows:[
@@ -1114,7 +1116,9 @@ const LESSONS = [
     {t:"statement", text:"Split a project into steps. Give the AI the steps that are slow and quick to check, and keep the steps that need your judgment or facts nobody wrote down."},
     {t:"gate"},
     {t:"h", text:"Part 2. Choose the right app for your task", why:""},
-    {t:"pcheck", q:"A client emails you a PDF of survey results and says you may use AI on it. Where do you summarize it?", choices:["In Gemini, because it reads PDFs well.","In ChatGPT, on your personal plan.","In whichever app you used last.","In Claude, on your Fredrickson account.","I’m not sure yet."], correct:3},
+    {t:"pcheck", q:"A client emails you a PDF of survey results and says you may use AI on it. Where do you summarize it?", choices:["In Gemini, because it reads PDFs well.","In ChatGPT, on your personal plan.","In whichever app you used last.","In Claude, on your Fredrickson account.","I’m not sure yet."], correct:3,
+      why:"Client information goes only in Copilot, ChatGPT or Claude, on accounts Fredrickson pays for.",
+      others:["Fredrickson doesn’t pay for Gemini, so client information doesn’t go there.","Fredrickson doesn’t pay for your personal plan, so client information doesn’t go there.","The last app you used may not be one Fredrickson pays for.",null,null]},
     {t:"sh", text:"Compare the four apps"},
     {t:"p", html:`Copilot, ChatGPT, Claude and Gemini are each an <b>app</b>: the window you sign in to, type in and upload files to. All four can write, summarize and answer questions, so most tasks can start in any of them. They differ in three ways: what each app can read with no setup, what each one does well, and how each company handles your chats.`},
     {t:"frd", html:`<ul class="list"><li><b>Fredrickson pays for Copilot, ChatGPT and Claude.</b> Lesson 5 covers the rules for these three apps.</li><li><b>Fredrickson does not pay for Gemini.</b><span> Keep Fredrickson and client information out of Gemini. This course still covers Gemini, so you can talk with clients about it.</span></li></ul>`},
@@ -1135,7 +1139,9 @@ const LESSONS = [
     {t:"statement", text:"Choose the app by what it can read, what it does well and how it handles your chats. Keep client information in Copilot, ChatGPT or Claude, the apps Fredrickson pays for."},
     {t:"gate"},
     {t:"h", text:"Part 3. Choose the model", why:""},
-    {t:"pcheck", q:"The last time you picked a model, how did you choose?", choices:["I used the largest model, to be safe.","I used a small one for a simple task, and a larger one when it missed.","I kept the app’s default model.","I switched to the newest model as soon as it came out.","I’m not sure yet."], correct:1},
+    {t:"pcheck", q:"The last time you picked a model, how did you choose?", choices:["I used the largest model, to be safe.","I used a small one for a simple task, and a larger one when it missed.","I kept the app’s default model.","I switched to the newest model as soon as it came out.","I’m not sure yet."], correct:1,
+      why:"For a short, simple task, the smallest model often gives the same answer as the largest. When a reply misses, try a larger model.",
+      others:["For a simple task, the largest model often gives the same answer, more slowly, and uses up more of your limit.",null,"The default is a fine start, but you’d stay on it even when a reply misses.","A newer model isn’t always better at your work. Test it on a task you know first.",null]},
     {t:"sh", text:"Learn what a model is"},
     {t:"p", html:`The app is the window you type in. The <b>model</b> is the AI behind the app that reads your request and answers it. One app can offer several models, and you can choose which one answers. For example, ChatGPT is the app, and Sol and Astra are two of its models.`},
     {t:"acc", title:"How is a model made, and why are there so many?", html:`<p><b>How a model is made</b></p><ul class="list"><li>A model is a very large computer program <b>trained on text</b>, such as books, websites and code.</li><li>Over weeks or months, computers adjust billions of numbers inside the model until it can <b>guess the next word</b> in a sentence well.</li><li>People then train it further, so it <b>follows instructions</b> and declines harmful requests.</li><li>Training takes thousands of specialized computers running for months, so <b>only a few companies</b> make the largest models.</li></ul><p><b>Why one menu shows several models</b></p><ul class="list"><li><b>Sizes:</b> Each company makes models in several sizes. A larger model is more capable, but slower and costlier to run.</li><li><b>Versions:</b> Each company releases new models every few months, so newer and older models sit side by side for a while.</li></ul><p><b>Expect the menu to change</b></p><ul class="list"><li>Companies keep adding new models and retiring old ones.</li><li>More apps offer <b>Auto</b>, which chooses the model for you. This is called <b>model routing</b>.</li><li>The choice stays the same: a <b>smaller model for quick work</b>, a <b>larger model for hard work</b>.</li></ul>`},
@@ -1198,7 +1204,9 @@ const LESSONS = [
     {t:"statement", text:"For a short, simple task, the smallest model often gives the same answer as the largest. When a reply misses, try a larger model."},
     {t:"gate"},
     {t:"h", text:"Part 4. Choose how long the model thinks", why:""},
-    {t:"pcheck", q:"You ask the AI to find a training date that fits 20 people’s calendars. It picks a date two people can’t make. What do you change first?", choices:["Choose a larger model.","Ask the same question again.","Add thinking time.","Choose a smaller model.","I’m not sure yet."], correct:2},
+    {t:"pcheck", q:"You ask the AI to find a training date that fits 20 people’s calendars. It picks a date two people can’t make. What do you change first?", choices:["Choose a larger model.","Ask the same question again.","Add thinking time.","Choose a smaller model.","I’m not sure yet."], correct:2,
+      why:"Fitting 20 calendars means checking each person, one step at a time. More thinking gives the model time to work through those steps.",
+      others:["A larger model helps with many rules or a long document. This task needs careful steps more than a bigger model.","The same model with the same setting is likely to make the same kind of mistake.",null,"A smaller model is more likely to miss someone, not less.",null]},
     {t:"sh", text:"What is “thinking”?"},
     {t:"p", html:`Many apps also let a model <b>think</b> before it answers. Thinking works like scrap paper on a math test. Before the model writes its answer, it writes notes to itself: it breaks the problem into steps, works through each step and checks for mistakes. Then it writes the answer you see. Many apps show a short summary of these notes above the reply.`},
     {t:"p", html:`Thinking time is a separate setting from the model, so you can give the same model more time or less. The notes take time to write and use part of your usage limit, so more thinking makes a slower reply.`},
@@ -1263,7 +1271,9 @@ const LESSONS = [
     {t:"statement", text:"A larger model often handles harder work better, such as many rules at once or a long document. More thinking gives the same model time to work a problem through, step by step."},
     {t:"gate"},
     {t:"h", text:"Part 5. Choose chat, a project or an agent", why:""},
-    {t:"pcheck", q:"Every month, you write a status report with the same template and rules, plus that month’s notes. Where do you do it?", choices:["In a new chat, with the template pasted in each time.","In an agent, so it opens the files itself.","In a project, with the template and rules saved.","In a chat, with more thinking time.","I’m not sure yet."], correct:2},
+    {t:"pcheck", q:"Every month, you write a status report with the same template and rules, plus that month’s notes. Where do you do it?", choices:["In a new chat, with the template pasted in each time.","In an agent, so it opens the files itself.","In a project, with the template and rules saved.","In a chat, with more thinking time.","I’m not sure yet."], correct:2,
+      why:"A project keeps the template and rules saved, so each month you add only that month’s notes.",
+      others:["You’d paste the template and rules in every month, and one missed rule changes the report.","An agent is for tasks where the AI opens files or uses other apps. Here a reply you copy is enough.",null,"More thinking doesn’t save the template and rules, so you’d still paste them in every month.",null]},
     {t:"sh", text:"Learn the three places to work"},
     {t:"p", html:`You have chosen the app and the model and adjusted the thinking setting. Last, choose where in the app to work: a chat, a project, or an agent. The picture shows who does each step of the same task in each place.`},
     {t:"html", html:`<figure class="tw" aria-labelledby="tw-t"><figcaption class="tw-t" id="tw-t">One task, done three ways: write one findings report from eight sets of interview notes.</figcaption><div class="tw-rows"><div class="tw-row chat" role="group" aria-label="Chat"><h4>Chat</h4><div class="tw-step you"><b>You</b>Upload the eight files.</div><div class="tw-step ai"><b>The AI</b>Writes a draft in its reply.</div><div class="tw-step you"><b>You</b>Copy the draft into Word.</div><div class="tw-step you"><b>You</b>Check the report against the notes.</div></div><div class="tw-row proj" role="group" aria-label="Project"><h4>Project</h4><div class="tw-step kept"><b>Already there</b>The files and instructions are saved in the project.</div><div class="tw-step ai"><b>The AI</b>Writes a draft in its reply.</div><div class="tw-step you"><b>You</b>Copy the draft into Word.</div><div class="tw-step you"><b>You</b>Check the report against the notes.</div></div><div class="tw-row agent" role="group" aria-label="Agent"><h4>Agent</h4><div class="tw-step you"><b>You</b>Give the goal.</div><div class="tw-step ai"><b>The AI</b>Opens each file in the folder.</div><div class="tw-step ai"><b>The AI</b>Writes the report in Word.</div><div class="tw-step ai"><b>The AI</b>Checks the report against the notes.</div></div></div><p class="tw-key">The AI does the tinted steps. You do the white steps.</p></figure>`},
@@ -3500,8 +3510,12 @@ function pcheckBlock(b, ctx){
     labels.forEach((x,i) => { x.inp.checked = i === pick; x.inp.disabled = true; if(ok && i === pick) x.lab.classList.add("right"); });
     submit.remove(); fb.hidden = false;
     if(!ok){
+      // Say why the pick falls short, then name the answer the part teaches and why, so the learner knows what to look for.
       fb.className = "fb info";
-      fb.replaceChildren(el("p",null, pick === b.choices.length - 1 ? `Part ${pn} shows you how. Read on.` : `Part ${pn} shows another way to do this. Read on.`));
+      const best = b.choices[b.correct];
+      fb.replaceChildren();
+      if(b.others && b.others[pick]) fb.append(el("p",null,b.others[pick]));
+      fb.append(el("p",null,`Part ${pn} teaches this answer: <b>${best}</b>${b.why ? " " + b.why : ""}`), el("p",null,`Read on to see how.`));
       return;
     }
     fb.className = "fb ok";
