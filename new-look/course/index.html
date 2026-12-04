@@ -2576,7 +2576,8 @@ const CK_STEPS = [
       ["I’d schedule a task to draft it from my project each Friday.", { systems: 5 }],
       ["I’d copy my request from last week’s chat.", { systems: 2 }],
       ["I’d keep my instructions and a past update in a project.", { systems: 4 }]] },
-  { q: "The last time you tried a new AI tool or connector for work, what did you check first?",
+  // Check all that apply (Dec 4, 2026): Emily pointed out that what someone checks first is not all they check, so the best safety check they made counts.
+  { q: "The last time you tried a new AI tool or connector for work, what did you check before you used it?", multi: true,
     opts: [
       ["Whether it could send things without me.", { risk: 4 }],
       ["Whether it would save me time.", { risk: 1 }],
@@ -2613,7 +2614,9 @@ function setCkSkipped(){ try { localStorage.setItem(CHECK_SKIP_KEY, "1"); } catc
 // Answers saved with the older questions can't be scored again. The learner keeps the saved stage and lesson tags, and the check opens at its intro.
 // Dec 4, 2026: the "it depends on the stakes" checking answer was dropped, so a saved pick past the end is cleared (saved score unchanged).
 function ckLoad(a){ if(a && a.v === 3){ const to = [2, 4, 0, 5, 1, 3]; a = { ...a, v: 4, first: a.first >= 0 ? to[a.first] : -1 }; }
-  if(!a || a.v !== CK_VERSION) return null; if(a.did >= CK_DID.length) a = { ...a, did: -1 }; return a; }
+  if(!a || a.v !== CK_VERSION) return null;
+  // A check-all question saved as one pick before Dec 4, 2026 becomes a list of one.
+  if(a.picks) a = { ...a, picks: a.picks.map((p, i) => CK_STEPS[i] && CK_STEPS[i].multi && typeof p === "number" ? (p >= 0 ? [p] : -1) : p) }; if(a.did >= CK_DID.length) a = { ...a, did: -1 }; return a; }
 function ckNone(){ return ck.none; }
 // The steps this learner sees: steps 2 to 5 drop out for someone who hasn't used AI for work.
 function ckActive(){ return CK_STEPS.map((_, i) => i).filter(i => !(ckNone() && i >= 1 && i <= 4)); }
@@ -2624,7 +2627,8 @@ function ckStepReady(){
   if(k === "first") return ck.first >= 0;
   if(k === "did") return ck.did >= 0;
   if(k === "freq") return !!ck.freq;
-  return ck.picks[ck.step] >= 0;
+  const v = ck.picks[ck.step];
+  return CK_STEPS[ck.step].multi ? Array.isArray(v) && v.length > 0 : v >= 0;
 }
 
 // Turns the answers into stages. Each skill is the average of its answers, rounded down,
@@ -2643,7 +2647,14 @@ function ckScore(){
     const linked = ck.setup.includes(6) && ck.setup.includes(3) && (ck.setup.includes(0) || ck.setup.includes(1));
     add({ systems: linked ? 5 : saved ? 4 : ck.setup.includes(2) ? 2 : 1 });
   }
-  CK_STEPS.forEach((st, i) => { if(st.opts){ const o = st.opts[ck.picks[i]]; add(o[1], o[2]); } });
+  CK_STEPS.forEach((st, i) => {
+    if(!st.opts) return;
+    if(!st.multi){ const o = st.opts[ck.picks[i]]; add(o[1], o[2]); return; }
+    // A check-all question counts the highest stage among the answers ticked, so a time check never pulls a safety check down.
+    const best = {};
+    (Array.isArray(ck.picks[i]) ? ck.picks[i] : []).forEach(p => Object.entries(st.opts[p][1] || {}).forEach(([k, v]) => best[k] = Math.max(best[k] || 0, v)));
+    if(Object.keys(best).length) add(best);
+  });
   const rare = ["A few times a month", "Rarely"].includes(ck.freq);
   const cap = (k, v) => { if(!used) v = Math.min(v, 3); if(used && rare && ["material", "handoff", "behaves"].includes(k)) v = Math.min(v, 2); return v; };
   const rows = CK_SKILLS.map(s => {
@@ -2792,9 +2803,29 @@ function ckStep(root){
   else {
     if(st.assume) card.append(el("p","ck-ctx",st.assume)); // Basics look: a line that sets what to take as given, so the answer turns on the skill
     if(st.material) card.append(el("div","note",`<p><b>What the AI wrote</b></p><p>${st.material}</p>`));
-    const opts = ckRadios("ck" + ck.step, st.opts.map(o => o[0]), ck.picks[ck.step], i => { ck.picks[ck.step] = i; sync(); });
-    opts.setAttribute("aria-label","Choose the answer closest to what you’d do");
-    card.append(el("p","ck-ctx","Choose the answer closest to what you’d really do."), opts);
+    if(st.multi){
+      // Check all that apply. The last answer ("I haven't tried one yet") clears the others, and the others clear it.
+      const none = st.opts.length - 1;
+      const opts = el("div","opts"); opts.setAttribute("role","group"); opts.setAttribute("aria-label","Check all that apply");
+      const boxes = st.opts.map((o, i) => {
+        const lab = el("label","opt"); const cb = document.createElement("input"); cb.type = "checkbox";
+        cb.checked = Array.isArray(ck.picks[ck.step]) && ck.picks[ck.step].includes(i);
+        cb.addEventListener("change", () => {
+          let cur = Array.isArray(ck.picks[ck.step]) ? ck.picks[ck.step] : [];
+          if(cb.checked) cur = i === none ? [none] : [...new Set([...cur.filter(x => x !== none), i])];
+          else cur = cur.filter(x => x !== i);
+          ck.picks[ck.step] = cur;
+          boxes.forEach((b, j) => b.checked = cur.includes(j));
+          sync();
+        });
+        lab.append(cb, el("span",null,o[0])); opts.append(lab); return cb;
+      });
+      card.append(el("p","ck-ctx","Check all that apply."), opts);
+    } else {
+      const opts = ckRadios("ck" + ck.step, st.opts.map(o => o[0]), ck.picks[ck.step], i => { ck.picks[ck.step] = i; sync(); });
+      opts.setAttribute("aria-label","Choose the answer closest to what you’d do");
+      card.append(el("p","ck-ctx","Choose the answer closest to what you’d really do."), opts);
+    }
   }
   root.append(card);
   const acts = el("div","ck-actions");
