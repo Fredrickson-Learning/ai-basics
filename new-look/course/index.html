@@ -2329,6 +2329,8 @@ function renderLesson(n){
       }
       s.append(node);
     });
+    // A small heading right above an activity band moves into that band, so the heading and its content share one colour block (Emily, Dec 4, 2026).
+    [...s.children].forEach(c => { const nx = c.nextElementSibling; if(c.matches("h3.sub") && nx && nx.classList.contains("ishade")) nx.prepend(c); });
     if(si < segs.length - 1){
       const g = el("div","gate");
       const nextH = segs[si+1].find(b => b.t === "h");
