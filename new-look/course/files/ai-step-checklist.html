@@ -28,6 +28,14 @@
   li::before { content: ""; width: 14px; height: 14px; margin-top: 2px; border: 1.6px solid var(--c); border-radius: 3px; background: #fff; }
   li b { font-family: "Century Gothic", Futura, sans-serif; font-size: 10.5pt; color: var(--ink); }
   li span { grid-column: 2; display: block; color: var(--ink2); margin-top: 1px; }
+  .ift { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  .ift thead th { font-size: 8.5pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink2);
+                  font-weight: normal; text-align: left; padding: 0 0 5px; }
+  .ift tbody th, .ift td { text-align: left; vertical-align: top; padding: 8px 0 9px; border-top: 1px solid var(--rule); }
+  .ift tbody th { width: 2.75in; padding-right: 18px; font-family: "Century Gothic", Futura, sans-serif;
+                  font-size: 10.5pt; color: var(--ink); }
+  .ift td { color: var(--ink2); }
+  .ift tr.none th, .ift tr.none td { border-top: 1.5px solid var(--c); }
   .note { margin-top: 22px; padding: 11px 14px; border-left: 5px solid var(--orange); background: #fff; border-radius: 0 6px 6px 0; }
   .note b { font-family: "Century Gothic", Futura, sans-serif; }
   footer { position: absolute; left: 0.65in; right: 0.65in; bottom: 0.3in; display: flex; justify-content: space-between;
@@ -44,13 +52,17 @@
   <p class="intro">Use this checklist when you split a project into steps. Before each step, find where the AI might go wrong. After the AI works, check its result for those mistakes.</p>
 
   <section style="--c: var(--teal)">
-    <h2>Before you start a step, ask four questions</h2>
-    <ul>
-      <li><b>Can I give the AI every fact the step needs?</b><span>If a fact isn’t in a file or your prompt, get it from the person who knows. The AI fills a missing fact with a guess that sounds sure.</span></li>
-      <li><b>Do my sources agree?</b><span>If two sources give different numbers or names, decide which one is right. The AI picks one answer and may leave out the other.</span></li>
-      <li><b>Does the step show my expertise?</b><span>If so, write it yourself first. Then ask the AI to check it against your rules.</span></li>
-      <li><b>Can I do the step faster than I can explain it?</b><span>If so, do it yourself.</span></li>
-    </ul>
+    <h2>Before you start a step, look for four risks</h2>
+    <table class="ift">
+      <thead><tr><th scope="col">If</th><th scope="col">Do this</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The step needs a fact that isn’t in a file or your prompt</th><td>Get the fact from the person who knows. The AI fills a missing fact with a guess that sounds sure.</td></tr>
+        <tr><th scope="row">Your sources give different numbers or names</th><td>Decide which one is right. The AI picks one answer and may leave out the other.</td></tr>
+        <tr><th scope="row">The step shows your expertise</th><td>Write it yourself first. Then ask the AI to check it against your rules.</td></tr>
+        <tr><th scope="row">You can do the step faster than you can explain it</th><td>Do it yourself.</td></tr>
+        <tr class="none"><th scope="row">None of these</th><td>Give the step to the AI. Then check its result with the list below.</td></tr>
+      </tbody>
+    </table>
   </section>
 
   <section style="--c: var(--green)">
