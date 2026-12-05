@@ -1566,7 +1566,7 @@ const LESSONS = [
       ["Check","The agent checks the result against your brief. If something is wrong or missing, the agent goes back and fixes it.", `<img class="stepart" src="img/agent-check.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`],
       ["Repeat","The agent takes the next step and checks it, until every step on the list is done. Then it gives you the finished work.", `<img class="stepart" src="img/agent-repeat.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`]]},
     {t:"sh", text:"See what an agent does"},
-    {t:"hub", title:"What an agent does", hint:"Select each part to see what the agent does.", core:"Agent", parts:[
+    {t:"hub", hint:"Select each part to see what the agent does.", core:"Agent", parts:[
       ["brief","Follows your instructions","You give the agent the goal, the files to use, what the finished work looks like and what it must not do. Part 2 calls these instructions a brief and shows how to write one."],
       ["folder","Opens files and apps you give it","The agent can open only the folders, apps and websites you give it, such as one OneDrive folder or your Outlook email."],
       ["web","Uses the web and other tools","The agent can search the web, read a file, run a script or build a Word file. Each of these actions is tool use."],
@@ -3351,7 +3351,7 @@ function practiceQ(b, parent, onDone){
 // The callout sits under the diagram, or right under the selected part on a phone. The first part starts selected.
 function hubBlock(b){
   const w = el("div","hubwrap");
-  w.append(el("h3",null,b.title), el("p",null,b.hint));
+  if(b.title) w.append(el("h3",null,b.title)); w.append(el("p",null,b.hint));
   const g = el("div","hub"); const half = Math.ceil(b.parts.length / 2);
   const NS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(NS,"svg"); svg.setAttribute("class","hub-lines"); svg.setAttribute("aria-hidden","true"); svg.setAttribute("focusable","false");
