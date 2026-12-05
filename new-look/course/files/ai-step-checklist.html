@@ -22,12 +22,6 @@
   h2 { font-family: "Century Gothic", Futura, sans-serif; font-weight: bold; color: var(--head);
        font-size: 13pt; margin: 22px 0 4px; display: flex; align-items: center; gap: 8px; }
   h2::before { content: ""; width: 5px; height: 18px; border-radius: 3px; background: var(--c); }
-  .lead { color: var(--ink2); margin-bottom: 4px; }
-  ul { list-style: none; }
-  li { display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 8px 0 9px; border-top: 1px solid var(--rule); }
-  li::before { content: ""; width: 14px; height: 14px; margin-top: 2px; border: 1.6px solid var(--c); border-radius: 3px; background: #fff; }
-  li b { font-family: "Century Gothic", Futura, sans-serif; font-size: 10.5pt; color: var(--ink); }
-  li span { grid-column: 2; display: block; color: var(--ink2); margin-top: 1px; }
   .ift { width: 100%; border-collapse: collapse; margin-top: 4px; }
   .ift thead th { font-size: 8.5pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink2);
                   font-weight: normal; text-align: left; padding: 0 0 5px; }
@@ -60,21 +54,23 @@
         <tr><th scope="row">Your sources give different numbers or names</th><td>Decide which one is right. The AI picks one answer and may leave out the other.</td></tr>
         <tr><th scope="row">The step shows your expertise</th><td>Write it yourself first. Then ask the AI to check it against your rules.</td></tr>
         <tr><th scope="row">You can do the step faster than you can explain it</th><td>Do it yourself.</td></tr>
-        <tr class="none"><th scope="row">None of these</th><td>Give the step to the AI. Then check its result with the list below.</td></tr>
+        <tr class="none"><th scope="row">None of these</th><td>Give the step to the AI. Then check its result with the table below.</td></tr>
       </tbody>
     </table>
   </section>
 
   <section style="--c: var(--green)">
     <h2>After the AI works, check its result</h2>
-    <p class="lead">Check the item that matches the step.</p>
-    <ul>
-      <li><b>A summary or a sorted list</b><span>Each point matches its source, such as a theme against its quotes.</span></li>
-      <li><b>A filled-in template or a new format</b><span>Nothing is missing or changed from the original.</span></li>
-      <li><b>A review of your own work</b><span>Each flag is right before you fix it. You decide what to change.</span></li>
-      <li><b>A fact you didn’t give the AI</b><span>The person who knows has confirmed the fact.</span></li>
-      <li><b>Numbers and names from sources that disagree</b><span>You compared every source side by side.</span></li>
-    </ul>
+    <table class="ift">
+      <thead><tr><th scope="col">If the AI gave you</th><th scope="col">Check it this way</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A summary or a sorted list</th><td>Match each point to its source, such as a theme to its quotes.</td></tr>
+        <tr><th scope="row">A filled-in template or a new format</th><td>Compare it to the original. Look for anything missing or changed.</td></tr>
+        <tr><th scope="row">A review of your own work</th><td>Check each flag before you fix it. You decide what to change.</td></tr>
+        <tr><th scope="row">A fact you didn’t give it</th><td>Confirm the fact with the person who knows.</td></tr>
+        <tr><th scope="row">Numbers or names from sources that disagree</th><td>Compare every source side by side.</td></tr>
+      </tbody>
+    </table>
   </section>
 
   <p class="note"><b>Check early steps most carefully.</b> Every later step builds on an early step, so the AI repeats an early mistake in each step that follows.</p>
