@@ -1555,25 +1555,24 @@ const LESSONS = [
   blocks: [
     {t:"h", text:"Part 1. Learn how an agent works", why:""},
     {t:"sh", text:"New terminology"},
-    {t:"p", html:`<b>Tool use</b> is an action an AI takes outside the conversation, such as searching the web, reading a file or sending an email.`},
     {t:"p", html:`An <b>agent</b> is AI that takes steps outside the chat to finish a task, such as opening files, using other apps and saving a document. You give it the goal, and it works out the steps and checks its work as it goes. Claude Cowork, Claude Code, ChatGPT Work and Codex are agents.`},
     {t:"p", html:`<b>Agentic AI</b> is the name for the whole kind of AI that works toward a goal on its own. It makes a plan, takes actions, checks the results and repeats until the task is done.`},
-    {t:"note", html:`<b>Agent or agentic AI?</b> An agent is one tool, such as Claude Cowork. Agentic AI is the kind of AI an agent belongs to. “Agentic” also says how much a tool does on its own, and some tools do more than others. When a product calls itself agentic, ask which steps it takes without you.`},
+    {t:"note", html:`<b>Agent or agentic AI?</b> An agent is one app, such as Claude Cowork. Agentic AI is the kind of AI an agent belongs to. “Agentic” also says how much an app does on its own, and some apps do more than others. When a product calls itself agentic, ask which steps it takes without you.`},
     {t:"sh", text:"See how an agent works through a task"},
     {t:"process", tabs:true, tabsLabel:"How an agent works", intro:"An agent works through a task in four steps. Select each step to see it.", steps:[
       ["Plan","The agent reads your brief and breaks the task into smaller steps, like a checklist. Nothing is done yet.", `<img class="stepart" src="img/agent-plan.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`],
-      ["Act","The agent takes one step, such as reading the files in a folder or drafting one part of a report. It uses tools to do the step.", `<img class="stepart" src="img/agent-act.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`],
+      ["Act","The agent takes one step, such as reading the files in a folder or drafting one part of a report.", `<img class="stepart" src="img/agent-act.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`],
       ["Check","The agent checks the result against your brief. If something is wrong or missing, the agent goes back and fixes it.", `<img class="stepart" src="img/agent-check.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`],
       ["Repeat","The agent takes the next step and checks it, until every step on the list is done. Then it gives you the finished work.", `<img class="stepart" src="img/agent-repeat.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`]]},
     {t:"sh", text:"See what an agent does"},
     {t:"hub", hint:"Select each part to see what the agent does.", core:"Agent", parts:[
       ["brief","Follows your instructions","You give the agent the goal, the files to use, what the finished work looks like and what it must not do. Part 2 calls these instructions a brief and shows how to write one."],
       ["folder","Opens files and apps you give it","The agent can open only the folders, apps and websites you give it, such as one OneDrive folder or your Outlook email."],
-      ["web","Uses the web and other tools","The agent can search the web, read a file, run a script or build a Word file. Each of these actions is tool use."],
+      ["web","Uses the web and other apps","The agent can search the web, read a file, run a script or build a Word file."],
       ["ask","Asks before risky actions","Most agents ask for your approval before they delete, send or overwrite something. Read each request before you approve it. You will learn more about how to use agents safely later on in this lesson."],
       ["done","Gives you the finished work","When the task is done, the agent gives you the result, such as a report saved in a folder. "]]},
     {t:"sh", text:"Tell a chat, a workflow and an agent apart"},
-    {t:"p", html:`People call many AI tools agents. To tell them apart, ask who decides the steps. From top to bottom, the AI decides more of them.`},
+    {t:"p", html:`People call many AI apps agents. To tell them apart, ask who decides the steps. From top to bottom, the AI decides more of them.`},
     {t:"ladder", steps:[
       ["Chat","The AI writes one reply, and you do the steps.","ChatGPT lists six steps for building a report, and you do them. Claude searches the web once, answers and waits for you.","Who decides the steps: you"],
       ["Workflow","Someone sets the steps in advance, and they run in the same order every time. The AI does a step but never changes the steps.","When a client sends a signed contract, the same three steps run: save it in the client’s folder, have the AI summarize it and post the summary in Teams.","Who decides the steps: the person who set it up"],
@@ -1583,7 +1582,7 @@ const LESSONS = [
       cards:[["Claude Cowork sorts a folder of notes into subfolders by client.",2,"Cowork opens and moves the files itself."],["Copilot Chat drafts a meeting agenda, and you copy it into an email.",0,"Copilot writes one reply, and you do the rest."],
         ["Each time a course survey comes in, the same two steps run: the AI tags the comments by topic, and the survey goes into a spreadsheet.",1,"Someone set the steps in advance, and the AI never changes them."],
         ["ChatGPT gives you code. You paste it into a file and run it yourself.",0,"You run the code yourself, so you do the work."],["ChatGPT Work researches three competitors and builds a briefing.",2,"ChatGPT Work searches, reads and builds the briefing itself."],
-        ["Claude searches the web once for a definition and answers.",0,"Claude used a tool once, then stopped and waited for you."]]},
+        ["Claude searches the web once for a definition and answers.",0,"Claude took one action, then stopped and waited for you."]]},
     {t:"statement", text:"A chat answers one message and waits for you. A workflow runs steps someone set in advance. An agent works out its own steps and keeps working between your messages."},
     {t:"gate"},
     {t:"h", text:"Part 2. Brief an agent", why:""},
@@ -1649,7 +1648,7 @@ const LESSONS = [
     {t:"tabs", hint:"Select the app you use.", tabs:[
       {title:"Claude Code", html:`<p>As of December 2026, Claude Code has five permission modes. Choose a mode from the menu under the message box.</p><ul class="list"><li><b>Manual:</b> asks you before every change.</li><li><b>Plan:</b> reads your files and writes a plan. Claude Code changes nothing until you approve the plan.</li><li><b>Accept edits:</b> changes files without asking, and asks before most other actions.</li><li><b>Auto:</b> a second AI model checks each action and blocks the risky ones. Anthropic says Auto mode doesn’t guarantee safety.</li><li><b>Bypass permissions:</b> skips almost every approval prompt. Use it only on a computer set aside for testing.</li></ul><p>Use Plan mode when you want to see what Claude Code will do before it changes anything.</p>`},
       {title:"Claude Cowork", html:`<p>As of December 2026, Claude Cowork has two settings that work together.</p><ul class="list"><li><b>The task’s mode.</b> Choose <b>Manually approve</b> or <b>Automatically approve</b>. You can switch the mode during any task.</li><li><b>Each connector’s setting.</b> For each connector, choose <b>Always allow</b>, <b>Needs approval</b> or <b>Blocked</b>. Choose <b>Custom</b> to set each action on its own, such as reading email and sending email.</li></ul><p>Your organization’s settings can turn some choices off. Keep sending email at Needs approval, as Dana’s story shows.</p>`},
-      {title:"ChatGPT", html:`<p>As of December 2026, ChatGPT asks before it uses an app, such as Google Drive or Outlook, at one of four levels.</p><ul class="list"><li><b>Always ask:</b> asks before it reads or changes anything.</li><li><b>Allow read-only tools:</b> reads without asking, and asks before it changes anything.</li><li><b>Allow low-risk tools:</b> the default. ChatGPT asks before higher-risk actions.</li><li><b>Allow all tools:</b> never asks. Some apps don’t offer this level.</li></ul><p>To set the level for all apps, select your profile, then <b>Settings</b> &gt; <b>Plugins</b> &gt; <b>Permissions</b>. To set one app, select the app under <b>Plugins</b>. ChatGPT always asks you to confirm a payment, at every level.</p>`},
+      {title:"ChatGPT", html:`<p>As of December 2026, ChatGPT asks before it uses an app, such as Google Drive or Outlook, at one of four levels. In these settings, ChatGPT calls each action a tool.</p><ul class="list"><li><b>Always ask:</b> asks before it reads or changes anything.</li><li><b>Allow read-only tools:</b> reads without asking, and asks before it changes anything.</li><li><b>Allow low-risk tools:</b> the default. ChatGPT asks before higher-risk actions.</li><li><b>Allow all tools:</b> never asks. Some apps don’t offer this level.</li></ul><p>To set the level for all apps, select your profile, then <b>Settings</b> &gt; <b>Plugins</b> &gt; <b>Permissions</b>. To set one app, select the app under <b>Plugins</b>. ChatGPT always asks you to confirm a payment, at every level.</p>`},
       {title:"Copilot", html:`<p>As of December 2026, Copilot Cowork has no setting to choose. Copilot Cowork asks you before it sends an email, posts in Teams or edits a file you already have. Each approval prompt gives you these choices.</p><ul class="list"><li><b>The action button,</b> such as <b>Send</b> or <b>Post:</b> allows this one action.</li><li><b>More options:</b> allows similar actions without asking, for this conversation only.</li><li><b>Approve All:</b> allows every action in the list.</li><li><b>Cancel:</b> stops the action.</li></ul><p>Agent Mode in Word changes your document without asking. To reverse a change, use <b>Undo</b> or the file’s version history.</p>`}]},
     {t:"statement", text:"Does the action send, delete, publish or spend money? Keep the agent asking you first."},
     {t:"gate"},
@@ -1673,13 +1672,13 @@ const LESSONS = [
         ["An Excel budget your manager updates each month",0,"It is an Office document a person edits in Excel."],["A script an agent will fix, where you want to see which lines changed",1,"Git shows exactly which lines the agent changed."]]},
     {t:"sh", text:"Step 2. See what the agent changed"},
     {t:"p", html:`Ask the agent to list every file it changed and why. Then compare that list with what your version control shows, because the agent’s summary can leave a change out.`},
-    {t:"tabs", hint:"Select the tool you use.", tabs:[
+    {t:"tabs", hint:"Select the app you use.", tabs:[
       {title:"Git", html:`<ol class="list"><li>Open your Git app, such as GitHub Desktop, and select the <b>Changes</b> tab. If the agent made its own commit, select <b>History</b>, then select that commit.</li><li>Read the list of changed files. Check that the brief let the agent change each one.</li><li>Select each file. Added lines show a plus sign, and removed lines show a minus sign.</li></ol>`},
       {title:"Word file", html:`<ol class="list"><li>Open the document in Word.</li><li>Select the file name at the top of the window, then select <b>Version history</b>.</li><li>Select the version from before the agent started, then select <b>Compare</b>.</li><li>Read each marked change.</li></ol>`}]},
     {t:"p", html:`Then compare the result with your brief. Check the goal, the sources the agent used, the finished work and the limits. Check every fact a client will rely on, such as names, numbers and dates.`},
     {t:"sh", text:"Step 3. Undo what you don’t want"},
     {t:"p", html:`Keep the changes that are right, and undo the rest.`},
-    {t:"tabs", hint:"Select the tool you use.", tabs:[
+    {t:"tabs", hint:"Select the app you use.", tabs:[
       {title:"Git", html:`<ul class="list"><li>To undo changes that are not in a commit yet, right-click the file in <b>Changes</b>, then select <b>Discard Changes</b>.</li><li>To undo a commit, select <b>History</b>, right-click the commit, then select <b>Revert Changes in Commit</b>.</li></ul>`},
       {title:"Word file", html:`<p>In <b>Version history</b>, select the version you want to keep, then select <b>Restore</b>.</p>`}]},
     {t:"pq", title:"Practice: check and undo an agent’s changes", intro:"Choose what to do in each case. These questions do not count toward your score.", items:[
@@ -1721,8 +1720,7 @@ const LESSONS = [
       right:"Correct. Git saved a version you could go back to.", wrong:"Not quite. Git saved a version and let you go back to it. That is version control."},
     {t:"score", pass:5},
     {t:"cards", cards:[
-      ["Tool use","An action an AI takes outside the conversation, such as searching the web, reading a file or sending an email."],
-      ["Agentic AI","The kind of AI that works toward a goal on its own: it plans, acts, checks the results and repeats until the task is done. An agent is one tool of this kind."],
+      ["Agentic AI","The kind of AI that works toward a goal on its own: it plans, acts, checks the results and repeats until the task is done. An agent is one app of this kind."],
       ["Agent","AI that takes steps outside the chat to finish a task, such as opening files and saving a document. Examples include Claude Cowork, Claude Code, ChatGPT Work and Codex."],
       ["Workflow","Steps someone sets in advance that run in the same order every time. The AI may do a step, but it never changes the steps."],
       ["Approval prompt","A pause in which the agent asks you before it takes an action."],
