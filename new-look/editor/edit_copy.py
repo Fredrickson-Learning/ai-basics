@@ -44,6 +44,8 @@ JS_SWAPS = [
      'const {parts, fill: fill0} = tplInfo.get(key); const out = []; let pos = 0;'
      ' const [h2, fill] = edTokens(html, fill0); html = edTidy(h2, parts.join("") + fill0.join(""));'),
     ('new: prefix + clean(html.trim()) });', 'new: prefix + clean(edTidy(html.trim(), key)) });'),
+    # A link written as `download` comes back from the page as `download=""`, so a block with a download link never matched its source.
+    ('  function matchTpl(h){', '  function matchTpl(h){ h = h.replace(/ download=""/g, " download");'),
     # Reorder and Comment modes (see reorder_comment.js), added just before the editor starts.
     ('  /* ---------- start ---------- */', '/*MODES*/  /* ---------- start ---------- */'),
     ('window.route = function(){ baseRoute(); openAll(); bind(); showMarks(); };',
