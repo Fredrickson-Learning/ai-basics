@@ -624,6 +624,10 @@ body.in-lesson .where{opacity:1;pointer-events:auto}
 .otitle{display:block;margin:0 24px;font-family:var(--font-head);font-size:20px;font-weight:700;line-height:1.25;color:var(--ink);text-decoration:none}
 .otitle:hover{color:var(--brand-ink)}
 .oprog{margin:14px 24px 22px}
+.osearch{margin:0 24px 14px}
+.osearch input{width:100%;box-sizing:border-box;padding:9px 14px 9px 38px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23597075' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E") 13px center/16px no-repeat;color:var(--ink);font:inherit;font-size:15px}
+.osearch input:focus-visible{outline:3px solid var(--focus);outline-offset:1px;border-color:var(--brand)}
+.osearch-none{margin:10px 2px 0;font-size:14px;color:var(--muted)}
 .oprog-t{display:block;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
 .oprog-bar{margin-top:8px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
 .oprog-bar span{display:block;height:100%;background:var(--brand)}
@@ -3063,7 +3067,24 @@ function buildOutline(n, heads, jump){
   const nDone = LESSONS.filter((_, i) => done.includes(i)).length;
   const pct = Math.round(LESSONS.filter((_, i) => done.includes(i)).length / LESSONS.length * 100);
   ohead.append(el("div","oprog",`<span class="oprog-t"><span>${pct}% complete</span><span>${nDone} / ${LESSONS.length} lessons</span></span><div class="oprog-bar" aria-hidden="true"><span style="width:${pct}%"></span></div>`));
+  // Search (idea 5 from the Gemini file): type to narrow the lessons and the parts of the open lesson.
+  const sbox = el("div","osearch");
+  const sin = document.createElement("input"); sin.type = "search"; sin.placeholder = "Search lessons or parts"; sin.setAttribute("aria-label","Search lessons or parts"); sin.autocomplete = "off";
+  const snone = el("p","osearch-none","No lesson or part matches."); snone.hidden = true; snone.setAttribute("role","status");
+  sbox.append(sin, snone);
   const list = el("ol","olessons");
+  sin.addEventListener("input", () => {
+    const q = sin.value.trim().toLowerCase(); let shown = 0;
+    list.querySelectorAll(":scope > li").forEach(li => {
+      const own = (li.querySelector(":scope > a") || li).textContent.toLowerCase();
+      const subs = [...li.querySelectorAll(":scope > .oparts > li")];
+      const titleHit = !q || own.includes(q);
+      let any = titleHit;
+      subs.forEach(x => { const hit = !q || titleHit || x.textContent.toLowerCase().includes(q); x.hidden = !hit; if(hit) any = true; });
+      li.hidden = !any; if(any) shown++;
+    });
+    snone.hidden = shown > 0;
+  });
   // No All lessons row (Emily, Dec 4, 2026): the side menu already lists every lesson with its AI Skill Check tag.
   // Before you start: two sub-lessons, the app setup and the AI Skill Check. Both always show under it.
   const ckSaved = getCheck();
@@ -3105,7 +3126,7 @@ function buildOutline(n, heads, jump){
     }
     list.append(li);
   });
-  nav.append(list);
+  nav.append(sbox, list);
   return nav;
 }
 
