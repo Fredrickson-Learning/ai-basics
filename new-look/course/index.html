@@ -945,12 +945,6 @@ html.motion-paused .hero::after,html.motion-paused .doodle{animation:none}
 .ck-dot.now{background:var(--brand);color:#fff;box-shadow:0 0 0 3px #fff}
 .ck-dot:not(:disabled):not(.now):hover{box-shadow:0 0 0 2px var(--brand)}
 .ck-dot.grow{animation:ckTextIn .35s ease-out both}
-/* Lesson title band: the intro and a white "In this lesson" box. */
-.intro-box{background:rgba(255,255,255,.92);border-radius:16px;padding:14px 18px;box-shadow:0 2px 10px rgba(14,75,80,.06)}
-.intro-lab{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--eyebrow)}
-.intro-parts{margin:0;padding-left:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px 24px;font-family:var(--font-head);font-weight:700;color:var(--brand)}
-.intro-parts button{background:none;border:0;padding:4px 0;min-height:32px;font:inherit;color:inherit;text-align:left;cursor:pointer}
-.intro-parts button:hover{text-decoration:underline}
 /* Skill Check results: five stage tiles, six skill cards with a stage pill, lesson rows as cards. The stage colours are the pale-to-deep teal of the stage icons, so green and orange keep meaning right and not quite. */
 .ck-steps{gap:8px;max-width:none}
 .ck-steps li{background:rgba(255,255,255,.55);border-radius:14px;padding:12px 8px;text-align:center;align-items:center;font-family:var(--font-head);font-weight:700;color:var(--muted)}
@@ -2323,15 +2317,8 @@ function renderLesson(n){
   const hero = el("div","stack hero");
   hero.append(el("p","eyebrow",`Lesson ${n+1} of ${LESSONS.length}, ${ls.min} minutes`));
   const h1 = el("h1",null,ls.title); hero.append(h1);
-  // Basics look: the intro and the list of parts sit in the title band. Each part in the list jumps to that part (wired up once the parts exist).
+  // Basics look: the intro sits in the title band. The side menu lists the parts.
   hero.append(el("p","lede",ls.intro));
-  const partBox = el("div","intro-box");
-  partBox.append(el("p","intro-lab","In this lesson"));
-  const partList = el("ol","intro-parts");
-  ls.blocks.filter(b => b.t === "h" && /^Part \d/.test(b.text)).forEach(b => {
-    const li = el("li"); const btn = el("button",null,b.text.replace(/^Part \d+\. /,"")); btn.type = "button"; btn.dataset.part = b.text; li.append(btn); partList.append(li);
-  });
-  partBox.append(partList); hero.append(partBox);
   heroArt(hero, `lesson-${n+1}`); head.append(hero);
   if(ls.fits){ const frame = el("div","frame"); frame.append(el("p","fits",ls.fits)); head.append(frame); }
   if(ls.scenario) head.append(el("p","scenario",`<b>The example.</b> ${ls.scenario}`));
@@ -2393,7 +2380,6 @@ function renderLesson(n){
     setPart(n, k);
   };
   ctx.jump = jump;
-  partList.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => { const k = heads.findIndex(h => h.text === btn.dataset.part); if(k >= 0) jump(k); }));
   ctx.pfold.forEach(f => f());
   const {where, wlabel} = mountOutline(n, heads, jump);
   const nParts = ls.blocks.filter(b => b.t === "h" && /^Part \d/.test(b.text)).length;
