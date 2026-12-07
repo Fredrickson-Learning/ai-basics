@@ -2413,41 +2413,6 @@ function renderLesson(n){
   window.scrollTo(0,0);
 }
 
-/* ---------- before you start ---------- */
-// One page, no parts or Continue buttons: three short setup steps.
-function renderSetup(){
-  window.onscroll = null;
-  document.title = "Before you start: " + SETUP.title;
-  const ctx = { interactives: [], checks: [], scoreEls: [] };
-  const root = el("div");
-  const head = el("div","lesson-head");
-  const hero = el("div","stack hero");
-  hero.append(el("p","eyebrow",`Before you start, part 1 of 2, ${SETUP.min} minute${SETUP.min === 1 ? "" : "s"}`));
-  const h1 = el("h1",null,SETUP.title); hero.append(h1); heroArt(hero, "setup"); head.append(hero);
-  const steps = SETUP.blocks.filter(b => b.t === "h").map(b => `<li>${b.text.replace(/^Step \d+\. /,"")}</li>`).join("");
-  const frame = el("div","frame");
-  frame.append(el("p",null,SETUP.intro));
-  head.append(frame); root.append(head);
-  const s = el("section","seg");
-  // The "In this setup" step list sits right after the job aid box (the terms sheet), above Step 1.
-  const stepList = steps ? el("div",null,`<p><b>In this setup</b></p><ol class="list">${steps}</ol>`) : null;
-  let listed = false;
-  SETUP.blocks.forEach(b => {
-    const node = renderBlock(b, ctx, 0, -2); if(node) s.append(node);
-    if(!listed && b.t === "frd" && b.kind === "job"){ if(stepList) s.append(stepList); listed = true; }
-  });
-  if(!listed && stepList) s.prepend(stepList);
-  root.append(s);
-  const {where, wlabel} = mountOutline(-2, [], () => {});
-  const showWhere = () => { const past = h1.getBoundingClientRect().bottom < 60; wlabel.textContent = past ? "Before you start" : ""; where.classList.toggle("on", past); };
-  root.prepend(where);
-  app.replaceChildren(root);
-  syncBurger();
-  window.onscroll = () => requestAnimationFrame(showWhere);
-  window.scrollTo(0,0);
-  showWhere();
-}
-
 /* ---------- AI Skill Check ----------
    Eleven choice questions on #check: five about how the learner usually uses AI, then six scenarios. The page scores them, so no sign-in and no AI call.
    Each answer carries a stage (1 to 5) for the skills it shows, from the scoring guide in
@@ -2776,7 +2741,7 @@ function ckGo(step){ ck.step = step; renderCheck(); const h = app.querySelector(
 function ckIntro(root){
   const saved = getCheck();
   const hero = el("div","stack hero");
-  hero.append(el("p","eyebrow","Before you start, part 2 of 2, optional"), el("h1",null,"Where are you with AI right now?"),
+  hero.append(el("p","eyebrow","Optional"), el("h1",null,"Where are you with AI right now?"),
     el("p","lede","Answer a few short questions to see which lessons you can skip."),
     el("div","ck-facts",`<span class="chip">Up to 11 questions</span><span class="chip">About 6 minutes</span><span class="chip">Saved only in this browser</span>`));
   root.append(hero, el("div","stack",`<h2>People build AI skill in five stages</h2>${ckPath(0)}`));
@@ -3086,23 +3051,14 @@ function buildOutline(n, heads, jump){
     snone.hidden = shown > 0;
   });
   // No All lessons row (Emily, Dec 4, 2026): the side menu already lists every lesson with its AI Skill Check tag.
-  // Before you start: two sub-lessons, the app setup and the AI Skill Check. Both always show under it.
+  // AI Skill Check: one row above the lessons. The AI terms sheet now sits on the home page.
   const ckSaved = getCheck();
-  const sDone = setupDone();
-  const bDone = sDone && !!ckSaved;
-  const sli = el("li","olesson pre" + (n === -2 || n === -3 ? " cur" : "") + (bDone ? " done" : ""));
-  const slink = el("a", null, `<span class="num" aria-hidden="true"></span><span>Before you start${bDone ? '<span class="vh">, finished</span>' : ""}</span><span class="oring" aria-hidden="true">${bDone ? CHECK_SVG : ""}</span>`);
-  slink.href = "#setup";
-  sli.append(slink);
-  const subs = el("ol","oparts");
-  [[SETUP.title, "#setup", -2, sDone], ["AI Skill Check", "#check", -3, !!ckSaved]].forEach(([t, href, k, fin]) => {
-    const a = el("a", null, t + (fin ? '<span class="vh">, finished</span>' : ""));
-    a.href = href;
-    if(k === -3) a.addEventListener("click", () => { ck = ckSaved ? ckLoad(ckSaved.answers) : null; });
-    if(n === k) a.setAttribute("aria-current","page");
-    const item = el("li"); item.append(a); subs.append(item);
-  });
-  sli.append(subs); list.append(sli);
+  const sli = el("li","olesson pre" + (n === -3 ? " cur" : "") + (ckSaved ? " done" : ""));
+  const slink = el("a", null, `<span class="num" aria-hidden="true"></span><span>AI Skill Check${ckSaved ? '<span class="vh">, finished</span>' : ""}</span><span class="oring" aria-hidden="true">${ckSaved ? CHECK_SVG : ""}</span>`);
+  slink.href = "#check";
+  slink.addEventListener("click", () => { ck = ckSaved ? ckLoad(ckSaved.answers) : null; });
+  if(n === -3) slink.setAttribute("aria-current","page");
+  sli.append(slink); list.append(sli);
   LESSONS.forEach((ls, i) => {
     const isDone = done.includes(i);
     const li = el("li","olesson" + (i === n ? " cur" : "") + (isDone ? " done" : ""));
@@ -4280,7 +4236,7 @@ function endBlock(b, n){
 function route(){
   const m = /^#lesson-(\d+)$/.exec(location.hash);
   const i = m ? +m[1]-1 : -1;
-  if(location.hash === "#setup"){ renderSetup(); return; }
+  if(location.hash === "#setup"){ history.replaceState(null, "", "#home"); renderHome(); return; } // the old Before you start page now lives on the home page
   if(location.hash === "#check"){ renderCheck(); return; }
   if(location.hash === "#lessons"){ history.replaceState(null, "", "#home"); renderHome(); return; }
   if(i >= 0 && LESSONS[i] && !LESSONS[i].soon) renderLesson(i); else renderHome();
@@ -4325,7 +4281,7 @@ const saveMine = () => store.set("rv-mine", mine);
 const norm = s => (s || "").replace(/\s+/g, " ").trim();
 const textOf = e => norm(e.tagName === "IMG" ? e.alt : e.textContent);
 const pageKey = () => /^#(lesson-\d+|setup|lessons|check)$/.test(location.hash) ? location.hash : "#home";
-const pageName = k => k === "#setup" ? "Before you start" : k === "#lessons" ? "All lessons" : k === "#check" ? "AI Skill Check" : /^#lesson-\d+$/.test(k) ? "Lesson " + k.slice(8) : "Home page";
+const pageName = k => k === "#setup" ? "Before you start (old page)" : k === "#lessons" ? "All lessons" : k === "#check" ? "AI Skill Check" : /^#lesson-\d+$/.test(k) ? "Lesson " + k.slice(8) : "Home page";
 const uid = () => "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const all = () => { const ids = new Set(shared.map(c => c.id)); return shared.concat(mine.filter(c => !ids.has(c.id))); };
 const repliesTo = id => all().filter(c => c.parent === id);
