@@ -956,6 +956,27 @@ html.motion-paused .hero::after,html.motion-paused .doodle{animation:none}
 .ck-dot.now{background:var(--brand);color:#fff;box-shadow:0 0 0 3px #fff}
 .ck-dot:not(:disabled):not(.now):hover{box-shadow:0 0 0 2px var(--brand)}
 .ck-dot.grow{animation:ckTextIn .35s ease-out both}
+/* Skill Check results: five stage tiles, six skill cards with a stage pill, lesson rows as cards. The stage colours are the pale-to-deep teal of the stage icons, so green and orange keep meaning right and not quite. */
+.ck-steps{gap:8px;max-width:none}
+.ck-steps li{background:rgba(255,255,255,.55);border-radius:14px;padding:12px 8px;text-align:center;align-items:center;font-family:var(--font-head);font-weight:700;color:var(--muted)}
+.ck-steps li::before{display:none}
+.ck-steps li.on{background:rgba(255,255,255,.92);color:var(--brand)}
+.ck-steps li.you{background:var(--brand);color:#fff;box-shadow:0 0 0 4px #fff}
+.ck-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border:0}
+.ck-skill{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);align-content:start}
+.ck-skill > span:first-child{font-family:var(--font-head);font-weight:700;color:var(--brand)}
+.ck-skill > b{display:inline-block;padding:2px 12px;border-radius:999px;font-size:13px;text-align:center;background:#E7F5F8;color:#0B3D45}
+.ck-skill.s2 > b{background:#C6E8EE}
+.ck-skill.s3 > b{background:#8ECFDC}
+.ck-skill.s4 > b{background:#5FB3BC}
+.ck-skill.s5 > b{background:#136977;color:#fff}
+.ck-skill .ck-meter{grid-column:1 / -1;grid-row:2}
+@media (max-width:760px){.ck-skills{grid-template-columns:1fr}}
+.ck-lessons{gap:12px;border:0}
+.ck-lessons li{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 4px 14px rgba(14,75,80,.06);overflow:hidden}
+.ck-lrow{grid-template-columns:40px minmax(0,1fr) auto;padding:14px 18px;gap:16px}
+.ck-lrow .ck-num{width:40px;height:40px;border-radius:50%;background:var(--sky);color:var(--brand);display:grid;place-items:center;font:800 16px var(--font-head)}
+a.ck-lrow:hover{background:var(--surface)}
 .where:not(.on){background:var(--band-bg);box-shadow:0 0 0 100vmax var(--band-bg)}
 .where.on{box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
 body.in-lesson:not(.outline-closed) .outline{z-index:25}
@@ -2968,7 +2989,7 @@ function ckResults(root){
     + (x.held === "none" ? " You haven’t used AI for work yet, so this skill stays at stage 3 for now." : "") + `</p>`;
   const topStage = Math.max(...r.rows.map(x => x.stage));
   const topI = r.strength ? r.rows.findIndex(x => x.stage === topStage) : -1;
-  const skills = r.rows.map((x, i) => `<li class="ck-skill"><span>${x.name}</span><div class="ck-meter" aria-hidden="true">${[1,2,3,4,5].map(n => `<i class="${n <= x.stage ? "on" : ""}"></i>`).join("")}</div><b>Stage ${x.stage}</b>` + whySkill(x, i)
+  const skills = r.rows.map((x, i) => `<li class="ck-skill s${x.stage}"><span>${x.name}</span><div class="ck-meter" aria-hidden="true">${[1,2,3,4,5].map(n => `<i class="${n <= x.stage ? "on" : ""}"></i>`).join("")}</div><b>Stage ${x.stage}</b>` + whySkill(x, i)
     + (i === topI ? `<p class="ck-tip"><b>Keep doing this.</b> ${r.strength}</p>` : "")
     // Basics look: every skill below stage 5 shows the way up: what the next stage looks like, and one habit to try.
     + (x.stage < 5 ? `<div class="ck-up"><p><b>Stage ${x.stage + 1} looks like:</b> ${CK_SKILLS[i].why[x.stage]}</p><p><b>Try this next:</b> ${CK_SKILLS[i].next[x.stage - 1]}</p></div>` : "") + `</li>`).join("");
