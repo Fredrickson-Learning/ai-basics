@@ -755,28 +755,17 @@ a,.otitle:hover,.howto>summary,details.acc>summary,.btn.ghost,.copybtn,.burger,.
 .tw-key{margin:14px 0 0;font-size:15px}
 @media (max-width:760px){.tw-row{grid-template-columns:1fr 1fr} .tw-row h4{grid-column:1 / -1}}
 .fit{margin:16px 0 24px}
-.fit table{width:100%;border-collapse:separate;border-spacing:8px;margin:0 -8px;table-layout:fixed}
-.fit thead th{padding:12px 16px;border-radius:7px 7px 0 0;font-size:18px;text-align:left;border:0;border-top:4px solid}
-.fit thead th small{display:block;font-size:14px;font-weight:400;color:var(--ink)}
-.fit thead td{width:28%;border:0}
-.fit th{text-transform:none;letter-spacing:normal}
-.fit tbody th,.fit tbody td{border:0}
-.fit tbody th{padding:12px 4px;text-align:left;vertical-align:top;font-size:16px;color:var(--ink)}
-.fit tbody td{padding:12px 16px;vertical-align:top;border-radius:7px;font-size:16px;line-height:1.45;color:var(--ink)}
-.fit .fit-good{background:var(--good-soft);border-color:var(--good)}
-.fit .fit-poor{background:var(--bad-soft);border-color:var(--bad)}
-.fit thead .fit-good{color:var(--good)} .fit thead .fit-poor{color:var(--bad)}
-.fit-tag{display:none}
-@media (max-width:640px){
-  .fit table,.fit tbody,.fit tr,.fit th,.fit td{display:block;width:auto}
-  .fit table{margin:0;border-spacing:0}
-  .fit thead{display:none}
-  .fit tbody tr{margin:0 0 16px}
-  .fit tbody th{padding:0 0 6px}
-  .fit tbody td{margin:0 0 6px;border-left:4px solid}
-  .fit-tag{display:block;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-  .fit .fit-good .fit-tag{color:var(--good)} .fit .fit-poor .fit-tag{color:var(--bad)}
-}
+.fit-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fit-card{display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:var(--shadow)}
+.fit-card h4{margin:0;display:flex;align-items:center;gap:10px;font-size:17px;line-height:1.3;color:var(--ink)}
+.fit-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sky);color:var(--brand);display:grid;place-items:center;font:800 15px var(--font-head)}
+.fit-tile{padding:12px 14px;border-radius:10px;font-size:16px;line-height:1.45;color:var(--ink);border-left:4px solid}
+.fit-tile.fit-good{background:var(--good-soft);border-color:var(--good)}
+.fit-tile.fit-poor{background:var(--bad-soft);border-color:var(--bad)}
+.fit-tag{display:block;margin-bottom:2px;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.fit-good .fit-tag{color:var(--good)} .fit-poor .fit-tag{color:var(--bad)}
+@media (max-width:900px){.fit-cards{grid-template-columns:1fr}}
+
 .ctx{margin:16px 0 24px;padding:16px 20px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .ctx-t{margin:0 0 12px;font-size:13px;line-height:1.4;letter-spacing:1.1px;font-weight:700;text-transform:uppercase;color:var(--fm-label)}
 .ctx-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -3183,7 +3172,7 @@ function renderBlock(b, ctx, seg, n){
     // Good fit or poor fit: one row per question, the good answer and the poor answer side by side.
     case "fit": {
       const w = el("div","fit");
-      w.innerHTML = `<table><thead><tr><td></td><th scope="col" class="fit-good"><span aria-hidden="true">✓</span> Good fit<small>All three are true</small></th><th scope="col" class="fit-poor"><span aria-hidden="true">✗</span> Poor fit<small>Any one is true</small></th></tr></thead><tbody>${b.rows.map(r=>`<tr><th scope="row">${r[0]}</th><td class="fit-good"><span class="fit-tag">Good fit</span>${r[1]}</td><td class="fit-poor"><span class="fit-tag">Poor fit</span>${r[2]}</td></tr>`).join("")}</tbody></table>`;
+      w.innerHTML = `<div class="fit-cards">${b.rows.map((r,i)=>`<div class="fit-card"><h4><span class="fit-n" aria-hidden="true">${i+1}</span>${r[0]}</h4><div class="fit-tile fit-good"><span class="fit-tag"><span aria-hidden="true">✓ </span>Good fit</span>${r[1]}</div><div class="fit-tile fit-poor"><span class="fit-tag"><span aria-hidden="true">✗ </span>Poor fit</span>${r[2]}</div></div>`).join("")}</div>`;
       return w;
     }
     case "compare": {
