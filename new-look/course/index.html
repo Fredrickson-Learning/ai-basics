@@ -1002,6 +1002,8 @@ body[data-band="mint"] .motionbtn{background:#fff}
 details.acc{border-radius:16px}
 .note.faq{position:relative;background:var(--sky);border-left:0;border-radius:16px;padding:16px 20px 16px 68px}
 .note.faq::before{content:"?";position:absolute;left:18px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--link);color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.note.tip{position:relative;background:var(--butter);border:1px solid var(--butter-line);border-radius:16px;padding:16px 20px 16px 72px}
+.note.tip::before{content:"";position:absolute;left:20px;top:16px;width:36px;height:36px;border-radius:50%;background:#fff var(--bulb) center/20px no-repeat;border:1px solid var(--butter-line);--bulb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23136977' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.9.7 1.5 1.6 1.5 2.6V16h4v-.5c0-1 .6-1.9 1.5-2.6A6 6 0 0 0 12 3z'/%3E%3C/svg%3E")}
 .note.faq::after{content:"Common question";display:block;order:-1;position:absolute;left:68px;top:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .note.faq{padding-top:30px}
 
@@ -3139,7 +3141,7 @@ function renderBlock(b, ctx, seg, n){
     case "p": return el("p",null,b.html);
     case "statement": return el("p","statement",b.text);
     // A note that starts with [unconfirmed or [needs is a reminder for the editors, so learners never see it.
-    case "note": return /^\[(unconfirmed|needs)/.test(b.html) ? null : el("div", /^<b>(Easy to mix up|Same word, different meaning|Agent or agentic AI\?|Is the AI learning from you\?)/.test(b.html) ? "note faq" : "note", b.html);
+    case "note": return /^\[(unconfirmed|needs)/.test(b.html) ? null : el("div", /^<b>Check early steps most carefully/.test(b.html) ? "note tip" : /^<b>(Easy to mix up|Same word, different meaning|Agent or agentic AI\?|Is the AI learning from you\?)/.test(b.html) ? "note faq" : "note", b.html);
     // Fredrickson callout: Fredrickson's own facts, or a pointer to a Fredrickson job aid. The label sits outside the text, so the editor can still edit the text.
     case "frd": { const d = el("div","frd"); d.append(el("p","frd-label", b.kind === "job" ? "Job aid" : "At Fredrickson"), el("div","frd-body",b.html)); return d; }
     case "table": {
