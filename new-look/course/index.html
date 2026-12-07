@@ -681,6 +681,10 @@ a,.otitle:hover,.howto>summary,details.acc>summary,.btn.ghost,.copybtn,.burger,.
 .peek-card{display:flex;flex-direction:column;gap:4px;min-width:0}
 .peek-card > h4{margin:0 0 6px;font-size:17px;color:var(--brand-ink)}
 .peek-group{margin:22px 0 0;font-size:20px;color:var(--brand-ink)}
+/* even spacing on the home page: a heading, a subheading and a box each sit one gap (14px) above what follows; sections sit 28px apart */
+.stack>h2+.peek-group{margin-top:0}
+.stack>.peeks{margin-top:0}
+.frd-body p+p{margin-top:14px}
 .peek-card > p{margin:6px 0 0;color:var(--muted);font-size:15.5px;line-height:1.5}
 .peek{height:206px;border-radius:12px;background:var(--surface);padding:16px;display:flex;align-items:center;overflow:hidden;pointer-events:none;user-select:none;font-size:13.5px;line-height:1.4}
 .peek-in{width:100%;display:flex;flex-direction:column;gap:8px}
@@ -2080,7 +2084,7 @@ const SETUP = {
   builds: "Download the one-page AI terms sheet to keep by your computer.",
   intro: "Print this one-page sheet before you start the course. The lessons use the same terms.",
   blocks: [
-    {t:"frd", kind:"job", html:`<p><b>Print the AI terms sheet before you start.</b> The one-page sheet defines 13 AI terms, such as app, model and agent, with an example for each. Keep it by your computer as you work through the lessons.</p><p><a class="btn" href="${TERMS_PDF}" download>Download the AI terms sheet (PDF)</a></p>`},
+    {t:"frd", kind:"job", html:`<p><b>Print the AI terms sheet before you start.</b> The one-page sheet defines 13 common AI terms, such as app, model and agent, with an example for each. Keep it by your computer as you work through the lessons.</p><p><a class="btn" href="files/ai-terms-sheet.pdf" download="">Download the AI terms sheet (PDF)</a></p>`},
     {t:"setupend", html:`Next, the AI Skill Check shows which lessons you can skip.`}
   ]
 };
