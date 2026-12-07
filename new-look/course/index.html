@@ -3279,21 +3279,21 @@ const LEAVES = {
             apps:{claude:"Projects", chatgpt:"Projects", copilot:"Projects for your own work, or Workspaces for a team. You may still see the older name, Notebooks."}},
   docs:    {name:"Agent for documents", why:"The AI opens files or apps and builds a document people read.",
             apps:{claude:"Cowork", chatgpt:"Work", copilot:"Copilot Cowork, Researcher for a researched report, or Analyst for data in a spreadsheet"}},
-  code:    {name:"Agent for tools", why:"The result is a tool people use.",
-            apps:{claude:"Claude Code", chatgpt:"Codex", copilot:"This course does not cover a Copilot option for building tools."}}
+  code:    {name:"Agent for apps", why:"The result is an app people use.",
+            apps:{claude:"Claude Code", chatgpt:"Codex", copilot:"This course does not cover a Copilot option for building apps."}}
 };
 
 // Practice tasks for each app. The choices are that app's own names for the options.
-// Practice for the flowchart: one task for each answer (chat, project, agent for documents, agent for tools), across the apps.
+// Practice for the flowchart: one task for each answer (chat, project, agent for documents, agent for apps), across the apps.
 const PRACTICE = [
-  {app:"chatgpt", others:["You would upload the RFP and your notes again in every chat.", null, "You copy each answer out yourself, so ChatGPT does not need to do steps itself.", "Answers are something people read, not a tool people use."], q:"Over the next six weeks, you will answer questions about one client’s request for proposal (RFP), using the RFP and your notes each time.", choices:["Chat","Projects","Work (agent)","Codex (agent)"], correct:1,
+  {app:"chatgpt", others:["You would upload the RFP and your notes again in every chat.", null, "You copy each answer out yourself, so ChatGPT does not need to do steps itself.", "Answers are something people read, not an app people use."], q:"Over the next six weeks, you will answer questions about one client’s request for proposal (RFP), using the RFP and your notes each time.", choices:["Chat","Projects","Work (agent)","Codex (agent)"], correct:1,
     right:"Correct. You copy each answer out yourself, and every chat needs the same two files.", wrong:"Not quite. Every chat needs the same RFP and notes, so a project saves you uploading them each time."},
-  {app:"claude", others:["You would paste in eight files and copy parts of the answer back out.", "A project in Claude chat keeps your files ready, but Claude still works only inside the chat. You would upload the eight files yourself, then copy the report into Word. Cowork has its own projects, which help if you run this task again.", null, "A report is something people read, not a tool people use."], q:"Eight sets of interview notes are in one folder. You need one findings report in Word.", choices:["Chat","Projects","Cowork (agent)","Claude Code (agent)"], correct:2,
+  {app:"claude", others:["You would paste in eight files and copy parts of the answer back out.", "A project in Claude chat keeps your files ready, but Claude still works only inside the chat. You would upload the eight files yourself, then copy the report into Word. Cowork has its own projects, which help if you run this task again.", null, "A report is something people read, not an app people use."], q:"Eight sets of interview notes are in one folder. You need one findings report in Word.", choices:["Chat","Projects","Cowork (agent)","Claude Code (agent)"], correct:2,
     right:"Correct. Claude has to open eight files and build a document people read.", wrong:"Not quite. In a chat, you would paste in eight files and copy parts of the answer back out. Claude has to open the files and build a document, so use Cowork."},
   {app:"copilot", others:[null, "Researcher builds a researched report. You need a few decisions from one thread.", "Copilot does not need to open several files or do steps itself.", "Analyst finds trends in spreadsheet data. An email thread is text."], q:"You need the decisions from a long email thread, to paste into your notes.", choices:["Copilot Chat","Researcher (agent)","Copilot Cowork (agent)","Analyst (agent)"], correct:0,
     right:"Correct. You paste in the thread and copy the decisions out.", wrong:"Not quite. You paste in the thread and copy the decisions out, so Copilot Chat can do it."},
-  {app:"claude", others:["Chat writes the code, but you would run it yourself and paste the errors back.", "You do not repeat this task with the same files. You need a page built and tested.", "Cowork builds documents people read. A web page is a tool people use.", null], q:"Staff need a small web page where they can look up course codes.", choices:["Chat","Projects","Cowork (agent)","Claude Code (agent)"], correct:3,
-    right:"Correct. A web page is a tool people use, so Claude Code builds and tests it.", wrong:"Not quite. A web page is a tool people use, not a document they read. Use Claude Code."}
+  {app:"claude", others:["Chat writes the code, but you would run it yourself and paste the errors back.", "You do not repeat this task with the same files. You need a page built and tested.", "Cowork builds documents people read. A web page is an app people use.", null], q:"Staff need a small web page where they can look up course codes.", choices:["Chat","Projects","Cowork (agent)","Claude Code (agent)"], correct:3,
+    right:"Correct. A web page is an app people use, so Claude Code builds and tests it.", wrong:"Not quite. A web page is an app people use, not a document they read. Use Claude Code."}
 ];
 
 function flowBlock(ctx){
