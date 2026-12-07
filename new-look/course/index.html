@@ -1104,7 +1104,7 @@ const LESSONS = [
   intro: "Many weak replies start before you type anything, because you chose the wrong app or the wrong model for the task. This lesson shows you how to choose which tasks to give the AI, then the app and the model. Additionally, you will learn when you should adjust the model’s thinking level, and if you should begin your work in a chat, project, or with an agent.",
   blocks: [
     {t:"h", text:"Part 1. Choose which tasks to give the AI", why:""},
-    {t:"pcheck", q:"Which of these tasks is the AI most likely to get wrong?", choices:["Summarizing the 40-page report you attach.","Comparing themes across three transcripts you attach.","Adding the client’s budget to the proposal you attach.","Rewriting the dense policy you attach in plain words.","I’m not sure yet."], correct:2,
+    {t:"pcheck", q:"Which of these tasks is the AI most likely to get wrong?", choices:["Summarizing a 40-page report. You attach the report.","Comparing themes across three transcripts. You attach all three.","Adding the client’s budget to a proposal. You attach the proposal.","Rewriting a dense policy in plain words. You attach the policy.","I’m not sure yet."], correct:2,
       why:"The proposal doesn’t hold the budget, so the AI guesses a number and states it as fact. Long or complex tasks go well when everything the AI needs is in what you attach.",
       others:["Length isn’t the problem. The report holds every fact, so the AI summarizes it well, and you can check the summary against the report. The budget is the risk: nothing you attached holds it, so the AI guesses.","Comparing is a strength when the transcripts are attached, and you can check each theme against its quotes. The budget is the risk: nothing you attached holds it, so the AI guesses.",null,"Rewriting in plain words is a strength when the policy is attached. Check that no rule changed meaning. The budget is the risk: nothing you attached holds it, so the AI guesses.",null]},
     {t:"sh", text:"Look for three signs of a good fit"},
@@ -1125,7 +1125,7 @@ const LESSONS = [
     {t:"frd", kind:"job", html:`<p><b>Print the step checklist.</b> The one-page checklist turns this table into four risks to look for before a step and five things to check after it. Keep it by your computer when you split a project.</p><p><a class="btn" href="files/ai-step-checklist.pdf" download>Download the step checklist (PDF)</a></p>`},
     {t:"note", html:`<b>Check early steps most carefully.</b> Every later step builds on an early step, so the AI repeats an early mistake in each step that follows.`},
     {t:"split", title:"You’re Dana: spot where the AI will go wrong", intro:"This story is made up. Dana, an instructional designer at Fredrickson, has one week to write a design document for Acme, a client. The course will teach Acme’s new managers how to approve expenses. Acme agreed in writing that Fredrickson can use AI on this project. The transcripts of three interviews with Acme’s experts are saved in the project folder.", prompt:"For each step, choose how well the AI fits it. Dana checks every result, and your choice decides what her check looks for.",
-      aria:"how well the AI fits", okHead:"Right. That’s how well the AI fits this step.", noHead:"Not quite.",
+      aria:"how well the AI fits", soft:{0:3}, okHead:"Right. That’s how well the AI fits this step.", noHead:"Not quite.",
       choices:["Well: everything it needs is in the files","Poorly: the fact it needs isn’t written down","Poorly: the files disagree, so it may pick wrong","As a reviewer: Dana writes, then it checks","Not needed: the step takes seconds by hand"],
       endOk:["Dana sends the design document on Friday","Dana knew where Claude was strong and where it was weak, so each check looked for the right thing. Claude summarized the interviews, compared the themes, filled in the template and reviewed Dana’s objectives. Dana asked Acme for the limit, told Claude the sponsor’s request and wrote the objectives."],
       endMixed:["Dana’s week has some rework in it","Change any choice to see how the week goes."],
@@ -3518,7 +3518,7 @@ function splitBlock(b, ctx, seg){
         picks[si] = ci;
         opts.querySelectorAll("button").forEach(x => { const on = x === bt; x.classList.toggle("br-picked", on); x.setAttribute("aria-pressed", String(on)); });
         fb.className = "fb " + (ci === ans ? "ok" : "no");
-        fb.innerHTML = `<p><b>${ci === ans ? (b.okHead || "This way fits the step.") : (b.noHead ? `${b.noHead} The best answer is “${b.choices[ans]}.”` : "Another way fits this step better.")}</b></p><p>${outs[ci]}</p>`;
+        fb.innerHTML = `<p><b>${ci === ans ? (b.okHead || "This way fits the step.") : (b.soft && b.soft[si] === ci ? `This works, but another choice fits better. The best answer is “${b.choices[ans]}.”` : b.noHead ? `${b.noHead} The best answer is “${b.choices[ans]}.”` : "Another way fits this step better.")}</b></p><p>${outs[ci]}</p>`;
         fb.hidden = false; finish();
       });
       opts.append(bt);
