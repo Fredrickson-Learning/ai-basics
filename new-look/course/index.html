@@ -943,6 +943,19 @@ html.motion-paused .hero::after,html.motion-paused .doodle{animation:none}
 @media (prefers-reduced-motion:reduce){.ck.enter .ck-qbox > *,.ck.enter .ck-card,.ck-prog span.now{animation:none}}
 .ck-band .ck-prog span:not(.on),.hero .ck-steps li:not(.on)::before{background:#fff}
 @media (max-width:700px){.hero.ck-band{padding-bottom:64px}}
+/* Skill Check question screens: sky header, wave into a full-width mint band that holds the answers, wave back to white. */
+.ck:has(.ck-turn){gap:0}
+.hero.ck-band::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0,44 C240,112 480,-4 720,44 C960,92 1200,-4 1440,44 L1440,120 L0,120 Z' fill='%23D9F2DA' fill-opacity='.45'/%3E%3Cpath d='M0,72 C200,20 520,124 720,72 C920,20 1240,124 1440,72 L1440,120 L0,120 Z' fill='%23D9F2DA'/%3E%3C/svg%3E") repeat-x 0 0/1440px 60px}
+.ck-turn{position:relative;display:flex;flex-direction:column;gap:20px;background:var(--mint);box-shadow:0 0 0 100vmax var(--mint);clip-path:inset(0 -100vmax);padding:0 0 112px}
+.ck-turn::after{content:"";position:absolute;left:-100vmax;right:-100vmax;bottom:0;height:60px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0,72 C200,20 520,124 720,72 C920,20 1240,124 1440,72 L1440,120 L0,120 Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x 0 0/1440px 60px}
+.ck-turn > *{position:relative;z-index:1}
+.ck-turn .ck-actions{padding-top:4px}
+.ck-dots{display:flex;flex-wrap:wrap;gap:6px}
+.ck-dot{width:32px;height:32px;border-radius:50%;border:0;background:#fff;color:var(--brand);font:700 13px var(--font-head);cursor:pointer;padding:0}
+.ck-dot:disabled{background:rgba(255,255,255,.55);color:var(--muted);cursor:default}
+.ck-dot.now{background:var(--brand);color:#fff;box-shadow:0 0 0 3px #fff}
+.ck-dot:not(:disabled):not(.now):hover{box-shadow:0 0 0 2px var(--brand)}
+.ck-dot.grow{animation:ckTextIn .35s ease-out both}
 .where:not(.on){background:var(--band-bg);box-shadow:0 0 0 100vmax var(--band-bg)}
 .where.on{box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
 body.in-lesson:not(.outline-closed) .outline{z-index:25}
@@ -2728,7 +2741,7 @@ function renderCheck(){
   wlabel.textContent = "AI Skill Check";
   document.title = "AI Skill Check";
   // Basics look: the Skill Check has its own mint band on every screen. The intro and results get sparkles; question screens get a shorter band.
-  document.body.dataset.band = "mint";
+  document.body.dataset.band = (ck.step >= 0 && ck.step < CK_STEPS.length) ? "sky" : "mint"; // question screens: sky header, mint answer band
   const root = el("div","ck");
   if(ck.step < 0) ckIntro(root);
   else if(ck.step >= CK_STEPS.length) ckResults(root);
@@ -2805,22 +2818,31 @@ function ckStep(root){
   const head = el("div","stack hero ck-band");
   // Basics look: question screens keep one band height, so only the words change. The new segment of the bar fills in when you move forward.
   const grew = ckPrevPos >= 0 && pos > ckPrevPos; ckPrevPos = pos;
-  head.append(el("div","ck-prog",act.map((_, i) => `<span class="${i <= pos ? "on" : ""}${grew && i === pos ? " now" : ""}"></span>`).join("")));
-  head.lastChild.setAttribute("aria-hidden","true");
   head.append(el("p","eyebrow",`AI Skill Check, question ${pos + 1} of ${act.length}`));
+  // Round numbers: a learner can go back to any earlier question. Later ones wait until the learner reaches them.
+  const dots = el("div","ck-dots"); dots.setAttribute("role","group"); dots.setAttribute("aria-label","Skill Check questions");
+  act.forEach((stepIdx, i) => {
+    const d = el("button","ck-dot"+(i === pos ? " now" : "")+(grew && i === pos ? " grow" : ""), String(i + 1)); d.type = "button";
+    d.setAttribute("aria-label", `Question ${i + 1}`+(i === pos ? ", current" : ""));
+    if(i === pos) d.setAttribute("aria-current","step");
+    if(i > pos) d.disabled = true;
+    else if(i < pos) d.addEventListener("click", () => ckGo(stepIdx));
+    dots.append(d);
+  });
+  head.append(dots);
   const qbox = el("div","ck-qbox");
   if(["setup","first","did"].includes(st.kind)) qbox.append(el("p","ck-ctx","Think of how you usually work with AI."));
   const h1 = el("h1","ck-q",st.q); h1.id = "ck-h"; qbox.append(h1);
   head.append(qbox);
   head.style.setProperty("--wd", `-${(performance.now() % 16000) / 1000}s`); // the wave carries on where it was instead of starting over
   root.append(head);
-  const card = el("div","kc ck-card");
+  const card = el("div","kc ck-card"); let matNote = null;
   const next = el("button","btn", ck.step === CK_STEPS.length - 1 ? "See where I am" : "Next"); next.type = "button";
   const sync = () => { next.disabled = !ckStepReady(); };
   if(st.kind) ckLast(st, card, sync);
   else {
     if(st.assume) card.append(el("p","ck-ctx",st.assume)); // Basics look: a line that sets what to take as given, so the answer turns on the skill
-    if(st.material) card.append(el("div","note",`<p><b>What the AI wrote</b></p><p>${st.material}</p>`));
+    if(st.material) matNote = el("div","note",`<p><b>What the AI wrote</b></p><p>${st.material}</p>`); // sits above the card, in the mint band
     if(st.multi){
       // Check all that apply. The last answer ("I haven't tried one yet") clears the others, and the others clear it.
       const none = st.opts.length - 1;
@@ -2845,7 +2867,10 @@ function ckStep(root){
       card.append(el("p","ck-ctx","Choose the answer closest to what you’d really do."), opts);
     }
   }
-  root.append(card);
+  const turn = el("div","ck-turn"); // Basics look: the answers are your turn, so they sit on the mint band
+  if(matNote) turn.append(matNote);
+  turn.append(card);
+  root.append(turn);
   const acts = el("div","ck-actions");
   const back = el("button","btn ghost","Back"); back.type = "button";
   back.addEventListener("click", () => { const a = ckActive(), i = a.indexOf(ck.step); ckGo(i > 0 ? a[i - 1] : -1); });
@@ -2854,7 +2879,7 @@ function ckStep(root){
     if(end){ const r = ckScore(); try { localStorage.setItem(CHECK_KEY, JSON.stringify({ when: new Date().toISOString(), overall: r.overall, plan: r.plan.map(p => ({ n: p.n, skip: p.skip })), answers: { ...ck, step: CK_STEPS.length } })); } catch(e){} }
     const a = ckActive(); ckGo(end ? CK_STEPS.length : a[a.indexOf(ck.step) + 1]);
   });
-  acts.append(back, next); root.append(acts);
+  acts.append(back, next); turn.append(acts);
   sync();
 }
 
