@@ -971,6 +971,11 @@ body[data-band="mint"] .motionbtn{background:#fff}
 .opt{border-radius:14px}
 .fb{border-radius:12px}
 details.acc{border-radius:16px}
+.note.faq{position:relative;background:var(--sky);border-left:0;border-radius:16px;padding:16px 20px 16px 68px}
+.note.faq::before{content:"?";position:absolute;left:18px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--link);color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.note.faq::after{content:"Common question";display:block;order:-1;position:absolute;left:68px;top:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.note.faq{padding-top:30px}
+
 .frd{border-radius:16px;background:var(--surface);border:1px solid var(--line)}
 /* Tabs are pills, never underlines. */
 .tablist{border-bottom:0;gap:6px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:22px;width:fit-content;max-width:100%;box-sizing:border-box}
@@ -1560,17 +1565,10 @@ const LESSONS = [
     {t:"note", html:`<b>Agent or agentic AI?</b> An agent is one app, such as Claude Cowork. Agentic AI is the kind of AI an agent belongs to. “Agentic” also says how much an app does on its own, and some apps do more than others. When a product calls itself agentic, ask which steps it takes without you.`},
     {t:"sh", text:"See how an agent works through a task"},
     {t:"process", tabs:true, tabsLabel:"How an agent works", intro:"An agent works through a task in four steps. Select each step to see it.", steps:[
-      ["Plan","The agent reads your brief and breaks the task into smaller steps, like a checklist. Nothing is done yet.", `<img class="stepart" src="img/agent-plan.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`],
-      ["Act","The agent takes one step, such as reading the files in a folder or drafting one part of a report.", `<img class="stepart" src="img/agent-act.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`],
+      ["Plan","The agent reads your brief: the goal, the files to use, what done looks like and what it must not do. Then it breaks the task into smaller steps, like a checklist. Nothing is done yet. Part 2 shows how to write a brief.", `<img class="stepart" src="img/agent-plan.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`],
+      ["Act","The agent takes one step, such as searching the web, reading the files in a folder or drafting one part of a report. It opens only the folders, apps and websites you give it. Before it deletes, sends or overwrites something, most agents ask for your approval.", `<img class="stepart" src="img/agent-act.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`],
       ["Check","The agent checks the result against your brief. If something is wrong or missing, the agent goes back and fixes it.", `<img class="stepart" src="img/agent-check.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`],
-      ["Repeat","The agent takes the next step and checks it, until every step on the list is done. Then it gives you the finished work.", `<img class="stepart" src="img/agent-repeat.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`]]},
-    {t:"sh", text:"See what an agent does"},
-    {t:"hub", hint:"Select each part to see what the agent does.", core:"Agent", parts:[
-      ["brief","Follows your instructions","You give the agent the goal, the files to use, what the finished work looks like and what it must not do. Part 2 calls these instructions a brief and shows how to write one."],
-      ["folder","Opens files and apps you give it","The agent can open only the folders, apps and websites you give it, such as one OneDrive folder or your Outlook email."],
-      ["web","Uses the web and other apps","The agent can search the web, read a file, run a script or build a Word file."],
-      ["ask","Asks before risky actions","Most agents ask for your approval before they delete, send or overwrite something. Read each request before you approve it. You will learn more about how to use agents safely later on in this lesson."],
-      ["done","Gives you the finished work","When the task is done, the agent gives you the result, such as a report saved in a folder. "]]},
+      ["Repeat","The agent takes the next step and checks it, until every step on the list is done. Then it gives you the finished work, such as a report saved in a folder.", `<img class="stepart" src="img/agent-repeat.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`]]},
     {t:"sh", text:"Tell a chat, a workflow and an agent apart"},
     {t:"p", html:`People call many AI apps agents. To tell them apart, ask who decides the steps. From top to bottom, the AI decides more of them.`},
     {t:"ladder", steps:[
@@ -2358,16 +2356,6 @@ function renderLesson(n){
     h2.focus({preventScroll:true});
     setPart(n, k);
   };
-  // Returning learner: offer to go straight to the furthest part they reached.
-  const savedK = getParts()[n];
-  if(savedK > 0 && heads[savedK] && !getDone().includes(n)){
-    const t = heads[savedK].text, pm = t.match(/^Part (\d+)\. (.*)$/);
-    const where2 = pm ? `Part ${pm[1]}: ${pm[2]}` : "the Knowledge Check";
-    const back2 = el("div","note skip",`<p><b>Welcome back.</b> You stopped at ${where2}.</p>`);
-    const rb = el("button","btn", pm ? `Continue from Part ${pm[1]}` : "Continue to the Knowledge Check"); rb.type = "button";
-    rb.addEventListener("click", () => jump(savedK));
-    back2.append(rb); frame.prepend(back2);
-  }
   ctx.jump = jump;
   ctx.pfold.forEach(f => f());
   const {where, wlabel} = mountOutline(n, heads, jump);
@@ -3103,7 +3091,7 @@ function renderBlock(b, ctx, seg, n){
     case "p": return el("p",null,b.html);
     case "statement": return el("p","statement",b.text);
     // A note that starts with [unconfirmed or [needs is a reminder for the editors, so learners never see it.
-    case "note": return /^\[(unconfirmed|needs)/.test(b.html) ? null : el("div","note",b.html);
+    case "note": return /^\[(unconfirmed|needs)/.test(b.html) ? null : el("div", /^<b>(Easy to mix up|Same word, different meaning|Agent or agentic AI\?|Is the AI learning from you\?)/.test(b.html) ? "note faq" : "note", b.html);
     // Fredrickson callout: Fredrickson's own facts, or a pointer to a Fredrickson job aid. The label sits outside the text, so the editor can still edit the text.
     case "frd": { const d = el("div","frd"); d.append(el("p","frd-label", b.kind === "job" ? "Job aid" : "At Fredrickson"), el("div","frd-body",b.html)); return d; }
     case "table": {
@@ -3157,7 +3145,7 @@ function renderBlock(b, ctx, seg, n){
     case "flow": return shade(flowBlock(ctx));
     case "practice": return shade(practiceBlock(ctx, seg));
     case "mock": return mockBlock();
-    case "tabs": return shade(tabsBlock(b));
+    case "tabs": return tabsBlock(b);
     // App comparison: questions down the left, apps across the top. On a phone, each answer shows its app name.
     // Every row starts collapsed: a closed row keeps its question in the left column, with the answer cells empty and unshaded. Opening a row shows its four answers, every other column shaded.
     case "appq": {
@@ -3172,20 +3160,20 @@ function renderBlock(b, ctx, seg, n){
       // The first row starts open, so learners see the pattern before they click.
       const r0 = w.querySelector("tbody tr"); if(r0){ r0.classList.add("open"); r0.querySelector("button").setAttribute("aria-expanded","true"); }
       const s = el("div","stack"); s.append(el("p","tabhint","Click a question to see each app’s answer."), w);
-      return shade(s);
+      return s;
     }
     // Accordion group: several short items in one box. The first item starts open, so learners see the pattern.
     case "accs": {
       const g = el("div","accg");
       b.items.forEach((it,i) => { const d = el("details","acc"); if(i===0) d.open = true; d.innerHTML = `<summary>${it[0]}</summary><div class="body">${it[1]}</div>`; g.append(d); });
-      if(!b.hint) return shade(g);
-      const w = el("div","stack"); w.append(el("p","tabhint",b.hint), g); return shade(w);
+      if(!b.hint) return g;
+      const w = el("div","stack"); w.append(el("p","tabhint",b.hint), g); return w;
     }
     case "pq": return shade(pqBlock(b, ctx, seg));
-    case "process": return shade(processBlock(b));
+    case "process": return processBlock(b);
     // One task, set up a little more at each step: [title, what happens, what you still do, pieces it uses].
     case "ladder": { const w = el("div"); w.innerHTML = `<ol class="ladder">${b.steps.map(x => `<li><h4>${x[0]}</h4><p>${x[1]}</p><p>${x[2]}</p><p class="uses">${x[3]}</p></li>`).join("")}</ol>`; return w; }
-    case "cards": return shade(cardsBlock(b));
+    case "cards": return cardsBlock(b);
     case "kc": return shade(kcBlock(b, ctx, seg));
     case "pcheck": return pcheckBlock(b, ctx);
     case "sort": return shade(sortBlock(b, ctx, seg));
@@ -3196,12 +3184,12 @@ function renderBlock(b, ctx, seg, n){
     case "score": { const s = el("div","score"); s.hidden = true; ctx.scoreEls.push({s, pass:b.pass}); return s; }
     case "end": return endBlock(b, n);
     case "html": return el("div","stack",b.html);
-    case "hub": return shade(hubBlock(b));
+    case "hub": return hubBlock(b);
     // A sample brief: one message, as the learner would send it. Each part sits on its own line, with its label in a column on the left.
     case "brief": {
       const w = el("div","brief");
       w.innerHTML = `<p class="brief-t">${b.title}</p><dl class="brief-msg">${b.rows.map(r => `<div class="brief-row"><dt class="brief-tag">${r[0]}</dt><dd class="brief-text">${r[1]}</dd></div>`).join("")}</dl>`;
-      return shade(w);
+      return w;
     }
     case "setupend": {
       const w = el("div","stack"); w.append(el("p",null,b.html));
@@ -3556,6 +3544,7 @@ function pcheckBlock(b, ctx){
   return shade(w);
 }
 
+// The mint band means "your turn": only activities the learner answers or does get it. Explainers sit on white with their text.
 function shade(node){ if(!node) return node; const s = el("div","ishade"); s.append(node); return s; }
 
 function caseBlock(b){
