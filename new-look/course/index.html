@@ -1081,12 +1081,13 @@ const SETUP_LIST = [
 const SETUP_PDF = "files/ai-setup-list.pdf";
 const TERMS_PDF = "files/ai-terms-sheet.pdf";
 function setupListHtml(n){
-  const done = getDone(), sDone = setupDone();
+  const done = getDone();
   const tag = k => k ? `<span class="sl-tag ${k}">${k === "new" ? "New" : "Done"}</span>` : "";
-  let once = `<li><a href="#setup">Before you start</a>: Turn on web search.${tag(sDone && "done")}</li><li><a href="#setup">Before you start</a>: Let the app run code to calculate.${tag(sDone && "done")}</li>`;
+  let once = "";
   let habits = "";
   for(let k = 0; k < n; k++){
     const item = SETUP_LIST[k], isNew = k === n - 1;
+    if(k === 1) once += `<li>Lesson 2: Turn on web search.${tag(isNew ? "new" : "done")}</li><li>Lesson 2: Let the app run code to calculate.${tag(isNew ? "new" : "done")}</li>`;
     once += `<li>Lesson ${k+1} custom instructions: ${item.ci}.${tag(isNew ? "new" : done.includes(k) && "done")}</li>`;
     habits += item.habits.map(h => `<li>${h}${tag(isNew && "new")}</li>`).join("");
   }
@@ -1480,7 +1481,12 @@ const LESSONS = [
     {t:"p", html:`The AI can read or change anything a connector allows. In ChatGPT, connectors are called “apps.” In Gemini, they are called “connected apps.” In Copilot, an admin sets up connectors for the whole organization.`},
     {t:"p", html:`Many connectors are built on <b>MCP (Model Context Protocol)</b>, a shared standard for building connectors. Because of MCP, one connector can work in Claude, ChatGPT and Copilot. You may see the letters MCP when you add a connector.`},
     {t:"acc", title:"Learn more about MCP", html:`<p>Anthropic, the company that makes Claude, released MCP in November 2024 as an open standard, so any company can use it for free. OpenAI, Google and Microsoft added MCP to their apps in 2025. In December 2025, Anthropic gave MCP to the Linux Foundation, a nonprofit group, so no single company controls it.</p><p>To make a connector, a developer builds an <b>MCP server</b>: a small program that tells the AI what it can do in one app, such as “search email” or “create a page.” Your AI app connects to the MCP server and asks for those actions when your request needs them. The MCP server runs each action in the other app and sends the result back to the AI.</p><p>Three facts matter for your work.</p><ul class="list"><li>A connector can do only the actions its MCP server offers. Before you turn a connector on, read what it can read and change.</li><li>Anyone can build an MCP server, so a connector is only as trustworthy as the company that built it. Lesson 5 shows how to check a new AI tool with Luke before you use it.</li><li>A connector can bring text from email or web pages into the chat, and that text can hide an instruction for the AI. Lesson 3 covers this risk, called prompt injection.</li></ul><p>To stay current, check your app’s list of connectors every few months. Companies add new connectors often, so a connector you need may already exist.</p>`},
-    {t:"statement", text:"Custom instructions apply to every chat. A project’s files and instructions apply only to chats inside it. A connector lets the AI read another app."},
+    {t:"sh", text:"Turn on web search"},
+    {t:"p", html:`Files and connectors give the AI facts you already have. Web search gives it facts it doesn’t have, such as news from this week. Turning it on lets your AI app include facts newer than what the model learned, with links to the sources so you can check them.`},
+    {t:"p", html:`<b>Is it safe to turn on?</b> Yes. Web search is a setting in your own account. Turning it on installs nothing on your computer, and the search runs on the app maker’s servers. You don’t need to ask IT first. Fredrickson’s admins control which settings you see.`},
+    {t:"html", html:`<p>As of November 2026, here’s where each app keeps the setting.</p><ul class="list"><li><b>Copilot:</b> In the Copilot app, select the gear next to your name in the lower left. Select <b>Personalization</b> &gt; <b>Advanced</b>, then turn on <b>Web search</b>. In a browser, select <b>... Settings and more</b> &gt; <b>Chat settings</b> &gt; <b>Personalization</b> &gt; <b>Advanced</b>. If the setting is missing, Fredrickson has turned it off.<img class="shot" style="margin-top:10px" src="img/copilot-web-search.png" width="550" height="115" alt="Copilot Settings, Advanced section, with the Web search switch outlined" loading="lazy"><!-- screenshot checked Nov 23, 2026 --></li><li><b>ChatGPT:</b> ChatGPT has no setting that keeps search on, and it may search on its own. To make it search, type <b>/</b> in the message box and choose <b>Search</b>. Or type “Search the web and cite current sources” in the prompt.</li><li><b>Claude:</b> In the newer Claude app, including the desktop app, you won’t find a web search switch. Claude searches the web on its own when a question needs it. In an older version, select <b>+</b> in the message box, then select <b>Web search</b>. A check mark shows that web search is on.</li></ul>`},
+    {t:"p", html:`<b>Check that it works.</b> Open a new chat and send this prompt.${copyBox("Search the web for one news headline from this week, with a link to the source.")}A headline with a link means web search works. No link, or a headline that’s months old, means it is off. Go back to the steps above, or ask the app, “Where do I turn on web search in this app?”`},
+    {t:"statement", text:"Custom instructions apply to every chat. A project’s files and instructions apply only to chats inside it. A connector lets the AI read another app. Web search lets it read the web."},
     {t:"frd", kind:"job", html:`${a(L.directions,"Get AI to Follow Your Directions")} shows how to set up projects in Claude, ChatGPT and Copilot.`},
     {t:"gate"},
     {t:"h", text:"Part 3. Find out why the AI seems to forget", why:""},
@@ -1540,11 +1546,16 @@ const LESSONS = [
       ["Long files and files it cannot read", `<p>In a long file, it can skip sections. If you paste part of a file, it can reply as if it read all of it.</p>${qrows([["Set up once","Add a custom instruction: give the page or section for each point, and say what you could not read."],["Still up to you","Compare a few points with the file."]], true)}`],
       ["Questions that suggest an answer", `<p>Ask “Isn’t this the best option?” and the reply usually says yes.</p>${qrows([["Set up once","Add a custom instruction: name weaknesses, and disagree when the evidence does."],["Still up to you","Ask a neutral question. No setting can rewrite your question for you."]], true)}`]]},
     {t:"note", html:`<b>Easy to mix up.</b> A hallucination and an out-of-date answer need different guards. Ask: was this ever true? If never, the guard is a source for every fact. If it was true before the cutoff, the guard is the date and a web search.`},
-    {t:"p", html:`The lines you add to your custom instructions at the end of this lesson, with web search and code from <a href="#setup">Before you start</a>, set up most of these guards. The “Still up to you” row in each kind is what no setting does for you.`},
-    {t:"statement", text:"Set up once what you can. Then check the facts a client will rely on."},
+    {t:"p", html:`The lines you add to your custom instructions at the end of this lesson, with web search from Part 2 and code from this part, set up most of these guards. The “Still up to you” row in each kind is what no setting does for you.`},
+    {t:"sh", text:"Let the app run code to calculate"},
+    {t:"p", html:`Turning on code lets your AI app calculate numbers instead of guessing them. A model writes each reply by predicting the most likely next word, and it predicts digits the same way. So without code, a total, a percentage or a count of days can look right and still be wrong. With code turned on, the app runs a real calculation and shows you the result.`},
+    {t:"p", html:`<b>Is it safe to turn on?</b> Yes. The code runs on the app maker’s servers, in a closed space apart from your computer. The code can’t reach your files or Fredrickson’s network, and nothing installs on your computer. You don’t need to ask IT first. Fredrickson’s admins control which settings you see.`},
+    {t:"html", html:`<p>As of November 2026, here’s how each app does it.</p><ul class="list"><li><b>Claude:</b> Code is on by default. To check it, select your name in the lower left, then select <b>Settings</b> &gt; <b>Capabilities</b>. Make sure <b>Create and edit files</b> is on. An older version calls the setting <b>Code execution and file creation</b>.</li><li><b>ChatGPT</b> and <b>Copilot:</b> No setting is needed. In the prompt, type “Run code to calculate this, and show me the output.”</li></ul><p><b>Check that the code ran.</b> When the code runs, ChatGPT shows <b>Analyzed</b> and Copilot shows <b>Coding and executing</b>, with the output below the code. If the reply shows only a number, or code with a <b>Run</b> button, the app didn’t run the code. Ask, “Run the code and show me the output.”</p>`},
+    {t:"p", html:`<b>Try it.</b> Open a new chat and send this prompt. A day count with the code output means the code ran.${copyBox("Run code to count the days from January 1, 2026 to today, and show me the output.")}`},
+    {t:"statement", text:"Set up once what you can: turn on web search and code, and add the Part 5 lines. Then check the facts a client will rely on."},
     {t:"gate"},
     {t:"h", text:"Part 5. Add to your setup list", why:""},
-    {t:"ci", n:2, intro:`Part 4 showed six kinds of answers where AI is often wrong. These lines guard against most of them in every chat. They work best with web search and code turned on, from Before you start.`, test:`How many weekdays are left in this year? Then give me one news story from this month about AI at work.`, lines:`- When I give a length, format or number of items, match it exactly.<br>- If my rules conflict or are unclear, ask me one question first.<br>Fact checks:<br>- Check today’s date. Search the web for anything that may have changed since your knowledge cutoff.<br>- Link a source for every fact. If you found no source, say so.<br>- Calculate numbers with code. Do not estimate.<br>- For each point from a file, give the page or section. Say what you could not read.<br>- Name the weaknesses in my ideas, and disagree with me when the evidence does.`, where:`<p>Open your custom instructions the way you did in Lesson 1.</p>`, look:`The first reply may have guessed today’s date, estimated the count or given a story with no link. The second reply checks the date, calculates the count and links its source.`},
+    {t:"ci", n:2, intro:`Part 4 showed six kinds of answers where AI is often wrong. These lines guard against most of them in every chat. They work best with web search turned on (Part 2) and code turned on (Part 4).`, test:`How many weekdays are left in this year? Then give me one news story from this month about AI at work.`, lines:`- When I give a length, format or number of items, match it exactly.<br>- If my rules conflict or are unclear, ask me one question first.<br>Fact checks:<br>- Check today’s date. Search the web for anything that may have changed since your knowledge cutoff.<br>- Link a source for every fact. If you found no source, say so.<br>- Calculate numbers with code. Do not estimate.<br>- For each point from a file, give the page or section. Say what you could not read.<br>- Name the weaknesses in my ideas, and disagree with me when the evidence does.`, where:`<p>Open your custom instructions the way you did in Lesson 1.</p>`, look:`The first reply may have guessed today’s date, estimated the count or given a story with no link. The second reply checks the date, calculates the count and links its source.`},
     {t:"gate"},
     {t:"h", text:"Knowledge Check: apply what you learned"},
     {t:"p", html:`Answer all six. Your score appears after the last question.`},
@@ -2065,27 +2076,12 @@ const LESSONS = [
 // The steps to add a custom instructions box, for one app. "open" is how to find the box, "save" is how to save it.
 const ciSteps = (open, save) => `<p><b>To add your box:</b></p><ol class="list"><li>Select <b>Copy</b> to copy the text in the box.</li><li>${open}</li><li>Paste the text at the end of anything already in the box. Replace each part in brackets, such as [job title], with your own details.</li><li>${save}</li></ol>`;
 const SETUP = {
-  title: "Set up your AI apps", min: 6,
-  builds: "Update settings in your AI workspace of choice to ensure you can follow along with the course activities.",
-  intro: "Complete these quick steps before you start the course. They set up your AI app to follow some of the course’s best practices for you.",
+  title: "Get the AI terms sheet", min: 1,
+  builds: "Download the one-page AI terms sheet to keep by your computer.",
+  intro: "Print this one-page sheet before you start the course. The lessons use the same terms.",
   blocks: [
     {t:"frd", kind:"job", html:`<p><b>Print the AI terms sheet before you start.</b> The one-page sheet defines 13 AI terms, such as app, model and agent, with an example for each. Keep it by your computer as you work through the lessons.</p><p><a class="btn" href="${TERMS_PDF}" download>Download the AI terms sheet (PDF)</a></p>`},
-    {t:"h", text:"Step 1. Turn on web search"},
-    {t:"p", html:`Turning on web search allows your AI app of choice to include facts newer than what the model learned, with links to the sources so you can check them.`},
-    {t:"p", html:`<b>Is it safe to turn on?</b> Yes. Web search is a setting in your own account. Turning it on installs nothing on your computer, and the search runs on the app maker’s servers. You don’t need to ask IT first. Fredrickson’s admins control which settings you see.`},
-    {t:"html", html:`<p>As of November 2026, here’s where each app keeps the setting.</p><ul class="list"><li><b>Copilot:</b> In the Copilot app, select the gear next to your name in the lower left. Select <b>Personalization</b> &gt; <b>Advanced</b>, then turn on <b>Web search</b>. In a browser, select <b>... Settings and more</b> &gt; <b>Chat settings</b> &gt; <b>Personalization</b> &gt; <b>Advanced</b>. If the setting is missing, Fredrickson has turned it off.<img class="shot" style="margin-top:10px" src="img/copilot-web-search.png" width="550" height="115" alt="Copilot Settings, Advanced section, with the Web search switch outlined" loading="lazy"><!-- screenshot checked Nov 23, 2026 --></li><li><b>ChatGPT:</b> ChatGPT has no setting that keeps search on, and it may search on its own. To make it search, type <b>/</b> in the message box and choose <b>Search</b>. Or type “Search the web and cite current sources” in the prompt.</li><li><b>Claude:</b> In the newer Claude app, including the desktop app, you won’t find a web search switch. Claude searches the web on its own when a question needs it. In an older version, select <b>+</b> in the message box, then select <b>Web search</b>. A check mark shows that web search is on.</li></ul>`},
-    {t:"h", text:"Step 2. Let the app run code to calculate"},
-    {t:"p", html:`Turning on code lets your AI app calculate numbers instead of guessing them. A model writes each reply by predicting the most likely next word, and it predicts digits the same way. So without code, a total, a percentage or a count of days can look right and still be wrong. With code turned on, the app runs a real calculation and shows you the result.`},
-    {t:"p", html:`<b>Is it safe to turn on?</b> Yes. The code runs on the app maker’s servers, in a closed space apart from your computer. The code can’t reach your files or Fredrickson’s network, and nothing installs on your computer. You don’t need to ask IT first. Fredrickson’s admins control which settings you see.`},
-    {t:"html", html:`<p>As of November 2026, here’s how each app does it.</p><ul class="list"><li><b>Claude:</b> Code is on by default. To check it, select your name in the lower left, then select <b>Settings</b> &gt; <b>Capabilities</b>. Make sure <b>Create and edit files</b> is on. An older version calls the setting <b>Code execution and file creation</b>.</li><li><b>ChatGPT</b> and <b>Copilot:</b> No setting is needed. In the prompt, type “Run code to calculate this, and show me the output.”</li></ul><p><b>Check that the code ran.</b> When the code runs, ChatGPT shows <b>Analyzed</b> and Copilot shows <b>Coding and executing</b>, with the output below the code. If the reply shows only a number, or code with a <b>Run</b> button, the app didn’t run the code. Ask, “Run the code and show me the output.”</p>`},
-    {t:"h", text:"Step 3. Check that both settings work"},
-    {t:"p", html:`Your app may look different from these steps. A quick test shows whether the settings work, whatever your screen shows. Open a new chat and send this prompt.${copyBox("Search the web for one news headline from this week, with a link to the source. Then run code to count the days from January 1, 2026 to today, and show me the output.")}`},
-    {t:"table", head:["What the reply shows","What it means"], rows:[
-      ["A headline with a link, and a day count with the code output","Both settings work. You’re ready to start."],
-      ["No link, or a headline that’s months old","Web search is off. Go back to Step 1."],
-      ["Only a number, or code with a <b>Run</b> button","The code didn’t run. Go back to Step 2."]]},
-    {t:"p", html:`Still stuck? Ask the app itself, such as “Where do I turn on web search in this app?” Or post a screenshot in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams. You can start Lesson 1 while you wait for an answer.`},
-    {t:"setupend", html:`You’re set up. Next, the AI Skill Check shows which lessons you can skip.`}
+    {t:"setupend", html:`Next, the AI Skill Check shows which lessons you can skip.`}
   ]
 };
 
@@ -2200,7 +2196,7 @@ const PEEKS_LEARN = [
 ];
 const PEEKS_WORK = [
   ["System Changes + Habits", "Every lesson summarizes what you can fix on a system level to optimize your AI workflow, and what depends on you building new habits. A PDF at the end of the course summarizes these for you.",
-    `<div class="slist"><p class="eyebrow">Your setup list after Lesson 2</p><h3>Set up once</h3><ul><li>Turn on web search.<span class="sl-tag done">Done</span></li><li>Lesson 2 lines.<span class="sl-tag new">New</span></li></ul><h3>Habits to keep</h3><ul><li>Start a new chat.<span class="sl-tag new">New</span></li></ul></div>`],
+    `<div class="slist"><p class="eyebrow">Your setup list after Lesson 2</p><h3>Set up once</h3><ul><li>Turn on web search.<span class="sl-tag new">New</span></li><li>Let the app run code to calculate.<span class="sl-tag new">New</span></li><li>Lesson 2 lines.<span class="sl-tag new">New</span></li></ul><h3>Habits to keep</h3><ul><li>Start a new chat.<span class="sl-tag new">New</span></li></ul></div>`],
   ["Job aid and At Fredrickson", "Links to Fredrickson job aids in Notion that you keep using at work, and how each topic works at Fredrickson.",
     `<div class="frd"><p class="frd-label ico">${icon("job")}Job aid</p><div class="frd-body"><u>Choose the Right AI Tool for a Task</u></div></div>`]
 ];
@@ -2430,13 +2426,13 @@ function renderSetup(){
   head.append(frame); root.append(head);
   const s = el("section","seg");
   // The "In this setup" step list sits right after the job aid box (the terms sheet), above Step 1.
-  const stepList = el("div",null,`<p><b>In this setup</b></p><ol class="list">${steps}</ol>`);
+  const stepList = steps ? el("div",null,`<p><b>In this setup</b></p><ol class="list">${steps}</ol>`) : null;
   let listed = false;
   SETUP.blocks.forEach(b => {
     const node = renderBlock(b, ctx, 0, -2); if(node) s.append(node);
-    if(!listed && b.t === "frd" && b.kind === "job"){ s.append(stepList); listed = true; }
+    if(!listed && b.t === "frd" && b.kind === "job"){ if(stepList) s.append(stepList); listed = true; }
   });
-  if(!listed) s.prepend(stepList);
+  if(!listed && stepList) s.prepend(stepList);
   root.append(s);
   const {where, wlabel} = mountOutline(-2, [], () => {});
   const showWhere = () => { const past = h1.getBoundingClientRect().bottom < 60; wlabel.textContent = past ? "Before you start" : ""; where.classList.toggle("on", past); };
