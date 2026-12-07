@@ -1377,7 +1377,7 @@ const LESSONS = [
   ]
 },
 {
-  title: "Give the AI what it needs", min: 23,
+  title: "Give the AI what it needs", min: 27,
   terms: "",
   builds: "Choose what to give the AI and what to leave out. Choose where to put directions and files. Find out why the AI seems to forget, and set it up to follow your directions.",
   fits: "",
@@ -2268,7 +2268,7 @@ function renderLessons(){
   const sDone = setupDone();
   const pre = el("li","lrow pre"+(sDone?" done":""));
   pre.append(el("span","num",sDone?"✓":icon("settings")));
-  pre.append(el("div","txt",`<span class="t">Before you start: ${SETUP.title}</span><span class="b">${SETUP.builds}</span><span class="pm">${SETUP.min} minutes.</span>`));
+  pre.append(el("div","txt",`<span class="t">Before you start: ${SETUP.title}</span><span class="b">${SETUP.builds}</span><span class="pm">${SETUP.min} minute${SETUP.min === 1 ? "" : "s"}.</span>`));
   const pgo = el("div","go"); const pb = el("a","btn"+(sDone?" ghost":""), sDone?"Review":"Start"); pb.href = "#setup";
   pb.setAttribute("aria-label",(sDone?"Review":"Start")+" the setup"); pgo.append(pb); pre.append(pgo);
   const list = el("ol","lessons");
@@ -2418,7 +2418,7 @@ function renderSetup(){
   const root = el("div");
   const head = el("div","lesson-head");
   const hero = el("div","stack hero");
-  hero.append(el("p","eyebrow",`Before you start, part 1 of 2, ${SETUP.min} minutes`));
+  hero.append(el("p","eyebrow",`Before you start, part 1 of 2, ${SETUP.min} minute${SETUP.min === 1 ? "" : "s"}`));
   const h1 = el("h1",null,SETUP.title); hero.append(h1); heroArt(hero, "setup"); head.append(hero);
   const steps = SETUP.blocks.filter(b => b.t === "h").map(b => `<li>${b.text.replace(/^Step \d+\. /,"")}</li>`).join("");
   const frame = el("div","frame");
