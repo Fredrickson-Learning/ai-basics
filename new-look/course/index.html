@@ -2222,8 +2222,12 @@ function renderHome(){
     hgo.append(hl); wrap.lastChild.append(hgo);
   }
   // One description per lesson: the same text shows here, on All lessons and on the Skill Check results.
-  wrap.append(el("div","stack",`<h2>What the lessons cover</h2>
-    <p>You don’t need any experience with AI to take this course.</p><ul class="list"><li><b>Before you start:</b> ${SETUP.builds}</li>${LESSONS.map((ls, i) => `<li><b>Lesson ${i + 1}: ${ls.title}.</b> ${ls.builds}</li>`).join("")}</ul>`));
+  const lessonsBox = el("div","stack",`<h2>What the lessons cover</h2>
+    <p>You don’t need any experience with AI to take this course.</p><ul class="list">${LESSONS.map((ls, i) => `<li><b>Lesson ${i + 1}: ${ls.title}.</b> ${ls.builds}</li>`).join("")}</ul>`);
+  // The AI terms sheet job aid sits right under the intro line, above the lesson list.
+  const termsNode = renderBlock(SETUP.blocks[0], { interactives: [], checks: [], scoreEls: [] }, 0, -2);
+  if(termsNode) lessonsBox.querySelector("p").after(termsNode);
+  wrap.append(lessonsBox);
   wrap.append(el("div","stack",`<h2>Included in each lesson</h2>
     <h3 class="peek-group">To help you learn</h3><p>You will see these components across all of the lessons:</p>${peekGrid(PEEKS_LEARN)}
     <h3 class="peek-group">To set up your AI work</h3><p>In addition to learning basic AI terminology and concepts, this course will also help you optimize your AI workspace to start working more efficiently and effectively.</p>${peekGrid(PEEKS_WORK)}`));
