@@ -2561,12 +2561,13 @@ const CK_STEPS = [
   { kind: "setup", q: "What have you set up in your AI tools?", hint: "Check all that apply. Count it if you’ve set it up in at least one tool." },
   { kind: "first", q: "When you ask the AI to write something for someone else, such as a call recap for your manager, what do you include?" },
   { kind: "freq", q: "How often do you use AI for work?" },
-  { q: "You need a two-page summary of a 60-page industry research report. The report is a PDF on your computer. Assume your AI tool has projects. What would you do?",
+  // Dec 8, 2026: Emily would have an agent work with the file on her computer, and said the question needs to say whether the work belongs in a project. It's a one-off job, so a project isn't needed.
+  { q: "You need a two-page summary of a 60-page industry research report, a PDF on your computer. You’ll do this once. Assume your AI tool has projects and an agent that can open files on your computer. What would you do?",
     opts: [
       ["Attach it to the chat I already have open.", {}, { choose: 1 }],
-      ["Add it to a project’s files.", {}, { choose: 2 }],
       ["Attach it to a new chat.", {}, { choose: 3 }],
-      ["Attach it to a new chat and pick a model or turn up the thinking.", {}, { choose: 4 }]] },
+      ["Ask an agent to read the file from my computer.", {}, { choose: 4 }],
+      ["Put it in a project’s files.", {}, { choose: 2 }]] },
   { q: "Your manager missed a 45-minute client call and wants a short recap. What would you give the AI tool?",
     opts: [
       // Dec 7, 2026: these build on each other, in order (Emily: "Do you see how I'm building on the first option?").
@@ -2625,7 +2626,7 @@ const CK_LESSONS = [
 const CK_SKIP_BAR = 4;
 
 let ck = null; // answers while the check is open: step -1 is the intro, CK_STEPS.length is the results
-const CK_VERSION = 10; // Dec 4, 2026: version 3 answers are kept, and the "what do you include" pick is moved to its new place in the list. Dec 7, 2026: version 4 recap picks move to the new four-option order.
+const CK_VERSION = 11; // Dec 4, 2026: version 3 answers are kept, and the "what do you include" pick is moved to its new place in the list. Dec 7, 2026: version 4 recap picks move to the new four-option order.
 function ckReset(){ ck = { v: CK_VERSION, step: -1, apps: [], wheres: [], other: "", none: false, setup: [], first: -1, did: -1, freq: "", picks: CK_STEPS.map(() => -1) }; }
 function getCheck(){ try { return JSON.parse(localStorage.getItem(CHECK_KEY) || "null"); } catch(e){ return null; } }
 const CHECK_SKIP_KEY = "wwai-check-skip";
@@ -2647,6 +2648,8 @@ function ckLoad(a){
   // Dec 8, 2026: version 8 new-tool-check picks (a list, or one number from before Dec 4) move to the new order.
   if(a && a.v === 8){ const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith("The last time you tried a new AI tool")); const picks = a.picks ? a.picks.slice() : []; const to = [3, 0, 4, 2, 1, 5]; if(k >= 0){ const p = picks[k]; if(Array.isArray(p)) picks[k] = p.map(i => to[i]); else if(typeof p === "number" && p >= 0) picks[k] = to[p]; } a = { ...a, v: 9, picks }; }
   if(a && a.v === 9) a = { ...a, v: 10 };
+  // Dec 8, 2026: version 10 PDF-question picks move to the new options. "New chat and pick a model" is gone, so it becomes "a new chat".
+  if(a && a.v === 10){ const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith("You need a two-page")); const picks = a.picks ? a.picks.slice() : []; if(k >= 0 && typeof picks[k] === "number" && picks[k] >= 0) picks[k] = [0, 3, 1, 1][picks[k]]; a = { ...a, v: 11, picks }; }
   if(!a || a.v !== CK_VERSION) return null;
   // A check-all question saved as one pick before Dec 4, 2026 becomes a list of one.
   if(a.picks) a = { ...a, picks: a.picks.map((p, i) => CK_STEPS[i] && CK_STEPS[i].multi && typeof p === "number" ? (p >= 0 ? [p] : -1) : p) }; return a; }
