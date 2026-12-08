@@ -12,7 +12,7 @@ NOTES = {
  "note": ["Note", "A short box for a warning, a tip or an 'Easy to mix up' point. Tips and common questions get their own icon and tint."],
  "note:plain": ["Note (plain)", "A short sky box with round corners, for one point the learner should not miss."],
  "note:faq": ["Common question note", "Sky box with a ? icon and the label Common question. Used for the Easy to mix up points and other questions learners ask."],
- "note:tip": ["Tip note", "A butter box with a lightbulb. Used once, for the 'check early steps most carefully' tip."],
+ "note:tip": ["Tip note", "A sky note with a lightbulb and the label Tip. Same box as the other notes; only the icon and label differ."],
  "frd:job": ["Job aid callout", "A Fredrickson callout that points to a job aid, with a document badge and Notion page or PDF to print."],
  "table:explore": ["Step explorer", "A table where each row opens its own panel, with a Show all view."],
  "vis:pair": ["Picture row (pair)", "Two pictures side by side, each with a name and one line."],
