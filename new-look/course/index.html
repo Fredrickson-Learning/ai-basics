@@ -1228,6 +1228,8 @@ details.acc>summary::before{color:var(--brand-ink)}
 .copybtn{min-height:44px;font-size:16px;padding:8px 18px;border-radius:999px;border-color:var(--brand-ink)}
 .oparts button,.oparts a{min-height:44px}
 .onav a{font-size:16px}
+/* Dec 8, 2026, Emily: "TOO much spacing in the menu". Part rows are 32px with a mouse (above the 24px WCAG AA minimum); touch screens keep 44px. */
+@media (pointer:fine){.oparts button,.oparts a{min-height:32px;padding-top:5px;padding-bottom:5px}}
 /* 8. Spacing: the last ladder tile gets its bottom padding back; small headings step clear of body text; a new part gets more air. */
 .ladder li:last-child{padding-bottom:14px}
 h3.sub{font-size:22px}
