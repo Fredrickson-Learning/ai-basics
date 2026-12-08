@@ -222,6 +222,28 @@ a.ck-lrow:hover .t{text-decoration:underline}
 @media (max-width:600px){.hub{grid-template-columns:1fr;gap:10px}.hub-lines{display:none}.hub-core{display:none}.hub .hub-l,.hub .hub-r{grid-column:1;grid-row:auto}.hub .hub-detail{margin:6px 0 8px}}
 .note.skip{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .tbl{overflow-x:auto}
+/* Step explorer (Lesson 1 Part 1) */
+.stepx-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 14px;flex-wrap:wrap}
+.stepx-hint{margin:0;color:var(--muted)}
+.stepx-views{display:inline-flex;gap:3px;border:1px solid var(--line);border-radius:12px;padding:4px}
+.stepx-view{border:0;background:var(--bg);color:var(--brand-ink);font:700 16px/1 var(--font);padding:12px 16px;border-radius:8px;min-height:44px;cursor:pointer}
+.stepx-view[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+.stepx-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:10px 26px;align-items:stretch}
+.stepx-grid[hidden],.stepx .tbl[hidden]{display:none}
+.stepx-step{grid-column:1;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:13px 16px;min-height:64px;font:700 17px/1.32 var(--font);color:var(--brand-ink);background:var(--bg);cursor:pointer;width:100%}
+.stepx-step[aria-expanded="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.stepx-step[aria-expanded="false"]:hover{border-color:var(--brand)}
+.stepx-chev{flex:0 0 8px;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-right:3px}
+.stepx-detail{grid-column:2;grid-row:1 / span 6;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);box-shadow:var(--shadow);min-width:0;align-self:stretch;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.stepx-title{margin:0 0 8px;font:700 clamp(20px,2.2vw,26px)/1.3 var(--font-head);color:var(--brand-ink)}
+.stepx-label{margin:10px 0 0;font:700 15px/1.4 var(--font-head);color:var(--brand-ink)}
+.stepx-verdict{margin:0;padding:17px 18px;border-radius:11px;font-weight:700;font-size:19px;line-height:1.45}
+.stepx-check{margin:0;padding-top:12px;border-top:1px solid var(--line);font-size:19px;line-height:1.55}
+.stepx-verdict.good,.stepx-pill.good{background:var(--good-soft);color:var(--good)}
+.stepx-verdict.bad,.stepx-pill.bad{background:var(--bad-soft);color:var(--bad)}
+.stepx-verdict.plain,.stepx-pill.plain{background:var(--accent-soft);color:var(--brand-ink)}
+.stepx-pill{display:block;border-radius:9px;padding:11px 13px;font-weight:700}
+@media (max-width:720px){.stepx-grid{grid-template-columns:minmax(0,1fr)}.stepx-detail{grid-column:1;grid-row:auto}}
 /* Fredrickson callouts share the brand stripe: "At Fredrickson" facts, "Job aid" pointers and "Set up" steps. */
 .frd,.howto{border-top:5px solid;border-image:linear-gradient(90deg,#FF9C01 0 20%,#FDCF0A 20% 40%,#81BD00 40% 60%,#1B92A5 60% 80%,#54B7CA 80% 100%) 1;background:var(--surface)}
 .frd{padding:14px 18px}
@@ -1116,7 +1138,7 @@ const LESSONS = [
     {t:"sh", text:"Should I do this task in AI?"},
     {t:"p", html:`Working in AI isn’t always going to save you time. A task is a good fit for AI when you do it often, you can check the result quickly, and the AI can get the facts it needs. If you can do a task faster than you can explain it, do it yourself.`},
     {t:"p", html:`Real work rarely arrives as one task. A project is a chain of steps, and the AI does some steps well and others poorly. Review the table below to learn where AI is most and least helpful:`},
-    {t:"table", plain:true, head:["When the step needs","The AI does","Your check looks for"], rows:[
+    {t:"table", plain:true, explore:["good","good","good","bad","bad","plain"], head:["When the step needs","The AI does","Your check looks for"], rows:[
       ["Reading, summarizing or sorting text you give it","Well, and in minutes.","Each point against its source, such as a theme against its quotes."],
       ["Filling in a template or changing a format","Well. The facts stay the same, and only their place changes.","Any gap between the result and the original."],
       ["Checking your work against rules you give it","Well. It catches what your own read misses.","Which flags are right. You decide what to fix."],
@@ -3107,6 +3129,7 @@ function renderBlock(b, ctx, seg, n){
     // Fredrickson callout: Fredrickson's own facts, or a pointer to a Fredrickson job aid. The label sits outside the text, so the editor can still edit the text.
     case "frd": { const d = el("div","frd"); d.append(el("p","frd-label", b.kind === "job" ? "Job aid" : "At Fredrickson"), el("div","frd-body",b.html)); return d; }
     case "table": {
+      if(b.explore) return stepExplorer(b);
       const w = el("div","tbl");
       w.innerHTML = `<table><thead><tr>${b.head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((c,i)=>(i===0||b.plain)?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join("")}</tr>`).join("")}</tbody></table>`;
       return w;
@@ -3486,6 +3509,47 @@ function splitBlock(b, ctx, seg){
 
 // Part check: one question at the top of a part. The best answer offers to skip the part and shows its main point.
 // Any other answer, including "not sure", says the part shows how. Nothing is locked: the learner can also just read on.
+// Step explorer: pick a step on the left, see what the AI does and what your check looks for on the right.
+// "Show all" gives the same words as one table. Each row has a kind (good, bad or plain) that sets the colour.
+function stepExplorer(b){
+  const w = el("div","stepx");
+  const kinds = b.explore;
+  const bar = el("div","stepx-bar");
+  const exB = el("button","stepx-view","Explore"), allB = el("button","stepx-view","Show all");
+  [exB,allB].forEach(x => x.type = "button");
+  bar.append(el("p","stepx-hint","Choose a step or view the full table."), el("div","stepx-views"));
+  bar.lastChild.append(exB, allB);
+  const ex = el("div","stepx-grid");
+  const detail = el("section","stepx-detail");
+  detail.setAttribute("aria-live","polite");
+  const btns = b.rows.map((r,i) => {
+    const x = el("button","stepx-step"); x.type = "button"; x.setAttribute("aria-expanded","false");
+    x.append(el("span","",r[0]), el("span","stepx-chev")); x.lastChild.setAttribute("aria-hidden","true");
+    x.addEventListener("click", () => pick(i));
+    return x;
+  });
+  const dTitle = el("h4","stepx-title"), dAi = el("p","stepx-verdict"), dCk = el("p","stepx-check");
+  detail.append(dTitle, el("h5","stepx-label",b.head[1]), dAi, el("h5","stepx-label",b.head[2]), dCk);
+  function pick(i){
+    btns.forEach((x,j) => x.setAttribute("aria-expanded", String(i===j)));
+    const r = b.rows[i];
+    dTitle.textContent = r[0]; dAi.textContent = r[1]; dCk.textContent = r[2];
+    dAi.className = "stepx-verdict " + kinds[i];
+    btns[i].after(detail);
+  }
+  btns.forEach(x => ex.append(x));
+  const tbl = el("div","tbl");
+  tbl.innerHTML = `<table><thead><tr>${b.head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r,i)=>`<tr><td>${r[0]}</td><td><span class="stepx-pill ${kinds[i]}">${r[1]}</span></td><td>${r[2]}</td></tr>`).join("")}</tbody></table>`;
+  function show(explore){
+    exB.setAttribute("aria-pressed", String(explore)); allB.setAttribute("aria-pressed", String(!explore));
+    ex.hidden = !explore; tbl.hidden = explore;
+  }
+  exB.addEventListener("click", () => show(true)); allB.addEventListener("click", () => show(false));
+  pick(0); show(true);
+  w.append(bar, ex, tbl);
+  return w;
+}
+
 function pcheckBlock(b, ctx){
   const k = ctx.heads.length - 1, n = ctx.lesson;
   const pm = ctx.heads[k].text.match(/^Part (\d+)\. /), pn = pm ? pm[1] : "";
