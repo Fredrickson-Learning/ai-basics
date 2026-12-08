@@ -2652,7 +2652,7 @@ function ckLoad(a){
   // Dec 8, 2026: version 7 Friday-update picks move to the new order (least to most set up).
   if(a && a.v === 7){ const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith("You write a status update for the Acme project")); const picks = a.picks ? a.picks.slice() : []; if(k >= 0 && typeof picks[k] === "number" && picks[k] >= 0) picks[k] = [2, 0, 4, 1, 3][picks[k]]; a = { ...a, v: 8, picks }; }
   // Dec 8, 2026: version 8 new-tool-check picks (a list, or one number from before Dec 4) move to the new order.
-  if(a && a.v === 8){ const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith("The last time you tried a new AI tool")); const picks = a.picks ? a.picks.slice() : []; const to = [3, 0, 4, 2, 1, 5]; if(k >= 0){ const p = picks[k]; if(Array.isArray(p)) picks[k] = p.map(i => to[i]); else if(typeof p === "number" && p >= 0) picks[k] = to[p]; } a = { ...a, v: 9, picks }; }
+  if(a && a.v === 8){ const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith("A teammate shares a new AI note-taker")); const picks = a.picks ? a.picks.slice() : []; const to = [3, 0, 4, 2, 1, 5]; if(k >= 0){ const p = picks[k]; if(Array.isArray(p)) picks[k] = p.map(i => to[i]); else if(typeof p === "number" && p >= 0) picks[k] = to[p]; } a = { ...a, v: 9, picks }; }
   if(a && a.v === 9) a = { ...a, v: 10 };
   // Dec 8, 2026: version 10 PDF-question picks move to the new options. "New chat and pick a model" is gone, so it becomes "a new chat".
   if(a && a.v === 10){ const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith("You need a two-page")); const picks = a.picks ? a.picks.slice() : []; if(k >= 0 && typeof picks[k] === "number" && picks[k] >= 0) picks[k] = [0, 3, 1, 1][picks[k]]; a = { ...a, v: 11, picks }; }
