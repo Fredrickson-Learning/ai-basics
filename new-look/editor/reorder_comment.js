@@ -255,7 +255,6 @@
         Object.entries(CK_PLACES).forEach(([app, places]) => add(places, `Places in ${app}, shown under that app`));
       } else if(st.kind === "setup") add(CK_SETUP_ORDER.map(k => CK_SETUP[k]), "Choices, in the order learners see them");
       else if(st.kind === "first") add(CK_FIRST.map(o => o[0]), "Choices, in the order learners see them");
-      else if(st.kind === "did") add(CK_DID.map(o => o[0]), "Choices, in the order learners see them");
       else if(st.kind === "freq") add(CK_FREQ, "Choices, in the order learners see them");
       else if(st.opts) add(st.opts.map(o => o[0]), st.multi ? "Choices (learners check all that apply)" : "Choices, in the order learners see them");
     });

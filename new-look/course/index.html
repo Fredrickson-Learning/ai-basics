@@ -2257,7 +2257,7 @@ function renderHome(){
   next.append(el("h2",null, back ? "Pick up where you left off" : "Customize your experience"));
   next.append(el("p",null, back
     ? "The side menu lists every lesson and shows what you’ve finished."
-    : "Next, answer up to 11 short questions about how you use AI at work. You’ll see which lessons are Recommended or Optional for you. The check takes about 6 minutes. Feel free to skip it."));
+    : "Next, answer up to 10 short questions about how you use AI at work. You’ll see which lessons are Recommended or Optional for you. The check takes about 6 minutes. Feel free to skip it."));
   if(!back){
     const nrow = el("div","ck-actions");
     const nb = el("a","btn","Continue"); nb.href = "#check";
@@ -2301,7 +2301,7 @@ function renderLessons(){
   crow.append(el("span","num",ckSaved?"✓":"?"));
   crow.append(el("div","txt", ckSaved
     ? `<span class="t">AI Skill Check: you start at stage ${ckSaved.overall} of 5</span><span class="b">Each lesson below shows whether your answers made it Recommended or Optional.</span><span class="pm">Saved only in this browser.</span>`
-    : `<span class="t">Optional: Find out which lessons you can skip</span><span class="b">Answer up to 11 short questions about how you use AI at work. Each lesson then shows as Recommended or Optional for you.</span><span class="pm">About 6 minutes.</span>`));
+    : `<span class="t">Optional: Find out which lessons you can skip</span><span class="b">Answer up to 10 short questions about how you use AI at work. Each lesson then shows as Recommended or Optional for you.</span><span class="pm">About 6 minutes.</span>`));
   const cgo = el("div","go"); const cb = el("a","btn ghost", ckSaved?"See my results":"Take the check"); cb.href = "#check";
   cb.addEventListener("click", () => { ck = ckSaved ? ckLoad(ckSaved.answers) : null; });
   cgo.append(cb); crow.append(cgo);
@@ -2434,7 +2434,7 @@ function renderLesson(n){
 }
 
 /* ---------- AI Skill Check ----------
-   Eleven choice questions on #check: five about how the learner usually uses AI, then six scenarios. The page scores them, so no sign-in and no AI call.
+   Ten choice questions on #check: four about how the learner usually uses AI, then six scenarios. The page scores them, so no sign-in and no AI call.
    Each answer carries a stage (1 to 5) for the skills it shows, from the scoring guide in
    executive-assistant-repo/ai-skill-check/drafts/v16-in-course-choices-draft.md.
    The result (stage and lesson plan) is saved in this browser only, and the All lessons page tags each lesson with it. */
@@ -2554,20 +2554,12 @@ const CK_FIRST = [
   ["The source, who it’s for and the format, with the task split into steps I can check.", { material: 4, handoff: 5 }],
   ["A short request and the source. My project or saved instructions already hold who it’s for and the format.", { material: 5, handoff: 4 }]
 ];
-const CK_DID = [
-  ["I use it as it is.", { checking: 1 }],
-  ["I reread it to see whether it sounds right.", { checking: 2 }],
-  ["I check the one fact or number that matters most.", { checking: 3 }],
-  ["I check every number, name and source against the originals.", { checking: 4 }],
-  ["I check first where this kind of task usually goes wrong.", { checking: 5 }]
-];
 const CK_FREQ = ["Every day", "A few days a week", "About once a week", "A few times a month", "Rarely"];
-// The first five steps ask how the learner usually uses AI for work. Someone who hasn't used it skips steps 2 to 5.
+// The first four steps ask how the learner usually uses AI for work. Someone who hasn't used it skips steps 2 to 4.
 const CK_STEPS = [
   { kind: "tool", q: "Which AI tools do you use for work?" },
   { kind: "setup", q: "What have you set up in your AI tools?", hint: "Check all that apply. Count it if you’ve set it up in at least one tool." },
   { kind: "first", q: "When you ask the AI to write something for someone else, such as a call recap for your manager, what do you include?" },
-  { kind: "did", q: "Before an AI answer goes to a client or colleague, what do you usually do with it?" },
   { kind: "freq", q: "How often do you use AI for work?" },
   { q: "You need a two-page summary of a 60-page industry research report. The report is a PDF on your computer. Assume your AI tool has projects. What would you do?",
     opts: [
@@ -2633,7 +2625,7 @@ const CK_LESSONS = [
 const CK_SKIP_BAR = 4;
 
 let ck = null; // answers while the check is open: step -1 is the intro, CK_STEPS.length is the results
-const CK_VERSION = 9; // Dec 4, 2026: version 3 answers are kept, and the "what do you include" pick is moved to its new place in the list. Dec 7, 2026: version 4 recap picks move to the new four-option order.
+const CK_VERSION = 10; // Dec 4, 2026: version 3 answers are kept, and the "what do you include" pick is moved to its new place in the list. Dec 7, 2026: version 4 recap picks move to the new four-option order.
 function ckReset(){ ck = { v: CK_VERSION, step: -1, apps: [], wheres: [], other: "", none: false, setup: [], first: -1, did: -1, freq: "", picks: CK_STEPS.map(() => -1) }; }
 function getCheck(){ try { return JSON.parse(localStorage.getItem(CHECK_KEY) || "null"); } catch(e){ return null; } }
 const CHECK_SKIP_KEY = "wwai-check-skip";
@@ -2641,7 +2633,10 @@ function ckSkipped(){ try { return localStorage.getItem(CHECK_SKIP_KEY) === "1";
 function setCkSkipped(){ try { localStorage.setItem(CHECK_SKIP_KEY, "1"); } catch(e){} }
 // Answers saved with the older questions can't be scored again. The learner keeps the saved stage and lesson tags, and the check opens at its intro.
 // Dec 4, 2026: the "it depends on the stakes" checking answer was dropped, so a saved pick past the end is cleared (saved score unchanged).
-function ckLoad(a){ if(a && a.v === 3){ const to = [2, 4, 0, 5, 1, 3]; a = { ...a, v: 4, first: a.first >= 0 ? to[a.first] : -1 }; }
+function ckLoad(a){
+  // Dec 8, 2026: the "what do you do with an AI answer" question was removed (it only recorded what people say they do), so every later saved pick moves up one place. This runs first, so the older steps below see the current order.
+  if(a && a.v < 10 && Array.isArray(a.picks) && a.picks.length === CK_STEPS.length + 1){ const picks = a.picks.slice(); picks.splice(3, 1); a = { ...a, picks, did: -1, step: Math.min(a.step, CK_STEPS.length) }; }
+  if(a && a.v === 3){ const to = [2, 4, 0, 5, 1, 3]; a = { ...a, v: 4, first: a.first >= 0 ? to[a.first] : -1 }; }
   if(a && a.v === 4){ const ri = CK_STEPS.findIndex(x => x.q && x.q.startsWith("Your manager missed")), to = [1, 3, 0, 2, 1]; const picks = a.picks ? a.picks.slice() : a.picks; if(picks && ri >= 0 && typeof picks[ri] === "number" && picks[ri] >= 0) picks[ri] = to[picks[ri]]; a = { ...a, v: 5, picks }; }
   // Dec 8, 2026: version 5 picks move to the new orders (the "did" answer, the PDF question and the proposal paragraph question).
   if(a && a.v === 5){ const mv = (pre, to) => { const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith(pre)); if(k >= 0 && typeof picks[k] === "number" && picks[k] >= 0) picks[k] = to[picks[k]]; }; const picks = a.picks ? a.picks.slice() : []; mv("You need a two-page", [2, 0, 3, 1, 1]); mv("An AI tool wrote the paragraph", [2, 0, 4, 1, 3]); a = { ...a, v: 6, picks, did: a.did >= 0 ? [2, 0, 4, 1, 3][a.did] : -1 }; }
@@ -2651,18 +2646,18 @@ function ckLoad(a){ if(a && a.v === 3){ const to = [2, 4, 0, 5, 1, 3]; a = { ...
   if(a && a.v === 7){ const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith("You write the same kind of update every Friday")); const picks = a.picks ? a.picks.slice() : []; if(k >= 0 && typeof picks[k] === "number" && picks[k] >= 0) picks[k] = [2, 0, 4, 1, 3][picks[k]]; a = { ...a, v: 8, picks }; }
   // Dec 8, 2026: version 8 new-tool-check picks (a list, or one number from before Dec 4) move to the new order.
   if(a && a.v === 8){ const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith("The last time you tried a new AI tool")); const picks = a.picks ? a.picks.slice() : []; const to = [3, 0, 4, 2, 1, 5]; if(k >= 0){ const p = picks[k]; if(Array.isArray(p)) picks[k] = p.map(i => to[i]); else if(typeof p === "number" && p >= 0) picks[k] = to[p]; } a = { ...a, v: 9, picks }; }
+  if(a && a.v === 9) a = { ...a, v: 10 };
   if(!a || a.v !== CK_VERSION) return null;
   // A check-all question saved as one pick before Dec 4, 2026 becomes a list of one.
-  if(a.picks) a = { ...a, picks: a.picks.map((p, i) => CK_STEPS[i] && CK_STEPS[i].multi && typeof p === "number" ? (p >= 0 ? [p] : -1) : p) }; if(a.did >= CK_DID.length) a = { ...a, did: -1 }; return a; }
+  if(a.picks) a = { ...a, picks: a.picks.map((p, i) => CK_STEPS[i] && CK_STEPS[i].multi && typeof p === "number" ? (p >= 0 ? [p] : -1) : p) }; return a; }
 function ckNone(){ return ck.none; }
-// The steps this learner sees: steps 2 to 5 drop out for someone who hasn't used AI for work.
-function ckActive(){ return CK_STEPS.map((_, i) => i).filter(i => !(ckNone() && i >= 1 && i <= 4)); }
+// The steps this learner sees: steps 2 to 4 drop out for someone who hasn't used AI for work.
+function ckActive(){ return CK_STEPS.map((_, i) => i).filter(i => !(ckNone() && i >= 1 && i <= 3)); }
 function ckStepReady(){
   const k = CK_STEPS[ck.step].kind;
   if(k === "tool") return ck.none || ck.apps.length > 0;
   if(k === "setup") return true;
   if(k === "first") return ck.first >= 0;
-  if(k === "did") return ck.did >= 0;
   if(k === "freq") return !!ck.freq;
   const v = ck.picks[ck.step];
   return CK_STEPS[ck.step].multi ? Array.isArray(v) && v.length > 0 : v >= 0;
@@ -2679,7 +2674,7 @@ function ckScore(){
     // The "my setup already holds it" answer counts in full only when the learner ticked saved instructions. Otherwise it scores as a request with the source.
     if(ck.first === CK_FIRST_SETUP && !(ck.setup.includes(0) || ck.setup.includes(1))) f.material = 3;
     if(f.material < 3 && (ck.setup.includes(0) || ck.setup.includes(2))) f.material = 3; // a saved setup gave it the material
-    add(f); add(CK_DID[ck.did][1]);
+    add(f);
     const saved = [0, 1, 3, 6].some(i => ck.setup.includes(i));
     const linked = ck.setup.includes(6) && ck.setup.includes(3) && (ck.setup.includes(0) || ck.setup.includes(1));
     add({ systems: linked ? 5 : saved ? 4 : ck.setup.includes(2) ? 2 : 1 });
@@ -2770,7 +2765,7 @@ function ckIntro(root){
   const hero = el("div","stack hero");
   hero.append(el("p","eyebrow","Optional"), el("h1",null,"Where are you with AI right now?"),
     el("p","lede","Answer a few short questions to see which lessons you can skip."),
-    el("div","ck-facts",`<span class="chip">Up to 11 questions</span><span class="chip">About 6 minutes</span><span class="chip">Saved only in this browser</span>`));
+    el("div","ck-facts",`<span class="chip">Up to 10 questions</span><span class="chip">About 6 minutes</span><span class="chip">Saved only in this browser</span>`));
   root.append(hero, el("div","stack",`<h2>People build AI skill in five stages</h2>${ckPath(0)}`));
   const acts = el("div","ck-actions");
   const home = el("a","textlink", saved ? "Go to the home page" : "Skip to Lesson 1"); home.href = saved ? "#home" : "#lesson-1";
@@ -2837,7 +2832,7 @@ function ckStep(root){
   });
   head.append(dots);
   const qbox = el("div","ck-qbox");
-  if(["setup","first","did"].includes(st.kind)) qbox.append(el("p","ck-ctx","Think of how you usually work with AI."));
+  if(["setup","first"].includes(st.kind)) qbox.append(el("p","ck-ctx","Think of how you usually work with AI."));
   const h1 = el("h1","ck-q",st.q); h1.id = "ck-h"; qbox.append(h1);
   head.append(qbox);
   head.style.setProperty("--wd", `-${(performance.now() % 16000) / 1000}s`); // the wave carries on where it was instead of starting over
@@ -2889,7 +2884,7 @@ function ckStep(root){
   sync();
 }
 
-// The five "how you usually work" questions, one per step. Radio groups take their name from the step's h1 (id ck-h).
+// The four "how you usually work" questions, one per step. Radio groups take their name from the step's h1 (id ck-h).
 function ckLast(st, card, sync){
   const none = ckNone();
   const groupFor = (body, hint) => { body.setAttribute("aria-labelledby","ck-h"); if(hint) card.append(el("p","ck-ctx",hint)); card.append(body); };
@@ -2944,7 +2939,6 @@ function ckLast(st, card, sync){
     groupFor(setup, st.hint); return;
   }
   if(st.kind === "first") return groupFor(ckRadios("ck-first", CK_FIRST.map(x => x[0]), ck.first, i => { ck.first = i; sync(); }), st.hint);
-  if(st.kind === "did") return groupFor(ckRadios("ck-did", CK_DID.map(x => x[0]), ck.did, i => { ck.did = i; sync(); }));
   if(st.kind === "freq") return groupFor(ckRadios("ck-freq", CK_FREQ, CK_FREQ.indexOf(ck.freq), i => { ck.freq = CK_FREQ[i]; sync(); }));
 }
 
