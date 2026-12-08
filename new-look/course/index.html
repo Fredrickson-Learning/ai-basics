@@ -4041,9 +4041,12 @@ function cardsBlock(b){
   }
   const upTo = LESSONS.findIndex(L => L.blocks.includes(b));
   if(upTo >= 0) w.append(fallBlock(termsThrough(upTo), upTo));
-  w.append(el("p",null,`Print the <a href="${TERMS_PDF}" download>AI terms sheet (PDF)</a> to keep by your computer.`));
   start();
-  return w;
+  // Both activities sit in one mint band (your turn); the print link goes back on white.
+  const out = document.createDocumentFragment();
+  out.append(shade(w));
+  out.append(el("p",null,`Print the <a href="${TERMS_PDF}" download>AI terms sheet (PDF)</a> to keep by your computer.`));
+  return out;
 }
 
 function kcBlock(b, ctx, seg){
