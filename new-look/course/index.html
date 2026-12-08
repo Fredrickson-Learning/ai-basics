@@ -1246,7 +1246,7 @@ h3.sub{font-size:22px}
 /* 10. Two mint bands split only by a hidden score box join into one. */
 .ishade + .score[hidden] + .ishade{margin-top:-32px;padding-top:0}
 /* 11. Skill Check: the question sits just above its answers, with no dead gap. */
-.ck-qbox{display:flex;flex-direction:column;justify-content:flex-end}
+.ck-qbox{display:flex;flex-direction:column;justify-content:center} /* Dec 8, 2026: short questions sit centred in the fixed-height box, not at the bottom (Emily: option 1) */
 /* 12. Phones: boxes keep a wider text column; wide tables show they scroll; the step explorer drops its cramped Show all table. */
 @media (max-width:600px){
   .note,.statement,.frd,.ctx,.reach,.tw,.brief,.vis-wrap,.fmap-wrap,.pnotes,.inj,.ladder-wrap,.flow,.tabs,.proc,.accg,.slist{padding-left:20px;padding-right:20px}
