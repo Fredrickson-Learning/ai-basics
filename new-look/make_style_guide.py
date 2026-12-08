@@ -74,12 +74,12 @@ script = r"""
   const ctx = { interactives: [], checks: [], scoreEls: [], pfold: [], last: false, lesson: 0, heads: [], root };
   order.forEach(t => {
     const s = seen[t], note = NOTES[t] || NOTES[t.split(":")[0]] || [t, "No description yet."];
-    const sec = document.createElement("section"); sec.style.cssText = "margin:0 0 44px;padding-top:20px;border-top:1px solid #d9e2e4";
-    sec.append(el("p","eyebrow",`Block type: ${t}`));
+    const sec = document.createElement("section"); sec.style.cssText = "margin:0 0 80px";
     const h = el("h2",null,note[0]); h.style.margin = "4px 0 6px"; sec.append(h);
     const d = el("p",null,note[1]); sec.append(d);
-    const u = el("p",null,`Used ${s.count} time${s.count>1?"s":""}. Example from Lesson ${s.n+1}.`); u.style.cssText = "font-size:14px;opacity:.75"; sec.append(u);
-    const demo = document.createElement("div"); demo.style.cssText = "margin-top:14px";
+    const u = el("p",null,`Used ${s.count} time${s.count>1?"s":""}. Example from Lesson ${s.n+1}.`); u.textContent += ` Code name: ${t}.`; u.style.cssText = "font-size:14px;opacity:.7;margin:4px 0 0"; sec.append(u);
+    const tag = el("p",null,"Example"); tag.style.cssText = "margin:18px 0 0;display:inline-block;padding:4px 14px;border-radius:10px 10px 0 0;background:#5E7377;color:#fff;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase"; sec.append(tag);
+    const demo = document.createElement("div"); demo.style.cssText = "border:2px solid #5E7377;border-radius:0 16px 16px 16px;padding:28px;overflow:hidden;background:#fff";
     try{ ctx.heads = [{text: "Part 1. Example part"}]; const node = renderBlock(s.b, ctx, 0, s.n); if(node) demo.append(node); else demo.append(el("p",null,"(Not shown to learners.)")); }
     catch(e){ demo.append(el("p",null,"(This block needs its lesson around it to show, so it is not drawn here.)")); }
     sec.append(demo); body.append(sec);
