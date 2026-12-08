@@ -2536,7 +2536,7 @@ const CK_AGENT_PLACES = ["Cowork", "Claude Code", "Work", "Copilot Cowork"];
 // CK_SETUP_ORDER is the order the page shows them in.
 const CK_SETUP = [
   "Instructions saved in a project, such as background on a client or how you like things written",
-  "Your own saved instructions or memory that apply to every chat",
+  "Saved instructions or memory that apply to every chat, outside any project",
   "Files saved in a project, such as notes, a transcript or a past example",
   "A connection to another tool, such as your email, Teams or calendar",
   "Nothing is set up",
@@ -2555,11 +2555,11 @@ const CK_FIRST = [
   ["A short request and the source. My project or saved instructions already hold who it’s for and the format.", { material: 5, handoff: 4 }]
 ];
 const CK_DID = [
-  ["I check the one fact or number that matters most.", { checking: 3 }],
-  ["Most of the time, I use it as it is.", { checking: 1 }],
-  ["I check first where this kind of task usually goes wrong.", { checking: 5 }],
+  ["I use it as it is.", { checking: 1 }],
   ["I reread it to see whether it sounds right.", { checking: 2 }],
-  ["I check every number, name and source against the originals.", { checking: 4 }]
+  ["I check the one fact or number that matters most.", { checking: 3 }],
+  ["I check every number, name and source against the originals.", { checking: 4 }],
+  ["I check first where this kind of task usually goes wrong.", { checking: 5 }]
 ];
 const CK_FREQ = ["Every day", "A few days a week", "About once a week", "A few times a month", "Rarely"];
 // The first five steps ask how the learner usually uses AI for work. Someone who hasn't used it skips steps 2 to 5.
@@ -2569,29 +2569,28 @@ const CK_STEPS = [
   { kind: "first", q: "When you ask the AI to write something for someone else, such as a call recap for your manager, what do you include?" },
   { kind: "did", q: "Before an AI answer goes to a client or colleague, what do you usually do with it?" },
   { kind: "freq", q: "How often do you use AI for work?" },
-  { q: "You need a two-page summary of a 60-page industry research report. The report is a PDF on your computer. What would you do?",
+  { q: "You need a two-page summary of a 60-page industry research report. The report is a PDF on your computer. Assume your AI tool has projects. What would you do?",
     opts: [
+      ["Attach it to the chat I already have open.", {}, { choose: 1 }],
+      ["Add it to a project’s files.", {}, { choose: 2 }],
       ["Attach it to a new chat.", {}, { choose: 3 }],
-      ["Use whichever AI chat I already have open.", {}, { choose: 1 }],
-      ["Attach it to a new chat and turn up the thinking.", {}, { choose: 4 }],
-      ["Upload it to a project’s files.", {}, { choose: 2 }],
-      ["Give the AI the file through a connector.", {}, { choose: 2 }]] },
+      ["Attach it to a new chat and pick a model or turn up the thinking.", {}, { choose: 4 }]] },
   { q: "Your manager missed a 45-minute client call and wants a short recap. What would you give the AI tool?",
     opts: [
       // Dec 7, 2026: these build on each other, in order (Emily: "Do you see how I'm building on the first option?").
-      ["A quick request: “Recap today’s client call.”", { material: 1, handoff: 1 }],
-      ["A quick request and the call transcript.", { material: 3, handoff: 3 }],
-      ["A detailed request (who it’s for and what format it should be in) and the call transcript.", { material: 4, handoff: 4 }],
-      ["A detailed request, the call transcript, and what my manager must decide next.", { material: 5, handoff: 5 }]] },
+      ["A short request, such as “Recap today’s client call.”", { material: 1, handoff: 1 }],
+      ["A short request and the call transcript.", { material: 3, handoff: 3 }],
+      ["A request that says who it’s for and the format, plus the call transcript.", { material: 4, handoff: 4 }],
+      ["That request, the transcript and what my manager must decide next.", { material: 5, handoff: 5 }]] },
   { q: "An AI tool wrote the paragraph below for a client proposal. Before the proposal goes out, what would you check?",
     assume: "Assume the paragraph is what the client asked for.",
     material: "Remote teams that get weekly coaching are 42% more likely to stay past their first year, according to a 2024 Gallup study. Coaching also cuts onboarding time in half at most companies.",
     opts: [
-      ["Whether the 42% figure is really in the Gallup study.", { checking: 3, behaves: 3 }],
-      ["Nothing. The paragraph reads well, so I’d use it.", { checking: 1, behaves: 1 }],
-      ["The onboarding claim first, because it names no source.", { checking: 5, behaves: 5 }],
-      ["Whether the numbers look about right.", { checking: 2, behaves: 2 }],
-      ["I’d ask the AI for its sources, then open them.", { checking: 4, behaves: 4 }]] },
+      ["I’d use it as it is, since it reads well.", { checking: 1, behaves: 1 }],
+      ["Whether it sounds right to me.", { checking: 2, behaves: 2 }],
+      ["The 42% figure, by finding it in the Gallup study.", { checking: 3, behaves: 3 }],
+      ["Every claim, by asking the AI for its sources and opening each one.", { checking: 4, behaves: 4 }],
+      ["The onboarding claim first, which names no source.", { checking: 5, behaves: 5 }]] },
   { q: "You want an agent, such as Claude Cowork, to put 30 workshop sign-up forms from one folder into a single spreadsheet. Which brief is closest to the one you’d write?",
     opts: [
       ["“Put the Spring Workshop forms into one spreadsheet with each name, email and session. Fix any typos in the forms.”", { handoff: 3, risk: 2 }, { agent: 3 }],
@@ -2634,7 +2633,7 @@ const CK_LESSONS = [
 const CK_SKIP_BAR = 4;
 
 let ck = null; // answers while the check is open: step -1 is the intro, CK_STEPS.length is the results
-const CK_VERSION = 5; // Dec 4, 2026: version 3 answers are kept, and the "what do you include" pick is moved to its new place in the list. Dec 7, 2026: version 4 recap picks move to the new four-option order.
+const CK_VERSION = 6; // Dec 4, 2026: version 3 answers are kept, and the "what do you include" pick is moved to its new place in the list. Dec 7, 2026: version 4 recap picks move to the new four-option order.
 function ckReset(){ ck = { v: CK_VERSION, step: -1, apps: [], wheres: [], other: "", none: false, setup: [], first: -1, did: -1, freq: "", picks: CK_STEPS.map(() => -1) }; }
 function getCheck(){ try { return JSON.parse(localStorage.getItem(CHECK_KEY) || "null"); } catch(e){ return null; } }
 const CHECK_SKIP_KEY = "wwai-check-skip";
@@ -2644,6 +2643,8 @@ function setCkSkipped(){ try { localStorage.setItem(CHECK_SKIP_KEY, "1"); } catc
 // Dec 4, 2026: the "it depends on the stakes" checking answer was dropped, so a saved pick past the end is cleared (saved score unchanged).
 function ckLoad(a){ if(a && a.v === 3){ const to = [2, 4, 0, 5, 1, 3]; a = { ...a, v: 4, first: a.first >= 0 ? to[a.first] : -1 }; }
   if(a && a.v === 4){ const ri = CK_STEPS.findIndex(x => x.q && x.q.startsWith("Your manager missed")), to = [1, 3, 0, 2, 1]; const picks = a.picks ? a.picks.slice() : a.picks; if(picks && ri >= 0 && typeof picks[ri] === "number" && picks[ri] >= 0) picks[ri] = to[picks[ri]]; a = { ...a, v: 5, picks }; }
+  // Dec 8, 2026: version 5 picks move to the new orders (the "did" answer, the PDF question and the proposal paragraph question).
+  if(a && a.v === 5){ const mv = (pre, to) => { const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith(pre)); if(k >= 0 && typeof picks[k] === "number" && picks[k] >= 0) picks[k] = to[picks[k]]; }; const picks = a.picks ? a.picks.slice() : []; mv("You need a two-page", [2, 0, 3, 1, 1]); mv("An AI tool wrote the paragraph", [2, 0, 4, 1, 3]); a = { ...a, v: 6, picks, did: a.did >= 0 ? [2, 0, 4, 1, 3][a.did] : -1 }; }
   if(!a || a.v !== CK_VERSION) return null;
   // A check-all question saved as one pick before Dec 4, 2026 becomes a list of one.
   if(a.picks) a = { ...a, picks: a.picks.map((p, i) => CK_STEPS[i] && CK_STEPS[i].multi && typeof p === "number" ? (p >= 0 ? [p] : -1) : p) }; if(a.did >= CK_DID.length) a = { ...a, did: -1 }; return a; }
