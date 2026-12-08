@@ -1188,6 +1188,66 @@ h2.ico .icon{box-sizing:content-box;width:20px;height:20px;padding:8px;border-ra
 .frd-mark{padding:5px}
 /* Three ways keeps its bold sentence-case title (Emily: "i liked how this was formatted before"). */
 .tw-t{font:700 18px/1.4 var(--font);letter-spacing:0;text-transform:none;color:var(--ink);margin:0 0 12px}
+/* Course audit fixes (Dec 8, 2026, Emily: "I want to fix all of these"). Five reviewers checked every lesson at desktop and phone width. */
+/* 1. Callouts share one corner size. */
+.note.faq,.note.tip{border-radius:28px}
+/* 2. Right and wrong never by colour alone. "Not quite" no longer looks like the butter key statement. No hard bars. */
+.fb,.fb.ok,.fb.no{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.fb.ok{border-color:var(--good)}
+.fb.info{border:2px solid var(--line)}
+.fb.no{border-color:var(--bad)}
+.opt.right,.opt.wrong{background:#fff;border-width:2px}
+.opt.right::after,.opt.wrong::after{margin-left:auto;flex:none;align-self:center;padding:2px 10px;border-radius:999px;font:700 13px/1.6 var(--font-head);color:#fff}
+.opt.right::after{content:"Right answer";background:var(--good)}
+.opt.wrong::after{content:"Your answer";background:var(--bad)}
+/* 3. Picked, focused and disabled states are easy to see. */
+.opt:has(input:checked){border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.opt:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.opt input{width:20px;height:20px;flex:none}
+.btn:disabled{opacity:1;background:#DCE6E7;color:#4A6568;border-color:#DCE6E7}
+/* 4. Explainer boxes are sky with soft corners, not white boxes with grey lines. Rows inside are white tiles. */
+.tabs,.proc,.accg,.slist{background:var(--sky);border:0;box-shadow:none;border-radius:28px;padding:20px 24px}
+.ptabs-frame{background:var(--sky);border-radius:28px;padding:20px}
+.ptabs{border:0;box-shadow:none;border-radius:14px}
+details.acc{background:var(--sky);border:0;border-radius:22px}
+.accg details.acc{background:#fff;border:0;border-radius:14px;margin:0 0 8px}
+.accg details.acc:last-child{margin-bottom:0}
+details.acc>summary::before{color:var(--brand-ink)}
+.ciact{border:0;border-radius:24px}
+/* 5. Steps as tabs use pills, like every other tab. */
+.ptabs-strip{border-bottom:0;gap:6px}
+.ptab{border-bottom:0;margin:0;border-radius:999px;padding:8px 14px 8px 8px}
+.ptab[aria-selected="true"]{background:var(--brand);color:#fff}
+.ptab[aria-selected="true"] .pnum{background:#fff;border-color:#fff;color:var(--brand)}
+/* 6. Step explorer buttons are pills. */
+.stepx-view{border-radius:999px}
+/* 7. Tap targets at least 44px, labels at least 16px. */
+.tab,.ltabs .tab,.ltabs .tab:first-child{min-height:44px;font-size:16px}
+.copybtn{min-height:44px;font-size:16px;padding:8px 18px;border-radius:999px;border-color:var(--brand-ink)}
+.oparts button,.oparts a{min-height:44px}
+.onav a{font-size:16px}
+/* 8. Spacing: the last ladder tile gets its bottom padding back; small headings step clear of body text; a new part gets more air. */
+.ladder li:last-child{padding-bottom:14px}
+h3.sub{font-size:22px}
+.seg{padding-top:64px}
+/* 9. Sort and match feedback show where the learner looks. */
+.sort .status:not(:empty){font-size:16px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.omfb{position:sticky;bottom:12px;z-index:5}
+/* 10. Two mint bands split only by a hidden score box join into one. */
+.ishade + .score[hidden] + .ishade{margin-top:-32px;padding-top:0}
+/* 11. Skill Check: the question sits just above its answers, with no dead gap. */
+.ck-qbox{display:flex;flex-direction:column;justify-content:flex-end}
+/* 12. Phones: boxes keep a wider text column; wide tables show they scroll; the step explorer drops its cramped Show all table. */
+@media (max-width:600px){
+  .note,.statement,.frd,.ctx,.reach,.tw,.brief,.vis-wrap,.fmap-wrap,.pnotes,.inj,.ladder-wrap,.flow,.tabs,.proc,.accg,.slist{padding-left:20px;padding-right:20px}
+  .note.faq,.note.tip{padding-left:20px;padding-right:20px}
+  .note.faq::before,.note.tip::before{left:20px}
+  .note.faq::after,.note.tip::after{left:74px}
+  .ladder li{padding-left:56px}
+  .tbl.cmp{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .tbl.cmp th:first-child,.tbl.cmp td:first-child{min-width:96px;width:96px}
+  .stepx-view{display:none}
+}
 </style>
 
 <header class="top"><div class="top-in">
