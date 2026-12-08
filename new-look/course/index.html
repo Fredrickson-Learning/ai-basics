@@ -1260,6 +1260,15 @@ h3.sub{font-size:22px}
 .flow .leaf ul{font-size:15px}
 .pile{border-style:solid;border-color:var(--field-line)}
 .score{background:var(--sky);border:0}
+/* Wavy mint bands (Dec 8, 2026, Emily: the full-width block the content sits in has wavy edges) */
+.ishade{background:none;box-shadow:none;clip-path:none;position:relative;isolation:isolate;--t:20px;--b:20px}
+.ishade::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:var(--mint);
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,0 200,0 400,10 S600,20 800,10 V20 H0Z'/%3E%3C/svg%3E"),linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,20 200,20 400,10 S600,0 800,10 V0 H0Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,0 200,0 400,10 S600,20 800,10 V20 H0Z'/%3E%3C/svg%3E"),linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,20 200,20 400,10 S600,0 800,10 V0 H0Z'/%3E%3C/svg%3E");
+  -webkit-mask-repeat:repeat-x,no-repeat,repeat-x;mask-repeat:repeat-x,no-repeat,repeat-x;
+  -webkit-mask-size:800px var(--t),100% calc(100% - var(--t) - var(--b)),800px var(--b);mask-size:800px var(--t),100% calc(100% - var(--t) - var(--b)),800px var(--b);
+  -webkit-mask-position:0 0,0 var(--t),0 100%;mask-position:0 0,0 var(--t),0 100%}
+.ishade + .ishade,.ishade + .score[hidden] + .ishade{--t:0px}
+.ishade:has(+ .ishade),.ishade:has(+ .score[hidden] + .ishade){--b:0px}
 </style>
 
 <header class="top"><div class="top-in">
