@@ -2085,7 +2085,7 @@ const SETUP = {
   builds: "Download the one-page AI terms sheet to keep by your computer.",
   intro: "Print this one-page sheet before you start the course. The lessons use the same terms.",
   blocks: [
-    {t:"frd", kind:"job", html:`<p><b>Print the AI terms sheet before you start.</b> The one-page sheet defines 13 common AI terms, such as app, model and agent, with an example for each. Keep it by your computer as you work through the lessons.</p><p><a class="btn" href="files/ai-terms-sheet.pdf" download="">Download the AI terms sheet (PDF)</a></p>`},
+    {t:"frd", kind:"job", html:`<p><b>Print the AI terms sheet before you start.</b> The one-page sheet defines 13 common AI terms, such as app, model and agent, with an example for each. Keep it by your computer while taking this course and to refer to when discussing AI with clients.</p><p><a class="btn" href="files/ai-terms-sheet.pdf" download="">Download the AI terms sheet (PDF)</a></p>`},
     {t:"setupend", html:`Next, the AI Skill Check shows which lessons you can skip.`}
   ]
 };
@@ -2192,17 +2192,17 @@ wideMQ.addEventListener("change", () => { if(wideMQ.matches && drawer.open) draw
 // Small, non-working samples of each kind of block, shown on the home page. They use the course's own classes, so they always match.
 // PEEKS_LEARN help the learner learn; PEEKS_WORK help them set up their own AI work as they go.
 const PEEKS_LEARN = [
-  ["Try it", "A sample AI app inside the course. You change a setting, such as the model, and see how the reply changes.",
+  ["Try it", "You will interact with a generic AI app throughout the course to practice changing models, adjusting thinking, and other skills.",
     `<div class="simwin"><div class="simbar"><span class="simapp">Sample AI app</span><span class="simsp"></span><div class="simset"><label><input type="radio" name="peek-sim" disabled><span>Smaller</span></label><label><input type="radio" name="peek-sim" checked disabled><span>Larger</span></label></div></div><div class="simthread"><div class="simyou"><p>Total the hours in this table.</p></div><div class="simreply"><p>The total is 182 hours.</p></div></div></div>`],
-  ["Practice", "A few questions at the end of each part, to check that you understood it. Each answer explains why. Practice doesn’t count toward your score.",
+  ["Practice", "Short practice questions sit inside each lesson. You get feedback right away, and they don’t count toward your score.",
     `<div class="kc"><p class="eyebrow ico">${icon("practice")}Practice</p><p class="q">Edit the Word file you have open.</p><div class="opts"><span class="opt right"><input type="radio" checked disabled><span>Copilot</span></span><span class="opt"><input type="radio" disabled><span>Claude</span></span></div><p class="peek-fb">Correct. Copilot is built into Word.</p></div>`],
-  ["Knowledge Check", "Graded questions at the end of each lesson, on the whole lesson. Your score appears after the last question.",
+  ["Knowledge Check", "You will answer a few knowledge check questions at the end of each lesson to ensure you understood key concepts. Your answers count toward your lesson score.",
     `<div class="kc"><p class="eyebrow">Question</p><p class="q">Which app reads your Teams meetings with no setup?</p><div class="opts"><span class="opt"><input type="radio" disabled><span>Copilot, with a license</span></span><span class="opt"><input type="radio" disabled><span>Gemini</span></span></div><span class="btn peek-btn">Submit</span></div>`]
 ];
 const PEEKS_WORK = [
   ["System Changes + Habits", "Every lesson summarizes what you can fix on a system level to optimize your AI workflow, and what depends on you building new habits. A PDF at the end of the course summarizes these for you.",
     `<div class="slist"><p class="eyebrow">Your setup list after Lesson 2</p><h3>Set up once</h3><ul><li>Turn on web search.<span class="sl-tag new">New</span></li><li>Let the app run code to calculate.<span class="sl-tag new">New</span></li><li>Lesson 2 lines.<span class="sl-tag new">New</span></li></ul><h3>Habits to keep</h3><ul><li>Start a new chat.<span class="sl-tag new">New</span></li></ul></div>`],
-  ["Job aid and At Fredrickson", "Links to Fredrickson job aids in Notion that you keep using at work, and how each topic works at Fredrickson.",
+  ["Job aid and At Fredrickson", "You will see links to job aids from the AI Knowledge Base throughout the course. ",
     `<div class="frd"><p class="frd-label ico">${icon("job")}Job aid</p><div class="frd-body"><u>Choose the Right AI Tool for a Task</u></div></div>`]
 ];
 const peekGrid = list => `<div class="peeks">${list.map(([t, d, v]) => `<div class="peek-card"><h4>${t}</h4><div class="peek" inert><span class="peek-tag">Sample</span><div class="peek-in" aria-hidden="true">${v}</div></div><p>${d}</p></div>`).join("")}</div>`;
