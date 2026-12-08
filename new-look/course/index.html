@@ -1033,7 +1033,15 @@ details.acc{border-radius:16px}
 .note.faq::after{content:"Common question";display:block;order:-1;position:absolute;left:68px;top:18px;font-size:11px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .note.faq{padding-top:40px;padding-bottom:18px}
 
-.frd{border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.frd{border-radius:16px;background:var(--sky);border:1px solid var(--line);border-top:0;position:relative;overflow:hidden;padding:22px 22px 18px}
+/* Fredrickson brand stripe: the dot-trail colours, teal to orange. */
+.frd::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#1B92A5 0 20%,#54B7CA 20% 40%,#81BD00 40% 60%,#FDCF0A 60% 80%,#FF9C01 80% 100%)}
+.frd-head{display:flex;align-items:center;gap:14px;margin:0 0 10px}
+.frd-mark{width:auto;height:40px;flex:0 0 auto}
+.frd-doc{width:34px;height:41px;flex:0 0 auto}
+.frd-labels p{margin:0}
+.frd .frd-label{font:800 13px/1.3 var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--brand-ink)}
+.frd-kind{font-size:15px;color:var(--muted)}
 /* Tabs are pills, never underlines. */
 .tablist{border-bottom:0;gap:6px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:22px;width:fit-content;max-width:100%;box-sizing:border-box}
 .tab,.ltabs .tab,.ltabs .tab:first-child{flex:0 0 auto;border-bottom:0;border-radius:999px;padding:8px 16px;font-family:var(--font-head);font-size:14px}
@@ -2161,9 +2169,7 @@ const ICON_RULES = [
   [".eyebrow", /^Practice/, "practice"],
   [".eyebrow", /^Try it$/, "try"],
   ["h2", /^Knowledge Check/, "check"],
-  ["h2", /^Match each term/, "terms"],
-  [".frd-label", /^At Fredrickson$/, "fred"],
-  [".frd-label", /^Job aid$/, "job"]
+  ["h2", /^Match each term/, "terms"]
 ];
 function addIcons(root){
   ICON_RULES.forEach(([sel, re, k]) => root.querySelectorAll(sel).forEach(e => {
@@ -3141,7 +3147,18 @@ function renderBlock(b, ctx, seg, n){
     // A note that starts with [unconfirmed or [needs is a reminder for the editors, so learners never see it.
     case "note": return /^\[(unconfirmed|needs)/.test(b.html) ? null : el("div", /^<b>Check early steps most carefully/.test(b.html) ? "note tip" : /^<b>(Easy to mix up|Same word, different meaning|Agent or agentic AI\?|Is the AI learning from you\?)/.test(b.html) ? "note faq" : "note", b.html);
     // Fredrickson callout: Fredrickson's own facts, or a pointer to a Fredrickson job aid. The label sits outside the text, so the editor can still edit the text.
-    case "frd": { const d = el("div","frd"); d.append(el("p","frd-label", b.kind === "job" ? "Job aid" : "At Fredrickson"), el("div","frd-body",b.html)); return d; }
+    // Dec 8, 2026: stronger Fredrickson branding (Emily). The brand stripe runs across the top. "At Fredrickson" shows the dot-trail mark; a job aid shows a document badge and says whether it's a Notion page or a PDF.
+    case "frd": {
+      const job = b.kind === "job", pdf = job && /\.pdf"/.test(b.html);
+      const d = el("div", "frd" + (job ? " frd-job" : " frd-fred"));
+      const head = el("div","frd-head");
+      if(job) head.innerHTML = `<svg class="frd-doc" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path d="M4 2h22l10 10v32a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="#fff" stroke="#136977" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 2v10h10" fill="#54B7CA" stroke="#136977" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 22h20M9 29h20M9 36h13" stroke="#136977" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+      else head.innerHTML = `<img class="frd-mark" src="img/fredrickson-mark.png" alt="" width="3018" height="1850">`;
+      const lab = el("div","frd-labels");
+      lab.append(el("p","frd-label", job ? "Job aid" : "At Fredrickson"));
+      if(job) lab.append(el("p","frd-kind", pdf ? "PDF to print" : "Notion page"));
+      head.append(lab);
+      d.append(head, el("div","frd-body",b.html)); return d; }
     case "table": {
       if(b.explore) return stepExplorer(b);
       const w = el("div","tbl");
