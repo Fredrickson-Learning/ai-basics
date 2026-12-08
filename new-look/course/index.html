@@ -2568,13 +2568,13 @@ const CK_STEPS = [
       ["Attach it to a new chat.", {}, { choose: 3 }],
       ["Ask an agent to read the file from my computer.", {}, { choose: 4 }],
       ["Put it in a project’s files.", {}, { choose: 2 }]] },
-  { q: "Your manager missed a 45-minute client call and wants a short recap. What would you give the AI tool?",
+  // Dec 8, 2026: real messages instead of descriptions, in mixed order (Emily: "I'd rather the learner pick from several real examples"). The best one says what the manager already knows, so it doesn't assume a decision.
+  { q: "Your manager missed a 45-minute client call with Acme and wants a short recap. Which message is closest to what you’d send the AI tool?",
     opts: [
-      // Dec 7, 2026: these build on each other, in order (Emily: "Do you see how I'm building on the first option?").
-      ["A short request, such as “Recap today’s client call.”", { material: 1, handoff: 1 }],
-      ["A short request and the call transcript.", { material: 3, handoff: 3 }],
-      ["A request that says who it’s for and the format, plus the call transcript.", { material: 4, handoff: 4 }],
-      ["That request, the transcript and what my manager must decide next.", { material: 5, handoff: 5 }]] },
+      ["“Write a recap of today’s Acme call for my manager.” Nothing attached.", { material: 1, handoff: 1 }],
+      ["“Write a detailed recap of everything we covered so my manager doesn’t miss anything.” Transcript attached.", { material: 3, handoff: 3 }],
+      ["“My manager knows the project but missed today’s call. Recap it in five bullets: what changed, what we agreed and who does what next.” Transcript attached.", { material: 5, handoff: 5 }],
+      ["“Summarize this transcript.” Transcript attached.", { material: 3, handoff: 2 }]] },
   { q: "An AI tool wrote the paragraph below for a client proposal. Before the proposal goes out, what would you check?",
     assume: "Assume the paragraph is what the client asked for.",
     material: "Remote teams that get weekly coaching are 42% more likely to stay past their first year, according to a 2024 Gallup study. Coaching also cuts onboarding time in half at most companies.",
@@ -2626,7 +2626,7 @@ const CK_LESSONS = [
 const CK_SKIP_BAR = 4;
 
 let ck = null; // answers while the check is open: step -1 is the intro, CK_STEPS.length is the results
-const CK_VERSION = 11; // Dec 4, 2026: version 3 answers are kept, and the "what do you include" pick is moved to its new place in the list. Dec 7, 2026: version 4 recap picks move to the new four-option order.
+const CK_VERSION = 12; // Dec 4, 2026: version 3 answers are kept, and the "what do you include" pick is moved to its new place in the list. Dec 7, 2026: version 4 recap picks move to the new four-option order.
 function ckReset(){ ck = { v: CK_VERSION, step: -1, apps: [], wheres: [], other: "", none: false, setup: [], first: -1, did: -1, freq: "", picks: CK_STEPS.map(() => -1) }; }
 function getCheck(){ try { return JSON.parse(localStorage.getItem(CHECK_KEY) || "null"); } catch(e){ return null; } }
 const CHECK_SKIP_KEY = "wwai-check-skip";
@@ -2650,6 +2650,8 @@ function ckLoad(a){
   if(a && a.v === 9) a = { ...a, v: 10 };
   // Dec 8, 2026: version 10 PDF-question picks move to the new options. "New chat and pick a model" is gone, so it becomes "a new chat".
   if(a && a.v === 10){ const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith("You need a two-page")); const picks = a.picks ? a.picks.slice() : []; if(k >= 0 && typeof picks[k] === "number" && picks[k] >= 0) picks[k] = [0, 3, 1, 1][picks[k]]; a = { ...a, v: 11, picks }; }
+  // Dec 8, 2026: version 11 recap picks move to the closest real message.
+  if(a && a.v === 11){ const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith("Your manager missed")); const picks = a.picks ? a.picks.slice() : []; if(k >= 0 && typeof picks[k] === "number" && picks[k] >= 0) picks[k] = [0, 3, 1, 2][picks[k]]; a = { ...a, v: 12, picks }; }
   if(!a || a.v !== CK_VERSION) return null;
   // A check-all question saved as one pick before Dec 4, 2026 becomes a list of one.
   if(a.picks) a = { ...a, picks: a.picks.map((p, i) => CK_STEPS[i] && CK_STEPS[i].multi && typeof p === "number" ? (p >= 0 ? [p] : -1) : p) }; return a; }
