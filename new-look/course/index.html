@@ -416,7 +416,6 @@ textarea.write{font:inherit;color:var(--ink);background:var(--bg);border:1.5px s
 .panel{padding:18px 0 0;display:flex;flex-direction:column;gap:12px}
 /* Left-aligned tabs: hint, tab labels and content share one left edge. */
 .tabhint{margin:14px 0 4px;font-size:15px;color:var(--muted)}
-.ltabs .tabhint,.stack > .tabhint{margin:0 0 12px;color:var(--ink);font-weight:700}
 .ltabs .tab{flex:0 0 auto;padding:12px 14px}
 .ltabs .tab:first-child{padding-left:0}
 .ltabs .panel>p:first-child{margin-top:0}
@@ -1232,6 +1231,15 @@ details.acc>summary::before{color:var(--brand-ink)}
 .stepx-view{border-radius:999px}
 /* 7. Tap targets at least 44px, labels at least 16px. */
 .tab,.ltabs .tab,.ltabs .tab:first-child{min-height:44px;font-size:16px}
+/* Dec 8, 2026, Emily: tabs must look like tabs without a "select a tab" line. Folder tabs: each tab is a white-tinted tab shape
+   on the sky box; the open tab is solid white with a teal top edge and joins the white panel under it. */
+.ltabs .tablist{background:none;border:0;padding:0;gap:6px;border-radius:0;width:auto;align-items:flex-end}
+.ltabs .tab,.ltabs .tab:first-child{border-radius:16px 16px 0 0;background:rgba(255,255,255,.5);color:var(--ink);padding:12px 22px;border-top:3px solid transparent}
+.ltabs .tab:hover{background:rgba(255,255,255,.85);color:var(--brand)}
+.ltabs .tab[aria-selected="true"]{background:#fff;color:var(--brand);border-top-color:var(--brand)}
+.ltabs .panel{background:#fff;border-radius:0 16px 16px 16px;padding:22px 26px}
+.ltabs .tabhint{margin:0 0 12px}
+@media (max-width:520px){.ltabs .tablist{display:flex}.ltabs .tab,.ltabs .tab:first-child{padding:10px 14px}}
 .copybtn{min-height:44px;font-size:16px;padding:8px 18px;border-radius:999px;border-color:var(--brand-ink)}
 .oparts button,.oparts a{min-height:44px}
 .onav a{font-size:16px}
@@ -3994,8 +4002,7 @@ function tabsBlock(b){
   function select(i){ [...list.children].forEach((x,j)=>{ x.setAttribute("aria-selected", j===i); x.tabIndex = j===i?0:-1; }); panels.forEach((p,j)=>p.hidden = j!==i); }
   w.append(list, ...panels);
   w.classList.add("ltabs"); // Every tab block is left-aligned, so tabs never read as column headers.
-  // Dec 8, 2026, Emily: nothing in the block said these were tabs. Every tab block now opens with a line that says to select one.
-  w.prepend(el("p","tabhint",b.hint || "Select a tab to see each one."));
+  if(b.hint) w.prepend(el("p","tabhint",b.hint));
   return w;
 }
 
@@ -4008,7 +4015,6 @@ function qrows(rows, sm){
 function processTabs(b){
   const frame = el("div","stack");
   if(b.intro) frame.append(el("p",null,b.intro));
-  if(!b.intro) frame.append(el("p","tabhint",b.hint || "Select a step to open it, or use Back and Next.")); // Dec 8, 2026: every tab block says it is tabs
   const outer = el("div","ptabs-frame"), w = el("div","ptabs"); outer.append(w); frame.append(outer);
   const id = "pt" + (++uid); let i = 0;
   const strip = el("div","ptabs-strip"); strip.setAttribute("role","tablist"); strip.setAttribute("aria-label", b.tabsLabel || "Steps"); strip.style.setProperty("--n", b.steps.length);
