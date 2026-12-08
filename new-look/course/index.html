@@ -1289,6 +1289,12 @@ h3.sub{font-size:22px}
 .seg > h3.sub{margin-bottom:calc(14px - var(--block-gap))}
 .seg > :is(.vis-wrap,.fmap-wrap,.pnotes,.inj,.ladder-wrap,.flow,.tw,.ctx,.reach,.brief){margin-top:0;margin-bottom:0}
 @media (max-width:600px){:root{--block-gap:40px;--text-gap:24px}}
+/* Even side margins (Dec 8, 2026, Emily: "make sure on every page there is an even margin on both left and right sides").
+   The amorphous edge is drawn about 6px (8px on statement, Fredrickson and common question boxes) inside each box, so the box grows by that much on each side and its visible edge meets the text column. */
+@supports (-webkit-mask-box-image:none) or (mask-border:none){
+  .seg > :is(.note,.ctx,.reach,.tw,.brief,.vis-wrap,.fmap-wrap,.pnotes,.inj,.ladder-wrap,.flow,.score){margin-left:-6px;margin-right:-6px}
+  .seg > :is(.statement,.frd,.note.faq){margin-left:-8px;margin-right:-8px}
+}
 /* Wavy top edge on title bands, to match the mint bands */
 header.top{border-bottom-color:transparent}
 header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:100%;height:20px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,20 200,20 400,10 S600,0 800,10 V0 H0Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x 0 0/800px 20px}
