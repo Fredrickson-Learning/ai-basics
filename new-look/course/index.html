@@ -1277,6 +1277,20 @@ h3.sub{font-size:22px}
 /* Wavy top edge on title bands, to match the mint bands */
 header.top{border-bottom-color:transparent}
 header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:100%;height:20px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,20 200,20 400,10 S600,0 800,10 V0 H0Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x 0 0/800px 20px}
+/* Callout layout B (Dec 8, 2026, Emily: "I think I like B"). Icon circle and label share one tight line, text right below. Note, Tip and Common question use it; Job aid, At Fredrickson and Key point follow next. */
+.note.std,.note.faq,.note.tip{position:relative;padding:56px 30px 22px}
+.note.std::before,.note.faq::before,.note.tip::before{content:"i";position:absolute;left:30px;top:20px;width:30px;height:30px;box-sizing:border-box;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--link);font:800 16px/1 var(--font-head);display:flex;align-items:center;justify-content:center}
+.note.faq::before{content:"?"}
+.note.tip::before{content:"";background:#fff var(--bulb) center/17px no-repeat}
+.note.std::after,.note.faq::after,.note.tip::after{position:absolute;left:70px;top:20px;height:30px;display:flex;align-items:center;margin:0;font:800 12px/1.3 var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--brand-ink)}
+.note.std::after{content:"Note"}
+.note.faq::after{content:"Common question"}
+.note.tip::after{content:"Note"}
+@media (max-width:600px){
+  .note.std,.note.faq,.note.tip{padding-left:20px;padding-right:20px}
+  .note.std::before,.note.faq::before,.note.tip::before{left:20px}
+  .note.std::after,.note.faq::after,.note.tip::after{left:60px}
+}
 </style>
 
 <header class="top"><div class="top-in">
@@ -3355,7 +3369,7 @@ function renderBlock(b, ctx, seg, n){
     case "p": return el("p",null,b.html);
     case "statement": return el("p","statement",b.text);
     // A note that starts with [unconfirmed or [needs is a reminder for the editors, so learners never see it.
-    case "note": return /^\[(unconfirmed|needs)/.test(b.html) ? null : el("div", /^<b>Check early steps most carefully/.test(b.html) ? "note tip" : /^<b>(Easy to mix up|Same word, different meaning|Agent or agentic AI\?|Is the AI learning from you\?)/.test(b.html) ? "note faq" : "note", b.html);
+    case "note": return /^\[(unconfirmed|needs)/.test(b.html) ? null : el("div", /^<b>Check early steps most carefully/.test(b.html) ? "note tip" : /^<b>(Easy to mix up|Same word, different meaning|Agent or agentic AI\?|Is the AI learning from you\?)/.test(b.html) ? "note faq" : "note std", b.html);
     // Fredrickson callout: Fredrickson's own facts, or a pointer to a Fredrickson job aid. The label sits outside the text, so the editor can still edit the text.
     // Dec 8, 2026: stronger Fredrickson branding (Emily). The brand stripe runs across the top. "At Fredrickson" shows the dot-trail mark; a job aid shows a document badge and says whether it's a Notion page or a PDF.
     case "frd": {
