@@ -55,6 +55,17 @@
     if(!n) return;
     e.preventDefault(); s.selectAllChildren(n);
   }, true);
+  // A space typed inside a button or a <summary> (tab titles, accordion titles) would press it instead of
+  // adding a space. So a space inside an edit box in one of those types the space itself.
+  function edSpace(e){
+    if(e.key !== " " || e.ctrlKey || e.metaKey || e.altKey) return;
+    const n = e.target && e.target.nodeType === 1 ? e.target.closest(".ed") : null;
+    if(!n || !n.closest("button,summary")) return;
+    e.preventDefault(); e.stopPropagation();
+    if(e.type === "keydown") document.execCommand("insertText", false, " ");
+  }
+  document.addEventListener("keydown", edSpace, true);
+  document.addEventListener("keyup", edSpace, true);
   // A triple-click on a heading also selects the start of the next paragraph. Typing over that selection
   // moves the new words into the paragraph, wrapped in <font> tags, and leaves the heading empty.
   // So a selection that runs past its own line, with no words selected beyond it, is pulled back to the line's end.
