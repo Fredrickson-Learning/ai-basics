@@ -146,6 +146,8 @@ class Handler(es.Handler):
                 marks = [m for m in marks if m["id"] != data["remove"]]
             else:
                 text = (data.get("text") or "").strip()
+                if not text and data.get("kind") == "comment":   # a comment on a picture or empty block still saves
+                    text = (data.get("box") or data.get("part") or data.get("where") or "").strip() or "(a block with no text)"
                 if not text:
                     return self.send_json({"ok": False, "error": "Select some text or a part of the page first."}, 400)
                 m = {"id": f"m{int(time.time() * 1000)}", "marked": time.strftime("%b %d, %Y %H:%M"),
