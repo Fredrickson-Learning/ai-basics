@@ -416,6 +416,7 @@ textarea.write{font:inherit;color:var(--ink);background:var(--bg);border:1.5px s
 .panel{padding:18px 0 0;display:flex;flex-direction:column;gap:12px}
 /* Left-aligned tabs: hint, tab labels and content share one left edge. */
 .tabhint{margin:14px 0 4px;font-size:15px;color:var(--muted)}
+.ltabs .tabhint{margin:0 0 12px;color:var(--ink);font-weight:700}
 .ltabs .tab{flex:0 0 auto;padding:12px 14px}
 .ltabs .tab:first-child{padding-left:0}
 .ltabs .panel>p:first-child{margin-top:0}
@@ -3993,7 +3994,8 @@ function tabsBlock(b){
   function select(i){ [...list.children].forEach((x,j)=>{ x.setAttribute("aria-selected", j===i); x.tabIndex = j===i?0:-1; }); panels.forEach((p,j)=>p.hidden = j!==i); }
   w.append(list, ...panels);
   w.classList.add("ltabs"); // Every tab block is left-aligned, so tabs never read as column headers.
-  if(b.hint) w.prepend(el("p","tabhint",b.hint));
+  // Dec 8, 2026, Emily: nothing in the block said these were tabs. Every tab block now opens with a line that says to select one.
+  w.prepend(el("p","tabhint",b.hint || "Select a tab to see each one."));
   return w;
 }
 
