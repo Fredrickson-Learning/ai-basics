@@ -16,7 +16,7 @@ NOTES = {
  "acc": ["Accordion", "One click-to-open row for detail most learners don't need."],
  "accs": ["Accordion group", "Several click-to-open rows in one box. The first row starts open."],
  "kc": ["Knowledge check", "End-of-lesson question. Counts toward the lesson score."],
- "pcheck": ["Part check", "One question at the top of a part ('Do you already do this?'). The feedback says whether to skip or read the part. Does not count toward a score."],
+ "pcheck": ["\"Do you already do this?\" question", "One question at the top of a part. The feedback says whether to skip or read the part. Does not count toward a score, so it is not a knowledge check."],
  "pq": ["Practice question", "A your-turn question inside a part. Sits on the mint band. Does not count toward a score."],
  "practice": ["Practice activity", "A hands-on activity on the mint band."],
  "sort": ["Sort activity", "Drag each card to a pile, or select a pile. On the mint band."],
