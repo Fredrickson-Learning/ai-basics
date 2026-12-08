@@ -3265,7 +3265,7 @@ function renderBlock(b, ctx, seg, n){
       else head.innerHTML = `<img class="frd-mark" src="img/fredrickson-mark.png" alt="" width="3018" height="1850">`;
       const lab = el("div","frd-labels");
       lab.append(el("p","frd-label", job ? "Job aid" : "At Fredrickson"));
-      if(job) lab.append(el("p","frd-kind", pdf ? "PDF to print" : "Notion page"));
+      if(job && !pdf) lab.append(el("p","frd-kind", "Notion page"));
       head.append(lab);
       d.append(head, el("div","frd-body",b.html)); return d; }
     case "table": {
