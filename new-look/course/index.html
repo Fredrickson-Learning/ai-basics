@@ -2603,13 +2603,14 @@ const CK_STEPS = [
       ["Scroll back to last week’s chat and type “Same as last time, with these notes.”", { systems: 2 }],
       ["A scheduled task drafts it from my Acme project every Friday morning, and I check it.", { systems: 5 }]] },
   // Check all that apply (Dec 4, 2026): Emily pointed out that what someone checks first is not all they check, so the best safety check they made counts.
-  { q: "The last time you tried a new AI tool or connector for work, what did you check before you used it?", multi: true,
+  // Dec 8, 2026: a scenario with real actions instead of "what did you check" (Emily: "Yes, draft it"). Options keep the same five stages in the same order.
+  { q: "A teammate shares a new AI note-taker app and suggests using it on your next client call. Before you use it, what would you do? Check all that apply.", multi: true,
     opts: [
-      ["Whether it would save me time.", { risk: 1 }],
-      ["Whether my teammates were using it.", { risk: 2 }],
-      ["Whether IT had approved it.", { risk: 3 }],
-      ["Whether it could act without me.", { risk: 4 }],
-      ["Whether AI should do that job at all.", { risk: 5 }],
+      ["Try it on a practice meeting to see if it saves me time.", { risk: 1 }],
+      ["Ask in the team chat whether anyone knows if it’s allowed.", { risk: 2 }],
+      ["Ask Luke whether it’s approved.", { risk: 3 }],
+      ["Read its website to see where it stores recordings and whether it trains on them.", { risk: 4 }],
+      ["Ask whether the client is okay with the call being recorded, or whether I need a note-taker at all.", { risk: 5 }],
       ["I haven’t tried one yet.", {}]] }
 ];
 // Which skills and lesson checks decide whether each lesson is Optional. Lesson 5 is for everyone.
@@ -2631,7 +2632,7 @@ const CK_LESSONS = [
 const CK_SKIP_BAR = 4;
 
 let ck = null; // answers while the check is open: step -1 is the intro, CK_STEPS.length is the results
-const CK_VERSION = 13; // Dec 4, 2026: version 3 answers are kept, and the "what do you include" pick is moved to its new place in the list. Dec 7, 2026: version 4 recap picks move to the new four-option order.
+const CK_VERSION = 14; // Dec 4, 2026: version 3 answers are kept, and the "what do you include" pick is moved to its new place in the list. Dec 7, 2026: version 4 recap picks move to the new four-option order.
 function ckReset(){ ck = { v: CK_VERSION, step: -1, apps: [], wheres: [], other: "", none: false, setup: [], first: -1, did: -1, freq: "", picks: CK_STEPS.map(() => -1) }; }
 function getCheck(){ try { return JSON.parse(localStorage.getItem(CHECK_KEY) || "null"); } catch(e){ return null; } }
 const CHECK_SKIP_KEY = "wwai-check-skip";
@@ -2659,6 +2660,8 @@ function ckLoad(a){
   if(a && a.v === 11){ const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith("Your manager missed")); const picks = a.picks ? a.picks.slice() : []; if(k >= 0 && typeof picks[k] === "number" && picks[k] >= 0) picks[k] = [0, 3, 1, 2][picks[k]]; a = { ...a, v: 12, picks }; }
   // Dec 8, 2026: version 12 Friday-update picks move to the matching real habit.
   if(a && a.v === 12){ const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith("You write a status update for the Acme project")); const picks = a.picks ? a.picks.slice() : []; if(k >= 0 && typeof picks[k] === "number" && picks[k] >= 0) picks[k] = [0, 3, 1, 2, 4][picks[k]]; a = { ...a, v: 13, picks }; }
+  // Dec 8, 2026: version 13 new-tool picks keep their places (same five stages in the same order).
+  if(a && a.v === 13) a = { ...a, v: 14 };
   if(!a || a.v !== CK_VERSION) return null;
   // A check-all question saved as one pick before Dec 4, 2026 becomes a list of one.
   if(a.picks) a = { ...a, picks: a.picks.map((p, i) => CK_STEPS[i] && CK_STEPS[i].multi && typeof p === "number" ? (p >= 0 ? [p] : -1) : p) }; return a; }
