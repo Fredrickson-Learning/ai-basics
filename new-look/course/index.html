@@ -1308,14 +1308,10 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
   .statement::before{left:60px}
   .statement::after{left:20px}
 }
-/* "In your AI app" band: the drawn app-window graphic replaces the doodles in the side margins and carries the label. Hidden under 1100px, where the margin is too narrow; the eyebrow carries the label. */
-@media (min-width:1101px){.ishade.inapp::after{display:none}}
-.inapp-tag{position:absolute;top:28px;width:130px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;pointer-events:none}
-.inapp-tag.l{left:calc((100% - 100vw) / 4 - 65px)}
-.inapp-tag.r{right:calc((100% - 100vw) / 4 - 65px)}
-.inapp-tag img{width:110px;height:auto;display:block}
-.inapp-tag span{font:800 12px/1.3 var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--brand-ink)}
-@media (max-width:1100px){.inapp-tag{display:none}}
+/* "In your AI app" step: one drawn app-window graphic sits at the start of the card's label line, so the graphic and label read as one marker. Shows at every width (Dec 8, 2026, Emily: one graphic, not two in the margins). */
+.ciact>.inapp-head{display:flex;align-items:center;gap:12px;margin:0}
+.ciact>.inapp-head img{width:56px;height:auto;flex:none;display:block}
+.ciact>.inapp-head .eyebrow{margin:0;color:var(--turn-ink)}
 </style>
 
 <header class="top"><div class="top-in">
@@ -3388,11 +3384,9 @@ function renderBlock(b, ctx, seg, n){
     // Custom instructions activity: one step per lesson. Test a prompt, add the lines, then test again.
     case "ci": {
       const f = document.createDocumentFragment();
-      const w = el("div","stack ciact"); w.append(el("p","eyebrow",`In your AI app: new lines for your custom instructions`)); w.append(el("div","stack",ciHtml(b)));
-      // Dec 8, 2026: this band is the "do it in your own AI app" step. A drawn app window with an arrow out of the course sits in each side margin, with the label under it.
-      const sh = shade(w); sh.classList.add("inapp");
-      ["l","r"].forEach(side => { const t = el("div","inapp-tag " + side, `<img src="img/in-your-app.svg" alt="" width="110" height="105"><span>In your AI app</span>`); t.setAttribute("aria-hidden","true"); sh.append(t); });
-      f.append(sh);
+      // Dec 8, 2026: this card is the "do it in your own AI app" step. One drawn app window with an arrow out of the course sits at the start of the label line.
+      const w = el("div","stack ciact"); w.append(el("div","inapp-head",`<img src="img/in-your-app.svg" alt="" width="56" height="53"><p class="eyebrow">In your AI app: new lines for your custom instructions</p>`)); w.append(el("div","stack",ciHtml(b)));
+      f.append(shade(w));
       f.append(el("div","stack slist",setupListHtml(b.n)));
       return f; }
     case "p": return el("p",null,b.html);
