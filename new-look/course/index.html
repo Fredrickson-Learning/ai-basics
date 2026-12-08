@@ -1138,9 +1138,10 @@ details.acc{border-radius:16px}
 .note.faq::after{left:80px;top:28px}
 .note.tip{padding:28px 34px 28px 84px}
 .note.tip::before{left:28px;top:24px}
-/* Brand stripe sits inside the soft box, short and round (Dec 8, 2026, Emily: "Short stripe inside"). */
-.frd::before{position:static;display:block;width:132px;height:6px;border-radius:999px;margin:2px 0 14px}
-.peek .frd::before{width:80px;height:4px;margin:0 0 8px}
+/* Brand stripe runs along the whole top and follows the soft edge (Dec 8, 2026, Emily: "i liked the stripe going along the top"). It is drawn taller than it shows; the box shape trims it to the curve. */
+.frd::before{position:absolute;left:0;right:0;top:0;width:auto;height:15px;border-radius:0;margin:0}
+.frd{padding-top:34px}
+.peek .frd::before{height:11px}
 </style>
 
 <header class="top"><div class="top-in">
