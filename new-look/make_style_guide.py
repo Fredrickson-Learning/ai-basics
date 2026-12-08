@@ -13,11 +13,11 @@ NOTES = {
  "h": ["Part heading", "Starts each numbered part of a lesson, with an optional line under it that says why the part matters.", "Use it once at the top of every part."],
  "sh": ["Small heading", "Names one idea inside a part. When an activity follows, it moves into the activity's colour band.", "Use it when a part covers more than one idea."],
  "p": ["Paragraph", "Body text. It can hold bold words, links and bullet lists.", "Use it for anything that explains. Keep each paragraph to two to four sentences."],
- "statement": ["Key statement", "The one-line takeaway of a part, on butter. It is the only block that uses butter.", "Use it once at the end of a part. The \"Do you already do this?\" feedback repeats it."],
- "note:plain": ["Note", "A sky box for one point that needs its own space, such as a warning or a limit.", "Use it for a point that would get lost in a paragraph. Use a Common question note for a likely mix-up, and a Key statement for the part's takeaway."],
- "note:tip": ["Tip note", "A sky callout with a lightbulb and the label Tip. It shares the callout layout: icon in a circle, small caps label, text below.", "Use it for advice that makes a step easier but is not required."],
- "note:faq": ["Common question note", "A sky callout with a question mark and the label Common question.", "Use it when learners often mix up two terms or ask the same question."],
- "frd": ["At Fredrickson callout", "A callout with the Fredrickson mark and the brand stripe along its top.", "Use it for a Fredrickson rule or way of working, such as which apps may hold client data."],
+ "statement": ["Key statement", "The Key point callout: the one-line takeaway of a part, on butter with a lightbulb. It is the only callout that uses butter.", "Use it once at the end of a part. The \"Do you already do this?\" feedback repeats it."],
+ "note:plain": ["Note", "A sky callout with an i icon and the label Note. Icon and label share one line, text below.", "Use it for a point that would get lost in a paragraph. Use a Common question note for a likely mix-up, and a Key statement for the part's takeaway."],
+ "note:tip": ["Tip note", "A Note with a lightbulb icon, for advice. It is a variant of Note, so the label still reads Note.", "Use it for advice that makes a step easier but is not required."],
+ "note:faq": ["Common question note", "A sky callout with a question mark icon and the label Common question. Same one-line icon and label as Note.", "Use it when learners often mix up two terms or ask the same question."],
+ "frd": ["At Fredrickson callout", "A sky callout with the Fredrickson mark, the label At Fredrickson and the brand stripe along its top.", "Use it for a Fredrickson rule or way of working, such as which apps may hold client data."],
  "frd:job": ["Job aid callout", "The At Fredrickson callout with a document badge and a button that opens the job aid.", "Use it when the learner can download or open a Fredrickson job aid for the step."],
  "pcheck": ["\"Do you already do this?\" question", "One question at the top of a part. The feedback tells the learner whether to skip the part or read it. It does not count toward a score.", "Use it once at the top of each part."],
  "pq": ["Practice question", "A your-turn question inside a part, on the mint band. It does not count toward a score.", "Use it right after the explainer it practises. Use a Knowledge check for scored questions at the end of a lesson."],
@@ -52,8 +52,8 @@ NOTES = {
  "setupend": ["Setup list", "Shows the learner's setup list after a lesson.", "Use it after a lesson that adds to the setup list."],
 }
 GROUPS = [
- ["Text", "Headings, body text and the takeaway.", ["h", "sh", "p", "statement"]],
- ["Notes and callouts", "Sky or brand boxes that set one point apart. Callouts share one layout: icon in a white circle, small caps label, text below.", ["note:plain", "note:tip", "note:faq", "frd", "frd:job"]],
+ ["Text", "Headings and body text.", ["h", "sh", "p"]],
+ ["Notes and callouts", "Sky or brand boxes that set one point apart. Callouts share one layout (layout B): a 30px icon in a white circle and a small caps label on one line, text right below. Only colour, icon and label change. The brand stripe is only on Job aid and At Fredrickson.", ["note:plain", "note:tip", "note:faq", "frd", "frd:job", "statement"]],
  ["Questions", "White cards on the mint band, with a tangerine top line and a brown label.", ["pcheck", "pq", "kc", "score"]],
  ["Activities", "Your-turn tasks on the mint band.", ["practice", "write", "sort", "cards", "branch", "split", "sim", "ci"]],
  ["Diagrams", "Sky boxes with a small teal caps label and white tiles.", ["vis:pair", "vis:three", "vis:both", "flow", "filemap", "ladder", "brief", "html"]],
@@ -134,7 +134,7 @@ script = r"""
   <ul class="sg-swatches">
    <li><span class="sg-sw" style="background:#D9F2DA"></span><span><b>Mint #D9F2DA</b>Your turn: activities and questions the learner does. Nothing else.</span></li>
    <li><span class="sg-sw" style="background:#E3F4FC"></span><span><b>Sky #E3F4FC</b>Explainers: notes, callouts and diagrams.</span></li>
-   <li><span class="sg-sw" style="background:#FEF5D4"></span><span><b>Butter #FEF5D4</b>The key statement of a part. Nothing else.</span></li>
+   <li><span class="sg-sw" style="background:#FEF5D4"></span><span><b>Butter #FEF5D4</b>The Key point callout. Nothing else.</span></li>
    <li><span class="sg-sw" style="background:#0E4B50"></span><span><b>Deep teal #0E4B50</b>Headings, buttons and the selected tab.</span></li>
    <li><span class="sg-sw" style="background:#106D7A"></span><span><b>Link teal #106D7A</b>Things the learner can click, and diagram labels.</span></li>
    <li><span class="sg-sw" style="background:#FF9C01"></span><span><b>Tangerine #FF9C01</b>The top line of a your-turn card.</span></li>
@@ -145,6 +145,7 @@ script = r"""
   <ul class="sg-rules">
    <li>A block uses white plus one theme colour: mint, sky or butter.</li>
    <li>Boxes are soft shapes with one gentle curve per side. No hard lines or bars.</li>
+   <li>Full-width bands have wavy edges in one flat colour: no lighter second wave and no lines. Mint activity bands carry a few gold and teal doodles in the side margins, spread evenly, in full colour. Doodles hide under 900px.</li>
    <li>White tiles inside a sky box have 14px corners. Tabs and buttons are pills.</li>
    <li>Headings are Century Gothic. Body text is Corbel at 18px, with lining numbers. No web fonts.</li>
    <li>A section heading sits inside the colour band of the content it names.</li>
