@@ -1130,7 +1130,7 @@ details.acc{border-radius:16px}
 .stepx-verdict{border-radius:16px}
 
 /* Amorphous boxes (Dec 8, 2026, Emily: "the whole shape to be kind of amorphous"). Soft corners stay the same size; the sides ripple, so the shape holds at any height. Browsers without mask-border get round corners. */
-.note,.statement,.frd,.ctx,.reach,.tw,.brief,.vis-wrap,.fmap-wrap,.pnotes,.inj,.ladder-wrap,.flow{border-radius:28px;padding:28px 34px;
+.note,.statement,.frd,.ctx,.reach,.tw,.brief,.vis-wrap,.fmap-wrap,.pnotes,.inj,.ladder-wrap,.flow,.score{border-radius:28px;padding:28px 34px;
   -webkit-mask-box-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cpath d='M50,8 C75,6 125,10 150,8 C178,4 196,22 192,50 C194,75 190,125 192,150 C195,178 176,196 150,192 C125,194 75,190 50,192 C22,196 4,180 8,150 C6,125 10,75 8,50 C6,24 24,6 50,8 Z'/%3E%3C/svg%3E") 50 / 40px stretch;mask-border:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cpath d='M50,8 C75,6 125,10 150,8 C178,4 196,22 192,50 C194,75 190,125 192,150 C195,178 176,196 150,192 C125,194 75,190 50,192 C22,196 4,180 8,150 C6,125 10,75 8,50 C6,24 24,6 50,8 Z'/%3E%3C/svg%3E") 50 fill / 40px stretch}
 .statement,.frd,.note.faq{-webkit-mask-box-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cpath d='M50,10 C75,12 125,8 150,10 C176,8 192,26 190,50 C188,75 192,125 190,150 C190,176 172,192 150,190 C125,188 75,192 50,190 C26,192 8,174 10,150 C12,125 8,75 10,50 C10,26 28,10 50,10 Z'/%3E%3C/svg%3E") 50 / 40px stretch;mask-border:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cpath d='M50,10 C75,12 125,8 150,10 C176,8 192,26 190,50 C188,75 192,125 190,150 C190,176 172,192 150,190 C125,188 75,192 50,190 C26,192 8,174 10,150 C12,125 8,75 10,50 C10,26 28,10 50,10 Z'/%3E%3C/svg%3E") 50 fill / 40px stretch}
 .note.faq{padding:48px 34px 28px 80px}
@@ -1209,7 +1209,7 @@ h2.ico .icon{box-sizing:content-box;width:20px;height:20px;padding:8px;border-ra
 .tabs,.proc,.accg,.slist{background:var(--sky);border:0;box-shadow:none;border-radius:28px;padding:20px 24px}
 .ptabs-frame{background:var(--sky);border-radius:28px;padding:20px}
 .ptabs{border:0;box-shadow:none;border-radius:14px}
-details.acc{background:var(--sky);border:0;border-radius:22px}
+details.acc{background:var(--sky);border:0;border-radius:28px}
 .accg details.acc{background:#fff;border:0;border-radius:14px;margin:0 0 8px}
 .accg details.acc:last-child{margin-bottom:0}
 details.acc>summary::before{color:var(--brand-ink)}
@@ -1248,6 +1248,35 @@ h3.sub{font-size:22px}
   .tbl.cmp th:first-child,.tbl.cmp td:first-child{min-width:96px;width:96px}
   .stepx-view{display:none}
 }
+/* Audit round 2 (Dec 8, 2026) */
+.seg > h3.sub{font-size:22px}
+.where .burger{border:1.5px solid var(--line);background:var(--bg)}
+.where .burger:hover{background:var(--accent-soft)}
+.ck-path .chip.ok{border-color:var(--brand-ink);color:var(--brand-ink);background:var(--accent-soft)}
+.tbl:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.flow .fbl{font-size:15px}
+.flow .yn{font-size:13px}
+.flow .lw{font-size:15px}
+.flow .leaf ul{font-size:15px}
+.pile{border-style:solid;border-color:var(--field-line)}
+.score{background:var(--sky);border:0}
+/* Wavy mint bands (Dec 8, 2026, Emily: the full-width block the content sits in has wavy edges) */
+.ishade{background:none;box-shadow:none;clip-path:none;position:relative;isolation:isolate;--t:20px;--b:20px}
+.ishade::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:var(--mint);
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,0 200,0 400,10 S600,20 800,10 V20 H0Z'/%3E%3C/svg%3E"),linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,20 200,20 400,10 S600,0 800,10 V0 H0Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,0 200,0 400,10 S600,20 800,10 V20 H0Z'/%3E%3C/svg%3E"),linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,20 200,20 400,10 S600,0 800,10 V0 H0Z'/%3E%3C/svg%3E");
+  -webkit-mask-repeat:repeat-x,no-repeat,repeat-x;mask-repeat:repeat-x,no-repeat,repeat-x;
+  -webkit-mask-size:800px var(--t),100% calc(100% - var(--t) - var(--b)),800px var(--b);mask-size:800px var(--t),100% calc(100% - var(--t) - var(--b)),800px var(--b);
+  -webkit-mask-position:0 0,0 var(--t),0 100%;mask-position:0 0,0 var(--t),0 100%}
+.ishade + .ishade,.ishade + .score[hidden] + .ishade{--t:0px}
+.ishade:has(+ .ishade),.ishade:has(+ .score[hidden] + .ishade){--b:0px}
+.where.on{border-bottom-color:transparent}
+/* Doodles in the wavy mint bands (Emily liked the little illustrations in the background) */
+.ishade::after{content:"";position:absolute;z-index:-1;top:20px;bottom:20px;left:50%;width:100vw;margin-left:-50vw;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22110%22 height=%22420%22 viewBox=%220 0 110 420%22%3E%3Cpath d=%22M34,34 L36.88,47.12 L50,50 L36.88,52.88 L34,66 L31.12,52.88 L18,50 L31.12,47.12 Z%22 fill=%22%23E5A93B%22 stroke=%22%230E4B50%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2280%22 cy=%22110%22 r=%225%22 fill=%22%23FF9C01%22/%3E%3Cpath d=%22M20,190 q8,-10 16,0 t16,0 t16,0%22 fill=%22none%22 stroke=%22%230E4B50%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M70,261 L71.62,268.38 L79,270 L71.62,271.62 L70,279 L68.38,271.62 L61,270 L68.38,268.38 Z%22 fill=%22%23E5A93B%22 stroke=%22%230E4B50%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2226%22 cy=%22330%22 r=%224%22 fill=%22%230E4B50%22/%3E%3Cpath d=%22M50,373 L52.16,382.84 L62,385 L52.16,387.16 L50,397 L47.84,387.16 L38,385 L47.84,382.84 Z%22 fill=%22%23E5A93B%22 stroke=%22%230E4B50%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22110%22 height=%22420%22 viewBox=%220 0 110 420%22%3E%3Ccircle cx=%2230%22 cy=%2240%22 r=%225%22 fill=%22%230E4B50%22/%3E%3Cpath d=%22M70,89 L71.98,98.02 L81,100 L71.98,101.98 L70,111 L68.02,101.98 L59,100 L68.02,98.02 Z%22 fill=%22%23E5A93B%22 stroke=%22%230E4B50%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M40,175 q8,-10 16,0 t16,0 t16,0%22 fill=%22none%22 stroke=%22%230E4B50%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2278%22 cy=%22240%22 r=%225%22 fill=%22%23FF9C01%22/%3E%3Cpath d=%22M36,295 L38.7,307.3 L51,310 L38.7,312.7 L36,325 L33.3,312.7 L21,310 L33.3,307.3 Z%22 fill=%22%23E5A93B%22 stroke=%22%230E4B50%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M80,382 L81.44,388.56 L88,390 L81.44,391.44 L80,398 L78.56,391.44 L72,390 L78.56,388.56 Z%22 fill=%22%23E5A93B%22 stroke=%22%230E4B50%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");background-repeat:repeat-y,repeat-y;background-position:left 24px top 0,right 24px top 0;background-size:110px 420px,110px 420px}
+@media (max-width:900px){.ishade::after{display:none}}
+/* Wavy top edge on title bands, to match the mint bands */
+header.top{border-bottom-color:transparent}
+header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:100%;height:20px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,20 200,20 400,10 S600,0 800,10 V0 H0Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x 0 0/800px 20px}
 </style>
 
 <header class="top"><div class="top-in">
@@ -1517,6 +1546,10 @@ const LESSONS = [
       ["The reply has the wrong tone, skips one of several rules or loses detail from a long document","Choose a larger model"],
       ["The reply gets a count, math or a step-by-step check wrong","Add thinking time"],
       ["The reply is right, but slow, or you keep reaching your usage limit","Choose a smaller model or less thinking"]]},
+    {t:"sh", text:"Match the setting to the task"},
+    {t:"p", html:`Bigger models and more thinking give better answers on hard problems, but they’re slower and use more of your plan.`},
+    {t:"p", html:`<ul class="list"><li><b>Model size</b> sets how much the AI learned in training. A larger model handles harder reasoning and unusual problems. A smaller model is faster and cheaper.</li><li><b>Thinking level</b> sets how much scratch work the AI does before it answers. More thinking helps on problems with several steps, but it adds wait time and usage.</li><li>Neither one fixes missing information. If the AI lacks the facts, give them to it.</li></ul>`},
+    {t:"statement", text:"Match the setting to the task. Use the large model or high thinking for hard, high-stakes work, and the small model or low thinking for quick, simple tasks."},
     {t:"pq", title:"Practice: change the model or the thinking", intro:"Each reply below missed in a different way. Choose what to change first. These questions do not count toward your score.", items:[
       {q:"You ask Sonnet to make a client email sound warmer. The reply keeps your facts, but the tone still sounds stiff.", choices:["Choose a larger model","Add thinking time","Choose a smaller model or less thinking"], correct:0,
         others:[null, "The model thinks longer, and the email still sounds stiff. Thinking time helps with counts and math, and tone is neither.", "The next reply likely sounds even stiffer, because a smaller model usually misses by more."],
@@ -3773,7 +3806,7 @@ function pcheckBlock(b, ctx){
     inp.type = "radio"; inp.name = name; inp.value = i;
     lab.append(inp, el("span",null,c)); fs.append(lab); return {lab, inp};
   });
-  const submit = el("button","btn","Check my answer"); submit.type = "button"; submit.disabled = true;
+  const submit = el("button","btn","Submit"); submit.type = "button"; submit.disabled = true;
   const fb = el("div","fb"); fb.hidden = true; fb.setAttribute("aria-live","polite");
   fs.addEventListener("change", () => { submit.disabled = false; });
   w.append(fs, submit, fb);
@@ -4865,6 +4898,7 @@ function loadShared(){
 }
 refresh(); loadShared();
 })();
+new MutationObserver(()=>document.querySelectorAll(".tbl:not([tabindex])").forEach(t=>t.tabIndex=0)).observe(document.body,{childList:true,subtree:true});
 </script>
 
 <style>
