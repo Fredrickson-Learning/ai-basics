@@ -242,6 +242,8 @@ a.ck-lrow:hover .t{text-decoration:underline}
 .stepx-verdict.good,.stepx-pill.good{background:var(--good-soft);color:var(--good)}
 .stepx-verdict.bad,.stepx-pill.bad{background:var(--bad-soft);color:var(--bad)}
 .stepx-verdict.plain,.stepx-pill.plain{background:var(--accent-soft);color:var(--brand-ink)}
+.stepx-ex{margin:-4px 0 4px;font-size:18px;line-height:1.5;color:var(--ink)}
+.stepx-tex{display:block;margin-top:4px;font-weight:400;font-size:16px;color:var(--muted)}
 .stepx-pill{display:block;border-radius:9px;padding:11px 13px;font-weight:700}
 @media (max-width:720px){.stepx-grid{grid-template-columns:minmax(0,1fr)}.stepx-detail{grid-column:1;grid-row:auto}}
 /* Fredrickson callouts share the brand stripe: "At Fredrickson" facts, "Job aid" pointers and "Set up" steps. */
@@ -1138,7 +1140,9 @@ const LESSONS = [
     {t:"sh", text:"Should I do this task in AI?"},
     {t:"p", html:`Working in AI isn’t always going to save you time. A task is a good fit for AI when you do it often, you can check the result quickly, and the AI can get the facts it needs. If you can do a task faster than you can explain it, do it yourself.`},
     {t:"p", html:`Real work rarely arrives as one task. A project is a chain of steps, and the AI does some steps well and others poorly. Review the table below to learn where AI is most and least helpful:`},
-    {t:"table", plain:true, explore:["good","good","good","bad","bad","plain"], head:["When the step needs","The AI does","Your check looks for"], rows:[
+    {t:"table", plain:true, explore:["good","good","good","bad","bad","plain"],
+      examples:["Pulling the themes from three expert interview transcripts.","Turning your meeting notes into the client’s status report template.","Checking a draft job aid against the client’s style guide.","The project budget, when no file you gave it holds the number.","Two interview notes that give different approval limits, $500 and $1,000.","Learning objectives for a new course."],
+      head:["When the step needs","The AI does","Your check looks for"], rows:[
       ["Reading, summarizing or sorting text you give it","Well, and in minutes.","Each point against its source, such as a theme against its quotes."],
       ["Filling in a template or changing a format","Well. The facts stay the same, and only their place changes.","Any gap between the result and the original."],
       ["Checking your work against rules you give it","Well. It catches what your own read misses.","Which flags are right. You decide what to fix."],
@@ -3533,18 +3537,18 @@ function stepExplorer(b){
     x.addEventListener("click", () => pick(i));
     return x;
   });
-  const dTitle = el("h4","stepx-title"), dAi = el("p","stepx-verdict"), dCk = el("p","stepx-check");
-  detail.append(dTitle, el("h5","stepx-label",b.head[1]), dAi, el("h5","stepx-label",b.head[2]), dCk);
+  const dTitle = el("h4","stepx-title"), dEx = el("p","stepx-ex"), dAi = el("p","stepx-verdict"), dCk = el("p","stepx-check");
+  detail.append(dTitle, dEx, el("h5","stepx-label",b.head[1]), dAi, el("h5","stepx-label",b.head[2]), dCk);
   function pick(i){
     btns.forEach((x,j) => x.setAttribute("aria-expanded", String(i===j)));
     const r = b.rows[i];
-    dTitle.textContent = r[0]; dAi.textContent = r[1]; dCk.textContent = r[2];
+    dTitle.textContent = r[0]; dEx.hidden = !(b.examples && b.examples[i]); dEx.innerHTML = b.examples && b.examples[i] ? `<b>For example:</b> ${b.examples[i]}` : ""; dAi.textContent = r[1]; dCk.textContent = r[2];
     dAi.className = "stepx-verdict " + kinds[i];
     btns[i].after(detail);
   }
   btns.forEach(x => ex.append(x));
   const tbl = el("div","tbl");
-  tbl.innerHTML = `<table><thead><tr>${b.head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r,i)=>`<tr><td>${r[0]}</td><td><span class="stepx-pill ${kinds[i]}">${r[1]}</span></td><td>${r[2]}</td></tr>`).join("")}</tbody></table>`;
+  tbl.innerHTML = `<table><thead><tr>${b.head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r,i)=>`<tr><td>${r[0]}${b.examples && b.examples[i] ? `<span class="stepx-tex">For example: ${b.examples[i]}</span>` : ""}</td><td><span class="stepx-pill ${kinds[i]}">${r[1]}</span></td><td>${r[2]}</td></tr>`).join("")}</tbody></table>`;
   function show(explore){
     exB.setAttribute("aria-pressed", String(explore)); allB.setAttribute("aria-pressed", String(!explore));
     ex.hidden = !explore; tbl.hidden = explore;
