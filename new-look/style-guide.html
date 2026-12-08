@@ -1130,7 +1130,7 @@ details.acc{border-radius:16px}
 .stepx-verdict{border-radius:16px}
 
 /* Amorphous boxes (Dec 8, 2026, Emily: "the whole shape to be kind of amorphous"). Soft corners stay the same size; the sides ripple, so the shape holds at any height. Browsers without mask-border get round corners. */
-.note,.statement,.frd,.ctx,.reach,.tw,.brief{border-radius:28px;padding:28px 34px;
+.note,.statement,.frd,.ctx,.reach,.tw,.brief,.vis-wrap,.fmap-wrap,.pnotes,.inj,.ladder-wrap,.flow{border-radius:28px;padding:28px 34px;
   -webkit-mask-box-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cpath d='M50,8 C75,6 125,10 150,8 C178,4 196,22 192,50 C194,75 190,125 192,150 C195,178 176,196 150,192 C125,194 75,190 50,192 C22,196 4,180 8,150 C6,125 10,75 8,50 C6,24 24,6 50,8 Z'/%3E%3C/svg%3E") 50 / 40px stretch;mask-border:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cpath d='M50,8 C75,6 125,10 150,8 C178,4 196,22 192,50 C194,75 190,125 192,150 C195,178 176,196 150,192 C125,194 75,190 50,192 C22,196 4,180 8,150 C6,125 10,75 8,50 C6,24 24,6 50,8 Z'/%3E%3C/svg%3E") 50 fill / 40px stretch}
 .statement,.frd,.note.faq{-webkit-mask-box-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cpath d='M50,10 C75,12 125,8 150,10 C176,8 192,26 190,50 C188,75 192,125 190,150 C190,176 172,192 150,190 C125,188 75,192 50,190 C26,192 8,174 10,150 C12,125 8,75 10,50 C10,26 28,10 50,10 Z'/%3E%3C/svg%3E") 50 / 40px stretch;mask-border:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cpath d='M50,10 C75,12 125,8 150,10 C176,8 192,26 190,50 C188,75 192,125 190,150 C190,176 172,192 150,190 C125,188 75,192 50,190 C26,192 8,174 10,150 C12,125 8,75 10,50 C10,26 28,10 50,10 Z'/%3E%3C/svg%3E") 50 fill / 40px stretch}
 .note.faq{padding:48px 34px 28px 80px}
@@ -1159,6 +1159,27 @@ details.acc{border-radius:16px}
 /* One question card (Dec 8, 2026, Emily: "Do 1 first"). The "Do you already do this?" question matches practice and knowledge check: mint edge, orange top line, same label colour. */
 .pcheck{border-color:rgba(152,212,155,.6);box-shadow:var(--shadow),inset 0 4px 0 var(--turn)}
 .pcheck .eyebrow{color:var(--turn-ink)}
+/* One diagram look (Dec 8, 2026, group 3, Emily: blocks that do the same job look the same). A sky box with the soft edge, a small teal label in the top left inside it, white tiles inside. Used by picture rows, file map, flowchart, ladder, brief, three ways, context list, reach, project notes and the injection picture. */
+.vis-wrap,.fmap-wrap,.pnotes,.inj,.ladder-wrap,.flow,.tw,.ctx,.reach,.brief{background:var(--sky);border:0;box-shadow:none;margin:16px 0 24px;box-sizing:border-box}
+.vis-label,.fmap-label,.tw-t,.ctx-t,.pnotes-t,.brief-t,.dg-label{margin:0 0 14px;font:700 13px/1.4 var(--font);letter-spacing:1.1px;text-transform:uppercase;color:var(--fm-label)}
+.vis{margin:0}
+.vis-pair li,.vis-pair li.warm,.vis-three li,.vis-three li.warm,.vis-both li:not(.and){background:#fff;border:0;border-radius:14px}
+.vis-both li:not(.and){padding:14px 16px}
+.vis-both ul{border:0;padding:0}
+.fmap-label{margin-top:0}
+.fmap{margin:0}
+.fmap .fg,.fmap .fg-copy,.fmap .fg-live{background:#fff;border:0;border-radius:14px}
+.fmap .fg-copy .fg-head,.fmap .fg-live .fg-head{background:#fff}
+.pnotes dl{background:#fff;border-radius:14px;padding:16px 18px}
+.inj-doc{background:#fff;border:0;border-radius:14px}
+.ladder{margin:0}
+.ladder li{background:#fff;border-radius:14px;padding:14px 18px 14px 64px;margin:0 0 10px}
+.ladder li:last-child{margin-bottom:0}
+.ladder li::before{left:18px;top:14px}
+.ladder li:not(:last-child)::after{display:none}
+.flow .fq,.flow .leaf{border:0;border-radius:14px}
+.flow .fq{background:#fff}
+.brief-msg{border-radius:14px}
 </style>
 
 <header class="top"><div class="top-in">
@@ -3296,7 +3317,7 @@ function renderBlock(b, ctx, seg, n){
     case "acc": { const d = el("details","acc"); d.innerHTML = `<summary>${b.title}</summary><div class="body">${b.html}</div>`; return d; }
     case "case": return caseBlock(b);
     // Interactive blocks sit on a shaded band, as in Rise.
-    case "flow": return shade(flowBlock(ctx));
+    case "flow": return flowBlock(ctx);
     case "practice": return shade(practiceBlock(ctx, seg));
     case "mock": return mockBlock();
     case "tabs": return tabsBlock(b);
@@ -3326,7 +3347,7 @@ function renderBlock(b, ctx, seg, n){
     case "pq": return shade(pqBlock(b, ctx, seg));
     case "process": return processBlock(b);
     // One task, set up a little more at each step: [title, what happens, what you still do, pieces it uses].
-    case "ladder": { const w = el("div"); w.innerHTML = `<ol class="ladder">${b.steps.map(x => `<li><h4>${x[0]}</h4><p>${x[1]}</p><p>${x[2]}</p><p class="uses">${x[3]}</p></li>`).join("")}</ol>`; return w; }
+    case "ladder": { const w = el("div","ladder-wrap"); w.innerHTML = `<ol class="ladder">${b.steps.map(x => `<li><h4>${x[0]}</h4><p>${x[1]}</p><p>${x[2]}</p><p class="uses">${x[3]}</p></li>`).join("")}</ol>`; return w; }
     case "cards": return cardsBlock(b);
     case "kc": return shade(kcBlock(b, ctx, seg));
     case "pcheck": return pcheckBlock(b, ctx);
@@ -4041,9 +4062,12 @@ function cardsBlock(b){
   }
   const upTo = LESSONS.findIndex(L => L.blocks.includes(b));
   if(upTo >= 0) w.append(fallBlock(termsThrough(upTo), upTo));
-  w.append(el("p",null,`Print the <a href="${TERMS_PDF}" download>AI terms sheet (PDF)</a> to keep by your computer.`));
   start();
-  return w;
+  // Both activities sit in one mint band (your turn); the print link goes back on white.
+  const out = document.createDocumentFragment();
+  out.append(shade(w));
+  out.append(el("p",null,`Print the <a href="${TERMS_PDF}" download>AI terms sheet (PDF)</a> to keep by your computer.`));
+  return out;
 }
 
 function kcBlock(b, ctx, seg){
