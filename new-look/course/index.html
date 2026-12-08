@@ -2858,7 +2858,8 @@ const CK_STEPS = [
       ["Whether it sounds right to me.", { checking: 2, behaves: 2 }],
       ["The 42% figure, by finding it in the Gallup study.", { checking: 3, behaves: 3 }],
       ["Every claim, by asking the AI for its sources and opening each one.", { checking: 4, behaves: 4 }],
-      ["The onboarding claim first, which names no source.", { checking: 5, behaves: 5 }]] },
+      // Dec 8, 2026, Emily: the old option said what to check "first", not what to check before it goes out. Same shape as options 3 and 4 now.
+      ["Both claims, by finding the 42% in the Gallup study and a source for the onboarding claim.", { checking: 5, behaves: 5 }]] },
   { q: "You want an agent, such as Claude Cowork, to put 30 workshop sign-up forms from one folder into a single spreadsheet. Which brief is closest to the one you’d write?",
     opts: [
       ["“Make a spreadsheet of everyone who signed up for the Spring Workshop. Tidy up any messy names or emails as you go.”", { handoff: 1 }, { agent: 1 }],
@@ -2877,12 +2878,14 @@ const CK_STEPS = [
   // Dec 8, 2026: a scenario with real actions instead of "what did you check" (Emily: "Yes, draft it"). Options keep the same five stages in the same order.
   { q: "A teammate shares a new AI note-taker app and suggests using it on your next client call. Before you use it, what would you do? Check all that apply.", multi: true,
     opts: [
-      ["Try it on a practice meeting to see if it saves me time.", { risk: 1 }],
+      // Dec 8, 2026, Emily: "what's a practice meeting." Now an internal team meeting.
+      ["Try it on an internal team meeting to see if it saves me time.", { risk: 1 }],
       ["Ask in the team chat whether anyone knows if it’s allowed.", { risk: 2 }],
       ["Ask Luke whether it’s approved.", { risk: 3 }],
       ["Read its website to see where it stores recordings and whether it trains on them.", { risk: 4 }],
       ["Ask whether the client is okay with the call being recorded, or whether I need a note-taker at all.", { risk: 5 }],
-      ["I haven’t tried one yet.", {}]] }
+      // Dec 8, 2026, Emily: "I haven't tried one yet" didn't answer the question. Same scoring (no evidence).
+      ["None of these.", {}]] }
 ];
 // Which skills and lesson checks decide whether each lesson is Optional. Lesson 5 is for everyone.
 const CK_LESSONS = [
@@ -3131,7 +3134,7 @@ function ckStep(root){
     if(st.assume) card.append(el("p","ck-ctx",st.assume)); // Basics look: a line that sets what to take as given, so the answer turns on the skill
     if(st.material) matNote = el("div","note",`<p><b>What the AI wrote</b></p><p>${st.material}</p>`); // sits above the card, in the mint band
     if(st.multi){
-      // Check all that apply. The last answer ("I haven't tried one yet") clears the others, and the others clear it.
+      // Check all that apply. The last answer ("None of these.") clears the others, and the others clear it.
       const none = st.opts.length - 1;
       const opts = el("div","opts"); opts.setAttribute("role","group"); opts.setAttribute("aria-label","Check all that apply");
       const boxes = st.opts.map((o, i) => {
