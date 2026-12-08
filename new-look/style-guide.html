@@ -1128,6 +1128,12 @@ details.acc{border-radius:16px}
 .ck-up{border-left:0}
 .stepx-detail{border:0;border-radius:24px}
 .stepx-verdict{border-radius:16px}
+/* Wavy bottom edge on coloured boxes (Dec 8, 2026, Emily: "Try wavy edges"). */
+.note,.statement,.frd,.ctx,.reach,.tw,.brief{
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0,0 H120 V6 C100,14 80,14 60,7 C40,0 20,0 0,7 Z'/%3E%3C/svg%3E");
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 13px) no-repeat,var(--wave) bottom/160px 14px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 13px) no-repeat,var(--wave) bottom/160px 14px repeat-x;
+  padding-bottom:30px}
 </style>
 
 <header class="top"><div class="top-in">
