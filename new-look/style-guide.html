@@ -1216,7 +1216,7 @@ const a = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${te
 
 const copyBox = t => `<div class="copybox"><p class="copytext">${t}</p><button type="button" class="copybtn">Copy</button></div>`;
 // Where to add custom instructions in each app. Lesson 1 shows it in full. Later lessons point back to it.
-const CI_WHERE = `<ul class="list"><li><b>Copilot:</b> In the Copilot app, select the gear next to your name in the lower left. Select <b>Personalization</b>, then select <b>Manage</b> next to <b>Customize Copilot</b>. Paste the lines, then select <b>Save customization</b>. In Copilot in a browser, select <b>... Settings and more</b> &gt; <b>Chat settings</b> &gt; <b>Personalization</b> &gt; <b>Custom instructions</b> &gt; <b>Edit instructions</b>.<img class='shot' style='margin-top:10px' src='img/copilot-personalization.png' width='780' height='405' alt='Copilot Settings, Personalization page, with the Manage button next to Customize Copilot outlined' loading='lazy'><img class='shot' style='margin-top:10px' src='img/copilot-customize.png' width='555' height='550' alt='The Customize Copilot page, with the box for your instructions and the Save customization button outlined' loading='lazy'><!-- screenshots checked Nov 23, 2026 --></li><li><b>ChatGPT:</b> Select your profile picture in the lower left &gt; <b>Personalization</b>. Under <b>Custom instructions</b>, select <b>Edit</b> next to <b>ChatGPT</b>. Paste the lines into the box, then select <b>Save</b> in the upper right.<img class='shot' style='margin-top:10px' src='img/chatgpt-personalization.png' width='612' height='159' alt='ChatGPT Personalization settings, with the Edit button next to ChatGPT under Custom instructions outlined' loading='lazy'><img class='shot' style='margin-top:10px' src='img/chatgpt-custom-instructions.png' width='612' height='330' alt='The ChatGPT custom instructions page, with the box for your instructions outlined' loading='lazy'><!-- screenshots checked Nov 30, 2026 --></li><li><b>Claude:</b> Select your name in the lower left &gt; <b>Settings</b> &gt; <b>Your Claude</b>, then select the <b>Instructions</b> box. Paste the lines, then save the instructions.<img class='shot' style='margin-top:10px' src='img/claude-instructions.png' width='772' height='181' alt='Claude Settings, with Your Claude and the Instructions box outlined' loading='lazy'><!-- screenshot checked Nov 30, 2026 --></li><li><b>Gemini:</b> Select <b>Settings</b> &gt; <b>Personal Intelligence</b> &gt; <b>Instructions for Gemini</b>, then select <b>Add</b>. Paste the lines, then select <b>Submit</b>. This setting needs a personal Google account with a Google AI plan. Keep Fredrickson and client information out of the lines.</li></ul>`;
+const CI_WHERE = `<ul class="list"><li><b>Copilot:</b> In the Copilot app, select the gear next to your name in the lower left. Select <b>Personalization</b>, then select <b>Manage</b> next to <b>Customize Copilot</b>. Paste the lines, then select <b>Save customization</b>. In Copilot in a browser, select <b>... Settings and more</b> &gt; <b>Chat settings</b> &gt; <b>Personalization</b> &gt; <b>Custom instructions</b> &gt; <b>Edit instructions</b>.<img class='shot' style='margin-top:10px' src='course/img/copilot-personalization.png' width='780' height='405' alt='Copilot Settings, Personalization page, with the Manage button next to Customize Copilot outlined' loading='lazy'><img class='shot' style='margin-top:10px' src='course/img/copilot-customize.png' width='555' height='550' alt='The Customize Copilot page, with the box for your instructions and the Save customization button outlined' loading='lazy'><!-- screenshots checked Nov 23, 2026 --></li><li><b>ChatGPT:</b> Select your profile picture in the lower left &gt; <b>Personalization</b>. Under <b>Custom instructions</b>, select <b>Edit</b> next to <b>ChatGPT</b>. Paste the lines into the box, then select <b>Save</b> in the upper right.<img class='shot' style='margin-top:10px' src='course/img/chatgpt-personalization.png' width='612' height='159' alt='ChatGPT Personalization settings, with the Edit button next to ChatGPT under Custom instructions outlined' loading='lazy'><img class='shot' style='margin-top:10px' src='course/img/chatgpt-custom-instructions.png' width='612' height='330' alt='The ChatGPT custom instructions page, with the box for your instructions outlined' loading='lazy'><!-- screenshots checked Nov 30, 2026 --></li><li><b>Claude:</b> Select your name in the lower left &gt; <b>Settings</b> &gt; <b>Your Claude</b>, then select the <b>Instructions</b> box. Paste the lines, then save the instructions.<img class='shot' style='margin-top:10px' src='course/img/claude-instructions.png' width='772' height='181' alt='Claude Settings, with Your Claude and the Instructions box outlined' loading='lazy'><!-- screenshot checked Nov 30, 2026 --></li><li><b>Gemini:</b> Select <b>Settings</b> &gt; <b>Personal Intelligence</b> &gt; <b>Instructions for Gemini</b>, then select <b>Add</b>. Paste the lines, then select <b>Submit</b>. This setting needs a personal Google account with a Google AI plan. Keep Fredrickson and client information out of the lines.</li></ul>`;
 function ciHtml(b){
   return `<p>${b.intro}</p><ol class="list ci-steps">`
     + `<li><b>Test first.</b> Open a new chat and send this prompt. Keep the reply open.${copyBox(b.test)}</li>`
@@ -2296,7 +2296,7 @@ function addIcons(root){
 }
 // One illustration in each title band. It only decorates, so screen readers skip it.
 function heroArt(hero, name){
-  const i = el("img","hero-art"); i.src = `img/${name}.webp`; i.alt = ""; i.width = 1200; i.height = 800; i.decoding = "async";
+  const i = el("img","hero-art"); i.src = `course/img/${name}.webp`; i.alt = ""; i.width = 1200; i.height = 800; i.decoding = "async";
   const text = el("div","stack hero-text"); text.append(...hero.childNodes);
   hero.classList.add("has-art"); hero.append(text, i);
   // Basics look: each page's title band has one pale colour and three small sparkles by the picture.
@@ -4807,12 +4807,47 @@ refresh(); loadShared();
 })();
 </script>
 
+<style>
+body.sg .top, body.sg .outline, body.sg .where{display:none!important}
+body.sg .shell{display:block!important}
+.sg-wrap{max-width:1000px;margin:0 auto;padding:24px 24px 80px}
+.sg-panel{background:var(--sky,#E3F4FC);border-radius:28px;padding:28px 34px;margin:0 0 40px}
+.sg-panel h2{font:800 24px var(--font-head);color:#0E4B50;margin:0 0 14px}
+.sg-panel h3{font:700 18px var(--font-head);color:#0E4B50;margin:22px 0 8px}
+.sg-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.sg-swatches li{background:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.4}
+.sg-sw{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid #C9D3D5}
+.sg-swatches b{display:block;color:#0E4B50}
+.sg-rules{margin:0;padding-left:20px;font-size:17px;line-height:1.5}
+.sg-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.sg-index section{background:#fff;border-radius:14px;padding:14px 18px;margin:0}
+.sg-index h3{margin:0 0 6px}
+.sg-index ul{margin:0;padding:0;list-style:none;font-size:16px;line-height:1.7}
+.sg-index a{color:#106D7A;font-weight:700}
+.sg-group-h{font:800 30px var(--font-head);color:#0E4B50;margin:56px 0 4px;padding-top:12px;border-top:0}
+.sg-group-d{font-size:17px;color:#53656A;margin:0 0 28px}
+.sg-entry{margin:0 0 64px}
+.sg-entry > h3{font:700 22px var(--font-head);color:#2B3B3F;margin:0 0 6px}
+.sg-entry > p{font-size:17px;line-height:1.5;margin:4px 0 0;max-width:720px}
+.sg-use b{color:#0E4B50}
+.sg-meta{font-size:16px!important;color:#53656A}
+.sg-ex-label{margin:20px 0 6px!important;font:700 13px var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:#53656A}
+.sg-demo{border:1px solid #C9D3D5;border-radius:18px;padding:28px;background:#fff;overflow-x:auto;position:relative}
+.sg-demo.sg-clip{max-height:760px;overflow:hidden}
+.sg-demo.sg-clip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}
+.sg-tools{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.sg-tools .btn{font-size:15px}
+.sg-top{position:fixed;right:20px;bottom:20px;z-index:50}
+</style>
+
 <script>
 (function(){
-  const NOTES = {"h": ["Part heading", "Starts each numbered part of a lesson. Large heading in the heading font, with the 'why' line under it when one is set."], "sh": ["Small heading", "Names one idea inside a part. Smaller than the part heading. Sits above the text it names, and moves into the colour band when an activity follows."], "p": ["Paragraph", "Plain body text in Corbel. Can hold bold words, links and bullet lists."], "statement": ["Key statement", "The one-line takeaway that closes a part. A part check shows it as its summary."], "note": ["Note", "A short box for a warning, a tip or an 'Easy to mix up' point. Tips and common questions get their own icon and tint."], "note:plain": ["Note (plain)", "A short sky box with round corners, for one point the learner should not miss."], "note:faq": ["Common question note", "Sky box with a ? icon and the label Common question. Used for the Easy to mix up points and other questions learners ask."], "note:tip": ["Tip note", "A sky note with a lightbulb and the label Tip. Same box as the other notes; only the icon and label differ."], "frd:job": ["Job aid callout", "A Fredrickson callout that points to a job aid, with a document badge."], "table:explore": ["Step explorer", "A table where each row opens its own panel, with a Show all view."], "vis:pair": ["Picture row (pair)", "Two pictures side by side, each with a name and one line."], "vis:three": ["Picture row (three)", "Three pictures in a row, each with a name and one line."], "vis:both": ["Picture row (both)", "Two pictures with a sign between them, no fill."], "process:tabs": ["Steps as tabs", "Steps shown as tabs with a picture beside each."], "frd": ["Fredrickson callout", "Marks Fredrickson's own rules or a pointer to a Fredrickson job aid. The label sits outside the text."], "table": ["Table", "Rows and columns. The first column is bold unless the table is plain. With 'explore' set it becomes the step explorer."], "tabs": ["Tabs", "Click a tab to see one view at a time. Selected and hover tabs are pills."], "acc": ["Accordion", "One click-to-open row for detail most learners don't need."], "accs": ["Accordion group", "Several click-to-open rows in one box. The first row starts open."], "kc": ["Knowledge check", "End-of-lesson question. Counts toward the lesson score."], "pcheck": ["\"Do you already do this?\" question", "One question at the top of a part. The feedback says whether to skip or read the part. Does not count toward a score, so it is not a knowledge check."], "pq": ["Practice question", "A your-turn question inside a part. Sits on the mint band. Does not count toward a score."], "practice": ["Practice activity", "A hands-on activity on the mint band."], "sort": ["Sort activity", "Drag each card to a pile, or select a pile. On the mint band."], "score": ["Score box", "Shows the lesson score after the knowledge checks. It stays empty until a learner answers them, so there is nothing to draw here."], "cards": ["Match activity", "Select a term, then select its definition. Used for the key terms of a lesson."], "process": ["Steps", "An ordered list of steps with a Start button to move through them."], "ladder": ["Ladder", "Levels of one thing, least to most, each with an example."], "compare": ["Comparison table", "Columns of options against rows of questions. A '+' marks a cell that is a yes."], "branch": ["Branching scenario", "A choice with consequences, and a debrief after each pick."], "write": ["Write activity", "Learner types an answer, then compares it with a model answer."], "split": ["Scenario box", "Introduces Dana and the task she works through, with the steps of her scenario under it."], "flow": ["Flowchart", "Questions that lead to an answer. Sits on the mint band."], "vis": ["Picture row", "Small filled pictures, each with a name and one line."], "filemap": ["File map", "Two groups of ways to give the AI files, each option with a picture."], "appq": ["App comparison", "Questions down the side, apps across the top. Click a question to open its row."], "brief": ["Brief builder", "Builds a brief for an agent from the learner's choices."], "sim": ["Simulation", "A practice run of an app screen."], "ci": ["Custom instructions step", "The new custom-instruction lines for this lesson, plus the setup list so far."], "end": ["Lesson end", "The wrap-up text and the Finish button."], "html": ["Custom block", "A block written directly in HTML, such as a diagram or picture."], "setupend": ["Setup list end", "Shows the setup list after a lesson."], "gate": ["Part gate", "Not shown. It splits the lesson into parts; each part opens after the one before."]};
+  const NOTES = {"h": ["Part heading", "Starts each numbered part of a lesson, with an optional line under it that says why the part matters.", "Use it once at the top of every part."], "sh": ["Small heading", "Names one idea inside a part. When an activity follows, it moves into the activity's colour band.", "Use it when a part covers more than one idea."], "p": ["Paragraph", "Body text. It can hold bold words, links and bullet lists.", "Use it for anything that explains. Keep each paragraph to two to four sentences."], "statement": ["Key statement", "The one-line takeaway of a part, on butter. It is the only block that uses butter.", "Use it once at the end of a part. The \"Do you already do this?\" feedback repeats it."], "note:plain": ["Note", "A sky box for one point that needs its own space, such as a warning or a limit.", "Use it for a point that would get lost in a paragraph. Use a Common question note for a likely mix-up, and a Key statement for the part's takeaway."], "note:tip": ["Tip note", "A sky callout with a lightbulb and the label Tip. It shares the callout layout: icon in a circle, small caps label, text below.", "Use it for advice that makes a step easier but is not required."], "note:faq": ["Common question note", "A sky callout with a question mark and the label Common question.", "Use it when learners often mix up two terms or ask the same question."], "frd": ["At Fredrickson callout", "A callout with the Fredrickson mark and the brand stripe along its top.", "Use it for a Fredrickson rule or way of working, such as which apps may hold client data."], "frd:job": ["Job aid callout", "The At Fredrickson callout with a document badge and a button that opens the job aid.", "Use it when the learner can download or open a Fredrickson job aid for the step."], "pcheck": ["\"Do you already do this?\" question", "One question at the top of a part. The feedback tells the learner whether to skip the part or read it. It does not count toward a score.", "Use it once at the top of each part."], "pq": ["Practice question", "A your-turn question inside a part, on the mint band. It does not count toward a score.", "Use it right after the explainer it practises. Use a Knowledge check for scored questions at the end of a lesson."], "kc": ["Knowledge check", "A scored question at the end of a lesson, on the mint band. It counts toward the lesson score.", "Use it only in the knowledge check at the end of a lesson."], "score": ["Score box", "Shows the lesson score after the learner answers every knowledge check. The example shows a sample score.", "Use it once, after the last knowledge check of a lesson."], "practice": ["Practice activity", "A hands-on task on the mint band, done in the learner's own AI app.", "Use it when the learner should try a step for real, outside the course."], "write": ["Write activity", "The learner types an answer, then compares it with a model answer.", "Use it when the skill is writing something, such as a prompt or a brief."], "sort": ["Sort activity", "The learner drags each card to a pile, or selects a pile for it.", "Use it when the skill is putting items into two or three groups."], "cards": ["Match activity", "The learner selects a term, then its definition. The bonus typing game under it reuses the same terms.", "Use it for the key terms of a lesson."], "branch": ["Branching scenario", "A choice with consequences. Each ending shows a debrief, and the learner can try another path.", "Use it when a decision has more than one sensible answer and the outcome teaches the point."], "split": ["Scenario box", "Introduces Dana and her task, then takes the learner through her steps, one question each. The example shows the first steps only.", "Use it for a worked case that runs through a whole part."], "sim": ["Simulation", "A practice copy of an app screen, such as the model picker, that the learner clicks through.", "Use it when the learner must find a setting in a real app."], "ci": ["Custom instructions step", "The new lines for the learner's custom instructions, where to paste them in each app, and the setup list so far.", "Use it once per lesson, where the lesson adds a custom instruction."], "vis:pair": ["Picture row (two)", "A sky diagram with two white tiles side by side, each with a picture, a name and one line.", "Use it to compare two options at a glance."], "vis:three": ["Picture row (three)", "The same diagram with three tiles in a row.", "Use it for three options or three kinds of one thing."], "vis:both": ["Picture pair with AND", "Two tiles joined by the word AND.", "Use it when the learner needs both things, not one or the other."], "flow": ["Flowchart", "A sky diagram of yes or no questions that lead to an answer.", "Use it when the right choice depends on two or three questions asked in order."], "filemap": ["File map", "A sky diagram with two groups of ways to give the AI files, each with a picture.", "Use it when options fall into two groups the learner must tell apart."], "ladder": ["Ladder", "A sky diagram of numbered levels of one thing, least to most, each with an example.", "Use it when options build on each other in order."], "brief": ["Sample brief", "A sky diagram of a finished brief for an agent, with each part named.", "Use it to show what a good brief holds before the learner writes one."], "html": ["Hand-built diagram", "A one-off diagram, such as the three ways figure. It follows the diagram look: sky box, white tiles.", "Use it only when no other diagram fits. Check it against the rules at the top of this page."], "table": ["Table", "Rows and columns on white, with the first column in bold.", "Use it when the learner must match a condition to an outcome across three or more rows."], "table:explore": ["Step explorer", "A table where each row opens its own panel, with a Show all view of the full table.", "Use it when each row needs an example or detail that would crowd a plain table."], "compare": ["Comparison table", "Options across the top and questions down the side. Shaded bold cells mark a yes.", "Use it to compare three or more options on the same points."], "appq": ["App comparison", "Apps across the top and questions down the side. The learner opens one question at a time.", "Use it when each answer is a sentence or more, too long for a plain comparison table."], "tabs": ["Tabs", "One view at a time, picked with pill tabs.", "Use it when the learner needs only one of several parallel views, such as one app's steps."], "process": ["Steps", "An ordered list the learner moves through with Next and Back.", "Use it for steps in order where each step is text only."], "process:tabs": ["Steps as tabs", "Numbered steps picked like tabs, each with a picture beside it.", "Use it for steps in order where each step has a picture."], "acc": ["Accordion", "One click-to-open row for detail most learners don't need.", "Use it for optional detail, such as how to check a license."], "accs": ["Accordion group", "Several click-to-open rows in one box. The first row starts open.", "Use it for three or more related pieces of optional detail."], "end": ["Lesson end", "The wrap-up text and the button to finish the lesson.", "Use it once at the end of every lesson."], "setupend": ["Setup list", "Shows the learner's setup list after a lesson.", "Use it after a lesson that adds to the setup list."]}, GROUPS = [["Text", "Headings, body text and the takeaway.", ["h", "sh", "p", "statement"]], ["Notes and callouts", "Sky or brand boxes that set one point apart. Callouts share one layout: icon in a white circle, small caps label, text below.", ["note:plain", "note:tip", "note:faq", "frd", "frd:job"]], ["Questions", "White cards on the mint band, with a tangerine top line and a brown label.", ["pcheck", "pq", "kc", "score"]], ["Activities", "Your-turn tasks on the mint band.", ["practice", "write", "sort", "cards", "branch", "split", "sim", "ci"]], ["Diagrams", "Sky boxes with a small teal caps label and white tiles.", ["vis:pair", "vis:three", "vis:both", "flow", "filemap", "ladder", "brief", "html"]], ["Tables", "Rows and columns, plain or interactive.", ["table", "table:explore", "compare", "appq"]], ["One thing at a time", "Blocks that show one view or one step and hide the rest.", ["tabs", "process", "process:tabs", "acc", "accs"]], ["Lesson end", "Blocks that close a lesson.", ["end", "setupend"]]];
+  document.body.classList.add("sg"); document.body.classList.remove("in-lesson");
   const seen = {}, order = [];
   const vkey = b => {
     const h = String(b.html || b.text || "");
+    if(b.t === "gate") return null;
     if(b.t === "note"){ if(/^\s*\[(unconfirmed|needs)/.test(h)) return null; if(/^\s*<b>Check early steps most carefully/.test(h)) return "note:tip"; if(/^\s*<b>(Easy to mix up|Same word, different meaning|Agent or agentic AI\?|Is the AI learning from you\?)/.test(h)) return "note:faq"; return "note:plain"; }
     if(b.t === "frd") return b.kind === "job" ? "frd:job" : "frd";
     if(b.t === "table") return b.explore ? "table:explore" : "table";
@@ -4820,29 +4855,99 @@ refresh(); loadShared();
     if(b.t === "process") return b.tabs ? "process:tabs" : "process";
     return b.t;
   };
-  LESSONS.forEach((ls, n) => ls.blocks.forEach((b, i) => { const k = vkey(b); if(!k) return; if(!seen[k]){ seen[k] = {b, n, ls, count: 0}; order.push(k); } seen[k].count++; }));
-  document.title = "Course style guide";
+  LESSONS.forEach((ls, n) => ls.blocks.forEach(b => { const k = vkey(b); if(!k) return; if(!seen[k]){ seen[k] = {b, n, count: 0}; order.push(k); } seen[k].count++; }));
   LESSONS.forEach(ls => ls.blocks.forEach((b, i) => { if(b.t !== "pcheck") return; for(let j = i + 1; j < ls.blocks.length && ls.blocks[j].t !== "h"; j++) if(ls.blocks[j].t === "statement") b.sum = ls.blocks[j].text; }));
+  // Every block the course uses gets a group; anything new lands in "Other" so nothing goes missing.
+  const groups = GROUPS.map(g => [g[0], g[1], g[2].filter(k => seen[k])]);
+  const placed = new Set(groups.flatMap(g => g[2]));
+  const other = order.filter(k => !placed.has(k)); if(other.length) groups.push(["Other", "Blocks with no group yet.", other]);
+  const slug = k => "b-" + k.replace(/[^a-z0-9]+/gi, "-");
+  const name = k => (NOTES[k] || [k])[0];
+  document.title = "Course style guide";
+
   const root = el("div");
   const head = el("div","lesson-head"), hero = el("div","stack hero");
-  hero.append(el("p","eyebrow","Style guide, local only"), el("h1",null,"Course style guide"), el("p","lede","One real example of every kind of block in the course, as it looks now, with what it is for. The number under each name is how many times the course uses it."));
+  hero.append(el("p","eyebrow","Style guide, local only"), el("h1",null,"Course style guide"), el("p","lede","Find the block you need in the index, then check its example. Every example is a real block from the course."));
   head.append(hero); root.append(head);
-  const body = el("div","stack"); body.style.cssText = "max-width:880px;margin:0 auto;padding:24px 20px";
-  const ctx = { interactives: [], checks: [], scoreEls: [], pfold: [], last: false, lesson: 0, heads: [], root };
-  order.forEach(t => {
-    const s = seen[t], note = NOTES[t] || NOTES[t.split(":")[0]] || [t, "No description yet."];
-    const sec = document.createElement("section"); sec.style.cssText = "margin:0 0 80px";
-    const h = el("h2",null,note[0]); h.style.margin = "4px 0 6px"; sec.append(h);
-    const d = el("p",null,note[1]); sec.append(d);
-    const u = el("p",null,`Used ${s.count} time${s.count>1?"s":""}. Example from Lesson ${s.n+1}.`); u.textContent += ` Code name: ${t}.`; u.style.cssText = "font-size:14px;opacity:.7;margin:4px 0 0"; sec.append(u);
-    const tag = el("p",null,"Example"); tag.style.cssText = "margin:18px 0 0;display:inline-block;padding:4px 14px;border-radius:10px 10px 0 0;background:#5E7377;color:#fff;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase"; sec.append(tag);
-    const demo = document.createElement("div"); demo.style.cssText = "border:2px solid #5E7377;border-radius:0 16px 16px 16px;padding:28px;overflow:hidden;background:#fff";
-    try{ ctx.heads = [{text: "Part 1. Example part"}]; const node = renderBlock(s.b, ctx, 0, s.n); if(node) demo.append(node); else demo.append(el("p",null,"(Not shown to learners.)")); }
-    catch(e){ demo.append(el("p",null,"(This block needs its lesson around it to show, so it is not drawn here.)")); }
-    sec.append(demo); body.append(sec);
+  const body = el("div","sg-wrap");
+
+  // Rules: the colour jobs, shapes and type, so nobody has to work them out from the examples.
+  const rules = el("section","sg-panel"); rules.setAttribute("aria-labelledby","sg-rules");
+  rules.innerHTML = `<h2 id="sg-rules">Rules every block follows</h2>
+  <h3>Each colour has one job</h3>
+  <ul class="sg-swatches">
+   <li><span class="sg-sw" style="background:#D9F2DA"></span><span><b>Mint #D9F2DA</b>Your turn: activities and questions the learner does. Nothing else.</span></li>
+   <li><span class="sg-sw" style="background:#E3F4FC"></span><span><b>Sky #E3F4FC</b>Explainers: notes, callouts and diagrams.</span></li>
+   <li><span class="sg-sw" style="background:#FEF5D4"></span><span><b>Butter #FEF5D4</b>The key statement of a part. Nothing else.</span></li>
+   <li><span class="sg-sw" style="background:#0E4B50"></span><span><b>Deep teal #0E4B50</b>Headings, buttons and the selected tab.</span></li>
+   <li><span class="sg-sw" style="background:#106D7A"></span><span><b>Link teal #106D7A</b>Things the learner can click, and diagram labels.</span></li>
+   <li><span class="sg-sw" style="background:#FF9C01"></span><span><b>Tangerine #FF9C01</b>The top line of a your-turn card.</span></li>
+   <li><span class="sg-sw" style="background:#2D8A4E"></span><span><b>Green #2D8A4E</b>A right answer, always with a word such as Right.</span></li>
+   <li><span class="sg-sw" style="background:#6A5704"></span><span><b>Dark gold #6A5704</b>A not-quite answer, always with a word such as Not quite.</span></li>
+  </ul>
+  <h3>Shapes and type</h3>
+  <ul class="sg-rules">
+   <li>A block uses white plus one theme colour: mint, sky or butter.</li>
+   <li>Boxes are soft shapes with one gentle curve per side. No hard lines or bars.</li>
+   <li>White tiles inside a sky box have 14px corners. Tabs and buttons are pills.</li>
+   <li>Headings are Century Gothic. Body text is Corbel at 18px, with lining numbers. No web fonts.</li>
+   <li>A section heading sits inside the colour band of the content it names.</li>
+   <li>Part gates split a lesson into parts that open one at a time. Learners never see them, so they have no example.</li>
+  </ul>`;
+  body.append(rules);
+
+  // Index: every block by job, with its "use it when" line.
+  const idx = el("section","sg-panel"); idx.setAttribute("aria-labelledby","sg-index");
+  idx.append(el("h2",null,"Which block do I use?")); idx.querySelector("h2").id = "sg-index";
+  const grid = el("div","sg-index");
+  groups.forEach(([g, gd, ks]) => {
+    const card = el("section"); card.append(el("h3",null,g));
+    const ul = el("ul"); ks.forEach(k => { const li = el("li"); const a = el("a",null,name(k)); a.href = "#" + slug(k); li.append(a); ul.append(li); });
+    card.append(ul); grid.append(card);
   });
+  idx.append(grid); body.append(idx);
+
+  const draw = (k, demo) => {
+    const s = seen[k];
+    const ctx = { interactives: [], checks: [], scoreEls: [], pfold: [], last: false, lesson: s.n, heads: [{text: "Part 1. Example part"}], root, update: () => {}, jump: () => {} };
+    let b = s.b;
+    if(k === "split" && Array.isArray(b.steps) && b.steps.length > 2) b = { ...b, steps: b.steps.slice(0, 2) };
+    demo.replaceChildren();
+    try{
+      const node = renderBlock(b, ctx, 0, s.n);
+      if(node) demo.append(node); else demo.append(el("p",null,"This block draws nothing on its own."));
+      if(k === "score"){ const sc = demo.querySelector(".score"); if(sc){ sc.hidden = false; sc.innerHTML = `<p class="eyebrow">Your score</p><p class="big">4 of 5 right</p><p>Well done. You are ready for the next lesson.</p>`; } }
+    } catch(e){ demo.append(el("p",null,"This block needs its lesson around it, so it can't be drawn here.")); }
+    // Example headings sit below the entry name in the outline.
+    demo.querySelectorAll("h2,h3").forEach(h => { h.setAttribute("role","heading"); h.setAttribute("aria-level", h.tagName === "H2" ? "4" : "5"); });
+  };
+
+  const fits = [];
+  groups.forEach(([g, gd, ks]) => {
+    const gh = el("h2","sg-group-h",g); body.append(gh, el("p","sg-group-d",gd));
+    ks.forEach(k => {
+      const s = seen[k], note = NOTES[k] || [k, "No description yet.", ""];
+      const sec = el("section","sg-entry"); sec.id = slug(k);
+      sec.append(el("h3",null,note[0]), el("p",null,note[1]));
+      if(note[2]) sec.append(el("p","sg-use",`<b>When to use it:</b> ${note[2]}`));
+      sec.append(el("p","sg-meta",`Appears ${s.count} time${s.count>1?"s":""}, first in Lesson ${s.n+1}. Build name: ${k}.`));
+      sec.append(el("p","sg-ex-label","Example"));
+      const demo = el("div","sg-demo"); sec.append(demo); draw(k, demo);
+      const tools = el("div","sg-tools");
+      const interactive = demo.querySelector("button, input, textarea, details, [role=tab]");
+      if(interactive){ const r = el("button","btn ghost","Reset the example"); r.type = "button"; r.addEventListener("click", () => { try{ localStorage.removeItem("wwai-pcheck"); }catch(e){} draw(k, demo); fit(); }); tools.append(r); }
+      const more = el("button","btn ghost","Show the whole example"); more.type = "button"; more.hidden = true;
+      more.addEventListener("click", () => { const open = demo.classList.toggle("sg-clip"); more.textContent = open ? "Show the whole example" : "Show less"; });
+      tools.append(more);
+      const fit = () => { const tall = demo.scrollHeight > 900; more.hidden = !tall; if(tall && more.textContent !== "Show less") demo.classList.add("sg-clip"); };
+      fits.push(fit);
+      sec.append(tools); body.append(sec);
+    });
+  });
+  const top = el("a","btn sg-top","Back to the index"); top.href = "#sg-index"; body.append(top);
   root.append(body);
   app.replaceChildren(root);
+  fits.forEach(f => f());
   window.scrollTo(0,0);
 })();
 </script>
