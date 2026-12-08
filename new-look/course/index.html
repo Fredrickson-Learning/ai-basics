@@ -2594,13 +2594,14 @@ const CK_STEPS = [
       ["“Put the Spring Workshop forms into one spreadsheet with each name, email and session. Fix any typos in the forms.”", { handoff: 3, risk: 2 }, { agent: 3 }],
       ["“Put the Spring Workshop forms into one spreadsheet with each name, email and session. Leave the forms as they are, and list any form you can’t read.”", { handoff: 4, risk: 4 }, { agent: 4 }],
       ["“Do five Spring Workshop forms first, with each name, email and session, so I can check. Then do the rest. Leave the forms as they are.”", { handoff: 5, checking: 5, risk: 5 }, { agent: 5 }]] },
-  { q: "You write the same kind of update every Friday with AI’s help. Assume your AI tool has projects and scheduled tasks. How would you get started each week?",
+  // Dec 8, 2026: real habits instead of setup levels, in mixed order (Emily: "pick from several real examples").
+  { q: "You write a status update for the Acme project every Friday with AI’s help. Assume your AI tool has projects and scheduled tasks. Which is closest to what you do?",
     opts: [
-      ["I’d write a new request.", { systems: 1 }],
-      ["I’d copy my request from last week’s chat.", { systems: 2 }],
-      ["I’d keep my request in a document and paste it in.", { systems: 3 }],
-      ["I’d keep my instructions and a past update in a project.", { systems: 4 }],
-      ["I’d schedule a task to draft it from my project each Friday.", { systems: 5 }]] },
+      ["Open a new chat and type “Write my weekly Acme update” with this week’s notes pasted in.", { systems: 1 }],
+      ["Keep my Acme update request in a Word file and paste it into a new chat with this week’s notes.", { systems: 3 }],
+      ["Ask in my Acme project, which holds my instructions and last week’s update as a model.", { systems: 4 }],
+      ["Scroll back to last week’s chat and type “Same as last time, with these notes.”", { systems: 2 }],
+      ["A scheduled task drafts it from my Acme project every Friday morning, and I check it.", { systems: 5 }]] },
   // Check all that apply (Dec 4, 2026): Emily pointed out that what someone checks first is not all they check, so the best safety check they made counts.
   { q: "The last time you tried a new AI tool or connector for work, what did you check before you used it?", multi: true,
     opts: [
@@ -2630,7 +2631,7 @@ const CK_LESSONS = [
 const CK_SKIP_BAR = 4;
 
 let ck = null; // answers while the check is open: step -1 is the intro, CK_STEPS.length is the results
-const CK_VERSION = 12; // Dec 4, 2026: version 3 answers are kept, and the "what do you include" pick is moved to its new place in the list. Dec 7, 2026: version 4 recap picks move to the new four-option order.
+const CK_VERSION = 13; // Dec 4, 2026: version 3 answers are kept, and the "what do you include" pick is moved to its new place in the list. Dec 7, 2026: version 4 recap picks move to the new four-option order.
 function ckReset(){ ck = { v: CK_VERSION, step: -1, apps: [], wheres: [], other: "", none: false, setup: [], first: -1, did: -1, freq: "", picks: CK_STEPS.map(() => -1) }; }
 function getCheck(){ try { return JSON.parse(localStorage.getItem(CHECK_KEY) || "null"); } catch(e){ return null; } }
 const CHECK_SKIP_KEY = "wwai-check-skip";
@@ -2648,7 +2649,7 @@ function ckLoad(a){
   // Dec 8, 2026: version 6 agent-brief picks move to the new order (least to most careful).
   if(a && a.v === 6){ const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith("You want an agent, such as Claude Cowork")); const picks = a.picks ? a.picks.slice() : []; if(k >= 0 && typeof picks[k] === "number" && picks[k] >= 0) picks[k] = [1, 3, 0, 2][picks[k]]; a = { ...a, v: 7, picks }; }
   // Dec 8, 2026: version 7 Friday-update picks move to the new order (least to most set up).
-  if(a && a.v === 7){ const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith("You write the same kind of update every Friday")); const picks = a.picks ? a.picks.slice() : []; if(k >= 0 && typeof picks[k] === "number" && picks[k] >= 0) picks[k] = [2, 0, 4, 1, 3][picks[k]]; a = { ...a, v: 8, picks }; }
+  if(a && a.v === 7){ const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith("You write a status update for the Acme project")); const picks = a.picks ? a.picks.slice() : []; if(k >= 0 && typeof picks[k] === "number" && picks[k] >= 0) picks[k] = [2, 0, 4, 1, 3][picks[k]]; a = { ...a, v: 8, picks }; }
   // Dec 8, 2026: version 8 new-tool-check picks (a list, or one number from before Dec 4) move to the new order.
   if(a && a.v === 8){ const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith("The last time you tried a new AI tool")); const picks = a.picks ? a.picks.slice() : []; const to = [3, 0, 4, 2, 1, 5]; if(k >= 0){ const p = picks[k]; if(Array.isArray(p)) picks[k] = p.map(i => to[i]); else if(typeof p === "number" && p >= 0) picks[k] = to[p]; } a = { ...a, v: 9, picks }; }
   if(a && a.v === 9) a = { ...a, v: 10 };
@@ -2656,6 +2657,8 @@ function ckLoad(a){
   if(a && a.v === 10){ const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith("You need a two-page")); const picks = a.picks ? a.picks.slice() : []; if(k >= 0 && typeof picks[k] === "number" && picks[k] >= 0) picks[k] = [0, 3, 1, 1][picks[k]]; a = { ...a, v: 11, picks }; }
   // Dec 8, 2026: version 11 recap picks move to the closest real message.
   if(a && a.v === 11){ const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith("Your manager missed")); const picks = a.picks ? a.picks.slice() : []; if(k >= 0 && typeof picks[k] === "number" && picks[k] >= 0) picks[k] = [0, 3, 1, 2][picks[k]]; a = { ...a, v: 12, picks }; }
+  // Dec 8, 2026: version 12 Friday-update picks move to the matching real habit.
+  if(a && a.v === 12){ const k = CK_STEPS.findIndex(x => x.q && x.q.startsWith("You write a status update for the Acme project")); const picks = a.picks ? a.picks.slice() : []; if(k >= 0 && typeof picks[k] === "number" && picks[k] >= 0) picks[k] = [0, 3, 1, 2, 4][picks[k]]; a = { ...a, v: 13, picks }; }
   if(!a || a.v !== CK_VERSION) return null;
   // A check-all question saved as one pick before Dec 4, 2026 becomes a list of one.
   if(a.picks) a = { ...a, picks: a.picks.map((p, i) => CK_STEPS[i] && CK_STEPS[i].multi && typeof p === "number" ? (p >= 0 ? [p] : -1) : p) }; return a; }
