@@ -76,6 +76,8 @@ p{margin:0}
 .ck-prog span{flex:1;height:6px;border-radius:3px;background:var(--line)}
 .ck-prog span.on{background:var(--link)}
 .ck-facts{display:flex;gap:8px;flex-wrap:wrap}
+/* Dec 8, 2026: Emily saw the chip text sit indented from the heading. The pill edge was too faint to read as the left edge, so each pill gets a white fill and its edge lines up with the text column. */
+.ck-facts .chip{background:#fff;border-color:#fff}
 .ck-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .ck-card{gap:18px}
 .ck-part{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
@@ -1627,9 +1629,9 @@ const LESSONS = [
     {t:"statement", text:"A larger model often handles harder work better, such as many rules at once or a long document. More thinking gives the same model time to work a problem through, step by step."},
     {t:"gate"},
     {t:"h", text:"Part 5. Choose chat, a project or an agent", why:""},
-    {t:"pcheck", q:"Every month, you write a status report with the same template and rules, plus that month’s notes. Where do you do it?", choices:["In a new chat, with the template pasted in each time.","In an agent, so it opens the files itself.","In a project, with the template and rules saved.","In a chat, with more thinking time.","I’m not sure yet."], correct:2,
+    {t:"pcheck", q:"Every month, you paste that month’s notes into the same status report template and rules. Where do you do it?", choices:["In a new chat, with the template pasted in each time.","In an agent, so it opens the files itself.","In a project, with the template and rules saved.","In a chat, with more thinking time.","I’m not sure yet."], correct:2,
       why:"A project keeps the template and rules saved, so each month you add only that month’s notes.",
-      others:["You’d paste the template and rules in every month, and one missed rule changes the report.","An agent is for tasks where the AI opens files or uses other apps. Here a reply you copy is enough.",null,"More thinking doesn’t save the template and rules, so you’d still paste them in every month.",null]},
+      others:["You’d paste the template and rules in every month, and one missed rule changes the report.","An agent works too, and it’s worth it when your notes are spread across files. When you paste them in, a project is simpler.",null,"More thinking doesn’t save the template and rules, so you’d still paste them in every month.",null]},
     {t:"sh", text:"Learn the three places to work"},
     {t:"p", html:`You have chosen the app and the model and adjusted the thinking setting. Last, choose where in the app to work: a chat, a project, or an agent. The picture shows who does each step of the same task in each place.`},
     {t:"html", html:`<figure class="tw" aria-labelledby="tw-t"><figcaption class="tw-t" id="tw-t">One task, done three ways: write one findings report from eight sets of interview notes.</figcaption><div class="tw-rows"><div class="tw-row chat" role="group" aria-label="Chat"><h4>Chat</h4><div class="tw-step you"><b>You</b>Upload the eight files.</div><div class="tw-step ai"><b>The AI</b>Writes a draft in its reply.</div><div class="tw-step you"><b>You</b>Copy the draft into Word.</div><div class="tw-step you"><b>You</b>Check the report against the notes.</div></div><div class="tw-row proj" role="group" aria-label="Project"><h4>Project</h4><div class="tw-step kept"><b>Already there</b>The files and instructions are saved in the project.</div><div class="tw-step ai"><b>The AI</b>Writes a draft in its reply.</div><div class="tw-step you"><b>You</b>Copy the draft into Word.</div><div class="tw-step you"><b>You</b>Check the report against the notes.</div></div><div class="tw-row agent" role="group" aria-label="Agent"><h4>Agent</h4><div class="tw-step you"><b>You</b>Give the goal.</div><div class="tw-step ai"><b>The AI</b>Opens each file in the folder.</div><div class="tw-step ai"><b>The AI</b>Writes the report in Word.</div><div class="tw-step ai"><b>The AI</b>Checks the report against the notes.</div></div></div><p class="tw-key">The AI does the tinted steps. You do the white steps.</p></figure>`},
@@ -2948,7 +2950,8 @@ function ckLoad(a){
   if(a.picks) a = { ...a, picks: a.picks.map((p, i) => CK_STEPS[i] && CK_STEPS[i].multi && typeof p === "number" ? (p >= 0 ? [p] : -1) : p) }; return a; }
 function ckNone(){ return ck.none; }
 // The steps this learner sees: steps 2 to 4 drop out for someone who hasn't used AI for work.
-function ckActive(){ return CK_STEPS.map((_, i) => i).filter(i => !(ckNone() && i >= 1 && i <= 3)); }
+// Dec 8, 2026, Emily: someone who hasn't used AI for work skips every other question and is pointed to the whole course.
+function ckActive(){ return ckNone() ? [0] : CK_STEPS.map((_, i) => i); }
 function ckStepReady(){
   const k = CK_STEPS[ck.step].kind;
   if(k === "tool") return ck.none || ck.apps.length > 0;
@@ -3134,7 +3137,7 @@ function ckStep(root){
   head.style.setProperty("--wd", `-${(performance.now() % 16000) / 1000}s`); // the wave carries on where it was instead of starting over
   root.append(head);
   const card = el("div","kc ck-card"); let matNote = null;
-  const next = el("button","btn", ck.step === CK_STEPS.length - 1 ? "See where I am" : "Next"); next.type = "button";
+  const next = el("button","btn", ck.step === CK_STEPS.length - 1 ? "See where I am" : ckNone() ? "See where to start" : "Next"); next.type = "button";
   const sync = () => { next.disabled = !ckStepReady(); };
   if(st.kind) ckLast(st, card, sync);
   else {
@@ -3172,8 +3175,9 @@ function ckStep(root){
   const back = el("button","btn ghost","Back"); back.type = "button";
   back.addEventListener("click", () => { const a = ckActive(), i = a.indexOf(ck.step); ckGo(i > 0 ? a[i - 1] : -1); });
   next.addEventListener("click", () => {
-    const end = ck.step === CK_STEPS.length - 1;
-    if(end){ const r = ckScore(); try { localStorage.setItem(CHECK_KEY, JSON.stringify({ when: new Date().toISOString(), overall: r.overall, plan: r.plan.map(p => ({ n: p.n, skip: p.skip })), answers: { ...ck, step: CK_STEPS.length } })); } catch(e){} }
+    const end = ck.step === CK_STEPS.length - 1 || ckNone();
+    if(end && ckNone()){ try { localStorage.setItem(CHECK_KEY, JSON.stringify({ when: new Date().toISOString(), overall: 1, plan: LESSONS.map((_, i) => ({ n: i + 1, skip: false })), answers: { ...ck, step: CK_STEPS.length } })); } catch(e){} }
+    else if(end){ const r = ckScore(); try { localStorage.setItem(CHECK_KEY, JSON.stringify({ when: new Date().toISOString(), overall: r.overall, plan: r.plan.map(p => ({ n: p.n, skip: p.skip })), answers: { ...ck, step: CK_STEPS.length } })); } catch(e){} }
     const a = ckActive(); ckGo(end ? CK_STEPS.length : a[a.indexOf(ck.step) + 1]);
   });
   acts.append(back, next); turn.append(acts);
@@ -3185,7 +3189,7 @@ function ckLast(st, card, sync){
   const none = ckNone();
   const groupFor = (body, hint) => { body.setAttribute("aria-labelledby","ck-h"); if(hint) card.append(el("p","ck-ctx",hint)); card.append(body); };
   if(st.kind === "tool"){
-    card.append(el("p","ck-ctx",`Check all that apply. If you haven’t used AI for work yet, choose “${CK_NONE}”. That’s a real answer, and you skip ahead to the next part of the check.`));
+    card.append(el("p","ck-ctx",`Check all that apply. If you haven’t used AI for work yet, choose “${CK_NONE}”. That’s a real answer. The check ends here, and you start at Lesson 1.`));
     // A group of checkboxes. Ticking a tool redraws the step, so focus goes back to the box the learner ticked.
     const boxes = (items, isOn, onTick, labelId) => {
       const g = el("div","opts"); g.setAttribute("role","group"); g.setAttribute("aria-labelledby", labelId);
@@ -3238,7 +3242,31 @@ function ckLast(st, card, sync){
   if(st.kind === "freq") return groupFor(ckRadios("ck-freq", CK_FREQ, CK_FREQ.indexOf(ck.freq), i => { ck.freq = CK_FREQ[i]; sync(); }));
 }
 
+// Someone who hasn't used AI for work: no stages, just the whole course from Lesson 1.
+function ckResultsNew(root){
+  const hero = el("div","stack hero");
+  hero.append(el("p","eyebrow","Your starting point"), el("h1",null,"Start at Lesson 1 and take the whole course"),
+    el("p","lede","You haven’t used AI for work yet, so every lesson is new to you. There is nothing to skip."));
+  root.append(hero);
+  const list = el("ol","ck-lessons");
+  LESSONS.forEach((ls, i) => {
+    const li = el("li");
+    const row = el(ls.soon ? "div" : "a","ck-lrow",`<span class="ck-num" aria-hidden="true">${i + 1}</span><span class="txt"><span class="t"><span class="vh">Lesson ${i + 1}: </span>${ls.title}</span><span class="m">${ls.min} minutes</span></span>`);
+    if(!ls.soon) row.href = "#lesson-" + (i + 1);
+    row.append(el("span","chip" + (ls.soon ? "" : " ok"), ls.soon ? "Coming soon" : "Recommended"));
+    li.append(row); list.append(li);
+  });
+  const sec = el("div","stack","<h2>Take all five lessons in order</h2><p>You can open any lesson in any order. If you start using AI for work later, take the check again.</p>");
+  sec.append(list);
+  const acts = el("div","ck-actions");
+  const a = el("a","btn","Start Lesson 1"); a.href = "#lesson-1"; acts.append(a);
+  const edit = el("button","textlink ck-edit","Change my answers"); edit.type = "button";
+  edit.addEventListener("click", () => ckGo(0));
+  acts.append(edit); sec.append(acts); root.append(sec);
+}
+
 function ckResults(root){
+  if(ckNone()) return ckResultsNew(root);
   const r = ckScore();
   const st = CK_STAGES[r.overall - 1];
   // The page answers three questions in order: where am I, why, and what do I do next.
