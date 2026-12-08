@@ -1248,6 +1248,12 @@ h3.sub{font-size:22px}
   .tbl.cmp th:first-child,.tbl.cmp td:first-child{min-width:96px;width:96px}
   .stepx-view{display:none}
 }
+/* Audit round 2 (Dec 8, 2026) */
+.seg > h3.sub{font-size:22px}
+.where .burger{border:1.5px solid var(--line);background:var(--bg)}
+.where .burger:hover{background:var(--accent-soft)}
+.ck-path .chip.ok{border-color:var(--brand-ink);color:var(--brand-ink);background:var(--accent-soft)}
+.tbl:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 </style>
 
 <header class="top"><div class="top-in">
@@ -1517,6 +1523,10 @@ const LESSONS = [
       ["The reply has the wrong tone, skips one of several rules or loses detail from a long document","Choose a larger model"],
       ["The reply gets a count, math or a step-by-step check wrong","Add thinking time"],
       ["The reply is right, but slow, or you keep reaching your usage limit","Choose a smaller model or less thinking"]]},
+    {t:"sh", text:"Match the setting to the task"},
+    {t:"p", html:`Bigger models and more thinking give better answers on hard problems, but they’re slower and use more of your plan.`},
+    {t:"p", html:`<ul class="list"><li><b>Model size</b> sets how much the AI learned in training. A larger model handles harder reasoning and unusual problems. A smaller model is faster and cheaper.</li><li><b>Thinking level</b> sets how much scratch work the AI does before it answers. More thinking helps on problems with several steps, but it adds wait time and usage.</li><li>Neither one fixes missing information. If the AI lacks the facts, give them to it.</li></ul>`},
+    {t:"statement", text:"Match the setting to the task. Use the large model or high thinking for hard, high-stakes work, and the small model or low thinking for quick, simple tasks."},
     {t:"pq", title:"Practice: change the model or the thinking", intro:"Each reply below missed in a different way. Choose what to change first. These questions do not count toward your score.", items:[
       {q:"You ask Sonnet to make a client email sound warmer. The reply keeps your facts, but the tone still sounds stiff.", choices:["Choose a larger model","Add thinking time","Choose a smaller model or less thinking"], correct:0,
         others:[null, "The model thinks longer, and the email still sounds stiff. Thinking time helps with counts and math, and tone is neither.", "The next reply likely sounds even stiffer, because a smaller model usually misses by more."],
@@ -3773,7 +3783,7 @@ function pcheckBlock(b, ctx){
     inp.type = "radio"; inp.name = name; inp.value = i;
     lab.append(inp, el("span",null,c)); fs.append(lab); return {lab, inp};
   });
-  const submit = el("button","btn","Check my answer"); submit.type = "button"; submit.disabled = true;
+  const submit = el("button","btn","Submit"); submit.type = "button"; submit.disabled = true;
   const fb = el("div","fb"); fb.hidden = true; fb.setAttribute("aria-live","polite");
   fs.addEventListener("change", () => { submit.disabled = false; });
   w.append(fs, submit, fb);
@@ -4865,4 +4875,5 @@ function loadShared(){
 }
 refresh(); loadShared();
 })();
+new MutationObserver(()=>document.querySelectorAll(".tbl:not([tabindex])").forEach(t=>t.tabIndex=0)).observe(document.body,{childList:true,subtree:true});
 </script>
