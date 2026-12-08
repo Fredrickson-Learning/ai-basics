@@ -1286,15 +1286,17 @@ h3.sub{font-size:22px}
 @media (max-width:900px){.ishade::after{display:none}}
 /* Block spacing (Dec 8, 2026, Emily: "rise sets a standard amount of padding around blocks, please do the same").
    One gap between blocks, the same inside the mint bands. Text that runs on from text, and a heading's own text, stay close. */
-:root{--block-gap:56px;--text-gap:32px}
+/* Dec 8, 2026, Emily: "more spacing between sections, the blocks within a section closer together". A section starts at a small heading (h3.sub). */
+:root{--block-gap:32px;--text-gap:20px;--section-gap:76px;--band-pad:48px}
 .seg{gap:var(--block-gap)}
-.ishade{padding:var(--block-gap) 0}
-.ishade + .ishade,.ishade + .score[hidden] + .ishade{margin-top:calc(var(--block-gap) * -1);padding-top:0}
+.ishade{padding:var(--band-pad) 0}
+.ishade + .ishade,.ishade + .score[hidden] + .ishade{margin-top:calc(var(--band-pad) * -1);padding-top:0}
 .seg > :is(p,ul,ol) + :is(p,ul,ol),.seg > h2 + :is(p,ul,ol){margin-top:calc(var(--text-gap) - var(--block-gap))}
+.seg > h3.sub{margin-top:calc(var(--section-gap) - var(--block-gap))}
 .seg > h2 + h3.sub{margin-top:calc(42px - var(--block-gap))}
 .seg > h3.sub{margin-bottom:calc(14px - var(--block-gap))}
 .seg > :is(.vis-wrap,.fmap-wrap,.pnotes,.inj,.ladder-wrap,.flow,.tw,.ctx,.reach,.brief){margin-top:0;margin-bottom:0}
-@media (max-width:600px){:root{--block-gap:40px;--text-gap:24px}}
+@media (max-width:600px){:root{--block-gap:28px;--text-gap:18px;--section-gap:56px;--band-pad:40px}}
 .ishade > h2{margin:0 0 24px}
 /* Even side margins (Dec 8, 2026, Emily: "make sure on every page there is an even margin on both left and right sides").
    The amorphous edge is drawn about 6px (8px on statement, Fredrickson and common question boxes) inside each box, so the box grows by that much on each side and its visible edge meets the text column. */
