@@ -235,7 +235,6 @@ a.ck-lrow:hover .t{text-decoration:underline}
 .stepx-step[aria-expanded="false"]:hover{border-color:var(--brand)}
 .stepx-chev{flex:0 0 8px;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-right:3px}
 .stepx-detail{grid-column:2;grid-row:1 / span 6;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);box-shadow:var(--shadow);min-width:0;align-self:stretch;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
-.stepx-title{margin:0 0 8px;font:700 clamp(20px,2.2vw,26px)/1.3 var(--font-head);color:var(--brand-ink)}
 .stepx-label{margin:10px 0 0;font:700 15px/1.4 var(--font-head);color:var(--brand-ink)}
 .stepx-verdict{margin:0;padding:17px 18px;border-radius:11px;font-weight:700;font-size:19px;line-height:1.45}
 .stepx-check{margin:0;padding-top:12px;border-top:1px solid var(--line);font-size:19px;line-height:1.55}
@@ -3543,12 +3542,12 @@ function stepExplorer(b){
     x.addEventListener("click", () => pick(i));
     return x;
   });
-  const dTitle = el("h4","stepx-title"), dEx = el("p","stepx-ex"), dAi = el("p","stepx-verdict"), dCk = el("p","stepx-check");
-  detail.append(dTitle, dEx, el("h5","stepx-label",b.head[1]), dAi, el("h5","stepx-label",b.head[2]), dCk);
+  const dEx = el("p","stepx-ex"), dAi = el("p","stepx-verdict"), dCk = el("p","stepx-check");
+  detail.append(dEx, el("h5","stepx-label",b.head[1]), dAi, el("h5","stepx-label",b.head[2]), dCk);
   function pick(i){
     btns.forEach((x,j) => x.setAttribute("aria-expanded", String(i===j)));
     const r = b.rows[i];
-    dTitle.textContent = r[0]; dEx.hidden = !(b.examples && b.examples[i]); dEx.innerHTML = b.examples && b.examples[i] ? `<b>For example:</b> ${b.examples[i]}` : ""; dAi.textContent = r[1]; dCk.textContent = r[2];
+    dEx.hidden = !(b.examples && b.examples[i]); dEx.innerHTML = b.examples && b.examples[i] ? `<b>For example:</b> ${b.examples[i]}` : ""; dAi.textContent = r[1]; dCk.textContent = r[2];
     dAi.className = "stepx-verdict " + kinds[i];
     btns[i].after(detail);
   }
