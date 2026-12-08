@@ -1071,6 +1071,63 @@ details.acc{border-radius:16px}
 .olesson.cur .oring{border-color:var(--brand)}
 .oparts{padding:2px 0 8px}
 .oparts button,.oparts a{box-sizing:border-box;padding-left:52px;border-radius:10px}
+/* One-colour rule (Dec 8, 2026): every block is white plus ONE theme colour.
+   Mint = your turn. Sky = explainers and notes. Butter = key statement and tips.
+   Exempt: buttons, the selected tab or step, right and wrong feedback. */
+:root{--c-chat-soft:#fff;--c-proj-soft:#fff;--c-agent-soft:#fff;--c-ci-soft:#fff;--c-mem-soft:#fff;--fm-live-soft:var(--sky);--fm-copy-soft:var(--sky);--note-bg:var(--sky);--turn-soft:var(--butter)}
+/* Notes: sky; tips butter. */
+.note{background:var(--sky);border-left:4px solid var(--brand);border-radius:0 12px 12px 0}
+.note.faq{border-left:0;border-radius:16px}
+.note.tip{background:var(--butter);border-left:0;border-radius:16px}
+.ck-turn .note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand)}
+/* Flowchart answers, three-ways steps: white. The coloured top bar keeps the meaning. */
+.flow .leaf[data-leaf]{background:#fff}
+.tw-row .tw-step.ai{background:#fff}
+/* Sky boxes that hold white pieces. */
+.tw,.reach,.ctx,.brief,.fmap .fg-head,.peek,.ptabs-frame{background:var(--sky)}
+.tw{padding:16px 18px;border-radius:16px}
+.reach{padding:16px 18px;border-radius:16px}
+.reach-cell.p,.reach-cell.ci,.reach-cell.mem{background:#fff}
+.ctx{border:0;border-radius:16px}
+.ctx-list li,.ctx-list li.ctx-new{background:#fff}
+.brief{border-radius:16px;box-shadow:none}
+.brief-msg{background:#fff}
+.fmap .fg-copy .fg-head,.fmap .fg-live .fg-head{background:var(--sky)}
+.vis-pair li,.vis-pair li.warm,.vis-three li,.vis-three li.warm{background:var(--sky)}
+.tablist{background:var(--sky);border:0}
+.peek{background:var(--sky)}
+.stepx-detail{background:#fff}
+/* Step explorer: one colour; the words "Well" and "Poorly" carry the meaning. */
+.stepx-verdict.good,.stepx-pill.good,.stepx-verdict.bad,.stepx-pill.bad,.stepx-verdict.plain,.stepx-pill.plain{background:var(--sky);color:var(--brand-ink)}
+/* Inside a white card: white with a line, not a tint. */
+.copybox,.ciact .copybox{background:#fff;border:1px solid var(--line)}
+.simrule,.simnext,.simkey,.simnote,.simnote.ok{background:#fff}
+.simchip{background:#fff;border:1px solid var(--line)}
+.br-dialog{background:#fff}
+.br-opt.br-picked{background:#fff}
+.fb.info{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand)}
+.appt tbody tr.open>td:nth-child(even){background:#fff}
+.ft-sky{background:var(--sky)}
+.sl-tag.new{background:var(--butter)}
+.inj-hid{background:var(--butter)}
+/* Skill Check: path rows, next-step notes and skill cards. */
+.ck-path li{background:var(--sky)}
+.ck-path li.you{background:var(--sky)}
+.ck-up{background:var(--sky)}
+.ck-skill{background:#fff}
+.siminput{background:#fff;border:1px solid var(--line)}
+/* Soft, flowing blocks (Dec 8, 2026, Emily: "wavy flowy feel"): no hard bars or outlines on coloured boxes; rounder corners. */
+.note,.note.faq,.note.tip{border:0;border-radius:22px}
+.statement{border:0;border-radius:22px}
+.frd{border:0;border-radius:22px}
+.vis-pair li,.vis-pair li.warm,.vis-three li,.vis-three li.warm{border:0;border-radius:22px}
+.fmap .fg,.fmap .fg-copy,.fmap .fg-live{border:0;border-radius:22px;background:var(--sky)}
+.ctx,.reach,.tw,.brief,.ck-path li,.ck-up{border:0;border-radius:22px}
+.ctx-list li{border-left:0;border-radius:14px}
+.reach-cell.p,.reach-cell.ci,.reach-cell.mem{border-left:0;border-radius:14px}
+.ck-up{border-left:0}
+.stepx-detail{border:0;border-radius:24px}
+.stepx-verdict{border-radius:16px}
 </style>
 
 <header class="top"><div class="top-in">

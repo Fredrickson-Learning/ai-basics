@@ -10,6 +10,15 @@ NOTES = {
  "p": ["Paragraph", "Plain body text in Corbel. Can hold bold words, links and bullet lists."],
  "statement": ["Key statement", "The one-line takeaway that closes a part. A part check shows it as its summary."],
  "note": ["Note", "A short box for a warning, a tip or an 'Easy to mix up' point. Tips and common questions get their own icon and tint."],
+ "note:plain": ["Note (plain)", "A short sky box with round corners, for one point the learner should not miss."],
+ "note:faq": ["Common question note", "Sky box with a ? icon and the label Common question. Used for the Easy to mix up points and other questions learners ask."],
+ "note:tip": ["Tip note", "A butter box with a lightbulb. Used once, for the 'check early steps most carefully' tip."],
+ "frd:job": ["Job aid callout", "A Fredrickson callout that points to a job aid, with a document badge and Notion page or PDF to print."],
+ "table:explore": ["Step explorer", "A table where each row opens its own panel, with a Show all view."],
+ "vis:pair": ["Picture row (pair)", "Two pictures side by side, each with a name and one line."],
+ "vis:three": ["Picture row (three)", "Three pictures in a row, each with a name and one line."],
+ "vis:both": ["Picture row (both)", "Two pictures with a sign between them, no fill."],
+ "process:tabs": ["Steps as tabs", "Steps shown as tabs with a picture beside each."],
  "frd": ["Fredrickson callout", "Marks Fredrickson's own rules or a pointer to a Fredrickson job aid. The label sits outside the text."],
  "table": ["Table", "Rows and columns. The first column is bold unless the table is plain. With 'explore' set it becomes the step explorer."],
  "tabs": ["Tabs", "Click a tab to see one view at a time. Selected and hover tabs are pills."],
@@ -45,7 +54,16 @@ script = r"""
 (function(){
   const NOTES = %s;
   const seen = {}, order = [];
-  LESSONS.forEach((ls, n) => ls.blocks.forEach((b, i) => { if(!seen[b.t]){ seen[b.t] = {b, n, ls, count: 0}; order.push(b.t); } seen[b.t].count++; }));
+  const vkey = b => {
+    const h = String(b.html || b.text || "");
+    if(b.t === "note"){ if(/^\s*\[(unconfirmed|needs)/.test(h)) return null; if(/^\s*<b>Check early steps most carefully/.test(h)) return "note:tip"; if(/^\s*<b>(Easy to mix up|Same word, different meaning|Agent or agentic AI\?|Is the AI learning from you\?)/.test(h)) return "note:faq"; return "note:plain"; }
+    if(b.t === "frd") return b.kind === "job" ? "frd:job" : "frd";
+    if(b.t === "table") return b.explore ? "table:explore" : "table";
+    if(b.t === "vis") return "vis:" + (b.layout || "pair");
+    if(b.t === "process") return b.tabs ? "process:tabs" : "process";
+    return b.t;
+  };
+  LESSONS.forEach((ls, n) => ls.blocks.forEach((b, i) => { const k = vkey(b); if(!k) return; if(!seen[k]){ seen[k] = {b, n, ls, count: 0}; order.push(k); } seen[k].count++; }));
   document.title = "Course style guide";
   LESSONS.forEach(ls => ls.blocks.forEach((b, i) => { if(b.t !== "pcheck") return; for(let j = i + 1; j < ls.blocks.length && ls.blocks[j].t !== "h"; j++) if(ls.blocks[j].t === "statement") b.sum = ls.blocks[j].text; }));
   const root = el("div");
@@ -55,7 +73,7 @@ script = r"""
   const body = el("div","stack"); body.style.cssText = "max-width:880px;margin:0 auto;padding:24px 20px";
   const ctx = { interactives: [], checks: [], scoreEls: [], pfold: [], last: false, lesson: 0, heads: [], root };
   order.forEach(t => {
-    const s = seen[t], note = NOTES[t] || [t, "No description yet."];
+    const s = seen[t], note = NOTES[t] || NOTES[t.split(":")[0]] || [t, "No description yet."];
     const sec = document.createElement("section"); sec.style.cssText = "margin:0 0 44px;padding-top:20px;border-top:1px solid #d9e2e4";
     sec.append(el("p","eyebrow",`Block type: ${t}`));
     const h = el("h2",null,note[0]); h.style.margin = "4px 0 6px"; sec.append(h);
