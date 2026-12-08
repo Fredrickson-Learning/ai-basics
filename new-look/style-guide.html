@@ -1128,12 +1128,16 @@ details.acc{border-radius:16px}
 .ck-up{border-left:0}
 .stepx-detail{border:0;border-radius:24px}
 .stepx-verdict{border-radius:16px}
-/* Wavy bottom edge on coloured boxes (Dec 8, 2026, Emily: "Try wavy edges"). */
-.note,.statement,.frd,.ctx,.reach,.tw,.brief{
-  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0,0 H120 V6 C100,14 80,14 60,7 C40,0 20,0 0,7 Z'/%3E%3C/svg%3E");
-  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 13px) no-repeat,var(--wave) bottom/160px 14px repeat-x;
-  mask:linear-gradient(#000 0 0) top/100% calc(100% - 13px) no-repeat,var(--wave) bottom/160px 14px repeat-x;
-  padding-bottom:30px}
+
+/* Amorphous boxes (Dec 8, 2026, Emily: "the whole shape to be kind of amorphous"). Soft corners stay the same size; the sides ripple, so the shape holds at any height. Browsers without mask-border get round corners. */
+.note,.statement,.frd,.ctx,.reach,.tw,.brief{border-radius:28px;padding:28px 34px;
+  -webkit-mask-box-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cpath d='M50,8 C75,0 125,16 150,8 C178,4 196,22 192,50 C200,75 184,125 192,150 C195,178 176,196 150,192 C125,200 75,184 50,192 C22,196 4,180 8,150 C0,125 16,75 8,50 C6,24 24,6 50,8 Z'/%3E%3C/svg%3E") 50 / 40px round;mask-border:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cpath d='M50,8 C75,0 125,16 150,8 C178,4 196,22 192,50 C200,75 184,125 192,150 C195,178 176,196 150,192 C125,200 75,184 50,192 C22,196 4,180 8,150 C0,125 16,75 8,50 C6,24 24,6 50,8 Z'/%3E%3C/svg%3E") 50 fill / 40px round}
+.statement,.frd,.note.faq{-webkit-mask-box-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cpath d='M50,10 C75,16 125,0 150,10 C176,8 192,26 190,50 C184,75 200,125 190,150 C190,176 172,192 150,190 C125,184 75,200 50,190 C26,192 8,174 10,150 C16,125 0,75 10,50 C10,26 28,10 50,10 Z'/%3E%3C/svg%3E") 50 / 40px round;mask-border:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cpath d='M50,10 C75,16 125,0 150,10 C176,8 192,26 190,50 C184,75 200,125 190,150 C190,176 172,192 150,190 C125,184 75,200 50,190 C26,192 8,174 10,150 C16,125 0,75 10,50 C10,26 28,10 50,10 Z'/%3E%3C/svg%3E") 50 fill / 40px round}
+.note.faq{padding:48px 34px 28px 80px}
+.note.faq::before{left:28px;top:26px}
+.note.faq::after{left:80px;top:28px}
+.note.tip{padding:28px 34px 28px 84px}
+.note.tip::before{left:28px;top:24px}
 </style>
 
 <header class="top"><div class="top-in">
