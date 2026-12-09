@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Callout mock: one shared layout</title>
+<style>
+:root{--ink:#2B3B3F;--muted:#53656A;--line:#DDE7E8;--sky:#E3F4FC;--butter:#FEF5D4;--butter-line:#E5CD78;--butter-ink:#6B5510;--teal:#0E4B50;--link:#136977;--font-head:"Century Gothic","Avenir Next",Futura,Corbel,"Segoe UI",sans-serif;--font-body:Corbel,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 var(--font-body);font-variant-numeric:lining-nums}
+header{padding:28px 32px 8px;max-width:1200px;margin:0 auto}
+h1{font:800 28px/1.2 var(--font-head);color:var(--teal);margin:0 0 6px}
+header p{margin:0;color:var(--muted);max-width:70ch}
+.grid{max-width:1200px;margin:0 auto;padding:20px 32px 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;align-items:start}
+.cap{font:700 12px/1.3 var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+
+/* The shared callout: header row (icon circle + label), text below. Same shape, padding and spacing for all five. */
+.co{position:relative;background:var(--sky);border-radius:28px;padding:26px 28px 24px;
+  -webkit-mask-box-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cpath d='M50,8 C75,6 125,10 150,8 C178,4 196,22 192,50 C194,75 190,125 192,150 C195,178 176,196 150,192 C125,194 75,190 50,192 C22,196 4,180 8,150 C6,125 10,75 8,50 C6,24 24,6 50,8 Z'/%3E%3C/svg%3E") 50 / 40px stretch;
+  mask-border:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cpath d='M50,8 C75,6 125,10 150,8 C178,4 196,22 192,50 C194,75 190,125 192,150 C195,178 176,196 150,192 C125,194 75,190 50,192 C22,196 4,180 8,150 C6,125 10,75 8,50 C6,24 24,6 50,8 Z'/%3E%3C/svg%3E") 50 / 40px stretch}
+.co-head{display:flex;align-items:center;gap:12px;margin:0 0 12px;min-height:40px}
+.co-ico{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--link);font:800 20px/1 var(--font-head)}
+.co-ico svg{width:22px;height:22px}
+.co-ico img{width:26px;height:auto}
+.co-label{font:800 13px/1.3 var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.co p{margin:0 0 10px}.co p:last-child{margin:0}
+/* The only differences */
+.co.key{background:var(--butter)}
+.co.key .co-ico{border-color:var(--butter-line)}
+.co.key .co-label{color:var(--butter-ink)}
+.co.brand{padding-top:38px}
+.co.brand::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:linear-gradient(90deg,#1B92A5 0 20%,#54B7CA 20% 40%,#81BD00 40% 60%,#FDCF0A 60% 80%,#FF9C01 80% 100%)}
+.table{max-width:1200px;margin:0 auto;padding:0 32px 40px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:800 12px/1.3 var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+.va .co{display:grid;grid-template-columns:36px 1fr;column-gap:14px;padding:22px 26px 22px 22px}
+.va .co.brand{padding-top:32px}
+.va .co-head{display:contents}
+.va .co-ico{width:36px;height:36px;grid-row:1 / span 3;font-size:18px}
+.va .co-ico svg{width:20px;height:20px}.va .co-ico img{width:24px}
+.va .co-label{grid-column:2;margin:2px 0 4px}
+.va .co p{grid-column:2}
+.vb .co{padding:20px 26px}
+.vb .co.brand{padding-top:30px}
+.vb .co-head{gap:10px;margin:0 0 6px;min-height:0}
+.vb .co-ico{width:30px;height:30px;font-size:16px}
+.vb .co-ico svg{width:17px;height:17px}.vb .co-ico img{width:20px}
+.vb .co-label{font-size:12px}
+.vlabel{max-width:1200px;margin:24px auto 0;padding:0 32px;font:800 18px/1.3 var(--font-head);color:var(--teal)}
+</style></head>
+<body>
+<header>
+<h1>Callouts: one shared layout</h1>
+<p>Same shape, padding, header row and text spot in all five. Only colour, icon, label and the brand stripe change. Mock only, not in the course yet.</p>
+</header>
+<div class="vlabel">Now (mock 1)</div>
+<div class="grid">
+
+<div><p class="cap">Note</p>
+<div class="co"><div class="co-head"><span class="co-ico">i</span><span class="co-label">Note</span></div>
+<p><b>A new model is not a new tool.</b> A new model or feature inside Claude, ChatGPT or Copilot comes in an app Fredrickson already approves. A new AI app or website is a new tool. Ask Luke before you use one.</p></div></div>
+
+<div><p class="cap">Common question</p>
+<div class="co"><div class="co-head"><span class="co-ico">?</span><span class="co-label">Common question</span></div>
+<p><b>Can I paste a client's name into the AI?</b> Not in Gemini or a personal plan. In Claude, ChatGPT and Copilot at Fredrickson, follow the rules in Lesson 5.</p></div></div>
+
+<div><p class="cap">Job aid</p>
+<div class="co brand"><div class="co-head"><span class="co-ico"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v32a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="#fff" stroke="#136977" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 2v10h10" fill="#54B7CA" stroke="#136977" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 22h20M9 29h20M9 36h13" stroke="#136977" stroke-width="2.5" stroke-linecap="round"/></svg></span><span class="co-label">Job aid</span></div>
+<p><b>Print the step checklist.</b> The one-page checklist turns this table into four risks to look for before a step and five things to check after it. Keep it by your computer.</p></div></div>
+
+<div><p class="cap">At Fredrickson</p>
+<div class="co brand"><div class="co-head"><span class="co-ico"><img src="course/img/fredrickson-mark.png" alt=""></span><span class="co-label">At Fredrickson</span></div>
+<p><b>Fredrickson pays for Copilot, ChatGPT and Claude.</b> Lesson 5 covers the rules for these three apps.</p>
+<p><b>Fredrickson does not pay for Gemini.</b> Keep Fredrickson and client information out of Gemini.</p></div></div>
+
+<div><p class="cap">Key point</p>
+<div class="co key"><div class="co-head"><span class="co-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#6B5510" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg></span><span class="co-label">Key point</span></div>
+<p>Match the setting to the task. Use the large model or high thinking for hard, high-stakes work, and the small model or low thinking for quick, simple tasks.</p></div></div>
+
+</div>
+<div class="vlabel">Variant A: icon at the left, text beside it</div>
+<div class="grid va">
+
+<div><p class="cap">Note</p>
+<div class="co"><div class="co-head"><span class="co-ico">i</span><span class="co-label">Note</span></div>
+<p><b>A new model is not a new tool.</b> A new model or feature inside Claude, ChatGPT or Copilot comes in an app Fredrickson already approves. A new AI app or website is a new tool. Ask Luke before you use one.</p></div></div>
+
+<div><p class="cap">Common question</p>
+<div class="co"><div class="co-head"><span class="co-ico">?</span><span class="co-label">Common question</span></div>
+<p><b>Can I paste a client's name into the AI?</b> Not in Gemini or a personal plan. In Claude, ChatGPT and Copilot at Fredrickson, follow the rules in Lesson 5.</p></div></div>
+
+<div><p class="cap">Job aid</p>
+<div class="co brand"><div class="co-head"><span class="co-ico"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v32a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="#fff" stroke="#136977" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 2v10h10" fill="#54B7CA" stroke="#136977" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 22h20M9 29h20M9 36h13" stroke="#136977" stroke-width="2.5" stroke-linecap="round"/></svg></span><span class="co-label">Job aid</span></div>
+<p><b>Print the step checklist.</b> The one-page checklist turns this table into four risks to look for before a step and five things to check after it. Keep it by your computer.</p></div></div>
+
+<div><p class="cap">At Fredrickson</p>
+<div class="co brand"><div class="co-head"><span class="co-ico"><img src="course/img/fredrickson-mark.png" alt=""></span><span class="co-label">At Fredrickson</span></div>
+<p><b>Fredrickson pays for Copilot, ChatGPT and Claude.</b> Lesson 5 covers the rules for these three apps.</p>
+<p><b>Fredrickson does not pay for Gemini.</b> Keep Fredrickson and client information out of Gemini.</p></div></div>
+
+<div><p class="cap">Key point</p>
+<div class="co key"><div class="co-head"><span class="co-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#6B5510" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg></span><span class="co-label">Key point</span></div>
+<p>Match the setting to the task. Use the large model or high thinking for hard, high-stakes work, and the small model or low thinking for quick, simple tasks.</p></div></div>
+
+</div>
+<div class="vlabel">Variant B: icon and label in one tight line</div>
+<div class="grid vb">
+
+<div><p class="cap">Note</p>
+<div class="co"><div class="co-head"><span class="co-ico">i</span><span class="co-label">Note</span></div>
+<p><b>A new model is not a new tool.</b> A new model or feature inside Claude, ChatGPT or Copilot comes in an app Fredrickson already approves. A new AI app or website is a new tool. Ask Luke before you use one.</p></div></div>
+
+<div><p class="cap">Common question</p>
+<div class="co"><div class="co-head"><span class="co-ico">?</span><span class="co-label">Common question</span></div>
+<p><b>Can I paste a client's name into the AI?</b> Not in Gemini or a personal plan. In Claude, ChatGPT and Copilot at Fredrickson, follow the rules in Lesson 5.</p></div></div>
+
+<div><p class="cap">Job aid</p>
+<div class="co brand"><div class="co-head"><span class="co-ico"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v32a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="#fff" stroke="#136977" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 2v10h10" fill="#54B7CA" stroke="#136977" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 22h20M9 29h20M9 36h13" stroke="#136977" stroke-width="2.5" stroke-linecap="round"/></svg></span><span class="co-label">Job aid</span></div>
+<p><b>Print the step checklist.</b> The one-page checklist turns this table into four risks to look for before a step and five things to check after it. Keep it by your computer.</p></div></div>
+
+<div><p class="cap">At Fredrickson</p>
+<div class="co brand"><div class="co-head"><span class="co-ico"><img src="course/img/fredrickson-mark.png" alt=""></span><span class="co-label">At Fredrickson</span></div>
+<p><b>Fredrickson pays for Copilot, ChatGPT and Claude.</b> Lesson 5 covers the rules for these three apps.</p>
+<p><b>Fredrickson does not pay for Gemini.</b> Keep Fredrickson and client information out of Gemini.</p></div></div>
+
+<div><p class="cap">Key point</p>
+<div class="co key"><div class="co-head"><span class="co-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#6B5510" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg></span><span class="co-label">Key point</span></div>
+<p>Match the setting to the task. Use the large model or high thinking for hard, high-stakes work, and the small model or low thinking for quick, simple tasks.</p></div></div>
+
+</div>
+<div class="table"><table>
+<tr><th>Block</th><th>Colour</th><th>Icon</th><th>Label</th><th>Extra</th></tr>
+<tr><td>Note</td><td>Sky</td><td>i</td><td>Note</td><td>none</td></tr>
+<tr><td>Common question</td><td>Sky</td><td>?</td><td>Common question</td><td>none</td></tr>
+<tr><td>Job aid</td><td>Sky</td><td>Document</td><td>Job aid</td><td>Brand stripe</td></tr>
+<tr><td>At Fredrickson</td><td>Sky</td><td>Fredrickson mark</td><td>At Fredrickson</td><td>Brand stripe</td></tr>
+<tr><td>Key point</td><td>Butter</td><td>Lightbulb</td><td>Key point</td><td>none</td></tr>
+</table></div>
+</body></html>
