@@ -1296,16 +1296,21 @@ h3.sub{font-size:22px}
 /* Block spacing (Dec 8, 2026, Emily: "rise sets a standard amount of padding around blocks, please do the same").
    One gap between blocks, the same inside the mint bands. Text that runs on from text, and a heading's own text, stay close. */
 /* Dec 8, 2026, Emily: "more spacing between sections, the blocks within a section closer together". A section starts at a small heading (h3.sub). */
-:root{--block-gap:32px;--text-gap:20px;--section-gap:76px;--band-pad:48px}
+:root{--block-gap:32px;--text-gap:20px;--section-gap:76px;--part-gap:104px;--band-pad:48px}
+/* Dec 9, 2026 (Lesson 2 pass): a Part starts further down than a section, so the three levels read block < section < part. */
+.seg{padding-top:var(--part-gap)}
+.seg:has(> .ishade:first-child > h2){padding-top:calc(var(--part-gap) - var(--band-pad))}
+/* The title band's wave already leaves about 52px, so the first part only adds enough to reach the section gap. */
+section.seg:first-of-type{padding-top:calc(var(--section-gap) - 52px)}
 .seg{gap:var(--block-gap)}
 .ishade{padding:var(--band-pad) 0}
-.ishade + .ishade,.ishade + .score[hidden] + .ishade{margin-top:calc(var(--band-pad) * -1);padding-top:0}
-.seg > :is(p,ul,ol) + :is(p,ul,ol),.seg > h2 + :is(p,ul,ol){margin-top:calc(var(--text-gap) - var(--block-gap))}
+.ishade + .ishade,.ishade + .score[hidden] + .ishade{margin-top:calc(var(--block-gap) * -1);padding-top:0}
+.seg > :is(p,ul,ol) + :is(p:not(.statement),ul,ol),.seg > h2 + :is(p,ul,ol){margin-top:calc(var(--text-gap) - var(--block-gap))}
 .seg > h3.sub{margin-top:calc(var(--section-gap) - var(--block-gap))}
 .seg > h2 + h3.sub{margin-top:calc(42px - var(--block-gap))}
 .seg > h3.sub{margin-bottom:calc(14px - var(--block-gap))}
 .seg > :is(.vis-wrap,.fmap-wrap,.pnotes,.inj,.ladder-wrap,.flow,.tw,.ctx,.reach,.brief){margin-top:0;margin-bottom:0}
-@media (max-width:600px){:root{--block-gap:28px;--text-gap:18px;--section-gap:56px;--band-pad:40px}}
+@media (max-width:600px){:root{--block-gap:28px;--text-gap:18px;--section-gap:56px;--part-gap:76px;--band-pad:40px}}
 .ishade > h2{margin:0 0 24px}
 /* Even side margins (Dec 8, 2026, Emily: "make sure on every page there is an even margin on both left and right sides").
    The amorphous edge is drawn about 6px (8px on statement, Fredrickson and common question boxes) inside each box, so the box grows by that much on each side and its visible edge meets the text column. */
@@ -1364,7 +1369,7 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
 
 <script>
 // Change this date whenever the course content changes.
-const UPDATED = "December 8, 2026";
+const UPDATED = "December 9, 2026";
 const L = {
   kb: "https://app.notion.com/p/416417ee1e9b81db890ac6524a2c85c8",
   date: "https://app.notion.com/p/416417ee1e9b81bbbd84d2bdd72d52ec",
