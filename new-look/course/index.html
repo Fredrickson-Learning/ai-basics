@@ -1455,9 +1455,9 @@ const LESSONS = [
       ["Work that shows your expertise","Drafts that look finished, so flaws are hard to spot.","Write the work yourself first. Then ask the AI to check it against your rules."]]},
     {t:"frd", kind:"job", html:`<p><b>Print the step checklist.</b> The one-page checklist turns this table into four risks to look for before a step and five things to check after it. Keep it by your computer when you split a project.</p><p><a class="btn" href="files/ai-step-checklist.pdf" download>Download the step checklist (PDF)</a></p>`},
     {t:"note", html:`<b>Check early steps most carefully.</b> Every later step builds on an early step, so the AI repeats an early mistake in each step that follows.`},
-    {t:"split", title:"You’re Dana: spot where the AI will go wrong", intro:"Dana, an instructional designer at Fredrickson, has one week to write a design document for Acme, a client. The course will teach Acme’s new managers how to approve expenses. Acme agreed in writing that Fredrickson can use AI for this work. Dana saved the transcripts of three interviews with Acme’s experts in a project in Claude, so Claude can read them in any chat in that project.", prompt:"For each step, choose how well the AI fits it. Dana checks every result, and your choice decides what her check looks for.",
+    {t:"split", title:"You’re Dana: spot where the AI will go wrong", intro:"Dana, an instructional designer at Fredrickson, has one week to write a design document for Acme, a client. The course will teach Acme’s new managers how to approve expenses. Acme agreed in writing that Fredrickson can use AI for this work. Dana saved the transcripts of three interviews with Acme’s experts in a project in Claude, so Claude can read them in any chat in that project.", prompt:"For each step, decide if AI would do poorly or well. ",
       aria:"how well the AI fits", soft:{0:3}, okHead:"Right. That’s how well the AI fits this step.", noHead:"Not quite.",
-      choices:["Well: everything it needs is in the files","Poorly: the fact it needs isn’t written down","Poorly: the files disagree, so it may pick wrong","As a reviewer: Dana writes, then it checks","Not needed: the step takes seconds by hand"],
+      choices:["Well: everything the AI needs is in the files","Poorly: the fact the AI needs isn’t written down","Poorly: the files disagree, so the AI may pick wrong","As a reviewer: Dana writes, then the checks","Not needed: the step takes seconds by hand"],
       endOk:["Dana sends the design document on Friday","Dana knew where Claude was strong and where it was weak, so each check looked for the right thing. Claude summarized the interviews, compared the themes, filled in the template and reviewed Dana’s objectives. Dana asked Acme for the limit, told Claude the sponsor’s request and wrote the objectives."],
       endMixed:["Dana’s week has some rework in it","Change any choice to see how the week goes."],
       steps:[
@@ -2539,7 +2539,7 @@ function renderHome(){
   const wrap = el("div","home");
   wrap.append(el("div","stack hero",`<p class="eyebrow ico">${icon("clock")}About 1½ hours</p>
     <h1>Welcome to the AI Basics Course</h1>
-    <p class="lede">This course will equip you to confidently discuss AI with clients, choose the right app and model, catch and fix wrong AI answers, and follow Fredrickson’s AI rules.</p>
+    <p class="lede">This course will equip you to choose the right app and model, catch and fix wrong AI answers, and follow Fredrickson’s AI rules.</p>
     <p><b>Last updated ${UPDATED}.</b></p>`));
   // The hero has one text link: new learners see all lessons; anyone who took the Skill Check sees their results.
   const back = !!(getCheck() || ckSkipped() || setupDone() || done.length);
