@@ -3,6 +3,13 @@
      when a built part was edited. Now each built part is fenced off inside its block. Text in a built part
      that has its own home in the file (a lesson description, a card heading) gets its own edit box there,
      and saves to that home. The rest of a built part can't be typed in, so Save can't lose it. */
+  /* Part headings: the course splits "Part 1. Name" into a hidden "Part 1. " plus the name, which the editor can't match to the file. In the editor, put the whole text back so it can be edited. */
+  function edWholeHeads(){
+    document.querySelectorAll("section.seg h2").forEach(h => {
+      const v = h.querySelector(":scope > .vh");
+      if(v && /^Part \d+\. $/.test(v.textContent)) h.textContent = h.textContent;
+    });
+  }
   const edBlockTag = /^(DIV|P|UL|OL|LI|H\d|TABLE|SECTION|DETAILS|BLOCKQUOTE)$/;
   function edInner(kids){
     const inner = document.createElement(kids.some(x => x.nodeType === 1 && edBlockTag.test(x.tagName)) ? "div" : "span");

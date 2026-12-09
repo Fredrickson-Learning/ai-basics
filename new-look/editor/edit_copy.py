@@ -34,7 +34,7 @@ JS_SWAPS = [
     ('<button type="button" class="ed-btn" data-act="publish">Publish</button>', ''),
     ('"Saved. Publish when you are ready."', '"Saved to the new-look copy. The live course is unchanged."'),
     # Built text (see built_text.js): fence the built parts of a block, and give their own text its own edit boxes.
-    ('  function bind(){', '/*BUILT*/  function bind(){'),
+    ('  function bind(){', '/*BUILT*/  function bind(){ edWholeHeads();'),
     ('tplInfo.set(tk, m); makeEditable(node, tk); return; }',
      'tplInfo.set(tk, m); makeEditable(node, tk); edFills(node, m, walk); return; }'),
     ('tplInfo.set(tk, g.m); makeEditable(box, tk);',
