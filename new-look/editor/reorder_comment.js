@@ -55,7 +55,8 @@
     const b = e.target.closest("[data-mode]"); if(!b) return;
     const m = b.dataset.mode;
     if(m === "move" && pending.size){ status("Save or discard your text changes first. Then select Reorder."); return; }
-    edMode = m; sessionStorage.setItem("ed-mode", m); applyMode();
+    const was = edMode; edMode = m; sessionStorage.setItem("ed-mode", m); applyMode();
+    if((was === "preview" || m === "preview") && document.querySelector("#app .ck")){ if(typeof ck !== "undefined" && ck) ck.step = -1; window.renderCheck(); applyMode(); }
   });
   modeBox.addEventListener("mousedown", e => e.preventDefault());
 
@@ -244,9 +245,10 @@
   // Each line is the same text the learner sees, so the editor matches it to the page's source and lets you type in it.
   const edRenderCheck = window.renderCheck;
   window.renderCheck = function(){
-    if(typeof ck !== "undefined" && ck) ck.step = -1;
+    const prev = edMode === "preview";   // Preview shows the real Skill Check, one question at a time
+    if(!prev && typeof ck !== "undefined" && ck) ck.step = -1;
     edRenderCheck();
-    const root = document.querySelector("#app .ck"); if(!root || root.querySelector(".ed-ckview")) return;
+    const root = document.querySelector("#app .ck"); if(prev || !root || root.querySelector(".ed-ckview")) return;
     const box = el("div", "ed-ckview stack");
     const lab2 = t => el("p", "ed-label", t);
     box.append(el("h2", null, "Questions and answers"),
