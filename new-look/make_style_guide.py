@@ -19,7 +19,7 @@ NOTES = {
  "note:faq": ["Common question note", "A sky callout with a question mark icon and the label Common question. Same one-line icon and label as Note.", "Use it when learners often mix up two terms or ask the same question."],
  "frd": ["At Fredrickson callout", "A sky callout with the Fredrickson mark, the label At Fredrickson and the brand stripe along its top.", "Use it for a Fredrickson rule or way of working, such as which apps may hold client data."],
  "frd:job": ["Job aid callout", "The At Fredrickson callout with a document badge and a button that opens the job aid.", "Use it when the learner can download or open a Fredrickson job aid for the step."],
- "pcheck": ["\"Do you already do this?\" question", "One question at the top of a part. The feedback tells the learner whether to skip the part or read it. It does not count toward a score.", "Use it once at the top of each part."],
+ "pcheck": ["\"Do you already do this?\" question", "A work scenario at the top of a part that tests the decision the part teaches. It has four answers, then I'm not sure yet as the last choice. A right answer tells the learner they can skip the part, repeats the part's Key point, and offers a button to skip to the next part or to read this part anyway. Any other answer says why that choice falls short, names the answer the part teaches, and tells the learner to read the part. The question does not count toward a score.", "Use it once at the top of each part. Write the scenario as a real work task, and test only what the part teaches. Give every wrong answer its own reason. Move the right answer to a different place from part to part, and check that no wording points to it."],
  "pq": ["Practice question", "A your-turn question inside a part, on the mint band. It does not count toward a score.", "Use it right after the explainer it practises. Use a Knowledge check for scored questions at the end of a lesson."],
  "kc": ["Knowledge check", "A scored question at the end of a lesson, on the mint band. It counts toward the lesson score.", "Use it only in the knowledge check at the end of a lesson."],
  "score": ["Score box", "Shows the lesson score after the learner answers every knowledge check. The example shows a sample score.", "Use it once, after the last knowledge check of a lesson."],
@@ -150,6 +150,7 @@ script = r"""
    <li>Headings are Century Gothic. Body text is Corbel at 18px, with lining numbers. No web fonts.</li>
    <li>A section heading sits inside the colour band of the content it names.</li>
    <li>Part gates split a lesson into parts that open one at a time. Learners never see them, so they have no example.</li>
+   <li>Each part of a lesson is a white sheet on a pale grey page (#F4F7F7). A deep teal tab at its top left reads Part N of M, such as Part 2 of 5. The part heading hides the words Part N from view but keeps them for screen readers and the side menu. A part has no end line. Sheets appear only inside a lesson, so they have no example here.</li>
   </ul>`;
   body.append(rules);
 

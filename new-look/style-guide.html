@@ -76,6 +76,8 @@ p{margin:0}
 .ck-prog span{flex:1;height:6px;border-radius:3px;background:var(--line)}
 .ck-prog span.on{background:var(--link)}
 .ck-facts{display:flex;gap:8px;flex-wrap:wrap}
+/* Dec 8, 2026: Emily saw the chip text sit indented from the heading. The pill edge was too faint to read as the left edge, so each pill gets a white fill and its edge lines up with the text column. */
+.ck-facts .chip{background:#fff;border-color:#fff}
 .ck-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .ck-card{gap:18px}
 .ck-part{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
@@ -259,6 +261,9 @@ h2.ico{gap:10px}h2 .icon{width:26px;height:26px}.howto{margin-top:14px;border-ra
 .fine{font-size:14px;color:var(--muted)}
 .shot{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 .copybox .copytext{margin:0 0 8px;white-space:pre-wrap}
+.ci-line{display:block;position:relative;padding-left:0}
+.ci-line.is-new{padding-left:52px}
+.ci-line.is-new::before{content:"New";position:absolute;left:0;top:.15em;font-size:12px;font-weight:700;line-height:1.6;padding:0 8px;border-radius:999px;background:var(--butter,#fbe8a6);color:var(--turn-ink,#7a3b00)}
 .copybtn{font:inherit;font-size:14px;font-weight:700;padding:6px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--bg);color:var(--brand-ink);cursor:pointer}
 .models table{table-layout:fixed}.models thead th:first-child{width:24%}
 @media (max-width:600px){.models thead{display:none}.models tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.models td{display:block;border:0;padding:3px 0}.models td+td::before{content:attr(data-l);display:block;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);font-weight:700}}
@@ -915,6 +920,31 @@ a,.otitle:hover,.howto>summary,details.acc>summary,.btn.ghost,.copybtn,.burger,.
   --font:Corbel,"Segoe UI",system-ui,sans-serif;
   --font-head:"Century Gothic",CenturyGothic,system-ui,sans-serif;
 }
+/* Step explorer audit fixes (Dec 9, 2026): coloured edge and word on each step button, readable hint, stacked cards on phones. */
+.stepx-hint{color:var(--ink)}
+.stepx-step{border-left-width:6px}
+.stepx-step.good{border-left-color:#5B8A00}
+.stepx-step.bad{border-left-color:#B4382A}
+.stepx-step.plain{border-left-color:#B8960A}
+.stepx-step[aria-expanded="true"]{border-left-color:#fff}
+.stepx-mark{margin-left:auto;font:800 12px var(--font-head);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.stepx .tbl th{font-size:14px;letter-spacing:.04em}
+@media (max-width:600px){
+  .stepx .tbl thead{position:absolute;left:-9999px}
+  .stepx .tbl table,.stepx .tbl tbody,.stepx .tbl tr,.stepx .tbl td{display:block;width:100%}
+  .stepx .tbl tr{box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px;background:#fff}
+  .stepx .tbl td{padding:4px 0;border:0}
+  .stepx .tbl td:nth-child(3)::before{content:"Your check looks for: ";font-weight:700}
+}
+/* Labelled prompt (Dec 9, 2026): each part of the prompt has a label and its own tint, and the label names the part, so colour is not the only cue. */
+.pp-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.pp-box p{margin:0}
+.pp{display:block;border-radius:10px;padding:8px 12px;border-left:5px solid transparent}
+.pp-l{display:block;font:800 11px var(--font-head);letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}
+.pp-goal{background:var(--sky);border-color:#1D7FA8}.pp-goal .pp-l{color:#0E4B50}
+.pp-reader{background:var(--mint);border-color:var(--leaf)}.pp-reader .pp-l{color:#1F6B3B}
+.pp-format{background:var(--butter);border-color:var(--gold)}.pp-format .pp-l{color:var(--butter-ink)}
+.pp-example{background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand)}.pp-example .pp-l{color:var(--brand)}
 /* Hub diagram lines: --line is too pale on the mint band (1.06:1). Muted grey-teal is 5.14:1 there. Selected line stays deep teal and thicker. */
 .hub-lines line,.hub-lines circle{stroke:var(--muted)}
 html{overflow-x:clip;font-variant-numeric:lining-nums}
@@ -1099,6 +1129,10 @@ details.acc{border-radius:16px}
 .stepx-detail{background:#fff}
 /* Step explorer: one colour; the words "Well" and "Poorly" carry the meaning. */
 .stepx-verdict.good,.stepx-pill.good,.stepx-verdict.bad,.stepx-pill.bad,.stepx-verdict.plain,.stepx-pill.plain{background:var(--sky);color:var(--brand-ink)}
+/* Dec 8, 2026, Emily: "i miss the color coding on this part (green red yellow)". Colour plus the words: green = Well, red = Poorly, yellow = write it yourself first. Each text colour is 7:1 or more on its tint. */
+.stepx-verdict.good,.stepx-pill.good{background:#EDF6DB;color:#364F00}
+.stepx-verdict.bad,.stepx-pill.bad{background:#FDE7E4;color:#8A2A1E}
+.stepx-verdict.plain,.stepx-pill.plain{background:#FFF8DD;color:#5C4B00}
 /* Inside a white card: white with a line, not a tint. */
 .copybox,.ciact .copybox{background:#fff;border:1px solid var(--line)}
 .simrule,.simnext,.simkey,.simnote,.simnote.ok{background:#fff}
@@ -1207,6 +1241,8 @@ h2.ico .icon{box-sizing:content-box;width:20px;height:20px;padding:8px;border-ra
 .btn:disabled{opacity:1;background:#DCE6E7;color:#4A6568;border-color:#DCE6E7}
 /* 4. Explainer boxes are sky with soft corners, not white boxes with grey lines. Rows inside are white tiles. */
 .tabs,.proc,.accg,.slist{background:var(--sky);border:0;box-shadow:none;border-radius:28px;padding:20px 24px}
+/* Dec 8, 2026 merge: tabs, process and setup list use the full sky-box padding, like the diagrams and callouts. */
+.tabs,.proc,.slist{padding:28px 34px}
 .ptabs-frame{background:var(--sky);border-radius:28px;padding:20px}
 .ptabs{border:0;box-shadow:none;border-radius:14px}
 details.acc{background:var(--sky);border:0;border-radius:28px}
@@ -1223,9 +1259,20 @@ details.acc>summary::before{color:var(--brand-ink)}
 .stepx-view{border-radius:999px}
 /* 7. Tap targets at least 44px, labels at least 16px. */
 .tab,.ltabs .tab,.ltabs .tab:first-child{min-height:44px;font-size:16px}
+/* Dec 8, 2026, Emily: tabs must look like tabs without a "select a tab" line. Folder tabs: each tab is a white-tinted tab shape
+   on the sky box; the open tab is solid white with a teal top edge and joins the white panel under it. */
+.ltabs .tablist{background:none;border:0;padding:0;gap:6px;border-radius:0;width:auto;align-items:flex-end}
+.ltabs .tab,.ltabs .tab:first-child{border-radius:16px 16px 0 0;background:rgba(255,255,255,.5);color:var(--ink);padding:12px 22px;border-top:3px solid transparent}
+.ltabs .tab:hover{background:rgba(255,255,255,.85);color:var(--brand)}
+.ltabs .tab[aria-selected="true"]{background:#fff;color:var(--brand);border-top-color:var(--brand)}
+.ltabs .panel{background:#fff;border-radius:0 16px 16px 16px;padding:22px 26px}
+.ltabs .tabhint{margin:0 0 12px}
+@media (max-width:520px){.ltabs .tablist{display:flex}.ltabs .tab,.ltabs .tab:first-child{padding:10px 14px}}
 .copybtn{min-height:44px;font-size:16px;padding:8px 18px;border-radius:999px;border-color:var(--brand-ink)}
 .oparts button,.oparts a{min-height:44px}
 .onav a{font-size:16px}
+/* Dec 8, 2026, Emily: "TOO much spacing in the menu". Part rows are 32px with a mouse (above the 24px WCAG AA minimum); touch screens keep 44px. */
+@media (pointer:fine){.oparts button,.oparts a{min-height:32px;padding-top:5px;padding-bottom:5px}}
 /* 8. Spacing: the last ladder tile gets its bottom padding back; small headings step clear of body text; a new part gets more air. */
 .ladder li:last-child{padding-bottom:14px}
 h3.sub{font-size:22px}
@@ -1236,7 +1283,7 @@ h3.sub{font-size:22px}
 /* 10. Two mint bands split only by a hidden score box join into one. */
 .ishade + .score[hidden] + .ishade{margin-top:-32px;padding-top:0}
 /* 11. Skill Check: the question sits just above its answers, with no dead gap. */
-.ck-qbox{display:flex;flex-direction:column;justify-content:flex-end}
+.ck-qbox{display:flex;flex-direction:column;justify-content:center} /* Dec 8, 2026: short questions sit centred in the fixed-height box, not at the bottom (Emily: option 1) */
 /* 12. Phones: boxes keep a wider text column; wide tables show they scroll; the step explorer drops its cramped Show all table. */
 @media (max-width:600px){
   .note,.statement,.frd,.ctx,.reach,.tw,.brief,.vis-wrap,.fmap-wrap,.pnotes,.inj,.ladder-wrap,.flow,.tabs,.proc,.accg,.slist{padding-left:20px;padding-right:20px}
@@ -1274,6 +1321,43 @@ h3.sub{font-size:22px}
 .ishade::after{content:"";position:absolute;z-index:-1;top:20px;bottom:20px;left:50%;width:100vw;margin-left:-50vw;pointer-events:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='840' viewBox='0 0 110 840'%3E%3Cpath d='M40.0,54.0 L42.9,67.1 L56.0,70.0 L42.9,72.9 L40.0,86.0 L37.1,72.9 L24.0,70.0 L37.1,67.1 Z' fill='%23E5A93B' stroke='%230E4B50' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='80' cy='250' r='5' fill='%23FF9C01'/%3E%3Cpath d='M20,440 q8,-10 16,0 t16,0 t16,0' fill='none' stroke='%230E4B50' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M66.0,621.0 L67.6,628.4 L75.0,630.0 L67.6,631.6 L66.0,639.0 L64.4,631.6 L57.0,630.0 L64.4,628.4 Z' fill='%23E5A93B' stroke='%230E4B50' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='770' r='4' fill='%230E4B50'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='840' viewBox='0 0 110 840'%3E%3Ccircle cx='30' cy='150' r='5' fill='%230E4B50'/%3E%3Cpath d='M68.0,327.0 L70.3,337.7 L81.0,340.0 L70.3,342.3 L68.0,353.0 L65.7,342.3 L55.0,340.0 L65.7,337.7 Z' fill='%23E5A93B' stroke='%230E4B50' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='78' cy='540' r='5' fill='%23FF9C01'/%3E%3Cpath d='M40,640 q8,-10 16,0 t16,0 t16,0' fill='none' stroke='%230E4B50' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M36.0,762.0 L37.4,768.6 L44.0,770.0 L37.4,771.4 L36.0,778.0 L34.6,771.4 L28.0,770.0 L34.6,768.6 Z' fill='%23E5A93B' stroke='%230E4B50' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:repeat-y,repeat-y;background-position:left 24px top 0,right 24px top 0;background-size:110px 840px,110px 840px}
 @media (max-width:900px){.ishade::after{display:none}}
+/* Block spacing (Dec 8, 2026, Emily: "rise sets a standard amount of padding around blocks, please do the same").
+   One gap between blocks, the same inside the mint bands. Text that runs on from text, and a heading's own text, stay close. */
+/* Dec 8, 2026, Emily: "more spacing between sections, the blocks within a section closer together". A section starts at a small heading (h3.sub). */
+:root{--block-gap:32px;--text-gap:20px;--section-gap:76px;--part-gap:104px;--band-pad:48px}
+/* Dec 9, 2026 (Lesson 2 pass): a Part starts further down than a section, so the three levels read block < section < part. */
+.seg{padding-top:var(--part-gap)}
+.seg:has(> .ishade:first-child > h2){padding-top:calc(var(--part-gap) - var(--band-pad))}
+/* The title band's wave already leaves about 52px, so the first part only adds enough to reach the section gap. */
+section.seg:first-of-type{padding-top:calc(var(--section-gap) - 52px)}
+.seg{gap:var(--block-gap)}
+.ishade{padding:var(--band-pad) 0}
+.ishade + .ishade,.ishade + .score[hidden] + .ishade{margin-top:calc(var(--block-gap) * -1);padding-top:0}
+.seg > :is(p,ul,ol) + :is(p:not(.statement),ul,ol),.seg > h2 + :is(p,ul,ol){margin-top:calc(var(--text-gap) - var(--block-gap))}
+.seg > h3.sub{margin-top:calc(var(--section-gap) - var(--block-gap))}
+.seg > h2 + h3.sub{margin-top:calc(42px - var(--block-gap))}
+.seg > h3.sub{margin-bottom:calc(14px - var(--block-gap))}
+.seg > :is(.vis-wrap,.fmap-wrap,.pnotes,.inj,.ladder-wrap,.flow,.tw,.ctx,.reach,.brief){margin-top:0;margin-bottom:0}
+@media (max-width:600px){:root{--block-gap:28px;--text-gap:18px;--section-gap:56px;--part-gap:76px;--band-pad:40px}}
+.ishade > h2{margin:0 0 24px}
+/* Even side margins (Dec 8, 2026, Emily: "make sure on every page there is an even margin on both left and right sides").
+   The amorphous edge is drawn about 6px (8px on statement, Fredrickson and common question boxes) inside each box, so the box grows by that much on each side and its visible edge meets the text column. */
+@supports (-webkit-mask-box-image:none) or (mask-border:none){
+  .seg > :is(.note,.ctx,.reach,.tw,.brief,.vis-wrap,.fmap-wrap,.pnotes,.inj,.ladder-wrap,.flow,.score){margin-left:-6px;margin-right:-6px}
+  .seg > :is(.statement,.frd,.note.faq){margin-left:-8px;margin-right:-8px}
+}
+/* Part sheets (Dec 9, 2026, Emily picked mock 3 direction G; she then dropped the end line as unnecessary): each part is its own white sheet on a pale grey page, with a dark "Part N of 5" tab and a "Part N done" line at the end. Colour only backs this up. */
+body.in-lesson{--page:#F4F7F7;background:var(--page)}
+body.in-lesson .wrap{max-width:848px}
+body.in-lesson .wrap > div > :not(section.seg){max-width:688px;margin-left:auto;margin-right:auto}
+body.in-lesson .wrap > div > .lesson-head{max-width:none}
+section.seg,section.seg:first-of-type{position:relative;background:#fff;border-radius:36px;box-shadow:0 18px 48px rgba(14,75,80,.12);overflow:clip;
+  padding:76px clamp(16px,calc((100% - 688px) / 2),64px) 48px;margin-top:72px}
+section.seg:first-of-type{margin-top:48px}
+section.seg:has(> .ishade:first-child > h2){padding-top:28px}
+.pstab{position:absolute;left:clamp(16px,calc((100% - 688px) / 2),64px);top:0;background:var(--brand);color:#fff;font:800 12px var(--font-head);letter-spacing:.16em;text-transform:uppercase;padding:9px 16px 8px;border-radius:0 0 14px 14px;z-index:3}
+section.seg .gate{border-top:0;padding-top:0}
+@media (max-width:600px){section.seg,section.seg:first-of-type{border-radius:28px;padding-top:64px;padding-bottom:36px;margin-top:56px}section.seg:first-of-type{margin-top:40px}}
 /* Wavy top edge on title bands, to match the mint bands */
 header.top{border-bottom-color:transparent}
 header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:100%;height:20px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,20 200,20 400,10 S600,0 800,10 V0 H0Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x 0 0/800px 20px}
@@ -1308,6 +1392,10 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
   .statement::before{left:60px}
   .statement::after{left:20px}
 }
+/* "In your AI app" step: one drawn app-window graphic sits at the start of the card's label line, so the graphic and label read as one marker. Shows at every width (Dec 8, 2026, Emily: one graphic, not two in the margins). */
+.ciact>.inapp-head{display:flex;align-items:center;gap:12px;margin:0}
+.ciact>.inapp-head img{width:56px;height:auto;flex:none;display:block}
+.ciact>.inapp-head .eyebrow{margin:0;color:var(--turn-ink)}
 </style>
 
 <header class="top"><div class="top-in">
@@ -1321,7 +1409,7 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
 
 <script>
 // Change this date whenever the course content changes.
-const UPDATED = "December 8, 2026";
+const UPDATED = "December 9, 2026";
 const L = {
   kb: "https://app.notion.com/p/416417ee1e9b81db890ac6524a2c85c8",
   date: "https://app.notion.com/p/416417ee1e9b81bbbd84d2bdd72d52ec",
@@ -1337,16 +1425,30 @@ const a = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${te
 const copyBox = t => `<div class="copybox"><p class="copytext">${t}</p><button type="button" class="copybtn">Copy</button></div>`;
 // Where to add custom instructions in each app. Lesson 1 shows it in full. Later lessons point back to it.
 const CI_WHERE = `<ul class="list"><li><b>Copilot:</b> In the Copilot app, select the gear next to your name in the lower left. Select <b>Personalization</b>, then select <b>Manage</b> next to <b>Customize Copilot</b>. Paste the lines, then select <b>Save customization</b>. In Copilot in a browser, select <b>... Settings and more</b> &gt; <b>Chat settings</b> &gt; <b>Personalization</b> &gt; <b>Custom instructions</b> &gt; <b>Edit instructions</b>.<img class='shot' style='margin-top:10px' src='course/img/copilot-personalization.png' width='780' height='405' alt='Copilot Settings, Personalization page, with the Manage button next to Customize Copilot outlined' loading='lazy'><img class='shot' style='margin-top:10px' src='course/img/copilot-customize.png' width='555' height='550' alt='The Customize Copilot page, with the box for your instructions and the Save customization button outlined' loading='lazy'><!-- screenshots checked Nov 23, 2026 --></li><li><b>ChatGPT:</b> Select your profile picture in the lower left &gt; <b>Personalization</b>. Under <b>Custom instructions</b>, select <b>Edit</b> next to <b>ChatGPT</b>. Paste the lines into the box, then select <b>Save</b> in the upper right.<img class='shot' style='margin-top:10px' src='course/img/chatgpt-personalization.png' width='612' height='159' alt='ChatGPT Personalization settings, with the Edit button next to ChatGPT under Custom instructions outlined' loading='lazy'><img class='shot' style='margin-top:10px' src='course/img/chatgpt-custom-instructions.png' width='612' height='330' alt='The ChatGPT custom instructions page, with the box for your instructions outlined' loading='lazy'><!-- screenshots checked Nov 30, 2026 --></li><li><b>Claude:</b> Select your name in the lower left &gt; <b>Settings</b> &gt; <b>Your Claude</b>, then select the <b>Instructions</b> box. Paste the lines, then save the instructions.<img class='shot' style='margin-top:10px' src='course/img/claude-instructions.png' width='772' height='181' alt='Claude Settings, with Your Claude and the Instructions box outlined' loading='lazy'><!-- screenshot checked Nov 30, 2026 --></li><li><b>Gemini:</b> Select <b>Settings</b> &gt; <b>Personal Intelligence</b> &gt; <b>Instructions for Gemini</b>, then select <b>Add</b>. Paste the lines, then select <b>Submit</b>. This setting needs a personal Google account with a Google AI plan. Keep Fredrickson and client information out of the lines.</li></ul>`;
+const ciLines = x => x.lines.split("<br>");
 function ciHtml(b){
+  const cis = LESSONS.map(L => L.blocks.find(x => x.t === "ci"));
+  const n = b.n;
+  let box, step2;
+  if(n === 1){
+    box = copyBox(b.lines);
+    step2 = `<li><b>Add the lines.</b> Copy these lines and paste them into your custom instructions. Replace each part in brackets with your own details.${box}${b.where}</li>`;
+  } else {
+    const line = (t, isNew) => `<span class="ci-line${isNew ? " is-new" : ""}">${t}</span>`;
+    const all = cis.slice(0, n - 1).flatMap(x => ciLines(x).map(t => line(t, false)))
+      .concat(ciLines(b).map(t => line(t, true))).join("");
+    box = `<div class="copybox"><p class="copytext ci-all">${all}</p><button type="button" class="copybtn">Copy all lines</button></div>`;
+    step2 = `<li><b>Add the new lines.</b> Below are all your custom instructions so far. Lines marked <b>New</b> are the ones this lesson adds. Copy the whole set and paste it over your current custom instructions, so nothing is added twice. Replace each part in brackets with your own details.${box}${b.where}</li>`;
+  }
   return `<p>${b.intro}</p><ol class="list ci-steps">`
     + `<li><b>Test first.</b> Open a new chat and send this prompt. Keep the reply open.${copyBox(b.test)}</li>`
-    + `<li><b>Add the lines.</b> Copy these lines and paste them at the end of your custom instructions. Replace each part in brackets with your own details.${copyBox(b.lines)}${b.where}</li>`
+    + step2
     + `<li><b>Test again.</b> Open a new chat and send the same prompt. Compare the two replies. ${b.look}</li></ol>`;
 }
 // The running setup list. Each lesson adds its custom instructions lines and its habits.
 const SETUP_LIST = [
   {ci:"who you are, and a note when a task needs a larger model or more thinking", habits:["Choose the app that fits the task.","Match the model and the thinking time to the task."]},
-  {ci:"match your format exactly, and check dates, numbers and sources", habits:["Start a new chat for each task.","Check the sources before anyone relies on a fact.","Ask a neutral question, not one that suggests the answer."]},
+  {ci:"match your format exactly, check dates, numbers and sources, and vary the names, roles and backgrounds in examples", habits:["Start a new chat for each task.","Check the sources before anyone relies on a fact.","Ask a neutral question, not one that suggests the answer."]},
   {ci:"check your brief, ask before you send or delete, and list every file the agent changed", habits:["Give an agent a brief before it starts.","Save a version before an agent starts.","Read each approval prompt before you allow it."]},
   {ci:"offer to save a method as a skill", habits:["Save a method as a skill when you repeat it.","Read a scheduled task’s first three results before you rely on it."]},
   {ci:"ask about the client’s permission, and remind you to tell the client how you used AI", habits:["Get the client’s permission before you add client content.","Tell each client how you used AI on their project.","Ask Luke before you use a new AI tool for work."]}
@@ -1378,9 +1480,9 @@ const LESSONS = [
   intro: "Many weak replies start before you type anything, because you chose the wrong app or the wrong model for the task. This lesson will help you figure out where to work with AI.",
   blocks: [
     {t:"h", text:"Part 1. Choose which tasks to give the AI", why:""},
-    {t:"pcheck", q:"Which of these tasks is the AI most likely to get wrong?", choices:["Summarizing a 40-page report. You attach the report.","Comparing themes across three transcripts. You attach all three.","Adding the client’s budget to a proposal. You attach the proposal.","Rewriting a dense policy in plain words. You attach the policy.","I’m not sure yet."], correct:2,
-      why:"The proposal doesn’t hold the budget, so the AI guesses a number and states it as fact. Long or complex tasks go well when everything the AI needs is in what you attach.",
-      others:["Length isn’t the problem. The report holds every fact, so the AI summarizes it well, and you can check the summary against the report. The budget is the risk: nothing you attached holds it, so the AI guesses.","Comparing is a strength when the transcripts are attached, and you can check each theme against its quotes. The budget is the risk: nothing you attached holds it, so the AI guesses.",null,"Rewriting in plain words is a strength when the policy is attached. Check that no rule changed meaning. The budget is the risk: nothing you attached holds it, so the AI guesses.",null]},
+    {t:"pcheck", q:"You’re drafting a client status update with AI. Your meeting notes give the launch date as May 12. The project plan you would attach says May 19. What do you do?", choices:["Attach both files and ask the AI to use whichever date it thinks is right.", "Use the plan’s date, May 19, because it’s the formal document. Then ask the AI to draft the update.", "Draft the update with the AI. Then check its date against your notes.", "Ask the project lead which date is right. Then give the AI that date and ask it to draft the update.", "I’m not sure yet."], correct:3,
+      why:"When sources disagree, the AI picks one answer and sounds sure. Someone who knows has to settle the fact before the AI writes it.",
+      others:["The AI can’t tell which source is newer. It picks one date, often the one it saw most, and states it as fact.", "The plan may be the older document. Your notes may hold a later change, so the plan’s date could be the wrong one. Someone who knows has to settle it first.", "Checking against your notes only shows whether the AI’s date matches one of the two sources. It can’t show which source is right.", null, null]},
     {t:"sh", text:"Should I do this task in AI?"},
     {t:"p", html:`Working in AI isn’t always going to save you time. A task is a good fit for AI when you do it often, you can check the result quickly, and the AI can get the facts it needs. If you can do a task faster than you can explain it, do it yourself.`},
     {t:"p", html:`Real work rarely arrives as one task. A project is a chain of steps, and the AI does some steps well and others poorly. Review the table below to learn where AI is most and least helpful:`},
@@ -1388,16 +1490,16 @@ const LESSONS = [
       examples:["Pulling the themes from three expert interview transcripts.","Turning your meeting notes into the client’s status report template.","Checking a draft job aid against the client’s style guide.","The project budget, when no file you gave it holds the number.","Two interview notes that give different approval limits, $500 and $1,000.","Learning objectives for a new course."],
       head:["When the step needs","The AI does","Your check looks for"], rows:[
       ["Reading, summarizing or sorting text you give it","Well, and in minutes.","Each point against its source, such as a theme against its quotes."],
-      ["Filling in a template or changing a format","Well. The facts stay the same, and only their place changes.","Any gap between the result and the original."],
+      ["Filling in a template or changing a format","Well. The facts stay the same. Only where they sit changes.","Any gap between the result and the original."],
       ["Checking your work against rules you give it","Well. It catches what your own read misses.","Which flags are right. You decide what to fix."],
       ["A fact nobody wrote down","Poorly. It fills the gap with a guess that sounds sure.","The fact itself. Ask the person who knows."],
       ["Sources that disagree","Poorly. It picks one answer, often the most common one, and may leave out the other.","Every number and name the sources give, side by side."],
-      ["Work that shows your expertise","Drafts that look finished, so flaws are hard to spot.","Write the work yourself first. Then ask the AI to check it against your rules."]]},
-    {t:"frd", kind:"job", html:`<p><b>Print the step checklist.</b> The one-page checklist turns this table into four risks to look for before a step and five things to check after it. Keep it by your computer when you split a project.</p><p><a class="btn" href="course/files/ai-step-checklist.pdf" download>Download the step checklist (PDF)</a></p>`},
+      ["Work that shows your expertise","Poorly at a first draft. Its drafts look finished, so flaws are hard to spot.","Whether the flaws show. Write the work yourself first, then ask the AI to check it against your rules."]]},
+    {t:"frd", kind:"job", html:`<p><b>Print the step checklist.</b> Before a step, it asks four questions to find the risk. After the step, it shows how to check the result. It has room to write down your own step. Keep it by your computer when you split a project.</p><p><a class="btn" href="course/files/ai-step-checklist.pdf" download>Download the step checklist (PDF)</a></p>`},
     {t:"note", html:`<b>Check early steps most carefully.</b> Every later step builds on an early step, so the AI repeats an early mistake in each step that follows.`},
-    {t:"split", title:"You’re Dana: spot where the AI will go wrong", intro:"Dana, an instructional designer at Fredrickson, has one week to write a design document for Acme, a client. The course will teach Acme’s new managers how to approve expenses. Acme agreed in writing that Fredrickson can use AI for this work. Dana saved the transcripts of three interviews with Acme’s experts in a project in Claude, so Claude can read them in any chat in that project.", prompt:"For each step, choose how well the AI fits it. Dana checks every result, and your choice decides what her check looks for.",
-      aria:"how well the AI fits", soft:{0:3}, okHead:"Right. That’s how well the AI fits this step.", noHead:"Not quite.",
-      choices:["Well: everything it needs is in the files","Poorly: the fact it needs isn’t written down","Poorly: the files disagree, so it may pick wrong","As a reviewer: Dana writes, then it checks","Not needed: the step takes seconds by hand"],
+    {t:"split", title:"You’re Dana: spot where Claude will go wrong", intro:"Dana, an instructional designer at Fredrickson, has one week to write a design document for Acme, a client. The course will teach Acme’s new managers how to approve expenses. Acme agreed in writing that Fredrickson can use AI for this work. Dana saved the transcripts of three interviews with Acme’s experts in a project in Claude, so Claude can read them in any chat in that project.", prompt:"For each step, decide how well Claude would do the step. ",
+      aria:"how well Claude fits", soft:{0:3}, okHead:"Right. That’s how well Claude fits this step.", noHead:"Not quite.",
+      choices:["Well: everything Claude needs is in the files","Poorly: the fact Claude needs isn’t written down","Poorly: the files disagree, so Claude may pick wrong","As a reviewer: Dana writes, then Claude checks","Claude not needed: the step takes seconds by hand"],
       endOk:["Dana sends the design document on Friday","Dana knew where Claude was strong and where it was weak, so each check looked for the right thing. Claude summarized the interviews, compared the themes, filled in the template and reviewed Dana’s objectives. Dana asked Acme for the limit, told Claude the sponsor’s request and wrote the objectives."],
       endMixed:["Dana’s week has some rework in it","Change any choice to see how the week goes."],
       steps:[
@@ -1408,14 +1510,14 @@ const LESSONS = [
           "Dana could write the summary and ask Claude to check it, and the summary would be good. It would also take her all of Monday. The facts are all in the transcripts, so Claude drafts the summary in minutes, and Dana checks it in 15.",
           "Reading three hours of transcripts takes Dana all of Monday, so every later step starts a day late. Claude reads them in a minute, because every fact is in the files. Dana checks each theme against its quotes in 15 minutes."]],
         ["Find out the right approval limit. In the interview transcripts, there is a discrepancy about how much managers can approve. One manager told you they could approve expenses up to $500, and the other told you expenses up to $1000.",2,[
-          "Dana expects Claude to get this right, so she checks only that $1,000 appears in the transcripts. It does. The real limit is $500. The wrong limit goes into the objectives, the outline and the document, and Acme’s reviewer finds it on Friday.",
-          "Partly. No file holds the real limit, so Dana asks Acme. The bigger risk is that the files hold two answers. Claude picks $1,000, the number it saw most, and sounds sure. A check that only looks for the number in the transcripts would pass it.",
+          "Dana expects Claude to get this right, so she checks only that $1,000 appears in the transcripts. That is true. The real limit is $500. The wrong limit goes into the objectives, the outline and the document, and Acme’s reviewer finds it on Friday.",
+          "Partly. No file holds the real limit, so Dana asks Acme. The bigger risk is that the files hold two answers. Claude picks $1,000, the number it saw most, and sounds sure. A check that only looks for that number in the transcripts would pass Claude’s answer.",
           "Claude writes $1,000, the number it saw most, and leaves out $500. Dana checks every number the experts gave, sees the two answers and emails Acme’s finance lead, who confirms $500. Every later step uses the right limit.",
           "This step needs a fact, not Dana’s expertise. If Dana writes $500 from memory and asks Claude to check it, Claude can only compare it to the transcripts, and the transcripts disagree. Dana still has to ask Acme.",
           "This step takes more than a few seconds, because Dana has to find out which limit is right. Claude shows her both numbers in a minute. Seeing that the files disagree tells her to email Acme, which confirms $500."]],
         ["Choose three themes for the course. The experts raised six. On the kickoff call, Acme’s sponsor asked for one more, on late approvals.",1,[
           "Claude picks the three themes the experts talked about most. Dana checks them against the summary, and they match. The sponsor’s request isn’t in any file, so her check can’t catch the gap. Dana finds it on Thursday and rewrites the outline.",
-          "Claude can’t see the kickoff call, so Dana tells it what the sponsor asked for. Then she asks Claude to suggest three themes. In a minute, Claude suggests late approvals and the two themes the experts raised most. Dana checks them and makes the call.",
+          "Claude can’t see the kickoff call, so Dana tells Claude what the sponsor asked for. Then she asks Claude to suggest three themes. In a minute, Claude suggests late approvals and the two themes the experts raised most. Dana checks them and makes the call.",
           "The files agree on the themes. The risk is the sponsor’s request, which isn’t in the files at all. Claude picks the three themes the experts talked about most. Dana checks them against the summary, they match, and late approvals is missing until Thursday.",
           "Dana picks three themes, including late approvals, and asks Claude to check them. Claude can check them only against the transcripts, which never mention late approvals. So Claude flags late approvals as unsupported, and Dana has to overrule it. The sponsor’s request isn’t in any file Claude can read.",
           "Dana chooses well, because she remembers what Acme’s sponsor asked for. She also spends an hour rereading the summary to compare the themes. Claude could have listed them in a minute while Dana made the call."]],
@@ -1440,9 +1542,9 @@ const LESSONS = [
     {t:"statement", text:"Check every step the AI works on, and know what to look for: AI is well-suited for sorting information and checking your work against rules. It may hallucinate if it is missing facts or if it tries to analyze contradictory information."},
     {t:"gate"},
     {t:"h", text:"Part 2. Choose the right app for your task", why:""},
-    {t:"pcheck", q:"You missed a team meeting. You want a summary of the meeting and the email thread that followed. Assume you have the paid Microsoft 365 Copilot license. Which app can read both with no setup?", choices:["Gemini, because it’s connected to Google.","ChatGPT, because it has the most features.","Claude, because it handles long documents well.","Copilot, because it’s connected to Microsoft 365.","I’m not sure yet."], correct:3,
-      why:"Copilot is connected to Microsoft 365, so with the paid license it reads your meetings and email with no setup.",
-      others:["Gemini is connected to Gmail, Google Docs and Google Drive, not to your Microsoft 365 meetings and email.","ChatGPT has the most features, but it reads only the files you upload, unless you link Microsoft 365.","Claude handles long documents well, but it reads only the files you upload, unless you link Microsoft 365.",null,null]},    {t:"sh", text:"Compare the four apps"},
+    {t:"pcheck", q:"You missed yesterday’s client call. You have the paid Copilot license. The decisions are in the Teams meeting and in an email thread about it. How do you get a summary?", choices:["Ask Copilot to summarize them, because it reads your Microsoft 365 meetings and email with the paid license.", "Ask ChatGPT to summarize them, because it reads Microsoft 365 with no setup.", "Copy the meeting text and the thread into Gemini, which you can use with your personal Google account.", "Ask Claude to summarize them, because it handles long documents well.", "I’m not sure yet."], correct:0,
+      why:"Copilot reads your Microsoft 365 email, meetings and files with no setup, if you have the paid license.",
+      others:[null, "ChatGPT reads only the files you upload, unless you link Microsoft 365. With no setup, it can’t see the meeting or the thread.", "Fredrickson doesn’t pay for Gemini, so client information stays out of it. Gemini also reads Gmail and Google Drive, not Teams or Outlook.", "Claude handles long documents well, but it reads only the files you upload. With no setup, it can’t see the meeting or the thread.", null]},    {t:"sh", text:"Compare the four apps"},
     {t:"p", html:`Copilot, ChatGPT, Claude and Gemini are each an <b>app</b>: the window you sign in to, type in and upload files to. All four can write, summarize and answer questions, so most tasks can start in any of them. They differ in three ways: what each app can read with no setup, what each one does well, and how each company handles your chats.`},
     {t:"frd", html:`<ul class="list"><li><b>Fredrickson pays for Copilot, ChatGPT and Claude.</b> Lesson 5 covers the rules for these three apps.</li><li><b>Fredrickson does not pay for Gemini.</b><span> Keep Fredrickson and client information out of Gemini. This course still covers Gemini, so you can talk with clients about it.</span></li></ul>`},
     {t:"acc", title:"Check whether you have the paid Copilot license", html:`<p class="">Not everyone has a paid license for every app, and Copilot is the easiest to mix up. Every Fredrickson Microsoft 365 account includes Copilot Chat. Only some people also have a paid Microsoft 365 Copilot license.</p><p class="">To check, ask Copilot, “Summarize my three most recent emails.”</p><ul><li draggable="false" class="">If Copilot can read your email, you have the paid license.</li><li draggable="false" class="">If Copilot says it can’t, you have Copilot Chat. Copilot Chat follows the same security rules when you sign in with your Fredrickson account. It just can’t read your email, meetings and files.</li></ul><p>If you aren’t sure which apps you have, ask Luke.</p>`},
@@ -1451,30 +1553,30 @@ const LESSONS = [
       {title:"What can it read with no setup?", cells:["Word, Excel, PowerPoint, Outlook and Teams, including your email, meetings and files*","Only files you upload. You can link Microsoft 365.","Only files you upload. You can link Microsoft 365.","Gmail, Google Docs and Google Drive"]},
       {title:"Does it train on my chats?", cells:["No. Sign in with your Fredrickson account to keep this protection. A personal Microsoft account has different rules.","Yes on personal plans, until you turn it off in Data controls","Only if you allow it in Privacy settings. Anthropic then keeps those chats up to five years.","Yes on personal accounts while Keep Activity is on, which is the default. People at Google read a sample of chats."]}]},
     {t:"p", html:`*Copilot reads your email, meetings and files only with a <b>paid Microsoft 365 Copilot license</b>. Without one, Copilot Chat reads the web and the files you add, like the other apps.`},
-    {t:"pq", title:"Practice: choose the app", intro:"Choose the app that fits each task best. These questions do not count toward your score.", items:[
-      {q:"A client shares a 60-page research report as a PDF and asks you to write a careful two-page summary. The client said you may use AI on the report.", choices:["Copilot, because it’s built into Microsoft 365","Claude, because it suits long documents and careful writing","ChatGPT, because it has the most features"], correct:1,
-        others:["Copilot fits work that is already in Microsoft 365, such as a meeting or an email thread. A client’s PDF isn’t part of that work, so Copilot has no advantage here.", null, "ChatGPT has the most features, such as images and voice, but this task needs none of them. Claude suits long documents and careful writing."],
-        right:"Correct. Claude suits long documents and careful writing. No app has the client’s PDF with no setup, so you upload the file.", wrong:"Not quite. This task is a long document and careful writing, which is where Claude fits best. You upload the PDF."},
+    {t:"pq", title:"Practice: choose the app", intro:"Choose the best answer for each situation. These questions do not count toward your score.", items:[
+      {q:"A client shares a confidential 60-page research report and says you may use AI on it. The client asks which of the four apps you will put the report in. What do you say?", choices:["Any of the four, because the client said I may use AI.","Copilot, ChatGPT or Claude, the apps Fredrickson pays for. Not Gemini.","Only Copilot, because it’s built into Microsoft 365."], correct:1,
+        others:["The client’s permission doesn’t change how each app handles your chats. Fredrickson doesn’t pay for Gemini, so Fredrickson and client information stays out of it.", null, "Copilot suits work that is already in Microsoft 365, but a client’s report isn’t part of that work. Fredrickson also pays for ChatGPT and Claude, and client information can go in both."],
+        right:"Correct. Fredrickson pays for Copilot, ChatGPT and Claude, so client information can go in any of the three. Gemini stays out. You upload the report, because none of the apps has the file with no setup.", wrong:"Not quite. Client information goes in Copilot, ChatGPT or Claude, the apps Fredrickson pays for. Gemini stays out, even when the client allows AI. You upload the report, because none of the apps has the file with no setup."},
       {q:"You’re turning your rough draft in Word into an internal process document. You want the AI to edit the file you have open.", choices:["Copilot","Claude","ChatGPT"], correct:0,
         others:[null, "You copy the text out of Word into Claude, paste the edits back, and fix any headings the paste changed.", "You copy the text out of Word into ChatGPT, paste the edits back, and fix any headings the paste changed."],
         right:"Correct. Copilot is built into Word, so it edits the file you have open. It keeps your styles and headings, and you don’t copy text back and forth. Claude or ChatGPT can still help when the task needs a larger model, such as a rewrite against a long style guide. Then you paste the result back into Word.", wrong:"Not quite. Copilot is built into Word, so it edits the file you have open. It keeps your styles and headings, and you don’t copy text back and forth."}]},
     {t:"statement", text:"Choose the app by what it can read, what it does well and how it handles your chats. Keep client information in Copilot, ChatGPT or Claude, the apps Fredrickson pays for."},
     {t:"gate"},
     {t:"h", text:"Part 3. Choose the model", why:""},
-    {t:"pcheck", q:"The last time you picked a model, how did you choose?", choices:["I used the largest model, to be safe.","I used a small one for a simple task, and a larger one when it missed.","I kept the app’s default model.","I switched to the newest model as soon as it came out.","I’m not sure yet."], correct:1,
-      why:"For a short, simple task, the smallest model often gives the same answer as the largest. When a reply misses, try a larger model.",
-      others:["For a simple task, the largest model often gives the same answer, more slowly, and uses up more of your limit.",null,"The default is a fine start, but you’d stay on it even when a reply misses.","A newer model isn’t always better at your work. Test it on a task you know first.",null]},
+    {t:"pcheck", q:"You ask the everyday model to rewrite a 20-page client report so it follows all 15 rules in the client’s style guide. The rewrite breaks four rules. What do you try first?", choices:["Run the same request on a larger model.", "Run the same request again on the same model.", "Run the same request on a smaller model, which answers faster.", "Run the same request on the newest model, whatever its size.", "I’m not sure yet."], correct:0,
+      why:"A long document with many rules at once is the work a larger model does best. When a reply misses, try a larger model.",
+      others:[null, "The same model will likely break rules again. The task is hard for that model, so asking again rarely helps.", "A smaller model is better for quick, simple tasks. A long document with 15 rules is the kind of work where it misses more.", "“Newest” says nothing about size. This job is long and has many rules, so choose a larger model, then test it on a task you know.", null]},
     {t:"sh", text:"Learn what a model is"},
-    {t:"p", html:`The app is the window you type in. The <b>model</b> is the AI behind the app that reads your request and answers it. One app can offer several models, and you can choose which one answers. For example, ChatGPT is the app, and Sol and Astra are two of its models.`},
+    {t:"p", html:`The app is the window you type in. The <b>model</b> is the AI behind the app that reads your request and answers it. One app offers a family of models. Each company makes several, and you choose which one answers. Think of the app as a house and the models as the family that lives in it. For example, ChatGPT is the app, and Sol and Astra are two of the models in its family.`},
     {t:"acc", title:"How is a model made, and why are there so many?", html:`<p><b>How a model is made</b></p><ul class="list"><li>A model is a very large computer program <b>trained on text</b>, such as books, websites and code.</li><li>Over weeks or months, computers adjust billions of numbers inside the model until it can <b>guess the next word</b> in a sentence well.</li><li>People then train it further, so it <b>follows instructions</b> and declines harmful requests.</li><li>Training takes thousands of specialized computers running for months, so <b>only a few companies</b> make the largest models.</li></ul><p><b>Why one menu shows several models</b></p><ul class="list"><li><b>Sizes:</b> Each company makes models in several sizes. A larger model is more capable, but slower and costlier to run.</li><li><b>Versions:</b> Each company releases new models every few months, so newer and older models sit side by side for a while.</li></ul><p><b>Expect the menu to change</b></p><ul class="list"><li>Companies keep adding new models and retiring old ones.</li><li>More apps offer <b>Auto</b>, which chooses the model for you. This is called <b>model routing</b>.</li><li>The choice stays the same: a <b>smaller model for quick work</b>, a <b>larger model for hard work</b>.</li></ul>`},
     {t:"sh", text:"Match the model size to the task"},
-    {t:"p", html:`Most apps offer models in several sizes. A larger model often does better on hard work, such as a long document or many rules at once. A smaller model answers faster and uses less of your <b>usage limit</b>: the amount of AI use your plan allows before you must wait or switch to a smaller model.`},
+    {t:"p", html:`Most apps offer models in several sizes. A model’s <b>size</b> is how many adjustable numbers it holds. More numbers mean more computing for each answer. A larger model is slower and costs more of your usage limit, but it often does better on hard work, such as a long document or many rules at once. A smaller model answers faster and uses less of your <b>usage limit</b>: the amount of AI use your plan allows before you must wait or switch to a smaller model.`},
     {t:"table", head:["The task","What to choose"], rows:[
       ["A quick fix, such as the grammar in one sentence or a list turned into a table","A smaller model"],
       ["Everyday work, such as an email reply or a summary of one file","The everyday model, usually the app’s default"],
       ["A long document, a plan with many steps, or writing that must follow many rules at once","A larger model"]]},
     {t:"p", html:`You don’t have to remember which model fits each task. In Part 6, you save a line in your app’s settings that tells the AI to say when a task needs a larger model.`},
-    {t:"sim", label:"Model", bestLabel:"Best model for this task", prompt:"Try each task in the sample app. Every reply is real: we sent each task to Claude’s Haiku, Sonnet and Opus, and the thinking setting stayed on Low for all three. Change the model, and the app answers again.",
+    {t:"sim", label:"Model", bestLabel:"Best model for this task", prompt:"Try each task in the sample app. Every reply is real: we sent each task to Claude’s Haiku, Sonnet and Opus, and we set thinking to Low for all three. Even on Low, a model can choose to think for a few seconds on a harder task, and the reply shows when it did. Change the model, and the app answers again.",
       key:"In Claude, these are Haiku, Sonnet and Opus. In ChatGPT Work, Sol is the everyday model and Astra is the larger model. In Copilot, choose Claude Sonnet for everyday work and Claude Opus for larger work. In Gemini, Fast is the everyday model and Pro is the larger model.",
       settings:[["Smaller model","Low"],["Everyday model","Medium"],["Larger model","High"]], start:1,
       tasks:[
@@ -1526,9 +1628,9 @@ const LESSONS = [
     {t:"statement", text:"For a short, simple task, the smallest model often gives the same answer as the largest. When a reply misses, try a larger model."},
     {t:"gate"},
     {t:"h", text:"Part 4. Choose how long the model thinks", why:""},
-    {t:"pcheck", q:"You ask the AI to find a training date that fits 20 people’s calendars. It picks a date two people can’t make. What do you change first?", choices:["Choose a larger model.","Ask the same question again.","Add thinking time.","Choose a smaller model.","I’m not sure yet."], correct:2,
-      why:"Fitting 20 calendars means checking each person, one step at a time. More thinking gives the model time to work through those steps.",
-      others:["A larger model helps with many rules or a long document. This task needs careful steps more than a bigger model.","The same model with the same setting is likely to make the same kind of mistake.",null,"A smaller model is more likely to miss someone, not less.",null]},
+    {t:"pcheck", q:"You ask the AI to cut a paragraph to exactly 60 words. The reply is 74 words. What do you change first?", choices:["Choose a larger model.", "Ask the same question again.", "Add thinking time.", "Choose a smaller model.", "I’m not sure yet."], correct:2,
+      why:"An exact length or count is on this part’s list for more thinking. More thinking gives the model time to count and check before it answers.",
+      others:["A larger model helps with long documents and many rules at once. An exact word count is a different problem, and the table in this part sends it to more thinking time.", "The same model with the same setting is likely to miss the count again.", null, "A smaller model is more likely to miss the count, not less.", null]},
     {t:"sh", text:"What is “thinking”?"},
     {t:"p", html:`Many apps also let a model <b>think</b> before it answers. Thinking works like scrap paper on a math test. Before the model writes its answer, it writes notes to itself: it breaks the problem into steps, works through each step and checks for mistakes. Then it writes the answer you see. Many apps show a short summary of these notes above the reply.`},
     {t:"p", html:`Thinking time is a separate setting from the model, so you can give the same model more time or less. The notes take time to write and use part of your usage limit, so more thinking makes a slower reply.`},
@@ -1597,9 +1699,9 @@ const LESSONS = [
     {t:"statement", text:"A larger model often handles harder work better, such as many rules at once or a long document. More thinking gives the same model time to work a problem through, step by step."},
     {t:"gate"},
     {t:"h", text:"Part 5. Choose chat, a project or an agent", why:""},
-    {t:"pcheck", q:"Every month, you write a status report with the same template and rules, plus that month’s notes. Where do you do it?", choices:["In a new chat, with the template pasted in each time.","In an agent, so it opens the files itself.","In a project, with the template and rules saved.","In a chat, with more thinking time.","I’m not sure yet."], correct:2,
+    {t:"pcheck", q:"Every month, you give the AI that month’s notes, the same status report template and the same rules. Where do you do it?", choices:["In a new chat, with the template pasted in each time.", "In an agent, so it opens the files itself.", "In a chat, with more thinking time.", "In a project, with the template and rules saved.", "I’m not sure yet."], correct:3,
       why:"A project keeps the template and rules saved, so each month you add only that month’s notes.",
-      others:["You’d paste the template and rules in every month, and one missed rule changes the report.","An agent is for tasks where the AI opens files or uses other apps. Here a reply you copy is enough.",null,"More thinking doesn’t save the template and rules, so you’d still paste them in every month.",null]},
+      others:["You’d paste the template and rules in every month, and one missed rule changes the report.", "An agent is for work on files in a folder on your computer. This task needs the template and rules kept in one place, and a project does that with less setup.", "More thinking doesn’t save the template and rules, so you’d still paste them in every month.", null, null]},
     {t:"sh", text:"Learn the three places to work"},
     {t:"p", html:`You have chosen the app and the model and adjusted the thinking setting. Last, choose where in the app to work: a chat, a project, or an agent. The picture shows who does each step of the same task in each place.`},
     {t:"html", html:`<figure class="tw" aria-labelledby="tw-t"><figcaption class="tw-t" id="tw-t">One task, done three ways: write one findings report from eight sets of interview notes.</figcaption><div class="tw-rows"><div class="tw-row chat" role="group" aria-label="Chat"><h4>Chat</h4><div class="tw-step you"><b>You</b>Upload the eight files.</div><div class="tw-step ai"><b>The AI</b>Writes a draft in its reply.</div><div class="tw-step you"><b>You</b>Copy the draft into Word.</div><div class="tw-step you"><b>You</b>Check the report against the notes.</div></div><div class="tw-row proj" role="group" aria-label="Project"><h4>Project</h4><div class="tw-step kept"><b>Already there</b>The files and instructions are saved in the project.</div><div class="tw-step ai"><b>The AI</b>Writes a draft in its reply.</div><div class="tw-step you"><b>You</b>Copy the draft into Word.</div><div class="tw-step you"><b>You</b>Check the report against the notes.</div></div><div class="tw-row agent" role="group" aria-label="Agent"><h4>Agent</h4><div class="tw-step you"><b>You</b>Give the goal.</div><div class="tw-step ai"><b>The AI</b>Opens each file in the folder.</div><div class="tw-step ai"><b>The AI</b>Writes the report in Word.</div><div class="tw-step ai"><b>The AI</b>Checks the report against the notes.</div></div></div><p class="tw-key">The AI does the tinted steps. You do the white steps.</p></figure>`},
@@ -1675,6 +1777,9 @@ const LESSONS = [
     {t:"p", html:`Choosing what goes in the context is called <b>context engineering</b>. You may also hear <b>prompt engineering</b>, which means writing a strong prompt. A prompt is only one part of the context. Parts 1 to 3 show where each part goes.`},
     {t:"statement", text:"Give the AI what the task needs, and leave out the rest."},
     {t:"h", text:"Part 1. Put directions in a prompt or in custom instructions", why:""},
+    {t:"pcheck", q:"This month, you want every draft you write, for any client, to avoid jargon. Today, you also want one reply to lead with cost, because the reader is a CFO. Where does each rule go?", choices:["Both in custom instructions.", "The jargon rule in custom instructions, and the cost rule in today’s prompt.", "The cost rule in custom instructions, and the jargon rule in each prompt.", "Both in memory, by asking the AI to remember them.", "I’m not sure yet."], correct:1,
+      why:"Ask: do I want this in every chat, or only now? Every chat goes in custom instructions. Only now goes in the prompt.",
+      others:["Custom instructions reach every chat, so every reply would lead with cost, including replies for readers who don’t care about it.", null, "That reverses them. The cost rule would apply to every chat you start, and you would retype the jargon rule in every prompt.", "Memory saves only a few facts, and the app chooses which ones. A rule you need in every chat goes in custom instructions, where the app adds every word.", null]},
     {t:"sh", text:"Choose a prompt or custom instructions"},
     {t:"p", html:`You can give the AI directions in three ways. The difference is how far each one reaches: one chat, or every chat you start.`},
     {t:"html", html:`<figure class="reach" aria-labelledby="reach-t"><p class="vh" id="reach-t">How far a prompt, custom instructions and memory reach across three chats</p><div class="reach-grid">
@@ -1689,13 +1794,13 @@ const LESSONS = [
 <div class="reach-cell mem"><span class="cl">Chat 1</span>You ask for a table to compare options, as you often do. You type, “Remember that our job aids fit on one page.”</div>
 <div class="reach-cell mem mem2"><span class="cl">Chats 2 and 3</span><ul class="reach-facts" aria-label="What memory saved"><li>Prefers a table when comparing options<b>Saved by the app</b></li><li>Job aids fit on one page<b>Saved because you asked</b></li></ul></div>
 </div><p class="reach-end">Sometimes a memory disagrees with your custom instructions. For example, memory saved “Wants detailed reports,” and your custom instructions say “Keep replies short.” The AI may follow either one, so the replies change from chat to chat. Delete the memory, or update your custom instructions, so only one direction is left.</p></figure>`},
-    {t:"note", html:`<b>Easy to mix up.</b> Ask: do I want this in every chat, or only now? Every chat: custom instructions. Only now: the prompt. A rule for only one client goes in a project, which Part 2 covers.`},
-    {t:"note", html:`<b>Watch for one-sided answers too.</b> A model learned from text people wrote, so its replies can repeat their blind spots. For example, a scenario can make every manager a man, or every learner a native English speaker. Read the names, roles and examples in a reply as a learner from a different background would. To guard against it once, add a custom instruction: vary the names, roles and backgrounds in examples.`},
+    {t:"statement", text:"Ask: do I want this in every chat, or only now? Every chat: custom instructions. Only now: the prompt. A rule for only one client goes in a project, which Part 2 covers."},
+    {t:"note", html:`<b>Watch for one-sided answers too.</b> A model learned from text people wrote, so its replies can repeat their blind spots. For example, a scenario can make every manager a man, or every learner a native English speaker. Read the names, roles and examples in a reply as a learner from a different background would. The Lesson 2 custom instructions step adds a line that guards against this in every chat.`},
     {t:"sh", text:"Write strong prompts"},
     {t:"p", html:`A good prompt holds four parts: the <b>goal</b>, the <b>reader</b>, the <b>format</b> and an <b>example</b> when you have one. Your custom instructions already say who you are, so the prompt holds what changes with each task.`},
     {t:"tabs", tabs:[
       {title:"Prompt missing parts", html:`<p>“Help me plan the workshop.”</p><p>The AI has to guess the goal, the audience, the length and what you want back, so the reply is generic.</p>`},
-      {title:"Prompt with all four parts", html:`<p>“Plan a 90-minute workshop on giving feedback. <b>Goal:</b> new managers leave able to give one piece of feedback this week. <b>Reader:</b> the HR lead who approves the agenda. <b>Format:</b> a table with the time, the activity and the materials. <b>Example:</b> the attached agenda from last year’s workshop.”</p>`}]},
+      {title:"Prompt with all four parts", html:`<p class="pp-intro">This is the prompt, with each part labelled and coloured.</p><div class="pp-box"><p><span class="pp pp-goal"><span class="pp-l">Goal</span>Plan a 90-minute workshop on giving feedback, so new managers leave able to give one piece of feedback this week.</span></p><p><span class="pp pp-reader"><span class="pp-l">Reader</span>The HR lead who approves the agenda.</span></p><p><span class="pp pp-format"><span class="pp-l">Format</span>A table with the time, the activity and the materials.</span></p><p><span class="pp pp-example"><span class="pp-l">Example</span>The attached agenda from last year’s workshop.</span></p></div>`}]},
     {t:"sim", prompt:"Where should each rule go: in your prompt, or in custom instructions?", unit:"Rule", label:"Put the rule in", newChat:"New chat, different task",
       steps:["The app adds the rule to your first message. Then the app opens a new chat and asks for something else.","Read the reply in the new chat. Check whether the AI followed the rule there.","Select Custom instructions at the top of the app. The app saves the rule instead and runs the same two chats again.","Compare the two replies in the new chat. The best place for the rule shows below the replies. Then select Next rule."], settings:[["Prompt"],["Custom instructions"]], start:0, ruleIn:1,
       bestLabel:"Best place for this rule",
@@ -1724,6 +1829,9 @@ const LESSONS = [
     {t:"frd", kind:"job", html:`${a(L.directions,"Get AI to Follow Your Directions")} shows how to set up custom instructions in Claude, ChatGPT and Copilot.`},
     {t:"gate"},
     {t:"h", text:"Part 2. Put files where the AI can read them", why:""},
+    {t:"pcheck", q:"A teammate keeps a client’s tracker in a shared app and edits it all week. You ask the AI questions about it on Tuesday, Thursday and Friday. How do you give the AI the file?", choices:["Upload it to a chat on Tuesday, and keep using that chat.", "Save it in a project, so every chat has it.", "Use a connector to the app that holds the tracker.", "Point an agent at a folder on your computer.", "I’m not sure yet."], correct:2,
+      why:"A file kept in another app that changes often needs a connector, so the AI reads the current version each time.",
+      others:["An upload is a copy. By Thursday, the AI reads Tuesday’s version and misses your teammate’s edits.", "A project keeps a saved copy too. Each edit means you replace the file in the project, or the AI reads the old one.", null, "An agent reads files in a folder on your computer. The tracker lives in the shared app, so the agent has nothing to read.", null]},
     {t:"sh", text:"Choose one of four ways to give the AI a file"},
     {t:"p", html:`The AI reads only what you give it and what the app can open. You have four ways to give it files: upload them to a chat, save them in a project, link another app, or point an agent at a folder on your computer.`},
     {t:"filemap", label:"Four ways to provide a file", groups:[
@@ -1762,6 +1870,9 @@ const LESSONS = [
     {t:"frd", kind:"job", html:`${a(L.directions,"Get AI to Follow Your Directions")} shows how to set up projects in Claude, ChatGPT and Copilot.`},
     {t:"gate"},
     {t:"h", text:"Part 3. Find out why the AI seems to forget", why:""},
+    {t:"pcheck", q:"All morning, one chat followed your rule: keep replies under 100 words. Then you pasted a long sample report and asked for a summary. The summary runs 400 words. What do you do?", choices:["Repeat the rule in the same prompt as the sample.", "Start a new chat, and paste the sample again.", "Switch to a larger model.", "Ask the AI to save the rule to memory.", "I’m not sure yet."], correct:0,
+      why:"The AI usually follows what it read most recently. A long sample can outweigh an older rule, so say the rule again with the sample.",
+      others:[null, "A new chat starts with an empty context window, so it wouldn’t have the rule at all. The rule was working until the sample arrived.", "A larger model reads the same messages. The newer, longer sample still outweighs the older rule.", "Memory keeps a short note, and the app chooses what to save. It won’t make a rule outweigh the sample you just pasted.", null]},
     {t:"sh", text:"Learn the seven reasons the AI misses a rule"},
     {t:"p", html:`Sometimes the AI seems to forget the rules and feedback you gave it. The AI can miss them for seven reasons.`},
     {t:"process", label:"Cause", listSteps:true, intro:"Select Start to see each cause, what it looks like in the chat and how to fix it.", steps:[
@@ -1797,6 +1908,9 @@ const LESSONS = [
     {t:"statement", text:"When the AI seems to forget, ask where the information was: earlier in this chat, in another chat, in a file or in another set of instructions. The fix depends on where it was."},
     {t:"gate"},
     {t:"h", text:"Part 4. Fix weak or false replies", why:""},
+    {t:"pcheck", q:"You paste a 40-row expense table into a chat. Your prompt has the goal, the reader and the format, and the AI read every row. Its total is off by $38. What do you change first?", choices:["Turn on code, so the app calculates the total.", "Rewrite the prompt with more detail, so the AI adds correctly.", "Choose a larger model, so it adds more carefully.", "Turn on web search, so it checks the total online.", "I’m not sure yet."], correct:0,
+      why:"A model predicts digits the way it predicts words, so a total can look right and be wrong. Code lets the app calculate it.",
+      others:[null, "The prompt already has the goal, the reader and the format, and the AI read every row. More detail won’t change how it adds.", "A larger model still predicts the digits of a total. It can still be off, so use code.", "The numbers are already in your table. Web search finds facts the AI doesn’t have, and it doesn’t fix the addition.", null]},
     {t:"sh", text:"Check the causes in order"},
     {t:"p", html:`When a reply fails, check the causes in this order. First, the prompt: most weak replies come from a prompt that leaves out the goal, the reader or the format. Second, what the app can read. Third, the <b>knowledge cutoff</b>: the date the model’s learning stops. The model knows nothing that happened after that date, in any chat. Change the model last, after the prompt and the files are right.`},
     {t:"note", html:`<b>Prompt or model?</b> Imagine giving the same prompt and files to a capable new hire. If the new hire would need to ask questions or guess, the prompt is missing something, so rewrite the prompt. If the new hire would get it right and the AI does not, choose a more capable model or more thinking time.`},
@@ -1827,7 +1941,7 @@ const LESSONS = [
     {t:"statement", text:"Set up once what you can: turn on web search and code, and add the Part 5 lines. Then check the facts a client will rely on."},
     {t:"gate"},
     {t:"h", text:"Part 5. Add to your setup list", why:""},
-    {t:"ci", n:2, intro:`Part 4 showed six kinds of answers where AI is often wrong. These lines guard against most of them in every chat. They work best with web search turned on (Part 2) and code turned on (Part 4).`, test:`How many weekdays are left in this year? Then give me one news story from this month about AI at work.`, lines:`- When I give a length, format or number of items, match it exactly.<br>- If my rules conflict or are unclear, ask me one question first.<br>Fact checks:<br>- Check today’s date. Search the web for anything that may have changed since your knowledge cutoff.<br>- Link a source for every fact. If you found no source, say so.<br>- Calculate numbers with code. Do not estimate.<br>- For each point from a file, give the page or section. Say what you could not read.<br>- Name the weaknesses in my ideas, and disagree with me when the evidence does.`, where:`<p>Open your custom instructions the way you did in Lesson 1.</p>`, look:`The first reply may have guessed today’s date, estimated the count or given a story with no link. The second reply checks the date, calculates the count and links its source.`},
+    {t:"ci", n:2, intro:`Part 4 showed six kinds of answers where AI is often wrong. These lines guard against most of them in every chat. They work best with web search turned on (Part 2) and code turned on (Part 4).`, test:`How many weekdays are left in this year? Then give me one news story from this month about AI at work.`, lines:`- When I give a length, format or number of items, match it exactly.<br>- If my rules conflict or are unclear, ask me one question first.<br>Fact checks:<br>- Check today’s date. Search the web for anything that may have changed since your knowledge cutoff.<br>- Link a source for every fact. If you found no source, say so.<br>- Calculate numbers with code. Do not estimate.<br>- For each point from a file, give the page or section. Say what you could not read.<br>- Name the weaknesses in my ideas, and disagree with me when the evidence does.<br>- Vary the names, roles and backgrounds in the examples you write.`, where:`<p>Open your custom instructions the way you did in Lesson 1.</p>`, look:`The first reply may have guessed today’s date, estimated the count or given a story with no link. The second reply checks the date, calculates the count and links its source.`},
     {t:"gate"},
     {t:"h", text:"Knowledge Check: apply what you learned"},
     {t:"p", html:`Answer all six. Your score appears after the last question.`},
@@ -1871,6 +1985,9 @@ const LESSONS = [
   intro: "Agents were built to finish work, not just answer a question. The first agents that worked well wrote code, starting with Claude Code in February 2025. By 2026, agents had moved into everyday office work. In a McKinsey survey, 40% of organizations had agents working at scale in at least one part of the business. With an agent, you can hand off an hour-long task and get the finished work back in minutes. This lesson shows you how to brief an agent, use it safely and check its work before anyone else sees it.",
   blocks: [
     {t:"h", text:"Part 1. Learn how an agent works", why:""},
+    {t:"pcheck", q:"A teammate says a new app “does the status report by itself.” Every Friday it runs the same three steps: it pulls the team’s notes, has the AI summarize them and posts the summary in Teams. The AI never changes the steps. What is the app?", choices:["A chat, because the AI writes the summary.", "A workflow, because someone set the steps in advance.", "An agent, because it runs without you.", "Agentic AI, so it is an agent.", "I’m not sure yet."], correct:1,
+      why:"To tell them apart, ask who decides the steps. In a workflow, someone sets them in advance and the AI never changes them.",
+      others:["In a chat, the AI writes one reply and you do the steps. Here the app runs the steps on its own.", null, "Running without you isn’t the test. An agent works out its own steps from a goal. This app follows steps someone set, in the same order every time.", "Agentic AI is the whole kind of AI that works toward a goal. This app has fixed steps, so it is a workflow, and the AI never plans them.", null]},
     {t:"sh", text:"New terminology"},
     {t:"p", html:`An <b>agent</b> is AI that takes steps outside the chat to finish a task, such as opening files, using other apps and saving a document. You give it the goal, and it works out the steps and checks its work as it goes. Claude Cowork, Claude Code, ChatGPT Work and Codex are agents.`},
     {t:"p", html:`<b>Agentic AI</b> is the name for the whole kind of AI that works toward a goal on its own. It makes a plan, takes actions, checks the results and repeats until the task is done.`},
@@ -1896,6 +2013,9 @@ const LESSONS = [
     {t:"statement", text:"A chat answers one message and waits for you. A workflow runs steps someone set in advance. An agent works out its own steps and keeps working between your messages."},
     {t:"gate"},
     {t:"h", text:"Part 2. Brief an agent", why:""},
+    {t:"pcheck", q:"You want an agent to write this week’s status report for Acme’s training director. Which brief do you give it?", choices:["“Write this week’s status report for Acme’s training director. Make it clear, accurate and professional, and one page long.”", "“You’re an expert project manager. Make the best, most professional status report you can for Acme, and save it when it’s done.”", "“Write this week’s status report for Acme’s training director from the notes in the Week 46 folder. Save it as a one-page Word file there. Ask me before you overwrite anything.”", "“Read everything in the Acme folder, and write this week’s status report for Acme’s training director from whatever is useful. Save it as a Word file.”", "I’m not sure yet."], correct:2,
+      why:"A brief answers four questions: the goal, the sources, what done looks like and the limits.",
+      others:["This names the goal and the length, but not which files to read, so the agent guesses its sources. It also sets no limits, such as asking before it overwrites anything.", "This sets a role but leaves out the sources and the limits, so the agent guesses at both. “Best” doesn’t say what done looks like.", null, "A whole folder is more than the task needs, so the agent decides what is useful. It also sets no limits on what the agent may change.", null]},
     {t:"sh", text:"Write a brief"},
     {t:"p", html:`In a chat, you see each reply and can fix a misunderstanding right away. An agent takes many steps before you see the result. If it guesses wrong at the start, every step after that builds on the wrong guess. You find out only at the end, after the run has used your time and your usage limit.`},
     {t:"p", html:`So before an agent starts, give it a <b>brief</b>. A brief is the message that starts the task. It holds the details a new colleague would need to do the task without asking you questions.`},
@@ -1917,6 +2037,9 @@ const LESSONS = [
     {t:"statement", text:"Give the agent a goal, the sources, what done looks like and its limits. Give it the smallest folder that holds what the task needs."},
     {t:"gate"},
     {t:"h", text:"Part 3. Use an agent safely", why:""},
+    {t:"pcheck", q:"You’re about to start four agent tasks. Which one gives a hidden instruction the best chance to send private information out?", choices:["Summarize five client reports you wrote, in a folder, and save the summary in that folder.", "Compare three vendors’ prices from their websites, and save the table in an empty folder.", "Rewrite a Word file you wrote, and ask before the agent overwrites anything.", "Read your inbox, and reply to each sender on its own, with email set to Always allow.", "I’m not sure yet."], correct:3,
+      why:"An attack needs three things at once: private information, text written outside Fredrickson and a way to send information out. Take away one.",
+      others:["The agent reads private reports, but they are your own, and it can’t send anything out. That is one of the three conditions, not all three.", "The agent reads text from outside, but the folder is empty and nothing can leave it. That is one of the three conditions, not all three.", "The file is yours and the agent asks before it changes anything. Neither private information nor outside text is a problem here.", null, null]},
     {t:"sh", text:"Know the biggest risk"},
     {t:"p", html:`An agent takes real actions, such as sending email or deleting files. Its biggest security risk is a hidden instruction that gets it to take an action you never asked for.`},
     {t:"p", html:`That hidden instruction is called a <b>prompt injection</b>. Someone hides it in a web page, email or file. When the agent reads the text, it may follow the instruction as if it came from you.`},
@@ -1963,6 +2086,9 @@ const LESSONS = [
     {t:"statement", text:"Does the action send, delete, publish or spend money? Keep the agent asking you first."},
     {t:"gate"},
     {t:"h", text:"Part 4. Check and undo what an agent changed", why:""},
+    {t:"pcheck", q:"Before an agent started, you saved a version of the folder. It says it changed only the status report, and the report looks right. What do you do before you send it?", choices:["Ask the agent once more whether it changed anything else.", "Compare the agent’s list of changes with what your version control shows.", "Save the report as “Report final v2,” in case something is wrong.", "Send the report, because the agent listed what it changed.", "I’m not sure yet."], correct:1,
+      why:"The agent’s summary can leave a change out, so compare its list with what your version control shows.",
+      others:["The agent would give you the same summary again. Only your version control shows what actually changed.", null, "A copy named “Report final v2” is a second file, not version control. It records nothing about what changed, and an agent can overwrite both.", "The agent’s list can leave out a change, such as an edit to the skill file that builds the report. The report looking right doesn’t show that.", null]},
     {t:"p", html:`The agent did the steps, but you send the result. You check an agent’s work in three steps. Save a version before the agent starts, see what the agent changed, then undo what you don’t want.`},
     {t:"p", html:`An agent may change more files than the one you asked for. For example, you ask an agent to update the weekly status report. It edits the report, and it also edits the skill file that tells it how to build the report. The report looks right, so you may never open the skill file. Next week, the agent follows the changed steps in the skill file. Check every file the agent lists, not only the file you send.`},
     {t:"sh", text:"Learn what version control does"},
@@ -2052,6 +2178,9 @@ const LESSONS = [
   intro: "With AI, you can set a task you repeat to run on a schedule you choose. For example, a scheduled task can sort your inbox, send your team an update or pull this week’s industry news into a short summary.",
   blocks: [
     {t:"h", text:"Part 1. Save a method as a skill", why:""},
+    {t:"pcheck", q:"You want the AI to follow Fredrickson’s full method for writing a proposal, but only when you ask for a proposal. You also want every reply, in every chat, in US English. Where does each go?", choices:["Both in custom instructions.", "Both in a skill.", "The method in a skill, and US English in custom instructions.", "The method in custom instructions, and US English in a skill.", "I’m not sure yet."], correct:2,
+      why:"Does it load in every chat, or only for one kind of task? Every chat: custom instructions. One kind of task: a skill.",
+      others:["A full method in custom instructions loads in every chat, including chats that aren’t proposals. Keep custom instructions short and general.", "A skill loads only when a task needs it, so US English would apply only to proposals. You want it in every chat.", null, "That reverses them. The full method would load in every chat, and US English would load only for one kind of task.", null]},
     {t:"sh", text:"Learn what a skill is"},
     {t:"p", html:`A <b>skill</b> is a saved set of instructions the AI loads for one kind of task, such as building a job aid. The AI follows the same method every time, in a chat or in an agent such as Cowork.`},
     {t:"p", html:`A skill differs from the <b>custom instructions</b> in Lesson 2. Custom instructions load in every chat, so keep them short and general. A skill loads only when a task needs it, so it can hold a full method.`},
@@ -2085,6 +2214,9 @@ const LESSONS = [
     {t:"statement", text:"Does it load in every chat, or only for one kind of task? Every chat: custom instructions. One kind of task: a skill."},
     {t:"gate"},
     {t:"h", text:"Part 2. Share a method as a plugin", why:""},
+    {t:"pcheck", q:"A colleague asks for your checklist for proofreading proposals. It does one job and holds only text. What do you share?", choices:["A plugin, so it installs in one step.", "A skill, so it loads when you proofread.", "A scheduled task, so it runs on its own.", "Custom instructions, so it applies in every chat.", "I’m not sure yet."], correct:1,
+      why:"Start with a skill. Choose a plugin when several skills should arrive together, or when the method needs a part that runs or connects to another app.",
+      others:["A plugin is better for several skills that belong together, or a part that runs. One text checklist is one skill.", null, "A scheduled task runs a prompt at set times. Your colleague wants the checklist when they proofread, not on a clock.", "The checklist would load in every chat, even ones that aren’t proofreading. A method for one kind of task belongs in a skill.", null]},
     {t:"sh", text:"Learn what a plugin is"},
     {t:"p", html:`A <b>plugin</b> is an add-on you install that gives an AI tool new commands, skills or connectors. One install can add several of them at once, so a colleague gets your whole method in one step.`},
     {t:"p", html:`A skill and a plugin do different jobs. A <b>skill</b> is one saved method that the agent loads for one kind of task. A <b>plugin</b> is the package you install, and it can hold several skills along with commands and connectors. Start with a skill. Choose a plugin only when a skill file cannot do the job.`},
@@ -2115,6 +2247,9 @@ const LESSONS = [
     {t:"statement", text:"Start with a skill. Choose a plugin when several skills should arrive together, or when the method needs a part that runs or connects to another app."},
     {t:"gate"},
     {t:"h", text:"Part 3. Run a task on a schedule", why:""},
+    {t:"pcheck", q:"Which of these tasks do you put on a schedule?", choices:["A proposal for a new client, which you write fresh each time.", "Every Monday, a summary of last week’s client emails.", "Every Friday, the status report sent to the client.", "Every month, old drafts deleted from a folder.", "I’m not sure yet."], correct:1,
+      why:"Put a task on a schedule when you repeat it at a set time and you can check the result. Read its first three results before you rely on it.",
+      others:["Each proposal is different, so it is better done when you ask.", null, "A scheduled task runs without you, so the report reaches the client before you can check it. Sending is better done when you ask.", "A scheduled task runs without you, so the drafts are gone before you can check them. Deleting is better done when you ask.", null]},
     {t:"sh", text:"Choose what to put on a schedule"},
     {t:"p", html:`A <b>scheduled task</b> is a saved prompt that an app runs on a schedule you set, such as every weekday at 8 a.m., without you starting it. As of November 2026, Claude Cowork, ChatGPT, Copilot and Gemini each offer scheduled tasks, on paid plans or with the right license.`},
     {t:"tabs", tabs:[
@@ -2130,6 +2265,9 @@ const LESSONS = [
     {t:"statement", text:"Save the method as a skill. Install it as a plugin to share it. Schedule it when you need it at the same time each week."},
     {t:"gate"},
     {t:"h", text:"Part 4. See how the pieces work together", why:""},
+    {t:"pcheck", q:"Next Tuesday, you will write one status report for one client, and you won’t write it again. What do you use?", choices:["A plugin, so your team can use it.", "A skill and a schedule, so it runs every week.", "A chat, so you write it once and are done.", "An agent with a brief and a schedule, so it writes the report itself.", "I’m not sure yet."], correct:2,
+      why:"A chat is enough for a task you do once. Add a skill, a schedule or a plugin when you do the same task every week, or when your team does it too.",
+      others:["You would build and maintain a plugin for a task nobody repeats. A plugin is for a method a team shares.", "You would set up a skill and a schedule for a task that doesn’t repeat. Each piece you add needs setup and checking.", null, "An agent with a schedule needs a brief, a version saved first and a check afterward. That is a lot of setup for a task you do once.", null]},
     {t:"sh", text:"Follow one task through five setups"},
     {t:"p", html:`Each piece in this course does one job. Real work often uses several pieces at once. Here is one task, the weekly status report for Acme, set up five ways. Each setup adds one or two pieces.`},
     {t:"ladder", steps:[
@@ -2149,9 +2287,12 @@ const LESSONS = [
     {t:"statement", text:"Start with the simplest setup that works. Add a piece when you repeat the task."},
     {t:"gate"},
     {t:"h", text:"Part 5. Use different models for different steps", why:""},
+    {t:"pcheck", q:"You build a job aid in two steps. First, draft the steps from a recording. Then, check the draft against all 20 rules in the style guide. Your usage limit is tight. Which models do you use?", choices:["The largest model for both steps, so neither step misses anything.", "A smaller model for both steps, because the check only reads the draft.", "A larger model drafts, and a smaller model checks.", "A smaller model drafts, and a larger model checks.", "I’m not sure yet."], correct:3,
+      why:"Different steps need different strengths. Drafting is simple work for a smaller model. Checking a draft against 20 rules is the hard step, so give it the larger model.",
+      others:["You reach your usage limit sooner, and the draft comes out no better. Drafting the steps is simple work, so a smaller model does it well.", "A smaller model misses more rules when many apply at once. Checking against 20 rules is the hard step, even though it only reads the draft.", "The hard step gets the weaker model. Checking against 20 rules is harder than drafting, so it needs the larger model.", null, null]},
     {t:"sh", text:"Split one piece of work across models"},
     {t:"p", html:`Lesson 1 showed how to choose one model for a task. A larger piece of work often has steps that need different strengths. You can give each step to the model that does that step best, even in a different app.`},
-    {t:"p", html:`Here are four pieces of work, each split across models.<ul class="list"><li><b>A short video:</b> Claude writes the script, and ChatGPT makes the pictures. Gemini turns the pictures into a video clip. Use Gemini only when the video holds no Fredrickson or client information.</li><li><b>A job aid:</b> Sonnet drafts the steps. Opus then checks the draft against all 20 rules in the style guide.</li><li><b>A plan from a meeting:</b> Copilot, with a license, lists the decisions from the Teams meeting. Claude turns the decisions into a plan with owners and dates.</li><li><b>A market briefing:</b> ChatGPT Work searches the web for news about three competitors. Claude turns the findings into a two-page briefing.</li></ul>`},
+    {t:"p", html:`Here are four pieces of work, each split across models.<ul class="list"><li><b>A short video:</b> Claude writes the script, and ChatGPT makes the pictures. Gemini turns the pictures into a video clip. Use Gemini only when the video holds no Fredrickson or client information.</li><li><b>A job aid:</b> Sonnet drafts the steps. Opus then checks the draft against all 20 rules in the style guide. Checking many rules at once is the hard step, so it gets the larger model. Drafting is simpler work, so a smaller model does it well.</li><li><b>A plan from a meeting:</b> Copilot, with a license, lists the decisions from the Teams meeting. Claude turns the decisions into a plan with owners and dates.</li><li><b>A market briefing:</b> ChatGPT Work searches the web for news about three competitors. Claude turns the findings into a two-page briefing.</li></ul>`},
     {t:"note", html:`<b>Check before you move work to another app.</b> Each move copies your work into that app. Gemini may hold no Fredrickson or client information. Lesson 5 covers the rules for the three paid apps.`},
     {t:"pq", title:"Practice: split work across models", intro:"Choose what to do in each case. These questions do not count toward your score.", items:[
       {q:"Last month, one model drafted a job aid and another checked it. This month, the steps come out in a different style. You didn’t write down which model did each step. What do you do from now on?", choices:["Save the method as a skill that holds the style rules and names the model for each step","Keep your current setup, and fix the style by hand each month","Use Opus for every step"], correct:0,
@@ -2211,6 +2352,9 @@ const LESSONS = [
   intro: "Fredrickson’s AI policy sets a few rules for every staff member. This lesson shows which apps you may use, when you may add client content, what you tell a client and how to ask for a new tool. Last, you do one task of your own from start to finish.",
   blocks: [
     {t:"h", text:"Part 1. Use an approved app in your work account", why:""},
+    {t:"pcheck", q:"You pay for your own ChatGPT plan and signed up with your work email. A client gave permission for AI on its project. You want help rewriting the intro of the client’s report. What do you do?", choices:["Use your ChatGPT plan, because you signed up with your work email.", "Use Claude in your work account, because the client gave permission.", "Use Gemini with your personal Google account, and leave out the client’s name.", "Use your ChatGPT plan, and tell the client afterward.", "I’m not sure yet."], correct:1,
+      why:"Use an approved app, and sign in to your work account. An account you pay for yourself is not a work account, even with your work email.",
+      others:["A work email doesn’t make an account a work account. Ask who set up the account and whether a company contract covers it.", null, "Client information stays out of Gemini. The report’s content is client content, not only the name.", "Telling the client afterward doesn’t make your own account an approved place. The client content has already gone in.", null]},
     {t:"sh", text:"Check the app and the account"},
     {t:"p", html:`Fredrickson approves three AI apps: <b>Claude</b>, <b>ChatGPT</b> and <b>Microsoft 365 Copilot</b>. You use them in your Fredrickson <b>work account</b>: the account the company set up, which a company contract covers.`},
     {t:"p", html:`An account you pay for or sign up for yourself is <b>your own account</b>. It is not a work account, even when you sign up with your work email.`},
@@ -2229,6 +2373,9 @@ const LESSONS = [
     {t:"statement", text:"Use an approved app, and sign in to your work account."},
     {t:"gate"},
     {t:"h", text:"Part 2. Get the client’s permission before you add client content", why:""},
+    {t:"pcheck", q:"You want Claude, in your work account, to summarize notes from a client call. What do you do first?", choices:["Paste the notes in, because Claude is approved and you’re in your work account.", "Take the client’s name out of the notes, then paste them in.", "Ask Luke whether Claude is approved for this client.", "Ask the Engagement Lead whether the client gave permission in writing.", "I’m not sure yet."], correct:3,
+      why:"You need both: an approved app in your work account, and the client’s permission. The Engagement Lead gets the permission in writing and records any limits.",
+      others:["That is only one of the two conditions. The client may have asked for no AI at all, and the Engagement Lead is the one who knows.", "Call notes describe the client’s business even without the name. Client content needs the client’s permission first.", "Luke reviews and approves AI tools. The client’s permission comes from the client, through the Engagement Lead or project manager.", null, null]},
     {t:"sh", text:"Check both conditions first"},
     {t:"p", html:`<b>Client content</b> is anything that comes from a client or describes the client’s business, such as documents, data, names and call notes. You add client content to AI only when both of these are true:`},
     {t:"vis", layout:"both", label:"Both conditions are required", join:"And", items:[
@@ -2251,6 +2398,9 @@ const LESSONS = [
     {t:"statement", text:"Get the client’s permission first. Then add client content only in an approved app, in your work account."},
     {t:"gate"},
     {t:"h", text:"Part 3. Tell clients how you used AI", why:""},
+    {t:"pcheck", q:"You used Claude to review a writing sample against a style guide and to draft an outline. You added no client content. Which lines of the sample wording do you send the client?", choices:["All of the sample lines, to be safe.", "Nothing, because no client content went in.", "One line saying you used AI, with no detail.", "Only the lines that are true for your project.", "I’m not sure yet."], correct:3,
+      why:"Tell each client how you used AI on their project. Keep the lines that are true, and remove the ones that aren’t.",
+      others:["A line that isn’t true misleads the client. Keep only the lines that match what you did.", "The policy asks you to tell each client how you used AI, whether or not you added client content.", "The client should read how you used AI. Keep every sample line that is true, not one general line.", null, null]},
     {t:"sh", text:"Use the sample wording"},
     {t:"p", html:`Tell each client how you used AI on their project. The policy gives this sample wording. Keep the lines that are true for your project, and replace the words in brackets.`},
     {t:"note", html:`“Generative AI was used as part of the process of creating this [eLearning, deliverable], in the following ways:<ul class="list"><li>Gathering and summarizing non-copyrighted data about [topic]</li><li>Reviewing of a writing sample for tone and against a style guide</li><li>Creating initial drafts of content or assets to provide initial sample examples for discussion prior to developing training</li><li>Initial drafts of outlines, quiz questions and scenarios for ideation purposes</li></ul>No proprietary content was used in these processes.”`},
@@ -2279,6 +2429,9 @@ const LESSONS = [
     {t:"statement", text:"Tell each client how you used AI on their project."},
     {t:"gate"},
     {t:"h", text:"Part 4. Ask Luke before you use a new AI tool", why:""},
+    {t:"pcheck", q:"A friend recommends a new AI tool that turns meeting notes into summaries. You’d like to try it for work. What do you do first?", choices:["Check the tool’s website for 15 minutes or less.", "Test it for 15 minutes with notes from a client meeting.", "Ask Luke for a full review, then test it with notes you made up.", "Try it in your own account for a week, then tell Luke.", "I’m not sure yet."], correct:0,
+      why:"Follow the four steps in order: check the website, test with safe information, ask Luke for a full review, then use the tool as Luke approves.",
+      others:[null, "You test only with information unrelated to confidential Fredrickson or client data, and only after the website check passes.", "Luke’s full review comes third. First you spend about 15 minutes checking that the tool is legitimate, stores data securely and doesn’t train on your data.", "Your own account isn’t approved for work. The first step is the website check, and Luke approves each tool.", null]},
     {t:"sh", text:"Follow the four steps"},
     {t:"p", html:`The policy calls this process <b>AI License Management</b>. Luke, the Technology Manager, reviews and approves each AI tool.`},
     {t:"process", intro:"Follow four steps, in order.", steps:[
@@ -2479,7 +2632,7 @@ function renderHome(){
   const wrap = el("div","home");
   wrap.append(el("div","stack hero",`<p class="eyebrow ico">${icon("clock")}About 1½ hours</p>
     <h1>Welcome to the AI Basics Course</h1>
-    <p class="lede">This course will equip you to confidently discuss AI with clients, choose the right app and model, catch and fix wrong AI answers, and follow Fredrickson’s AI rules.</p>
+    <p class="lede">This course will equip you to choose the right app and model, catch and fix wrong AI answers, and follow Fredrickson’s AI rules.</p>
     <p><b>Last updated ${UPDATED}.</b></p>`));
   // The hero has one text link: new learners see all lessons; anyone who took the Skill Check sees their results.
   const back = !!(getCheck() || ckSkipped() || setupDone() || done.length);
@@ -2624,6 +2777,16 @@ function renderLesson(n){
     });
     // A small heading right above an activity band moves into that band, so the heading and its content share one colour block (Emily, Dec 4, 2026).
     [...s.children].forEach(c => { const nx = c.nextElementSibling; if(c.matches("h3.sub") && nx && nx.classList.contains("ishade")) nx.prepend(c); });
+    // Dec 8, 2026 (audit): a part that is all activity ("Add to your setup list") puts its part heading in the band too. Parts that open with "Do you already do this?" keep the heading on white, because it heads the whole part.
+    [...s.children].forEach(c => { const nx = c.nextElementSibling; if(c.matches("h2") && nx && nx.classList.contains("ishade") && nx.querySelector(":scope > .ciact")) nx.prepend(c); });
+    // Part sheet: a "Part N of M" tab on top. The heading's "Part N. " stays in the text for screen readers and the side menu, but the tab shows it.
+    const ownH = blocks.find(b => b.t === "h"), pm = ownH && ownH.text.match(/^Part (\d+)\. (.*)$/);
+    if(pm){
+      const total = ls.blocks.filter(b => b.t === "h" && /^Part \d/.test(b.text)).length;
+      s.prepend(el("span","pstab",`Part ${pm[1]} of ${total}`));
+      const h2 = s.querySelector("h2");
+      if(h2){ h2.textContent = ""; h2.append(el("span","vh",`Part ${pm[1]}. `), document.createTextNode(pm[2])); }
+    }
     if(si < segs.length - 1){
       const g = el("div","gate");
       const nextH = segs[si+1].find(b => b.t === "h");
@@ -2833,7 +2996,8 @@ const CK_STEPS = [
       ["Whether it sounds right to me.", { checking: 2, behaves: 2 }],
       ["The 42% figure, by finding it in the Gallup study.", { checking: 3, behaves: 3 }],
       ["Every claim, by asking the AI for its sources and opening each one.", { checking: 4, behaves: 4 }],
-      ["The onboarding claim first, which names no source.", { checking: 5, behaves: 5 }]] },
+      // Dec 8, 2026, Emily: the old option said what to check "first", not what to check before it goes out. Same shape as options 3 and 4 now.
+      ["Both claims, by finding the 42% in the Gallup study and a source for the onboarding claim.", { checking: 5, behaves: 5 }]] },
   { q: "You want an agent, such as Claude Cowork, to put 30 workshop sign-up forms from one folder into a single spreadsheet. Which brief is closest to the one you’d write?",
     opts: [
       ["“Make a spreadsheet of everyone who signed up for the Spring Workshop. Tidy up any messy names or emails as you go.”", { handoff: 1 }, { agent: 1 }],
@@ -2852,12 +3016,14 @@ const CK_STEPS = [
   // Dec 8, 2026: a scenario with real actions instead of "what did you check" (Emily: "Yes, draft it"). Options keep the same five stages in the same order.
   { q: "A teammate shares a new AI note-taker app and suggests using it on your next client call. Before you use it, what would you do? Check all that apply.", multi: true,
     opts: [
-      ["Try it on a practice meeting to see if it saves me time.", { risk: 1 }],
+      // Dec 8, 2026, Emily: "what's a practice meeting." Now an internal team meeting.
+      ["Try it on an internal team meeting to see if it saves me time.", { risk: 1 }],
       ["Ask in the team chat whether anyone knows if it’s allowed.", { risk: 2 }],
       ["Ask Luke whether it’s approved.", { risk: 3 }],
       ["Read its website to see where it stores recordings and whether it trains on them.", { risk: 4 }],
       ["Ask whether the client is okay with the call being recorded, or whether I need a note-taker at all.", { risk: 5 }],
-      ["I haven’t tried one yet.", {}]] }
+      // Dec 8, 2026, Emily: "I haven't tried one yet" didn't answer the question. Same scoring (no evidence).
+      ["None of these.", {}]] }
 ];
 // Which skills and lesson checks decide whether each lesson is Optional. Lesson 5 is for everyone.
 const CK_LESSONS = [
@@ -2913,7 +3079,8 @@ function ckLoad(a){
   if(a.picks) a = { ...a, picks: a.picks.map((p, i) => CK_STEPS[i] && CK_STEPS[i].multi && typeof p === "number" ? (p >= 0 ? [p] : -1) : p) }; return a; }
 function ckNone(){ return ck.none; }
 // The steps this learner sees: steps 2 to 4 drop out for someone who hasn't used AI for work.
-function ckActive(){ return CK_STEPS.map((_, i) => i).filter(i => !(ckNone() && i >= 1 && i <= 3)); }
+// Dec 8, 2026, Emily: someone who hasn't used AI for work skips every other question and is pointed to the whole course.
+function ckActive(){ return ckNone() ? [0] : CK_STEPS.map((_, i) => i); }
 function ckStepReady(){
   const k = CK_STEPS[ck.step].kind;
   if(k === "tool") return ck.none || ck.apps.length > 0;
@@ -3099,14 +3266,14 @@ function ckStep(root){
   head.style.setProperty("--wd", `-${(performance.now() % 16000) / 1000}s`); // the wave carries on where it was instead of starting over
   root.append(head);
   const card = el("div","kc ck-card"); let matNote = null;
-  const next = el("button","btn", ck.step === CK_STEPS.length - 1 ? "See where I am" : "Next"); next.type = "button";
+  const next = el("button","btn", ck.step === CK_STEPS.length - 1 ? "See where I am" : ckNone() ? "See where to start" : "Next"); next.type = "button";
   const sync = () => { next.disabled = !ckStepReady(); };
   if(st.kind) ckLast(st, card, sync);
   else {
     if(st.assume) card.append(el("p","ck-ctx",st.assume)); // Basics look: a line that sets what to take as given, so the answer turns on the skill
     if(st.material) matNote = el("div","note",`<p><b>What the AI wrote</b></p><p>${st.material}</p>`); // sits above the card, in the mint band
     if(st.multi){
-      // Check all that apply. The last answer ("I haven't tried one yet") clears the others, and the others clear it.
+      // Check all that apply. The last answer ("None of these.") clears the others, and the others clear it.
       const none = st.opts.length - 1;
       const opts = el("div","opts"); opts.setAttribute("role","group"); opts.setAttribute("aria-label","Check all that apply");
       const boxes = st.opts.map((o, i) => {
@@ -3137,8 +3304,9 @@ function ckStep(root){
   const back = el("button","btn ghost","Back"); back.type = "button";
   back.addEventListener("click", () => { const a = ckActive(), i = a.indexOf(ck.step); ckGo(i > 0 ? a[i - 1] : -1); });
   next.addEventListener("click", () => {
-    const end = ck.step === CK_STEPS.length - 1;
-    if(end){ const r = ckScore(); try { localStorage.setItem(CHECK_KEY, JSON.stringify({ when: new Date().toISOString(), overall: r.overall, plan: r.plan.map(p => ({ n: p.n, skip: p.skip })), answers: { ...ck, step: CK_STEPS.length } })); } catch(e){} }
+    const end = ck.step === CK_STEPS.length - 1 || ckNone();
+    if(end && ckNone()){ try { localStorage.setItem(CHECK_KEY, JSON.stringify({ when: new Date().toISOString(), overall: 1, plan: LESSONS.map((_, i) => ({ n: i + 1, skip: false })), answers: { ...ck, step: CK_STEPS.length } })); } catch(e){} }
+    else if(end){ const r = ckScore(); try { localStorage.setItem(CHECK_KEY, JSON.stringify({ when: new Date().toISOString(), overall: r.overall, plan: r.plan.map(p => ({ n: p.n, skip: p.skip })), answers: { ...ck, step: CK_STEPS.length } })); } catch(e){} }
     const a = ckActive(); ckGo(end ? CK_STEPS.length : a[a.indexOf(ck.step) + 1]);
   });
   acts.append(back, next); turn.append(acts);
@@ -3150,7 +3318,7 @@ function ckLast(st, card, sync){
   const none = ckNone();
   const groupFor = (body, hint) => { body.setAttribute("aria-labelledby","ck-h"); if(hint) card.append(el("p","ck-ctx",hint)); card.append(body); };
   if(st.kind === "tool"){
-    card.append(el("p","ck-ctx",`Check all that apply. If you haven’t used AI for work yet, choose “${CK_NONE}”. That’s a real answer, and you skip ahead to the next part of the check.`));
+    card.append(el("p","ck-ctx",`Check all that apply. If you haven’t used AI for work yet, choose “${CK_NONE}”. That’s a real answer. The check ends here, and you start at Lesson 1.`));
     // A group of checkboxes. Ticking a tool redraws the step, so focus goes back to the box the learner ticked.
     const boxes = (items, isOn, onTick, labelId) => {
       const g = el("div","opts"); g.setAttribute("role","group"); g.setAttribute("aria-labelledby", labelId);
@@ -3203,7 +3371,31 @@ function ckLast(st, card, sync){
   if(st.kind === "freq") return groupFor(ckRadios("ck-freq", CK_FREQ, CK_FREQ.indexOf(ck.freq), i => { ck.freq = CK_FREQ[i]; sync(); }));
 }
 
+// Someone who hasn't used AI for work: no stages, just the whole course from Lesson 1.
+function ckResultsNew(root){
+  const hero = el("div","stack hero");
+  hero.append(el("p","eyebrow","Your starting point"), el("h1",null,"Start at Lesson 1 and take the whole course"),
+    el("p","lede","You haven’t used AI for work yet, so every lesson is new to you. There is nothing to skip."));
+  root.append(hero);
+  const list = el("ol","ck-lessons");
+  LESSONS.forEach((ls, i) => {
+    const li = el("li");
+    const row = el(ls.soon ? "div" : "a","ck-lrow",`<span class="ck-num" aria-hidden="true">${i + 1}</span><span class="txt"><span class="t"><span class="vh">Lesson ${i + 1}: </span>${ls.title}</span><span class="m">${ls.min} minutes</span></span>`);
+    if(!ls.soon) row.href = "#lesson-" + (i + 1);
+    row.append(el("span","chip" + (ls.soon ? "" : " ok"), ls.soon ? "Coming soon" : "Recommended"));
+    li.append(row); list.append(li);
+  });
+  const sec = el("div","stack","<h2>Take all five lessons in order</h2><p>You can open any lesson in any order. If you start using AI for work later, take the check again.</p>");
+  sec.append(list);
+  const acts = el("div","ck-actions");
+  const a = el("a","btn","Start Lesson 1"); a.href = "#lesson-1"; acts.append(a);
+  const edit = el("button","textlink ck-edit","Change my answers"); edit.type = "button";
+  edit.addEventListener("click", () => ckGo(0));
+  acts.append(edit); sec.append(acts); root.append(sec);
+}
+
 function ckResults(root){
+  if(ckNone()) return ckResultsNew(root);
   const r = ckScore();
   const st = CK_STAGES[r.overall - 1];
   // The page answers three questions in order: where am I, why, and what do I do next.
@@ -3380,7 +3572,9 @@ function renderBlock(b, ctx, seg, n){
     // Custom instructions activity: one step per lesson. Test a prompt, add the lines, then test again.
     case "ci": {
       const f = document.createDocumentFragment();
-      const w = el("div","stack ciact"); w.append(el("p","eyebrow",`New lines for your custom instructions`)); w.append(el("div","stack",ciHtml(b))); f.append(shade(w));
+      // Dec 8, 2026: this card is the "do it in your own AI app" step. One drawn app window with an arrow out of the course sits at the start of the label line.
+      const w = el("div","stack ciact"); w.append(el("div","inapp-head",`<img src="course/img/in-your-app.svg" alt="" width="56" height="53"><p class="eyebrow">In your AI app: new lines for your custom instructions</p>`)); w.append(el("div","stack",ciHtml(b)));
+      f.append(shade(w));
       f.append(el("div","stack slist",setupListHtml(b.n)));
       return f; }
     case "p": return el("p",null,b.html);
@@ -3790,13 +3984,13 @@ function stepExplorer(b){
   const exB = el("button","stepx-view","Explore"), allB = el("button","stepx-view","Show all");
   [exB,allB].forEach(x => x.type = "button");
   bar.append(el("p","stepx-hint","Choose a step or view the full table."), el("div","stepx-views"));
-  bar.lastChild.append(exB, allB);
+  bar.lastChild.append(exB, allB); bar.lastChild.setAttribute("role","group"); bar.lastChild.setAttribute("aria-label","View");
   const ex = el("div","stepx-grid");
   const detail = el("section","stepx-detail");
   detail.setAttribute("aria-live","polite");
   const btns = b.rows.map((r,i) => {
-    const x = el("button","stepx-step"); x.type = "button"; x.setAttribute("aria-expanded","false");
-    x.append(el("span","",r[0]), el("span","stepx-chev")); x.lastChild.setAttribute("aria-hidden","true");
+    const x = el("button","stepx-step " + kinds[i]); x.type = "button"; x.setAttribute("aria-expanded","false");
+    x.append(el("span","",r[0]), el("span","stepx-mark",r[1].split(/[ .,]/)[0]), el("span","stepx-chev")); x.lastChild.setAttribute("aria-hidden","true");
     x.addEventListener("click", () => pick(i));
     return x;
   });
@@ -3810,7 +4004,7 @@ function stepExplorer(b){
     btns[i].after(detail);
   }
   btns.forEach(x => ex.append(x));
-  const tbl = el("div","tbl");
+  const tbl = el("div","tbl"); tbl.setAttribute("aria-label", b.head[0] + ", " + b.head[1] + ", and " + b.head[2]);
   tbl.innerHTML = `<table><thead><tr>${b.head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r,i)=>`<tr><td>${r[0]}${b.examples && b.examples[i] ? `<span class="stepx-tex">For example: ${b.examples[i]}</span>` : ""}</td><td><span class="stepx-pill ${kinds[i]}">${r[1]}</span></td><td>${r[2]}</td></tr>`).join("")}</tbody></table>`;
   function show(explore){
     exB.setAttribute("aria-pressed", String(explore)); allB.setAttribute("aria-pressed", String(!explore));
@@ -4587,7 +4781,8 @@ addEventListener("hashchange", () => {
 document.addEventListener("click", e => {
   const b = e.target.closest(".copybtn"); if(!b) return;
   const text = b.closest(".copybox").querySelector(".copytext").innerText;
-  navigator.clipboard.writeText(text).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 2000); })
+  const label = b.dataset.label || (b.dataset.label = b.textContent);
+  navigator.clipboard.writeText(text).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = label, 2000); })
     .catch(() => { b.textContent = "Select the text and copy it"; });
 });
 route();
@@ -4967,7 +5162,7 @@ body.sg .shell{display:block!important}
 
 <script>
 (function(){
-  const NOTES = {"h": ["Part heading", "Starts each numbered part of a lesson, with an optional line under it that says why the part matters.", "Use it once at the top of every part."], "sh": ["Small heading", "Names one idea inside a part. When an activity follows, it moves into the activity's colour band.", "Use it when a part covers more than one idea."], "p": ["Paragraph", "Body text. It can hold bold words, links and bullet lists.", "Use it for anything that explains. Keep each paragraph to two to four sentences."], "statement": ["Key statement", "The Key point callout: the one-line takeaway of a part, on butter with a lightbulb. It is the only callout that uses butter.", "Use it once at the end of a part. The \"Do you already do this?\" feedback repeats it."], "note:plain": ["Note", "A sky callout with an i icon and the label Note. Icon and label share one line, text below.", "Use it for a point that would get lost in a paragraph. Use a Common question note for a likely mix-up, and a Key statement for the part's takeaway."], "note:tip": ["Tip note", "A Note with a lightbulb icon, for advice. It is a variant of Note, so the label still reads Note.", "Use it for advice that makes a step easier but is not required."], "note:faq": ["Common question note", "A sky callout with a question mark icon and the label Common question. Same one-line icon and label as Note.", "Use it when learners often mix up two terms or ask the same question."], "frd": ["At Fredrickson callout", "A sky callout with the Fredrickson mark, the label At Fredrickson and the brand stripe along its top.", "Use it for a Fredrickson rule or way of working, such as which apps may hold client data."], "frd:job": ["Job aid callout", "The At Fredrickson callout with a document badge and a button that opens the job aid.", "Use it when the learner can download or open a Fredrickson job aid for the step."], "pcheck": ["\"Do you already do this?\" question", "One question at the top of a part. The feedback tells the learner whether to skip the part or read it. It does not count toward a score.", "Use it once at the top of each part."], "pq": ["Practice question", "A your-turn question inside a part, on the mint band. It does not count toward a score.", "Use it right after the explainer it practises. Use a Knowledge check for scored questions at the end of a lesson."], "kc": ["Knowledge check", "A scored question at the end of a lesson, on the mint band. It counts toward the lesson score.", "Use it only in the knowledge check at the end of a lesson."], "score": ["Score box", "Shows the lesson score after the learner answers every knowledge check. The example shows a sample score.", "Use it once, after the last knowledge check of a lesson."], "practice": ["Practice activity", "A hands-on task on the mint band, done in the learner's own AI app.", "Use it when the learner should try a step for real, outside the course."], "write": ["Write activity", "The learner types an answer, then compares it with a model answer.", "Use it when the skill is writing something, such as a prompt or a brief."], "sort": ["Sort activity", "The learner drags each card to a pile, or selects a pile for it.", "Use it when the skill is putting items into two or three groups."], "cards": ["Match activity", "The learner selects a term, then its definition. The bonus typing game under it reuses the same terms.", "Use it for the key terms of a lesson."], "branch": ["Branching scenario", "A choice with consequences. Each ending shows a debrief, and the learner can try another path.", "Use it when a decision has more than one sensible answer and the outcome teaches the point."], "split": ["Scenario box", "Introduces Dana and her task, then takes the learner through her steps, one question each. The example shows the first steps only.", "Use it for a worked case that runs through a whole part."], "sim": ["Simulation", "A practice copy of an app screen, such as the model picker, that the learner clicks through.", "Use it when the learner must find a setting in a real app."], "ci": ["Custom instructions step", "The new lines for the learner's custom instructions, where to paste them in each app, and the setup list so far.", "Use it once per lesson, where the lesson adds a custom instruction."], "vis:pair": ["Picture row (two)", "A sky diagram with two white tiles side by side, each with a picture, a name and one line.", "Use it to compare two options at a glance."], "vis:three": ["Picture row (three)", "The same diagram with three tiles in a row.", "Use it for three options or three kinds of one thing."], "vis:both": ["Picture pair with AND", "Two tiles joined by the word AND.", "Use it when the learner needs both things, not one or the other."], "flow": ["Flowchart", "A sky diagram of yes or no questions that lead to an answer.", "Use it when the right choice depends on two or three questions asked in order."], "filemap": ["File map", "A sky diagram with two groups of ways to give the AI files, each with a picture.", "Use it when options fall into two groups the learner must tell apart."], "ladder": ["Ladder", "A sky diagram of numbered levels of one thing, least to most, each with an example.", "Use it when options build on each other in order."], "brief": ["Sample brief", "A sky diagram of a finished brief for an agent, with each part named.", "Use it to show what a good brief holds before the learner writes one."], "html": ["Hand-built diagram", "A one-off diagram, such as the three ways figure. It follows the diagram look: sky box, white tiles.", "Use it only when no other diagram fits. Check it against the rules at the top of this page."], "table": ["Table", "Rows and columns on white, with the first column in bold.", "Use it when the learner must match a condition to an outcome across three or more rows."], "table:explore": ["Step explorer", "A table where each row opens its own panel, with a Show all view of the full table.", "Use it when each row needs an example or detail that would crowd a plain table."], "compare": ["Comparison table", "Options across the top and questions down the side. Shaded bold cells mark a yes.", "Use it to compare three or more options on the same points."], "appq": ["App comparison", "Apps across the top and questions down the side. The learner opens one question at a time.", "Use it when each answer is a sentence or more, too long for a plain comparison table."], "tabs": ["Tabs", "One view at a time, picked with pill tabs.", "Use it when the learner needs only one of several parallel views, such as one app's steps."], "process": ["Steps", "An ordered list the learner moves through with Next and Back.", "Use it for steps in order where each step is text only."], "process:tabs": ["Steps as tabs", "Numbered steps picked like tabs, each with a picture beside it.", "Use it for steps in order where each step has a picture."], "acc": ["Accordion", "One click-to-open row for detail most learners don't need.", "Use it for optional detail, such as how to check a license."], "accs": ["Accordion group", "Several click-to-open rows in one box. The first row starts open.", "Use it for three or more related pieces of optional detail."], "end": ["Lesson end", "The wrap-up text and the button to finish the lesson.", "Use it once at the end of every lesson."], "setupend": ["Setup list", "Shows the learner's setup list after a lesson.", "Use it after a lesson that adds to the setup list."]}, GROUPS = [["Text", "Headings and body text.", ["h", "sh", "p"]], ["Notes and callouts", "Sky or brand boxes that set one point apart. Callouts share one layout (layout B): a 30px icon in a white circle and a small caps label on one line, text right below. Only colour, icon and label change. The brand stripe is only on Job aid and At Fredrickson.", ["note:plain", "note:tip", "note:faq", "frd", "frd:job", "statement"]], ["Questions", "White cards on the mint band, with a tangerine top line and a brown label.", ["pcheck", "pq", "kc", "score"]], ["Activities", "Your-turn tasks on the mint band.", ["practice", "write", "sort", "cards", "branch", "split", "sim", "ci"]], ["Diagrams", "Sky boxes with a small teal caps label and white tiles.", ["vis:pair", "vis:three", "vis:both", "flow", "filemap", "ladder", "brief", "html"]], ["Tables", "Rows and columns, plain or interactive.", ["table", "table:explore", "compare", "appq"]], ["One thing at a time", "Blocks that show one view or one step and hide the rest.", ["tabs", "process", "process:tabs", "acc", "accs"]], ["Lesson end", "Blocks that close a lesson.", ["end", "setupend"]]];
+  const NOTES = {"h": ["Part heading", "Starts each numbered part of a lesson, with an optional line under it that says why the part matters.", "Use it once at the top of every part."], "sh": ["Small heading", "Names one idea inside a part. When an activity follows, it moves into the activity's colour band.", "Use it when a part covers more than one idea."], "p": ["Paragraph", "Body text. It can hold bold words, links and bullet lists.", "Use it for anything that explains. Keep each paragraph to two to four sentences."], "statement": ["Key statement", "The Key point callout: the one-line takeaway of a part, on butter with a lightbulb. It is the only callout that uses butter.", "Use it once at the end of a part. The \"Do you already do this?\" feedback repeats it."], "note:plain": ["Note", "A sky callout with an i icon and the label Note. Icon and label share one line, text below.", "Use it for a point that would get lost in a paragraph. Use a Common question note for a likely mix-up, and a Key statement for the part's takeaway."], "note:tip": ["Tip note", "A Note with a lightbulb icon, for advice. It is a variant of Note, so the label still reads Note.", "Use it for advice that makes a step easier but is not required."], "note:faq": ["Common question note", "A sky callout with a question mark icon and the label Common question. Same one-line icon and label as Note.", "Use it when learners often mix up two terms or ask the same question."], "frd": ["At Fredrickson callout", "A sky callout with the Fredrickson mark, the label At Fredrickson and the brand stripe along its top.", "Use it for a Fredrickson rule or way of working, such as which apps may hold client data."], "frd:job": ["Job aid callout", "The At Fredrickson callout with a document badge and a button that opens the job aid.", "Use it when the learner can download or open a Fredrickson job aid for the step."], "pcheck": ["\"Do you already do this?\" question", "A work scenario at the top of a part that tests the decision the part teaches. It has four answers, then I'm not sure yet as the last choice. A right answer tells the learner they can skip the part, repeats the part's Key point, and offers a button to skip to the next part or to read this part anyway. Any other answer says why that choice falls short, names the answer the part teaches, and tells the learner to read the part. The question does not count toward a score.", "Use it once at the top of each part. Write the scenario as a real work task, and test only what the part teaches. Give every wrong answer its own reason. Move the right answer to a different place from part to part, and check that no wording points to it."], "pq": ["Practice question", "A your-turn question inside a part, on the mint band. It does not count toward a score.", "Use it right after the explainer it practises. Use a Knowledge check for scored questions at the end of a lesson."], "kc": ["Knowledge check", "A scored question at the end of a lesson, on the mint band. It counts toward the lesson score.", "Use it only in the knowledge check at the end of a lesson."], "score": ["Score box", "Shows the lesson score after the learner answers every knowledge check. The example shows a sample score.", "Use it once, after the last knowledge check of a lesson."], "practice": ["Practice activity", "A hands-on task on the mint band, done in the learner's own AI app.", "Use it when the learner should try a step for real, outside the course."], "write": ["Write activity", "The learner types an answer, then compares it with a model answer.", "Use it when the skill is writing something, such as a prompt or a brief."], "sort": ["Sort activity", "The learner drags each card to a pile, or selects a pile for it.", "Use it when the skill is putting items into two or three groups."], "cards": ["Match activity", "The learner selects a term, then its definition. The bonus typing game under it reuses the same terms.", "Use it for the key terms of a lesson."], "branch": ["Branching scenario", "A choice with consequences. Each ending shows a debrief, and the learner can try another path.", "Use it when a decision has more than one sensible answer and the outcome teaches the point."], "split": ["Scenario box", "Introduces Dana and her task, then takes the learner through her steps, one question each. The example shows the first steps only.", "Use it for a worked case that runs through a whole part."], "sim": ["Simulation", "A practice copy of an app screen, such as the model picker, that the learner clicks through.", "Use it when the learner must find a setting in a real app."], "ci": ["Custom instructions step", "The new lines for the learner's custom instructions, where to paste them in each app, and the setup list so far.", "Use it once per lesson, where the lesson adds a custom instruction."], "vis:pair": ["Picture row (two)", "A sky diagram with two white tiles side by side, each with a picture, a name and one line.", "Use it to compare two options at a glance."], "vis:three": ["Picture row (three)", "The same diagram with three tiles in a row.", "Use it for three options or three kinds of one thing."], "vis:both": ["Picture pair with AND", "Two tiles joined by the word AND.", "Use it when the learner needs both things, not one or the other."], "flow": ["Flowchart", "A sky diagram of yes or no questions that lead to an answer.", "Use it when the right choice depends on two or three questions asked in order."], "filemap": ["File map", "A sky diagram with two groups of ways to give the AI files, each with a picture.", "Use it when options fall into two groups the learner must tell apart."], "ladder": ["Ladder", "A sky diagram of numbered levels of one thing, least to most, each with an example.", "Use it when options build on each other in order."], "brief": ["Sample brief", "A sky diagram of a finished brief for an agent, with each part named.", "Use it to show what a good brief holds before the learner writes one."], "html": ["Hand-built diagram", "A one-off diagram, such as the three ways figure. It follows the diagram look: sky box, white tiles.", "Use it only when no other diagram fits. Check it against the rules at the top of this page."], "table": ["Table", "Rows and columns on white, with the first column in bold.", "Use it when the learner must match a condition to an outcome across three or more rows."], "table:explore": ["Step explorer", "A table where each row opens its own panel, with a Show all view of the full table.", "Use it when each row needs an example or detail that would crowd a plain table."], "compare": ["Comparison table", "Options across the top and questions down the side. Shaded bold cells mark a yes.", "Use it to compare three or more options on the same points."], "appq": ["App comparison", "Apps across the top and questions down the side. The learner opens one question at a time.", "Use it when each answer is a sentence or more, too long for a plain comparison table."], "tabs": ["Tabs", "One view at a time, picked with pill tabs.", "Use it when the learner needs only one of several parallel views, such as one app's steps."], "process": ["Steps", "An ordered list the learner moves through with Next and Back.", "Use it for steps in order where each step is text only."], "process:tabs": ["Steps as tabs", "Numbered steps picked like tabs, each with a picture beside it.", "Use it for steps in order where each step has a picture."], "acc": ["Accordion", "One click-to-open row for detail most learners don't need.", "Use it for optional detail, such as how to check a license."], "accs": ["Accordion group", "Several click-to-open rows in one box. The first row starts open.", "Use it for three or more related pieces of optional detail."], "end": ["Lesson end", "The wrap-up text and the button to finish the lesson.", "Use it once at the end of every lesson."], "setupend": ["Setup list", "Shows the learner's setup list after a lesson.", "Use it after a lesson that adds to the setup list."]}, GROUPS = [["Text", "Headings and body text.", ["h", "sh", "p"]], ["Notes and callouts", "Sky or brand boxes that set one point apart. Callouts share one layout (layout B): a 30px icon in a white circle and a small caps label on one line, text right below. Only colour, icon and label change. The brand stripe is only on Job aid and At Fredrickson.", ["note:plain", "note:tip", "note:faq", "frd", "frd:job", "statement"]], ["Questions", "White cards on the mint band, with a tangerine top line and a brown label.", ["pcheck", "pq", "kc", "score"]], ["Activities", "Your-turn tasks on the mint band.", ["practice", "write", "sort", "cards", "branch", "split", "sim", "ci"]], ["Diagrams", "Sky boxes with a small teal caps label and white tiles.", ["vis:pair", "vis:three", "vis:both", "flow", "filemap", "ladder", "brief", "html"]], ["Tables", "Rows and columns, plain or interactive.", ["table", "table:explore", "compare", "appq"]], ["One thing at a time", "Blocks that show one view or one step and hide the rest.", ["tabs", "process", "process:tabs", "acc", "accs"]], ["Lesson end", "Blocks that close a lesson.", ["end", "setupend"]]];
   document.body.classList.add("sg"); document.body.classList.remove("in-lesson");
   const seen = {}, order = [];
   const vkey = b => {
@@ -5019,6 +5214,7 @@ body.sg .shell{display:block!important}
    <li>Headings are Century Gothic. Body text is Corbel at 18px, with lining numbers. No web fonts.</li>
    <li>A section heading sits inside the colour band of the content it names.</li>
    <li>Part gates split a lesson into parts that open one at a time. Learners never see them, so they have no example.</li>
+   <li>Each part of a lesson is a white sheet on a pale grey page (#F4F7F7). A deep teal tab at its top left reads Part N of M, such as Part 2 of 5. The part heading hides the words Part N from view but keeps them for screen readers and the side menu. A part has no end line. Sheets appear only inside a lesson, so they have no example here.</li>
   </ul>`;
   body.append(rules);
 
