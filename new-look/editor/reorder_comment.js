@@ -33,12 +33,17 @@
     comment: "Select any part of the page, or select some words, to leave Claude a comment.",
     preview: "Preview: the page as learners see it. Buttons and links work. Select Edit text to go back."
   };
+  // Preview: the base editor stops every link, button and label click inside an editable box. So in Preview the boxes lose their "ed" class
+  // (and get it back on leaving), and downloads, links and answer choices work as they do for a learner.
+  let edStash = [];
   function applyMode(){
+    edStash.forEach(n => n.classList.add("ed")); edStash = [];
     document.body.classList.toggle("ed-move", edMode === "move");
     document.body.classList.toggle("ed-comment", edMode === "comment");
     document.body.classList.toggle("ed-preview", edMode === "preview");
     modeBox.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === edMode)));
     document.querySelectorAll(".ed").forEach(n => { n.contentEditable = edMode === "text" ? "true" : "false"; });
+    if(edMode === "preview"){ edStash = [...document.querySelectorAll(".ed")]; edStash.forEach(n => n.classList.remove("ed")); }
     document.querySelectorAll("[data-ed-blk]").forEach(n => { n.draggable = edMode === "move" && !n.dataset.edBlkMore; });
     document.querySelectorAll(".ed li").forEach(li => { li.draggable = edMode === "move"; });
     moveBox.hidden = true; line.hidden = true;
