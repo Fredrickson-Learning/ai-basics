@@ -22,7 +22,7 @@
 
   let edMode = sessionStorage.getItem("ed-mode") || "text";
   const modeBox = el("span","ed-modes");
-  modeBox.innerHTML = [["text","Edit text"],["move","Reorder"],["comment","Comment"]]
+  modeBox.innerHTML = [["text","Edit text"],["move","Reorder"],["comment","Comment"],["preview","Preview"]]
     .map(([k, t]) => `<button type="button" class="ed-btn ed-mode" data-mode="${k}" aria-pressed="false">${t}</button>`).join("");
   const undoBtn = el("button","ed-btn","Undo move"); undoBtn.type = "button"; undoBtn.hidden = !sessionStorage.getItem("ed-undo");
   st.before(modeBox, undoBtn);
@@ -30,11 +30,13 @@
   const hint = {
     text: "",
     move: "Drag a block to a new place, or use Up and Down. Each move saves at once.",
-    comment: "Select any part of the page, or select some words, to leave Claude a comment."
+    comment: "Select any part of the page, or select some words, to leave Claude a comment.",
+    preview: "Preview: the page as learners see it. Buttons and links work. Select Edit text to go back."
   };
   function applyMode(){
     document.body.classList.toggle("ed-move", edMode === "move");
     document.body.classList.toggle("ed-comment", edMode === "comment");
+    document.body.classList.toggle("ed-preview", edMode === "preview");
     modeBox.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === edMode)));
     document.querySelectorAll(".ed").forEach(n => { n.contentEditable = edMode === "text" ? "true" : "false"; });
     document.querySelectorAll("[data-ed-blk]").forEach(n => { n.draggable = edMode === "move" && !n.dataset.edBlkMore; });
@@ -55,7 +57,7 @@
   // In Reorder and Comment, a click never opens a link, presses a course button or types.
   const inEditorUi = x => x.closest && x.closest("#ed-bar, #ed-markpanel, .ed-movebox");
   document.addEventListener("click", e => {
-    if(edMode === "text" || inEditorUi(e.target)) return;
+    if(edMode === "text" || edMode === "preview" || inEditorUi(e.target)) return;
     e.preventDefault(); e.stopPropagation();
     if(edMode === "comment") commentStart(e.target);
   }, true);

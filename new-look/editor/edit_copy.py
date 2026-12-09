@@ -65,7 +65,8 @@ CSS_ADD = """
 #ed-bar .ed-modes{display:inline-flex;gap:0;border:1px solid rgba(255,255,255,.4);border-radius:8px;overflow:hidden}
 #ed-bar .ed-modes .ed-btn{border:0;border-radius:0}
 #ed-bar .ed-modes .ed-btn[aria-pressed="true"]{background:#fff;color:#111;font-weight:600}
-body.ed-move .ed,body.ed-comment .ed{outline:none;cursor:inherit;background:none}
+body.ed-move .ed,body.ed-comment .ed{outline:none;cursor:inherit}
+body.ed-preview .ed,body.ed-preview .ed-built{outline:none !important;cursor:inherit}
 body.ed-move [data-ed-blk][draggable="true"]{cursor:grab;outline:1px dashed rgba(31,41,55,.35);outline-offset:4px;border-radius:4px}
 body.ed-move [data-ed-blk][draggable="true"]:hover{outline:2px solid #1f2937}
 body.ed-move .ed li[draggable="true"]{cursor:grab}
