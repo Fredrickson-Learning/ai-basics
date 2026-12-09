@@ -1387,6 +1387,16 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
   .statement::before{left:60px}
   .statement::after{left:20px}
 }
+/* Dec 9, 2026, Emily: sample cards in "What you'll see" looked squished. Give the mini Job aid and Question cards room, and let the preview box grow to fit. */
+.peek{height:auto;min-height:206px;padding:20px;align-items:flex-start}
+.peek .frd{padding:30px 18px 16px}
+.peek .frd .frd-label{margin:0 0 8px}
+.peek .frd-body{line-height:1.4}
+.peek .kc{padding:18px 18px 16px;gap:10px}
+.peek .kc .q{line-height:1.45}
+.peek .opts{gap:10px}
+.peek .opt{padding:8px 12px}
+.peek .kc .peek-btn{margin-top:4px}
 /* "In your AI app" step: one drawn app-window graphic sits at the start of the card's label line, so the graphic and label read as one marker. Shows at every width (Dec 8, 2026, Emily: one graphic, not two in the margins). */
 .ciact>.inapp-head{display:flex;align-items:center;gap:12px;margin:0}
 .ciact>.inapp-head img{width:56px;height:auto;flex:none;display:block}
