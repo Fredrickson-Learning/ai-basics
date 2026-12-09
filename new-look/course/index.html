@@ -1448,7 +1448,7 @@ function ciHtml(b){
 // The running setup list. Each lesson adds its custom instructions lines and its habits.
 const SETUP_LIST = [
   {ci:"who you are, and a note when a task needs a larger model or more thinking", habits:["Choose the app that fits the task.","Match the model and the thinking time to the task."]},
-  {ci:"match your format exactly, check dates, numbers and sources, and vary the names and backgrounds in examples", habits:["Start a new chat for each task.","Check the sources before anyone relies on a fact.","Ask a neutral question, not one that suggests the answer."]},
+  {ci:"match your format exactly, check dates, numbers and sources, and vary the names, roles and backgrounds in examples", habits:["Start a new chat for each task.","Check the sources before anyone relies on a fact.","Ask a neutral question, not one that suggests the answer."]},
   {ci:"check your brief, ask before you send or delete, and list every file the agent changed", habits:["Give an agent a brief before it starts.","Save a version before an agent starts.","Read each approval prompt before you allow it."]},
   {ci:"offer to save a method as a skill", habits:["Save a method as a skill when you repeat it.","Read a scheduled task’s first three results before you rely on it."]},
   {ci:"ask about the client’s permission, and remind you to tell the client how you used AI", habits:["Get the client’s permission before you add client content.","Tell each client how you used AI on their project.","Ask Luke before you use a new AI tool for work."]}
@@ -4730,7 +4730,8 @@ addEventListener("hashchange", () => {
 document.addEventListener("click", e => {
   const b = e.target.closest(".copybtn"); if(!b) return;
   const text = b.closest(".copybox").querySelector(".copytext").innerText;
-  navigator.clipboard.writeText(text).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 2000); })
+  const label = b.dataset.label || (b.dataset.label = b.textContent);
+  navigator.clipboard.writeText(text).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = label, 2000); })
     .catch(() => { b.textContent = "Select the text and copy it"; });
 });
 route();
