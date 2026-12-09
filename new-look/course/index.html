@@ -1318,7 +1318,7 @@ section.seg:first-of-type{padding-top:calc(var(--section-gap) - 52px)}
   .seg > :is(.note,.ctx,.reach,.tw,.brief,.vis-wrap,.fmap-wrap,.pnotes,.inj,.ladder-wrap,.flow,.score){margin-left:-6px;margin-right:-6px}
   .seg > :is(.statement,.frd,.note.faq){margin-left:-8px;margin-right:-8px}
 }
-/* Part sheets (Dec 9, 2026, Emily picked mock 3 direction G plus H's end line): each part is its own white sheet on a pale grey page, with a dark "Part N of 5" tab and a "Part N done" line at the end. Colour only backs this up. */
+/* Part sheets (Dec 9, 2026, Emily picked mock 3 direction G; she then dropped the end line as unnecessary): each part is its own white sheet on a pale grey page, with a dark "Part N of 5" tab and a "Part N done" line at the end. Colour only backs this up. */
 body.in-lesson{--page:#F4F7F7;background:var(--page)}
 body.in-lesson .wrap{max-width:848px}
 body.in-lesson .wrap > div > :not(section.seg){max-width:688px;margin-left:auto;margin-right:auto}
@@ -1329,11 +1329,6 @@ section.seg:first-of-type{margin-top:48px}
 section.seg:has(> .ishade:first-child > h2){padding-top:28px}
 .pstab{position:absolute;left:clamp(16px,calc((100% - 688px) / 2),64px);top:0;background:var(--brand);color:#fff;font:800 12px var(--font-head);letter-spacing:.16em;text-transform:uppercase;padding:9px 16px 8px;border-radius:0 0 14px 14px;z-index:3}
 section.seg .gate{border-top:0;padding-top:0}
-.endcap{display:flex;align-items:center;gap:18px;padding:16px 0 0}
-.endcap .ck{flex:none;width:52px;height:52px;border-radius:50%;background:var(--brand);display:grid;place-items:center}
-.endcap .ck svg{width:26px;height:26px}
-.endcap b{display:block;font:800 18px var(--font-head);color:var(--brand-ink)}
-.endcap span{color:var(--muted);font-size:15.5px}
 @media (max-width:600px){section.seg,section.seg:first-of-type{border-radius:28px;padding-top:64px;padding-bottom:36px;margin-top:56px}section.seg:first-of-type{margin-top:40px}}
 /* Wavy top edge on title bands, to match the mint bands */
 header.top{border-bottom-color:transparent}
@@ -2691,17 +2686,13 @@ function renderLesson(n){
     [...s.children].forEach(c => { const nx = c.nextElementSibling; if(c.matches("h3.sub") && nx && nx.classList.contains("ishade")) nx.prepend(c); });
     // Dec 8, 2026 (audit): a part that is all activity ("Add to your setup list") puts its part heading in the band too. Parts that open with "Do you already do this?" keep the heading on white, because it heads the whole part.
     [...s.children].forEach(c => { const nx = c.nextElementSibling; if(c.matches("h2") && nx && nx.classList.contains("ishade") && nx.querySelector(":scope > .ciact")) nx.prepend(c); });
-    // Part sheet: a "Part N of M" tab on top and a "Part N done" line at the end. The heading's "Part N. " stays in the text for screen readers and the side menu, but the tab shows it.
+    // Part sheet: a "Part N of M" tab on top. The heading's "Part N. " stays in the text for screen readers and the side menu, but the tab shows it.
     const ownH = blocks.find(b => b.t === "h"), pm = ownH && ownH.text.match(/^Part (\d+)\. (.*)$/);
     if(pm){
       const total = ls.blocks.filter(b => b.t === "h" && /^Part \d/.test(b.text)).length;
       s.prepend(el("span","pstab",`Part ${pm[1]} of ${total}`));
       const h2 = s.querySelector("h2");
       if(h2){ h2.textContent = ""; h2.append(el("span","vh",`Part ${pm[1]}. `), document.createTextNode(pm[2])); }
-      const nx = segs[si+1] && segs[si+1].find(b => b.t === "h");
-      const nm = nx && nx.text.match(/^Part (\d+)\. (.*)$/);
-      const nextLine = nm ? `Next: Part ${nm[1]}, ${nm[2]}` : nx ? "Next: the Knowledge Check" : "";
-      s.append(el("div","endcap",`<div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><b>Part ${pm[1]} done: ${pm[2]}</b>${nextLine ? `<span>${nextLine}</span>` : ""}</div>`));
     }
     if(si < segs.length - 1){
       const g = el("div","gate");
