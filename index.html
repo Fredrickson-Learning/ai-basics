@@ -1387,6 +1387,16 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
   .statement::before{left:60px}
   .statement::after{left:20px}
 }
+/* Dec 9, 2026, Emily: sample cards in "What you'll see" looked squished. Give the mini Job aid and Question cards room, and let the preview box grow to fit. */
+.peek{height:auto;min-height:206px;padding:20px;align-items:flex-start}
+.peek .frd{padding:30px 18px 16px}
+.peek .frd .frd-label{margin:0 0 8px}
+.peek .frd-body{line-height:1.4}
+.peek .kc{padding:18px 18px 16px;gap:10px}
+.peek .kc .q{line-height:1.45}
+.peek .opts{gap:10px}
+.peek .opt{padding:8px 12px}
+.peek .kc .peek-btn{margin-top:4px}
 /* "In your AI app" step: one drawn app-window graphic sits at the start of the card's label line, so the graphic and label read as one marker. Shows at every width (Dec 8, 2026, Emily: one graphic, not two in the margins). */
 .ciact>.inapp-head{display:flex;align-items:center;gap:12px;margin:0}
 .ciact>.inapp-head img{width:56px;height:auto;flex:none;display:block}
@@ -3582,15 +3592,12 @@ function splitBlock(b, ctx, seg){
 // Part check: one question at the top of a part. The best answer offers to skip the part and shows its main point.
 // Any other answer, including "not sure", says the part shows how. Nothing is locked: the learner can also just read on.
 // Step explorer: pick a step on the left, see what the AI does and what your check looks for on the right.
-// "Show all" gives the same words as one table. Each row has a kind (good, bad or plain) that sets the colour.
+// Each row has a kind (good, bad or plain) that sets the colour.
 function stepExplorer(b){
   const w = el("div","stepx");
   const kinds = b.explore;
   const bar = el("div","stepx-bar");
-  const exB = el("button","stepx-view","Explore"), allB = el("button","stepx-view","Show all");
-  [exB,allB].forEach(x => x.type = "button");
-  bar.append(el("p","stepx-hint","Choose a step or view the full table."), el("div","stepx-views"));
-  bar.lastChild.append(exB, allB); bar.lastChild.setAttribute("role","group"); bar.lastChild.setAttribute("aria-label","View");
+  bar.append(el("p","stepx-hint","Choose a step."));
   const ex = el("div","stepx-grid");
   const detail = el("section","stepx-detail");
   detail.setAttribute("aria-live","polite");
@@ -3610,15 +3617,8 @@ function stepExplorer(b){
     btns[i].after(detail);
   }
   btns.forEach(x => ex.append(x));
-  const tbl = el("div","tbl"); tbl.setAttribute("aria-label", b.head[0] + ", " + b.head[1] + ", and " + b.head[2]);
-  tbl.innerHTML = `<table><thead><tr>${b.head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r,i)=>`<tr><td>${r[0]}${b.examples && b.examples[i] ? `<span class="stepx-tex">For example: ${b.examples[i]}</span>` : ""}</td><td><span class="stepx-pill ${kinds[i]}">${r[1]}</span></td><td>${r[2]}</td></tr>`).join("")}</tbody></table>`;
-  function show(explore){
-    exB.setAttribute("aria-pressed", String(explore)); allB.setAttribute("aria-pressed", String(!explore));
-    ex.hidden = !explore; tbl.hidden = explore;
-  }
-  exB.addEventListener("click", () => show(true)); allB.addEventListener("click", () => show(false));
-  pick(0); show(true);
-  w.append(bar, ex, tbl);
+  pick(0);
+  w.append(bar, ex);
   return w;
 }
 
