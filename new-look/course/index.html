@@ -917,6 +917,31 @@ a,.otitle:hover,.howto>summary,details.acc>summary,.btn.ghost,.copybtn,.burger,.
   --font:Corbel,"Segoe UI",system-ui,sans-serif;
   --font-head:"Century Gothic",CenturyGothic,system-ui,sans-serif;
 }
+/* Step explorer audit fixes (Dec 9, 2026): coloured edge and word on each step button, readable hint, stacked cards on phones. */
+.stepx-hint{color:var(--ink)}
+.stepx-step{border-left-width:6px}
+.stepx-step.good{border-left-color:#5B8A00}
+.stepx-step.bad{border-left-color:#B4382A}
+.stepx-step.plain{border-left-color:#B8960A}
+.stepx-step[aria-expanded="true"]{border-left-color:#fff}
+.stepx-mark{margin-left:auto;font:800 12px var(--font-head);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.stepx .tbl th{font-size:14px;letter-spacing:.04em}
+@media (max-width:600px){
+  .stepx .tbl thead{position:absolute;left:-9999px}
+  .stepx .tbl table,.stepx .tbl tbody,.stepx .tbl tr,.stepx .tbl td{display:block;width:100%}
+  .stepx .tbl tr{box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px;background:#fff}
+  .stepx .tbl td{padding:4px 0;border:0}
+  .stepx .tbl td:nth-child(3)::before{content:"Your check looks for: ";font-weight:700}
+}
+/* Labelled prompt (Dec 9, 2026): each part of the prompt has a label and its own tint, and the label names the part, so colour is not the only cue. */
+.pp-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.pp-box p{margin:0}
+.pp{display:block;border-radius:10px;padding:8px 12px;border-left:5px solid transparent}
+.pp-l{display:block;font:800 11px var(--font-head);letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}
+.pp-goal{background:var(--sky);border-color:#1D7FA8}.pp-goal .pp-l{color:#0E4B50}
+.pp-reader{background:var(--mint);border-color:var(--leaf)}.pp-reader .pp-l{color:#1F6B3B}
+.pp-format{background:var(--butter);border-color:var(--gold)}.pp-format .pp-l{color:var(--butter-ink)}
+.pp-example{background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand)}.pp-example .pp-l{color:var(--brand)}
 /* Hub diagram lines: --line is too pale on the mint band (1.06:1). Muted grey-teal is 5.14:1 there. Selected line stays deep teal and thicker. */
 .hub-lines line,.hub-lines circle{stroke:var(--muted)}
 html{overflow-x:clip;font-variant-numeric:lining-nums}
@@ -1448,16 +1473,16 @@ const LESSONS = [
       examples:["Pulling the themes from three expert interview transcripts.","Turning your meeting notes into the client’s status report template.","Checking a draft job aid against the client’s style guide.","The project budget, when no file you gave it holds the number.","Two interview notes that give different approval limits, $500 and $1,000.","Learning objectives for a new course."],
       head:["When the step needs","The AI does","Your check looks for"], rows:[
       ["Reading, summarizing or sorting text you give it","Well, and in minutes.","Each point against its source, such as a theme against its quotes."],
-      ["Filling in a template or changing a format","Well. The facts stay the same, and only their place changes.","Any gap between the result and the original."],
+      ["Filling in a template or changing a format","Well. The facts stay the same. Only where they sit changes.","Any gap between the result and the original."],
       ["Checking your work against rules you give it","Well. It catches what your own read misses.","Which flags are right. You decide what to fix."],
       ["A fact nobody wrote down","Poorly. It fills the gap with a guess that sounds sure.","The fact itself. Ask the person who knows."],
       ["Sources that disagree","Poorly. It picks one answer, often the most common one, and may leave out the other.","Every number and name the sources give, side by side."],
-      ["Work that shows your expertise","Drafts that look finished, so flaws are hard to spot.","Write the work yourself first. Then ask the AI to check it against your rules."]]},
-    {t:"frd", kind:"job", html:`<p><b>Print the step checklist.</b> The one-page checklist turns this table into four risks to look for before a step and five things to check after it. Keep it by your computer when you split a project.</p><p><a class="btn" href="files/ai-step-checklist.pdf" download>Download the step checklist (PDF)</a></p>`},
+      ["Work that shows your expertise","Poorly at a first draft. Its drafts look finished, so flaws are hard to spot.","Whether the flaws show. Write the work yourself first, then ask the AI to check it against your rules."]]},
+    {t:"frd", kind:"job", html:`<p><b>Print the step checklist.</b> Before a step, it asks four questions to find the risk. After the step, it shows how to check the result. It has room to write down your own step. Keep it by your computer when you split a project.</p><p><a class="btn" href="files/ai-step-checklist.pdf" download>Download the step checklist (PDF)</a></p>`},
     {t:"note", html:`<b>Check early steps most carefully.</b> Every later step builds on an early step, so the AI repeats an early mistake in each step that follows.`},
-    {t:"split", title:"You’re Dana: spot where the AI will go wrong", intro:"Dana, an instructional designer at Fredrickson, has one week to write a design document for Acme, a client. The course will teach Acme’s new managers how to approve expenses. Acme agreed in writing that Fredrickson can use AI for this work. Dana saved the transcripts of three interviews with Acme’s experts in a project in Claude, so Claude can read them in any chat in that project.", prompt:"For each step, decide if AI would do poorly or well. ",
-      aria:"how well the AI fits", soft:{0:3}, okHead:"Right. That’s how well the AI fits this step.", noHead:"Not quite.",
-      choices:["Well: everything the AI needs is in the files","Poorly: the fact the AI needs isn’t written down","Poorly: the files disagree, so the AI may pick wrong","As a reviewer: Dana writes, then the checks","Not needed: the step takes seconds by hand"],
+    {t:"split", title:"You’re Dana: spot where Claude will go wrong", intro:"Dana, an instructional designer at Fredrickson, has one week to write a design document for Acme, a client. The course will teach Acme’s new managers how to approve expenses. Acme agreed in writing that Fredrickson can use AI for this work. Dana saved the transcripts of three interviews with Acme’s experts in a project in Claude, so Claude can read them in any chat in that project.", prompt:"For each step, decide how well Claude would do the step. ",
+      aria:"how well Claude fits", soft:{0:3}, okHead:"Right. That’s how well Claude fits this step.", noHead:"Not quite.",
+      choices:["Well: everything Claude needs is in the files","Poorly: the fact Claude needs isn’t written down","Poorly: the files disagree, so Claude may pick wrong","As a reviewer: Dana writes, then Claude checks","Claude not needed: the step takes seconds by hand"],
       endOk:["Dana sends the design document on Friday","Dana knew where Claude was strong and where it was weak, so each check looked for the right thing. Claude summarized the interviews, compared the themes, filled in the template and reviewed Dana’s objectives. Dana asked Acme for the limit, told Claude the sponsor’s request and wrote the objectives."],
       endMixed:["Dana’s week has some rework in it","Change any choice to see how the week goes."],
       steps:[
@@ -1468,14 +1493,14 @@ const LESSONS = [
           "Dana could write the summary and ask Claude to check it, and the summary would be good. It would also take her all of Monday. The facts are all in the transcripts, so Claude drafts the summary in minutes, and Dana checks it in 15.",
           "Reading three hours of transcripts takes Dana all of Monday, so every later step starts a day late. Claude reads them in a minute, because every fact is in the files. Dana checks each theme against its quotes in 15 minutes."]],
         ["Find out the right approval limit. In the interview transcripts, there is a discrepancy about how much managers can approve. One manager told you they could approve expenses up to $500, and the other told you expenses up to $1000.",2,[
-          "Dana expects Claude to get this right, so she checks only that $1,000 appears in the transcripts. It does. The real limit is $500. The wrong limit goes into the objectives, the outline and the document, and Acme’s reviewer finds it on Friday.",
-          "Partly. No file holds the real limit, so Dana asks Acme. The bigger risk is that the files hold two answers. Claude picks $1,000, the number it saw most, and sounds sure. A check that only looks for the number in the transcripts would pass it.",
+          "Dana expects Claude to get this right, so she checks only that $1,000 appears in the transcripts. That is true. The real limit is $500. The wrong limit goes into the objectives, the outline and the document, and Acme’s reviewer finds it on Friday.",
+          "Partly. No file holds the real limit, so Dana asks Acme. The bigger risk is that the files hold two answers. Claude picks $1,000, the number it saw most, and sounds sure. A check that only looks for that number in the transcripts would pass Claude’s answer.",
           "Claude writes $1,000, the number it saw most, and leaves out $500. Dana checks every number the experts gave, sees the two answers and emails Acme’s finance lead, who confirms $500. Every later step uses the right limit.",
           "This step needs a fact, not Dana’s expertise. If Dana writes $500 from memory and asks Claude to check it, Claude can only compare it to the transcripts, and the transcripts disagree. Dana still has to ask Acme.",
           "This step takes more than a few seconds, because Dana has to find out which limit is right. Claude shows her both numbers in a minute. Seeing that the files disagree tells her to email Acme, which confirms $500."]],
         ["Choose three themes for the course. The experts raised six. On the kickoff call, Acme’s sponsor asked for one more, on late approvals.",1,[
           "Claude picks the three themes the experts talked about most. Dana checks them against the summary, and they match. The sponsor’s request isn’t in any file, so her check can’t catch the gap. Dana finds it on Thursday and rewrites the outline.",
-          "Claude can’t see the kickoff call, so Dana tells it what the sponsor asked for. Then she asks Claude to suggest three themes. In a minute, Claude suggests late approvals and the two themes the experts raised most. Dana checks them and makes the call.",
+          "Claude can’t see the kickoff call, so Dana tells Claude what the sponsor asked for. Then she asks Claude to suggest three themes. In a minute, Claude suggests late approvals and the two themes the experts raised most. Dana checks them and makes the call.",
           "The files agree on the themes. The risk is the sponsor’s request, which isn’t in the files at all. Claude picks the three themes the experts talked about most. Dana checks them against the summary, they match, and late approvals is missing until Thursday.",
           "Dana picks three themes, including late approvals, and asks Claude to check them. Claude can check them only against the transcripts, which never mention late approvals. So Claude flags late approvals as unsupported, and Dana has to overrule it. The sponsor’s request isn’t in any file Claude can read.",
           "Dana chooses well, because she remembers what Acme’s sponsor asked for. She also spends an hour rereading the summary to compare the themes. Claude could have listed them in a minute while Dana made the call."]],
@@ -1525,10 +1550,10 @@ const LESSONS = [
       why:"For a short, simple task, the smallest model often gives the same answer as the largest. When a reply misses, try a larger model.",
       others:["For a simple task, the largest model often gives the same answer, more slowly, and uses up more of your limit.",null,"The default is a fine start, but you’d stay on it even when a reply misses.","A newer model isn’t always better at your work. Test it on a task you know first.",null]},
     {t:"sh", text:"Learn what a model is"},
-    {t:"p", html:`The app is the window you type in. The <b>model</b> is the AI behind the app that reads your request and answers it. One app can offer several models, and you can choose which one answers. For example, ChatGPT is the app, and Sol and Astra are two of its models.`},
+    {t:"p", html:`The app is the window you type in. The <b>model</b> is the AI behind the app that reads your request and answers it. One app offers a family of models. Each company makes several, and you choose which one answers. For example, ChatGPT is the app, and Sol and Astra are two of the models in its family.`},
     {t:"acc", title:"How is a model made, and why are there so many?", html:`<p><b>How a model is made</b></p><ul class="list"><li>A model is a very large computer program <b>trained on text</b>, such as books, websites and code.</li><li>Over weeks or months, computers adjust billions of numbers inside the model until it can <b>guess the next word</b> in a sentence well.</li><li>People then train it further, so it <b>follows instructions</b> and declines harmful requests.</li><li>Training takes thousands of specialized computers running for months, so <b>only a few companies</b> make the largest models.</li></ul><p><b>Why one menu shows several models</b></p><ul class="list"><li><b>Sizes:</b> Each company makes models in several sizes. A larger model is more capable, but slower and costlier to run.</li><li><b>Versions:</b> Each company releases new models every few months, so newer and older models sit side by side for a while.</li></ul><p><b>Expect the menu to change</b></p><ul class="list"><li>Companies keep adding new models and retiring old ones.</li><li>More apps offer <b>Auto</b>, which chooses the model for you. This is called <b>model routing</b>.</li><li>The choice stays the same: a <b>smaller model for quick work</b>, a <b>larger model for hard work</b>.</li></ul>`},
     {t:"sh", text:"Match the model size to the task"},
-    {t:"p", html:`Most apps offer models in several sizes. A larger model often does better on hard work, such as a long document or many rules at once. A smaller model answers faster and uses less of your <b>usage limit</b>: the amount of AI use your plan allows before you must wait or switch to a smaller model.`},
+    {t:"p", html:`Most apps offer models in several sizes. A model’s <b>size</b> is how many adjustable numbers it holds. More numbers mean more computing for each answer. A larger model is slower and costs more of your usage limit, but it often does better on hard work, such as a long document or many rules at once. A smaller model answers faster and uses less of your <b>usage limit</b>: the amount of AI use your plan allows before you must wait or switch to a smaller model.`},
     {t:"table", head:["The task","What to choose"], rows:[
       ["A quick fix, such as the grammar in one sentence or a list turned into a table","A smaller model"],
       ["Everyday work, such as an email reply or a summary of one file","The everyday model, usually the app’s default"],
@@ -1749,13 +1774,13 @@ const LESSONS = [
 <div class="reach-cell mem"><span class="cl">Chat 1</span>You ask for a table to compare options, as you often do. You type, “Remember that our job aids fit on one page.”</div>
 <div class="reach-cell mem mem2"><span class="cl">Chats 2 and 3</span><ul class="reach-facts" aria-label="What memory saved"><li>Prefers a table when comparing options<b>Saved by the app</b></li><li>Job aids fit on one page<b>Saved because you asked</b></li></ul></div>
 </div><p class="reach-end">Sometimes a memory disagrees with your custom instructions. For example, memory saved “Wants detailed reports,” and your custom instructions say “Keep replies short.” The AI may follow either one, so the replies change from chat to chat. Delete the memory, or update your custom instructions, so only one direction is left.</p></figure>`},
-    {t:"note", html:`<b>Easy to mix up.</b> Ask: do I want this in every chat, or only now? Every chat: custom instructions. Only now: the prompt. A rule for only one client goes in a project, which Part 2 covers.`},
+    {t:"statement", text:"Ask: do I want this in every chat, or only now? Every chat: custom instructions. Only now: the prompt. A rule for only one client goes in a project, which Part 2 covers."},
     {t:"note", html:`<b>Watch for one-sided answers too.</b> A model learned from text people wrote, so its replies can repeat their blind spots. For example, a scenario can make every manager a man, or every learner a native English speaker. Read the names, roles and examples in a reply as a learner from a different background would. To guard against it once, add a custom instruction: vary the names, roles and backgrounds in examples.`},
     {t:"sh", text:"Write strong prompts"},
     {t:"p", html:`A good prompt holds four parts: the <b>goal</b>, the <b>reader</b>, the <b>format</b> and an <b>example</b> when you have one. Your custom instructions already say who you are, so the prompt holds what changes with each task.`},
     {t:"tabs", tabs:[
       {title:"Prompt missing parts", html:`<p>“Help me plan the workshop.”</p><p>The AI has to guess the goal, the audience, the length and what you want back, so the reply is generic.</p>`},
-      {title:"Prompt with all four parts", html:`<p>“Plan a 90-minute workshop on giving feedback. <b>Goal:</b> new managers leave able to give one piece of feedback this week. <b>Reader:</b> the HR lead who approves the agenda. <b>Format:</b> a table with the time, the activity and the materials. <b>Example:</b> the attached agenda from last year’s workshop.”</p>`}]},
+      {title:"Prompt with all four parts", html:`<p class="pp-intro">This is the prompt, with each part labelled and coloured.</p><div class="pp-box"><p><span class="pp pp-goal"><span class="pp-l">Goal</span>Plan a 90-minute workshop on giving feedback, so new managers leave able to give one piece of feedback this week.</span></p><p><span class="pp pp-reader"><span class="pp-l">Reader</span>The HR lead who approves the agenda.</span></p><p><span class="pp pp-format"><span class="pp-l">Format</span>A table with the time, the activity and the materials.</span></p><p><span class="pp pp-example"><span class="pp-l">Example</span>The attached agenda from last year’s workshop.</span></p></div>`}]},
     {t:"sim", prompt:"Where should each rule go: in your prompt, or in custom instructions?", unit:"Rule", label:"Put the rule in", newChat:"New chat, different task",
       steps:["The app adds the rule to your first message. Then the app opens a new chat and asks for something else.","Read the reply in the new chat. Check whether the AI followed the rule there.","Select Custom instructions at the top of the app. The app saves the rule instead and runs the same two chats again.","Compare the two replies in the new chat. The best place for the rule shows below the replies. Then select Next rule."], settings:[["Prompt"],["Custom instructions"]], start:0, ruleIn:1,
       bestLabel:"Best place for this rule",
@@ -3891,13 +3916,13 @@ function stepExplorer(b){
   const exB = el("button","stepx-view","Explore"), allB = el("button","stepx-view","Show all");
   [exB,allB].forEach(x => x.type = "button");
   bar.append(el("p","stepx-hint","Choose a step or view the full table."), el("div","stepx-views"));
-  bar.lastChild.append(exB, allB);
+  bar.lastChild.append(exB, allB); bar.lastChild.setAttribute("role","group"); bar.lastChild.setAttribute("aria-label","View");
   const ex = el("div","stepx-grid");
   const detail = el("section","stepx-detail");
   detail.setAttribute("aria-live","polite");
   const btns = b.rows.map((r,i) => {
-    const x = el("button","stepx-step"); x.type = "button"; x.setAttribute("aria-expanded","false");
-    x.append(el("span","",r[0]), el("span","stepx-chev")); x.lastChild.setAttribute("aria-hidden","true");
+    const x = el("button","stepx-step " + kinds[i]); x.type = "button"; x.setAttribute("aria-expanded","false");
+    x.append(el("span","",r[0]), el("span","stepx-mark",r[1].split(/[ .,]/)[0]), el("span","stepx-chev")); x.lastChild.setAttribute("aria-hidden","true");
     x.addEventListener("click", () => pick(i));
     return x;
   });
@@ -3911,7 +3936,7 @@ function stepExplorer(b){
     btns[i].after(detail);
   }
   btns.forEach(x => ex.append(x));
-  const tbl = el("div","tbl");
+  const tbl = el("div","tbl"); tbl.setAttribute("aria-label", b.head[0] + ", " + b.head[1] + ", and " + b.head[2]);
   tbl.innerHTML = `<table><thead><tr>${b.head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r,i)=>`<tr><td>${r[0]}${b.examples && b.examples[i] ? `<span class="stepx-tex">For example: ${b.examples[i]}</span>` : ""}</td><td><span class="stepx-pill ${kinds[i]}">${r[1]}</span></td><td>${r[2]}</td></tr>`).join("")}</tbody></table>`;
   function show(explore){
     exB.setAttribute("aria-pressed", String(explore)); allB.setAttribute("aria-pressed", String(!explore));

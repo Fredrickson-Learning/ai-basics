@@ -5,13 +5,13 @@
 <title>Check Each Step You Give the AI</title>
 <style>
   @page { size: letter; margin: 0; }
-  :root { --ground: #FAFAF7; --ink: #3D3D3D; --ink2: #545454; --head: #136C7C; --rule: #E7E7E4;
+  :root { --ground: #FAFAF7; --ink: #2B2B2B; --ink2: #3D3D3D; --head: #136C7C; --rule: #E7E7E4;
           --teal: #1B92A5; --green: #81BD00; --orange: #FF9C01; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: var(--ground); }
   body { width: 8.5in; height: 11in; padding: 0.5in 0.65in 0.45in; position: relative;
          font-family: Corbel, Calibri, sans-serif; font-variant-numeric: lining-nums;
-         color: var(--ink); font-size: 10.5pt; line-height: 1.32; }
+         color: var(--ink); font-size: 11pt; line-height: 1.32; }
   .brand { display: flex; align-items: center; gap: 9px; }
   .brand img { height: 26px; }
   .brand span { font-family: "Century Gothic", Futura, sans-serif; font-size: 9pt; letter-spacing: 0.22em; color: var(--ink2); }
@@ -32,6 +32,11 @@
   .ift tr.none th, .ift tr.none td { border-top: 1.5px solid var(--c); }
   .note { margin-top: 22px; padding: 11px 14px; border-left: 5px solid var(--orange); background: #fff; border-radius: 0 6px 6px 0; }
   .note b { font-family: "Century Gothic", Futura, sans-serif; }
+  .note.first { margin-top: 14px; }
+  .fill { margin-top: 20px; display: grid; gap: 14px; }
+  .fl { display: flex; align-items: flex-end; gap: 10px; font-family: "Century Gothic", Futura, sans-serif; font-size: 10pt; }
+  .fl span { flex: none; width: 2.45in; }
+  .fl i { flex: 1; border-bottom: 1.5px solid var(--ink2); height: 16px; }
   footer { position: absolute; left: 0.65in; right: 0.65in; bottom: 0.3in; display: flex; justify-content: space-between;
            align-items: center; font-size: 8pt; color: var(--ink2); }
   .trail { display: flex; gap: 5px; }
@@ -43,41 +48,47 @@
   <div class="eyebrow">AI Basics · Lesson 1 checklist</div>
   <h1>Check Each Step You Give the AI</h1>
   <div class="bar"></div>
-  <p class="intro">Use this checklist when you split a project into steps. Before each step, find where the AI might go wrong. After the AI works, check its result for those mistakes.</p>
+  <p class="intro">Before each step, ask the four questions below. After the AI finishes, check what it gave you.</p>
+
+  <p class="note first"><b>Check early steps most carefully.</b> Every later step builds on an early step, so the AI repeats an early mistake in each step that follows.</p>
 
   <section style="--c: var(--teal)">
-    <h2>Before you start a step, look for four risks</h2>
+    <h2>Before you start a step: which risk applies?</h2>
     <table class="ift">
       <thead><tr><th scope="col">If</th><th scope="col">Do this</th></tr></thead>
       <tbody>
         <tr><th scope="row">The step needs a fact that isn’t in a file or your prompt</th><td>Get the fact from the person who knows. The AI fills a missing fact with a guess that sounds sure.</td></tr>
-        <tr><th scope="row">Your sources give different numbers or names</th><td>Decide which one is right. The AI picks one answer and may leave out the other.</td></tr>
-        <tr><th scope="row">The step shows your expertise</th><td>Write it yourself first. Then ask the AI to check it against your rules.</td></tr>
+        <tr><th scope="row">Your sources disagree on a number or a name</th><td>Decide which one is right. The AI picks one answer and may leave out the other.</td></tr>
+        <tr><th scope="row">The step is work that shows your expertise</th><td>Write it yourself first. Then ask the AI to check it against your rules.</td></tr>
         <tr><th scope="row">You can do the step faster than you can explain it</th><td>Do it yourself.</td></tr>
-        <tr class="none"><th scope="row">None of these</th><td>Give the step to the AI. Then check its result with the table below.</td></tr>
+        <tr class="none"><th scope="row">None of these</th><td>Give the step to the AI. Then check it using the table below.</td></tr>
       </tbody>
     </table>
   </section>
 
   <section style="--c: var(--green)">
-    <h2>After the AI works, check its result</h2>
+    <h2>After the AI works: how to check what it gave you</h2>
     <table class="ift">
-      <thead><tr><th scope="col">If the AI gave you</th><th scope="col">Check it this way</th></tr></thead>
+      <thead><tr><th scope="col">If the AI gave you</th><th scope="col">Check it by</th></tr></thead>
       <tbody>
         <tr><th scope="row">A summary or a sorted list</th><td>Match each point to its source, such as a theme to its quotes.</td></tr>
         <tr><th scope="row">A filled-in template or a new format</th><td>Compare it to the original. Look for anything missing or changed.</td></tr>
         <tr><th scope="row">A review of your own work</th><td>Check each flag before you fix it. You decide what to change.</td></tr>
         <tr><th scope="row">A fact you didn’t give it</th><td>Confirm the fact with the person who knows.</td></tr>
-        <tr><th scope="row">Numbers or names from sources that disagree</th><td>Compare every source side by side.</td></tr>
+        <tr><th scope="row">Numbers or names where your sources disagree</th><td>Compare every source side by side.</td></tr>
       </tbody>
     </table>
   </section>
 
-  <p class="note"><b>Check early steps most carefully.</b> Every later step builds on an early step, so the AI repeats an early mistake in each step that follows.</p>
+
+  <div class="fill">
+    <div class="fl"><span>Step I am about to give the AI</span><i></i></div>
+    <div class="fl"><span>Risk that applies</span><i></i></div>
+    <div class="fl"><span>How I will check it</span><i></i></div>
+  </div>
 
   <footer>
-    <span>Fredrickson Learning · AI Basics step checklist · December 2026</span>
-    <span class="trail"><i style="background:#1B92A5"></i><i style="background:#54B7CA"></i><i style="background:#81BD00"></i><i style="background:#BFDE67"></i><i style="background:#FDCF0A"></i><i style="background:#FFF151"></i><i style="background:#FF9C01"></i><i style="background:#E08109"></i></span>
+    <span>Fredrickson Learning · AI Basics step checklist</span>
   </footer>
 </body>
 </html>
