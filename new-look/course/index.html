@@ -3592,15 +3592,12 @@ function splitBlock(b, ctx, seg){
 // Part check: one question at the top of a part. The best answer offers to skip the part and shows its main point.
 // Any other answer, including "not sure", says the part shows how. Nothing is locked: the learner can also just read on.
 // Step explorer: pick a step on the left, see what the AI does and what your check looks for on the right.
-// "Show all" gives the same words as one table. Each row has a kind (good, bad or plain) that sets the colour.
+// Each row has a kind (good, bad or plain) that sets the colour.
 function stepExplorer(b){
   const w = el("div","stepx");
   const kinds = b.explore;
   const bar = el("div","stepx-bar");
-  const exB = el("button","stepx-view","Explore"), allB = el("button","stepx-view","Show all");
-  [exB,allB].forEach(x => x.type = "button");
-  bar.append(el("p","stepx-hint","Choose a step or view the full table."), el("div","stepx-views"));
-  bar.lastChild.append(exB, allB); bar.lastChild.setAttribute("role","group"); bar.lastChild.setAttribute("aria-label","View");
+  bar.append(el("p","stepx-hint","Choose a step."));
   const ex = el("div","stepx-grid");
   const detail = el("section","stepx-detail");
   detail.setAttribute("aria-live","polite");
@@ -3620,15 +3617,8 @@ function stepExplorer(b){
     btns[i].after(detail);
   }
   btns.forEach(x => ex.append(x));
-  const tbl = el("div","tbl"); tbl.setAttribute("aria-label", b.head[0] + ", " + b.head[1] + ", and " + b.head[2]);
-  tbl.innerHTML = `<table><thead><tr>${b.head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r,i)=>`<tr><td>${r[0]}${b.examples && b.examples[i] ? `<span class="stepx-tex">For example: ${b.examples[i]}</span>` : ""}</td><td><span class="stepx-pill ${kinds[i]}">${r[1]}</span></td><td>${r[2]}</td></tr>`).join("")}</tbody></table>`;
-  function show(explore){
-    exB.setAttribute("aria-pressed", String(explore)); allB.setAttribute("aria-pressed", String(!explore));
-    ex.hidden = !explore; tbl.hidden = explore;
-  }
-  exB.addEventListener("click", () => show(true)); allB.addEventListener("click", () => show(false));
-  pick(0); show(true);
-  w.append(bar, ex, tbl);
+  pick(0);
+  w.append(bar, ex);
   return w;
 }
 
