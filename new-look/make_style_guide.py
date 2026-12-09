@@ -13,13 +13,12 @@ NOTES = {
  "h": ["Part heading", "Starts each numbered part of a lesson, with an optional line under it that says why the part matters.", "Use it once at the top of every part."],
  "sh": ["Small heading", "Names one idea inside a part. When an activity follows, it moves into the activity's colour band.", "Use it when a part covers more than one idea."],
  "p": ["Paragraph", "Body text. It can hold bold words, links and bullet lists.", "Use it for anything that explains. Keep each paragraph to two to four sentences."],
- "statement": ["Key statement", "The Key point callout: the one-line takeaway of a part, on butter with a lightbulb. It is the only callout that uses butter.", "Use it once at the end of a part. The \"Do you already do this?\" feedback repeats it."],
+ "statement": ["Key statement", "The Key point callout: the one-line takeaway of a part, on butter with a lightbulb. It is the only callout that uses butter.", "Use it once at the end of a part."],
  "note:plain": ["Note", "A sky callout with an i icon and the label Note. Icon and label share one line, text below.", "Use it for a point that would get lost in a paragraph. Use a Common question note for a likely mix-up, and a Key statement for the part's takeaway."],
  "note:tip": ["Tip note", "A Note with a lightbulb icon, for advice. It is a variant of Note, so the label still reads Note.", "Use it for advice that makes a step easier but is not required."],
  "note:faq": ["Common question note", "A sky callout with a question mark icon and the label Common question. Same one-line icon and label as Note.", "Use it when learners often mix up two terms or ask the same question."],
  "frd": ["At Fredrickson callout", "A sky callout with the Fredrickson mark, the label At Fredrickson and the brand stripe along its top.", "Use it for a Fredrickson rule or way of working, such as which apps may hold client data."],
  "frd:job": ["Job aid callout", "The At Fredrickson callout with a document badge and a button that opens the job aid.", "Use it when the learner can download or open a Fredrickson job aid for the step."],
- "pcheck": ["\"Do you already do this?\" question", "A work scenario at the top of a part that tests the decision the part teaches. It has four answers, then I'm not sure yet as the last choice. A right answer tells the learner they can skip the part, repeats the part's Key point, and offers a button to skip to the next part or to read this part anyway. Any other answer says why that choice falls short, names the answer the part teaches, and tells the learner to read the part. The question does not count toward a score.", "Use it once at the top of each part. Write the scenario as a real work task, and test only what the part teaches. Give every wrong answer its own reason. Move the right answer to a different place from part to part, and check that no wording points to it."],
  "pq": ["Practice question", "A your-turn question inside a part, on the mint band. It does not count toward a score.", "Use it right after the explainer it practises. Use a Knowledge check for scored questions at the end of a lesson."],
  "kc": ["Knowledge check", "A scored question at the end of a lesson, on the mint band. It counts toward the lesson score.", "Use it only in the knowledge check at the end of a lesson."],
  "score": ["Score box", "Shows the lesson score after the learner answers every knowledge check. The example shows a sample score.", "Use it once, after the last knowledge check of a lesson."],
@@ -54,7 +53,7 @@ NOTES = {
 GROUPS = [
  ["Text", "Headings and body text.", ["h", "sh", "p"]],
  ["Notes and callouts", "Sky or brand boxes that set one point apart. Callouts share one layout (layout B): a 30px icon in a white circle and a small caps label on one line, text right below. Only colour, icon and label change. The brand stripe is only on Job aid and At Fredrickson.", ["note:plain", "note:tip", "note:faq", "frd", "frd:job", "statement"]],
- ["Questions", "White cards on the mint band, with a tangerine top line and a brown label.", ["pcheck", "pq", "kc", "score"]],
+ ["Questions", "White cards on the mint band, with a tangerine top line and a brown label.", ["pq", "kc", "score"]],
  ["Activities", "Your-turn tasks on the mint band.", ["practice", "write", "sort", "cards", "branch", "split", "sim", "ci"]],
  ["Diagrams", "Sky boxes with a small teal caps label and white tiles.", ["vis:pair", "vis:three", "vis:both", "flow", "filemap", "ladder", "brief", "html"]],
  ["Tables", "Rows and columns, plain or interactive.", ["table", "table:explore", "compare", "appq"]],
@@ -112,7 +111,6 @@ script = r"""
     return b.t;
   };
   LESSONS.forEach((ls, n) => ls.blocks.forEach(b => { const k = vkey(b); if(!k) return; if(!seen[k]){ seen[k] = {b, n, count: 0}; order.push(k); } seen[k].count++; }));
-  LESSONS.forEach(ls => ls.blocks.forEach((b, i) => { if(b.t !== "pcheck") return; for(let j = i + 1; j < ls.blocks.length && ls.blocks[j].t !== "h"; j++) if(ls.blocks[j].t === "statement") b.sum = ls.blocks[j].text; }));
   // Every block the course uses gets a group; anything new lands in "Other" so nothing goes missing.
   const groups = GROUPS.map(g => [g[0], g[1], g[2].filter(k => seen[k])]);
   const placed = new Set(groups.flatMap(g => g[2]));
@@ -193,7 +191,7 @@ script = r"""
       const demo = el("div","sg-demo"); sec.append(demo); draw(k, demo);
       const tools = el("div","sg-tools");
       const interactive = demo.querySelector("button, input, textarea, details, [role=tab]");
-      if(interactive){ const r = el("button","btn ghost","Reset the example"); r.type = "button"; r.addEventListener("click", () => { try{ localStorage.removeItem("wwai-pcheck"); }catch(e){} draw(k, demo); fit(); }); tools.append(r); }
+      if(interactive){ const r = el("button","btn ghost","Reset the example"); r.type = "button"; r.addEventListener("click", () => { draw(k, demo); fit(); }); tools.append(r); }
       const more = el("button","btn ghost","Show the whole example"); more.type = "button"; more.hidden = true;
       more.addEventListener("click", () => { const open = demo.classList.toggle("sg-clip"); more.textContent = open ? "Show the whole example" : "Show less"; });
       tools.append(more);

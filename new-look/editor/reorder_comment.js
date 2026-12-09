@@ -252,20 +252,14 @@
     const box = el("div", "ed-ckview stack");
     const lab2 = t => el("p", "ed-label", t);
     box.append(el("h2", null, "Questions and answers"),
-      lab2("Editor view: every question and answer at once. Learners see one question at a time. You can change the words. The scores, the order and which answer scores what are set in code. To change those, leave Claude a comment."));
+      lab2("Editor view: every question and answer at once. Learners see one question at a time. You can change the words. The right answers, the order and the feedback for each wrong answer are set in code. To change those, leave Claude a comment."));
     CK_STEPS.forEach((st, i) => {
       const c = el("div", "ed-ckq"); c.style.cssText = "border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px;background:var(--surface)";
-      c.append(el("p", "eyebrow ed-label", `Question ${i + 1} of ${CK_STEPS.length}`), el("p", "q", st.q));
-      if(st.hint) c.append(el("p", null, st.hint));
+      c.append(el("p", "eyebrow ed-label", i === 0 ? "First question" : `Question ${i} of ${CK_STEPS.length - 1}`), el("p", "q", st.q));
+      if(st.assume) c.append(el("p", null, st.assume));
       box.append(c);
-      const add = (items, note) => { const ul = el("ul", "list"); items.forEach(t => ul.append(el("li", null, t))); if(note) c.append(lab2(note)); c.append(ul); };
-      if(st.kind === "tool"){
-        add(CK_APPS, "Apps to choose from");
-        Object.entries(CK_PLACES).forEach(([app, places]) => add(places, `Places in ${app}, shown under that app`));
-      } else if(st.kind === "setup") add(CK_SETUP_ORDER.map(k => CK_SETUP[k]), "Choices, in the order learners see them");
-      else if(st.kind === "first") add(CK_FIRST.map(o => o[0]), "Choices, in the order learners see them");
-      else if(st.kind === "freq") add(CK_FREQ, "Choices, in the order learners see them");
-      else if(st.opts) add(st.opts.map(o => o[0]), st.multi ? "Choices (learners check all that apply)" : "Choices, in the order learners see them");
+      const ul = el("ul", "list"); st.opts.forEach(o => ul.append(el("li", null, o[0])));
+      c.append(lab2("Choices"), ul);
     });
     root.append(box);
     bind();
