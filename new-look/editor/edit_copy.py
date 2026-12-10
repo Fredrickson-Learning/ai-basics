@@ -1,8 +1,9 @@
-"""Text editor for the private new-look copy of the AI Basics Course.
+"""Text editor for the AI Basics Course.
 
-Reuses the course editor in GitHub/AI Job Aids/course/editor, pointed at
-new-look/course/index.html (branch design/new-look, never pushed). Save writes to that copy only. Nothing is
-pulled from or sent to GitHub, and Publish is switched off, so the live course is never touched.
+Reuses the course editor in GitHub/AI Job Aids/course/editor, pointed at the course file at the
+root of this repo (index.html). Since Dec 10, 2026, that is the only copy of the course. Save writes
+to the file in this checkout only. Nothing is pulled from or sent to GitHub, and Publish is switched off.
+Edit on a branch; the live course changes only when that branch is merged to main.
 
 Run with Store Python, which has esprima:  python3.13 edit_copy.py
 Then open http://127.0.0.1:8773/
@@ -19,7 +20,7 @@ EDITOR = Path.home() / "GitHub" / "AI Job Aids" / "course" / "editor"
 sys.path.insert(0, str(EDITOR))
 import editor_server as es  # noqa: E402
 
-COPY = HERE.parent / "course" / "index.html"
+COPY = HERE.parent.parent / "index.html"     # the one course file, at the repo root
 PORT = 8773
 es.SOURCE = es.LIVE = COPY
 es.MARKS = HERE / "rewrite-requests.json"   # marks for this copy stay apart from the live course's marks
@@ -30,9 +31,9 @@ if "--port" in sys.argv:                    # a second copy for testing, beside 
 
 # Small changes to the editor's page script, made as it is served. The editor's own file is not changed.
 JS_SWAPS = [
-    ('<b class="ed-title">Course editor</b>', '<b class="ed-title">Course editor: new-look copy</b>'),
+    ('<b class="ed-title">Course editor</b>', '<b class="ed-title">Course editor: this branch</b>'),
     ('<button type="button" class="ed-btn" data-act="publish">Publish</button>', ''),
-    ('"Saved. Publish when you are ready."', '"Saved to the new-look copy. The live course is unchanged."'),
+    ('"Saved. Publish when you are ready."', '"Saved on this branch. The live course changes only when the branch is merged."'),
     # Built text (see built_text.js): fence the built parts of a block, and give their own text its own edit boxes.
     ('  function bind(){', '/*BUILT*/  function bind(){ edWholeHeads();'),
     ('tplInfo.set(tk, m); makeEditable(node, tk); return; }',
@@ -119,7 +120,7 @@ class Handler(es.Handler):
 
     def do_POST(self):
         if self.path == "/__editor/publish":
-            return self.send_json({"ok": False, "error": "Publish is off for the new-look copy."}, 400)
+            return self.send_json({"ok": False, "error": "Publish is off in this editor. Merge the branch to publish."}, 400)
         if self.path == "/__editor/move":
             n = int(self.headers.get("Content-Length", 0))
             data = json.loads(self.rfile.read(n) or b"{}")

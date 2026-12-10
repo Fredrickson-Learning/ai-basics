@@ -3,10 +3,10 @@ Run after the course changes:  python make_style_guide.py   (local only, never p
 import json
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
-src = (HERE / "course" / "index.html").read_text(encoding="utf-8")
-src = (src.replace('src="img/', 'src="course/img/').replace("src='img/", "src='course/img/")
-          .replace('href="files/', 'href="course/files/').replace("url(img/", "url(course/img/")
-          .replace("i.src = `img/", "i.src = `course/img/"))
+src = (HERE.parent / "index.html").read_text(encoding="utf-8")   # the one course file, at the repo root
+src = (src.replace('src="img/', 'src="../img/').replace("src='img/", "src='../img/")
+          .replace('href="files/', 'href="../files/').replace("url(img/", "url(../img/")
+          .replace("i.src = `img/", "i.src = `../img/"))
 
 # Each block: [name, what it is, use it when]
 NOTES = {
