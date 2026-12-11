@@ -6,6 +6,13 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8765", "--directory", "."],
       "port": 8765
+    },
+    {
+      "name": "course-editor",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "%LOCALAPPDATA%\\Microsoft\\WindowsApps\\python3.13.exe", "new-look/editor/edit_copy.py", "--no-browser"],
+      "port": 8773,
+      "autoPort": false
     }
   ]
 }

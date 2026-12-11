@@ -21,29 +21,30 @@
   };
 
   let edMode = sessionStorage.getItem("ed-mode") || "text";
+  if(edMode === "preview") edMode = "text";   // the in-editor Preview mode is gone; Preview now opens the learner page in its own tab
   const modeBox = el("span","ed-modes");
-  modeBox.innerHTML = [["text","Edit text"],["move","Reorder"],["comment","Comment"],["preview","Preview"]]
+  modeBox.innerHTML = [["text","Edit text"],["move","Reorder"],["comment","Comment"]]
     .map(([k, t]) => `<button type="button" class="ed-btn ed-mode" data-mode="${k}" aria-pressed="false">${t}</button>`).join("");
   const undoBtn = el("button","ed-btn","Undo move"); undoBtn.type = "button"; undoBtn.hidden = !sessionStorage.getItem("ed-undo");
-  st.before(modeBox, undoBtn);
+  // Preview opens the real learner page in a second tab. It shows the last saved text and reloads itself after each Save.
+  const previewBtn = el("button","ed-btn","Preview ↗"); previewBtn.type = "button";
+  previewBtn.title = "Open the course as learners see it, in a second tab. It shows the last saved version.";
+  previewBtn.addEventListener("click", () => {
+    window.open("/?learner" + location.hash, "ed-learner");
+    status(pending.size ? `Preview shows the saved course. Your ${pending.size} unsaved ${pending.size === 1 ? "change isn't" : "changes aren't"} in it yet.` : "Preview opened in a second tab. It reloads after each Save.");
+  });
+  st.before(modeBox, previewBtn, undoBtn);
 
   const hint = {
     text: "",
     move: "Drag a block to a new place, or use Up and Down. Each move saves at once.",
-    comment: "Select any part of the page, or select some words, to leave Claude a comment.",
-    preview: "Preview: the page as learners see it. Buttons and links work. Select Edit text to go back."
+    comment: "Select any part of the page, or select some words, to leave Claude a comment."
   };
-  // Preview: the base editor stops every link, button and label click inside an editable box. So in Preview the boxes lose their "ed" class
-  // (and get it back on leaving), and downloads, links and answer choices work as they do for a learner.
-  let edStash = [];
   function applyMode(){
-    edStash.forEach(n => n.classList.add("ed")); edStash = [];
     document.body.classList.toggle("ed-move", edMode === "move");
     document.body.classList.toggle("ed-comment", edMode === "comment");
-    document.body.classList.toggle("ed-preview", edMode === "preview");
     modeBox.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === edMode)));
     document.querySelectorAll(".ed").forEach(n => { n.contentEditable = edMode === "text" ? "true" : "false"; });
-    if(edMode === "preview"){ edStash = [...document.querySelectorAll(".ed")]; edStash.forEach(n => n.classList.remove("ed")); }
     document.querySelectorAll("[data-ed-blk]").forEach(n => { n.draggable = edMode === "move" && !n.dataset.edBlkMore; });
     document.querySelectorAll(".ed li").forEach(li => { li.draggable = edMode === "move"; });
     moveBox.hidden = true; line.hidden = true;
@@ -55,17 +56,28 @@
     const b = e.target.closest("[data-mode]"); if(!b) return;
     const m = b.dataset.mode;
     if(m === "move" && pending.size){ status("Save or discard your text changes first. Then select Reorder."); return; }
-    const was = edMode; edMode = m; sessionStorage.setItem("ed-mode", m); applyMode();
-    if((was === "preview" || m === "preview") && document.querySelector("#app .ck")){ if(typeof ck !== "undefined" && ck) ck.step = -1; window.renderCheck(); applyMode(); }
+    edMode = m; sessionStorage.setItem("ed-mode", m); applyMode();
   });
   modeBox.addEventListener("mousedown", e => e.preventDefault());
 
   // In Reorder and Comment, a click never opens a link, presses a course button or types.
   const inEditorUi = x => x.closest && x.closest("#ed-bar, #ed-markpanel, .ed-movebox");
   document.addEventListener("click", e => {
-    if(edMode === "text" || edMode === "preview" || inEditorUi(e.target)) return;
+    if(edMode === "text" || inEditorUi(e.target)) return;
     e.preventDefault(); e.stopPropagation();
     if(edMode === "comment") commentStart(e.target);
+  }, true);
+
+  // Edit text: Ctrl+click (Cmd+click on a Mac) follows a link. This runs before the base editor, which blocks every click on a link in a text box.
+  window.addEventListener("click", e => {
+    if(edMode !== "text" || !(e.ctrlKey || e.metaKey) || inEditorUi(e.target)) return;
+    const a = e.target.closest && e.target.closest("a[href]"); if(!a) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const h = a.getAttribute("href");
+    if(h.startsWith("#")){
+      if(pending.size){ status("Save or discard your text changes first. Then Ctrl+click the link."); return; }
+      location.hash = h;
+    } else window.open(a.href, "_blank", "noopener");
   }, true);
 
   /* ----- Reorder ----- */
@@ -245,10 +257,9 @@
   // Each line is the same text the learner sees, so the editor matches it to the page's source and lets you type in it.
   const edRenderCheck = window.renderCheck;
   window.renderCheck = function(){
-    const prev = edMode === "preview";   // Preview shows the real Skill Check, one question at a time
-    if(!prev && typeof ck !== "undefined" && ck) ck.step = -1;
+    if(typeof ck !== "undefined" && ck) ck.step = -1;
     edRenderCheck();
-    const root = document.querySelector("#app .ck"); if(prev || !root || root.querySelector(".ed-ckview")) return;
+    const root = document.querySelector("#app .ck"); if(!root || root.querySelector(".ed-ckview")) return;
     const box = el("div", "ed-ckview stack");
     const lab2 = t => el("p", "ed-label", t);
     box.append(el("h2", null, "Questions and answers"),
