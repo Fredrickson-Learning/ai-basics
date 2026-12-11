@@ -4,11 +4,13 @@ This repo holds the AI Basics course for Fredrickson staff. The live site is bui
 
 ## Read the course plan first
 
-The course plan is the one source of truth: audience, lessons and their status, settled decisions and the work queue. It lives outside this repo because the repo is public. Claude Code loads it through this line:
+The course plan is the one source of truth: audience, lessons and their status, settled decisions and the work queue. It lives outside this repo because the repo is public, so it doesn't load on its own.
 
-@C:/Users/EmilyHoffmann/OneDrive - Fredrickson Learning/Documents/executive-assistant-repo/ai-basics-planning/COURSE-PLAN.md
+Before you do anything else in a session, read the whole plan from this path:
 
-If the plan didn't load, read it from that path before you do anything else. If the file is missing, say so and stop.
+`C:/Users/EmilyHoffmann/OneDrive - Fredrickson Learning/Documents/executive-assistant-repo/ai-basics-planning/COURSE-PLAN.md`
+
+If the file is missing, say so and stop.
 
 ## Start every session the same way
 
