@@ -1873,7 +1873,7 @@ const LESSONS = [
     {t:"gate"},
     {t:"h", text:"Part 3. Put files where the AI can read them", why:""},
     {t:"sh", text:"Choose one of four ways to give the AI a file"},
-    {t:"p", html:`The AI reads only what you give it and what the app can open. You have four ways to give it files: upload them to a chat, save them in a project, link another app, or point an agent at a folder on your computer.`},
+    {t:"p", html:`The AI reads only what you give it and what the app can open. You have four ways to give it files: upload them to a chat, save them in a project, link another app, or point an agent at a folder on your computer. A <b>connector</b> is a link that lets the AI reach another app, such as Outlook. An <b>agent</b> is AI that opens files and apps for you. Lesson 3 covers agents.`},
     {t:"filemap", label:"Four ways to provide a file", groups:[
       {kind:"copy", title:"Working from a copy", sub:"Later edits to the original won’t update this copy.", items:[
         ["upload","Upload to a chat","A copy is available to <b>that conversation only</b>. Upload the new file if it changes."],
@@ -1891,6 +1891,11 @@ const LESSONS = [
     {t:"p", html:`Each app has its own name for a project. Claude and ChatGPT call it a project. In Copilot, look for Projects for your own work or Workspaces for a team. You may still see the older name, Notebooks. Gemini calls a project a notebook.`},
     {t:"sh", text:"Put one client’s rules in its project"},
     {t:"p", html:`A project has instructions too. If the instructions apply only to chats about one client or one task, put them in the project, not in your custom instructions.`},
+    {t:"table", head:["Where the rule goes","Use it for","Example"], rows:[
+      ["Your prompt","This one task","“Write this email in three sentences.”"],
+      ["Custom instructions","Every chat you start","“Use plain words. Keep sentences under 20 words.”"],
+      ["A project’s instructions","Every chat about one client or task","“Say ‘associates,’ not ‘employees.’”"]]},
+    {t:"note", html:`<b>What a project’s instructions hold.</b> For Dana’s Acme project, they could say:<ul class="list"><li>This project is for Acme’s new-manager course.</li><li>Say “associates,” not “employees.”</li><li>Use three headings: Goal, Steps and Check.</li></ul><p>The project’s files, such as Acme’s brand guide, sit beside these instructions. Every new chat in the project reads both.</p>`},
     {t:"sort", goal:"Before you start a task, you decide where each file goes. Practice that choice with five files.", prompt:"Drag each item to where it belongs, or select a pile.", piles:["Upload to a chat","Project","Connector"],
       cards:[["A 12-page PDF you need summarized once",0,"You need it once."],
         ["A client’s brand guide, for every chat about that client",1,"Every chat about that client needs the same file."],
@@ -1931,6 +1936,7 @@ const LESSONS = [
     {t:"p", html:`Put one rule on each line. If you can’t tell from the reply whether the AI followed a rule, rewrite the rule.`},
     {t:"p", html:`<b>2. Ask for long work one section at a time.</b> In a long reply, such as a whole lesson, the later sections can drift from your format. Ask for one section at a time, and repeat the format rule in each prompt. Check each section before you ask for the next one.`},
     {t:"p", html:`<b>3. Ask the AI to check its reply against your rules.</b> Add this line to the end of your prompt.${copyBox("Before you answer, check your reply against these rules: [your rules]. Fix any rule it breaks. Under your reply, list each rule with “Met” or “Fixed.”")}The list shows which rules the AI says it checked. The AI can still mark a rule “Met” when the reply breaks it, so read the reply yourself.`},
+    {t:"p", html:`None of these habits or settings guarantees that the AI follows a rule. Read the reply before it goes to a client.`},
     {t:"sh", text:"Keep a notes file for work that runs over many chats"},
     {t:"p", html:`A long piece of work, such as a course or a proposal, can run for weeks. One chat for all of it gets longer than the context window, and writing a new handoff note each time takes work. Instead, keep one notes file in the project and update it as you go. Every chat in the project then starts from the same facts.`},
     {t:"html", html:`<figure class="pnotes" aria-labelledby="pnotes-t"><figcaption class="pnotes-t" id="pnotes-t">Example: project notes for a client course</figcaption><dl>
@@ -1944,7 +1950,7 @@ const LESSONS = [
     {t:"branch", title:"You’re Dana: find out why the AI forgot a client’s rule", intro:"This story is made up. You make Dana’s choices, and each choice changes what happens.", start:"start", nodes:{
       start:{say:"Dana, an instructional designer at Fredrickson, has spent three days on a proposal for Acme, a client. Acme agreed in writing that Fredrickson can use AI on the proposal. Dana did all the work in one Claude chat in her work account. On day one, she told Claude that Acme calls its staff “associates,” not “employees.” Today, Claude’s drafts say “employees.”", q:"You’re Dana. What do you do first?",
         choices:[["Tell Claude the rule again in this chat","repeat"],["Switch to Opus, a more capable model","opus"],["Start a new chat with a summary of the work","fresh"]]},
-      fresh:{say:"Dana asks Claude for a handoff note. Claude left out the “associates” rule, so Dana adds it. In a new chat with the note, the drafts say “associates” again.", q:"The proposal will take two more weeks, across many chats. Where do you save the rule?",
+      fresh:{say:"Dana asks Claude for a handoff note. Claude’s note lists the goal, the lessons drafted and the next step, but it leaves out the “associates” rule. Dana spots the gap and adds the rule. In a new chat with the note, the drafts say “associates” again.", q:"The proposal will take two more weeks, across many chats. Where do you save the rule?",
         choices:[["In my custom instructions, since Acme is my main client this month","ci"],["In a project for Acme, in the project’s instructions","project"]]},
       repeat:{end:true, ok:false, say:"Claude says “associates” for a few drafts. By the afternoon, “employees” is back. The chat is still longer than the context window, so the app keeps dropping older messages, and now that includes the repeated rule.", title:"The rule slipped again",
         debrief:"Repeating a rule works while the chat still fits in the context window. After three days, Dana’s chat doesn’t fit, so the app drops each repeated rule too. Start a new chat, and paste in a handoff note."},
