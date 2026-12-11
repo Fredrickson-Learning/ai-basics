@@ -9,8 +9,8 @@
     },
     {
       "name": "course-editor",
-      "runtimeExecutable": "python3.13",
-      "runtimeArgs": ["new-look/editor/edit_copy.py", "--no-browser"],
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "%LOCALAPPDATA%\\Microsoft\\WindowsApps\\python3.13.exe", "new-look/editor/edit_copy.py", "--no-browser"],
       "port": 8773,
       "autoPort": false
     }
