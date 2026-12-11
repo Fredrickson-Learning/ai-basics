@@ -79,6 +79,9 @@ p{margin:0}
 /* Dec 8, 2026: Emily saw the chip text sit indented from the heading. The pill edge was too faint to read as the left edge, so each pill gets a white fill and its edge lines up with the text column. */
 .ck-facts .chip{background:#fff;border-color:#fff}
 .ck-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+/* Dec 11, 2026: Emily saw the intro buttons float in the middle. Each block in the check shrank to its own width and centred, so nothing lined up. Full width lines each block up with the text column. The intro puts Start first, under the text. */
+.ck > *{width:100%}
+.ck-actions.ck-begin{justify-content:flex-start;gap:20px}
 .ck-card{gap:18px}
 .ck-part{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
 .ck-part:first-of-type{border-top:0;padding-top:0}
@@ -2991,12 +2994,12 @@ function ckIntro(root){
     el("p","lede","Answer questions that test what each lesson teaches. The results mark each part Start here or Skim. Every lesson stays open, and nothing is hidden."),
     el("div","ck-facts",`<span class="chip">${CK_Q.length} questions</span><span class="chip">About 15 minutes</span><span class="chip">Saved only in this browser</span>`));
   root.append(hero);
-  const acts = el("div","ck-actions");
+  const acts = el("div","ck-actions ck-begin");
   const home = el("a","textlink", saved ? "Go to the home page" : "Skip to Lesson 1"); home.href = saved ? "#home" : "#lesson-1";
   if(!saved) home.addEventListener("click", setCkSkipped);
   const start = el("button","btn", saved ? "Take the check again" : "Start"); start.type = "button";
   start.addEventListener("click", () => ckGo(0));
-  acts.append(home, start); root.append(acts);
+  acts.append(start, home); root.append(acts);
   if(saved && ckLoad(saved.answers)){
     const see = el("button","btn ghost","See my last results"); see.type = "button";
     see.addEventListener("click", () => { ck = ckLoad(saved.answers); ckGo(CK_STEPS.length); });
