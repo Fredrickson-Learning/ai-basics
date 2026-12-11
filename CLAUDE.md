@@ -20,7 +20,17 @@ If the plan didn't load, read it from that path before you do anything else. If 
 - Keep one course file only: `index.html` at the repo root. Never make a second copy or a draft file.
 - Make one branch per change. Merging to `main` deploys the live site, so nothing goes to `main` without the user's OK.
 - After a branch is merged, delete the branch and its worktree, with the user's OK.
-- This repo and its live site are public. Never commit client names, the course plan, handoff notes or review files.
+- This repo and its live site are public. Never commit client names, the course plan, handoff notes or review files. The `.gitignore` blocks those files. Never force-add one.
+- To preview the course, start the server in `.claude/launch.json`. It runs on port 8765.
+
+## Write and check the course content
+
+- Load the `clear-copy` skill before you write or edit learner copy.
+- Write learner copy at an 8th-grade reading level, in active voice.
+- Use literal words. Don't use idioms or metaphors, and don't describe tools as people.
+- Never use client names or client data. Worked cases use Dana or Acme.
+- Don't add warm-up questions.
+- Before you publish, check every fact about models, plans and products against the vendor's own pages. Put the date you checked in the commit message.
 
 ## End every session the same way
 
