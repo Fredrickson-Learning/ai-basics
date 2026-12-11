@@ -1431,7 +1431,7 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
 
 <script>
 // Change this date whenever the course content changes.
-const UPDATED = "December 10, 2026";
+const UPDATED = "December 11, 2026";
 const L = {
   kb: "https://app.notion.com/p/416417ee1e9b81db890ac6524a2c85c8",
   date: "https://app.notion.com/p/416417ee1e9b81bbbd84d2bdd72d52ec",
@@ -1962,6 +1962,7 @@ const LESSONS = [
         debrief:"Custom instructions reach every chat you start. A rule for one client goes in that client’s project, where only chats about that client read it."},
       project:{end:true, ok:true, say:"Dana makes an Acme project and saves the rule in the project’s instructions. She also saves the handoff note in the project as a notes file. Every new Acme chat starts with both. Chats about her other clients never see the rule.", title:"The rule reaches every Acme chat, and only those",
         debrief:"Put one client’s rules in its project. Start each work session in a new chat in the project, and update the notes file at the end."}}},
+    {t:"acc", title:"See what Dana’s handoff note looks like", html:`<p>Claude wrote this note for Dana. Dana read it against her rules and added the “associates” line, because Claude had left it out.</p><div class="copybox"><p class="copytext"><b>Goal:</b> Write a proposal for Acme’s onboarding training. It is due in two weeks.<br><br><b>Rules:</b><br>Call Acme’s staff “associates,” never “employees.”<br>Keep each sentence under 20 words.<br><br><b>Decisions:</b><br>The program has three modules, not five, because the sponsor wants a short program.<br><br><b>Done:</b> The summary and the module list.<br><br><b>Next:</b> Write the budget section.</p><button type="button" class="copybtn">Copy</button></div><p>Check a note for three things before you paste it into a new chat. Every rule you gave is on the list. Each decision has its reason. The next step is clear.</p>`},
     {t:"sh", text:"When a rule must hold every time, don’t leave it in instructions"},
     {t:"p", html:`Some rules are too important to leave to the AI’s reading. A wrong word for a client’s staff is a small miss. A draft that posts before anyone approves it is a bigger one. Instructions are the weakest place to keep a rule like that, because the AI can miss them for any of the seven reasons above.`},
     {t:"p", html:`A rule can live in three places, and each place holds it differently.`},
