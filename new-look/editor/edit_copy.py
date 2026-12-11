@@ -72,6 +72,7 @@ JS_SWAPS = [
     ('new: prefix + clean(html.trim()) });', 'new: prefix + clean(edTidy(html.trim(), key)) });'),
     # Reorder and Comment modes (see reorder_comment.js), added just before the editor starts.
     ('  /* ---------- start ---------- */', '/*MODES*/  /* ---------- start ---------- */'),
+    ('"Select any outlined text and type."', '"Select any outlined text and type. Ctrl+click a link to follow it."'),
     ('window.route = function(){ baseRoute(); openAll(); bind(); showMarks(); };',
      'window.route = function(){ baseRoute(); openAll(); bind(); showMarks(); edAfterRoute(); };'),
     # The Before you start page is gone (Dec 7, 2026), and the mark button is now Comment mode.
@@ -92,8 +93,6 @@ CSS_ADD = """
 #ed-bar .ed-modes .ed-btn{border:0;border-radius:0}
 #ed-bar .ed-modes .ed-btn[aria-pressed="true"]{background:#fff;color:#111;font-weight:600}
 body.ed-move .ed,body.ed-comment .ed{outline:none;cursor:inherit}
-body.ed-preview .ed,body.ed-preview .ed-built{outline:none !important;cursor:inherit}
-body.ed-preview .ed-marked,body.ed-preview .ed-commented{background:transparent !important;box-shadow:none !important;outline:none !important}
 body.ed-move [data-ed-blk][draggable="true"]{cursor:grab;outline:1px dashed rgba(31,41,55,.35);outline-offset:4px;border-radius:4px}
 body.ed-move [data-ed-blk][draggable="true"]:hover{outline:2px solid #1f2937}
 body.ed-move .ed li[draggable="true"]{cursor:grab}
@@ -109,9 +108,31 @@ body.ed-comment .ed-commented{box-shadow:inset 4px 0 0 #7c3aed;background:rgba(1
 """
 
 
+# The learner page, in its own tab: the saved index.html as it is, with a small script that reloads it after each Save.
+# It is served at "/" (with ?learner) so the img/ and files/ links work as they do on the live site.
+LEARNER_RELOAD = """
+<script>(function(){var last=null;function tick(){fetch("/__editor/stamp",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+if(last!==null&&d.t!==last){location.reload();return;}last=d.t;}).catch(function(){});}tick();setInterval(tick,1500);})();</script>
+"""
+
+
 class Handler(es.Handler):
     def do_GET(self):
-        if self.path.split("?")[0] == "/__editor/editor.js":
+        path, _, query = self.path.partition("?")
+        if path == "/" and "learner" in query.split("&"):
+            page = es.read(COPY)
+            if not page.lstrip().lower().startswith("<!doctype"):
+                page = '<!doctype html>\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' + page
+            body = (page + LEARNER_RELOAD).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+        elif path == "/__editor/stamp":
+            self.send_json({"t": COPY.stat().st_mtime_ns})
+        elif self.path.split("?")[0] == "/__editor/editor.js":
             js, missing = build_js()
             problem = branch_problem()
             if missing or problem:
