@@ -8,7 +8,9 @@ The course plan is the one source of truth: audience, lessons and their status, 
 
 Before you do anything else in a session, read the whole plan from this path:
 
-`C:/Users/EmilyHoffmann/OneDrive - Fredrickson Learning/Documents/executive-assistant-repo/ai-basics-planning/COURSE-PLAN.md`
+`%USERPROFILE%/OneDrive - Fredrickson Learning/Documents/executive-assistant-repo/ai-basics-planning/COURSE-PLAN.md`
+
+`%USERPROFILE%` is the Windows home folder of whoever is signed in.
 
 If the file is missing, say so and stop.
 
