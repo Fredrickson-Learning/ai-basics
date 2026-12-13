@@ -1434,7 +1434,7 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
 
 <script>
 // Change this date whenever the course content changes.
-const UPDATED = "December 12, 2026";
+const UPDATED = "December 13, 2026";
 const L = {
   kb: "https://app.notion.com/p/416417ee1e9b81db890ac6524a2c85c8",
   date: "https://app.notion.com/p/416417ee1e9b81bbbd84d2bdd72d52ec",
@@ -1511,17 +1511,17 @@ const LESSONS = [
     {t:"table", plain:true, explore:["good","good","good","bad","bad","plain"],
       examples:["Pulling the themes from three expert interview transcripts.","Turning your meeting notes into the client’s status report template.","Checking a draft job aid against the client’s style guide.","The project budget, when no file you gave it holds the number.","Two interview notes that give different approval limits, $500 and $1,000.","Learning objectives for a new course."],
       head:["When the step needs","The AI does","Your check looks for"], rows:[
-      ["Reading, summarizing or sorting text you give it","Well, and in minutes.","Each point against its source, such as a theme against its quotes."],
+      ["Reading, summarizing or sorting text you give it","Well. It takes minutes.","Each point against its source, such as a theme against its quotes."],
       ["Filling in a template or changing a format","Well. The facts should stay the same, but the AI can still drop an entry or change a number.","Any gap between the result and the original."],
       ["Checking your work against rules you give it","Well. It catches what your own read misses.","Which flags are right. You decide what to fix."],
       ["A fact nobody wrote down","Poorly. It fills the gap with a guess that sounds sure.","The fact itself. Ask the person who knows."],
       ["Sources that disagree","Poorly. It picks one answer, often the most common one, and may leave out the other.","Every number and name the sources give, side by side. The AI can show you where each one appears."],
-      ["Work that shows your expertise","Poorly at a first draft. Its drafts look finished, so flaws are hard to spot.","Whether the flaws show. Write the work yourself first, then ask the AI to check it against your rules."]]},
+      ["Work that shows your expertise","Poorly at a first draft. Its drafts look finished, so flaws are hard to spot.","Flaws that a finished-looking draft hides. Write the work yourself first, then ask the AI to check it against your rules."]]},
     {t:"note", html:`<b>Check early steps most carefully.</b> Every later step builds on an early step, so the AI repeats an early mistake in each step that follows.`},
     {t:"split", title:"You’re Dana: spot where Claude will go wrong", intro:"Dana, an instructional designer at Fredrickson, has one week to write a design document for Acme, a client. The course will teach Acme’s new managers how to approve expenses. Acme agreed in writing that Fredrickson can use AI for this work. Dana saved the transcripts of three interviews with Acme’s experts in a project in Claude, so Claude can read them in any chat in that project.", prompt:"For each step, decide how well Claude would do the step. ",
       aria:"how well Claude fits", soft:{0:3}, okHead:"Right. That’s how well Claude fits this step.", noHead:"Not quite.",
       choices:["Well: everything Claude needs is in the files","Poorly: the fact Claude needs isn’t written down","Poorly: the files disagree, so Claude may pick wrong","As a reviewer: Dana writes, then Claude checks","Claude not needed: the step takes seconds by hand"],
-      endOk:["Dana sends the design document on Friday","Dana knew where Claude was strong and where it was weak, so each check looked for the right thing. Claude summarized the interviews, compared the themes, filled in the template and reviewed Dana’s objectives. Dana asked Acme for the limit, told Claude the sponsor’s request and wrote the objectives."],
+      endOk:["Dana sends the design document on Friday","Dana knew where Claude was strong and where it was weak, so she checked each step for the right thing. Claude summarized the interviews, compared the themes, filled in the template and reviewed Dana’s objectives. Dana asked Acme for the limit, told Claude the sponsor’s request and wrote the objectives."],
       endMixed:["Dana’s week has some rework in it","Change any choice to see how the week goes."],
       steps:[
         ["Summarize the three interview transcripts into themes.",0,[
