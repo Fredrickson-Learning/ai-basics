@@ -1596,7 +1596,7 @@ const LESSONS = [
     {t:"table", head:["The task","What to choose"], rows:[
       ["A quick fix, such as the grammar in one sentence or a list turned into a table","A smaller model"],
       ["Everyday work, such as an email reply or a summary of one file","The everyday model, which is usually the app’s default"],
-      ["A long document, a plan with many steps, or writing that must follow many rules at once","A larger model"]]},
+      ["A long document, a plan with many steps or writing that must follow many rules at once","A larger model"]]},
     {t:"p", html:`You don’t have to remember which model fits each task. In Part 6, you save a line in your app’s settings that tells the AI to say when a task needs a larger model.`},
     {t:"sim", label:"Model", bestLabel:"Best model for this task", prompt:"Try each task in the sample app. Every reply is real: we sent each task to Claude’s Haiku, Sonnet and Opus, and we set thinking to Low for all three. Even on Low, a model can choose to think for a few seconds on a harder task, and the reply shows when it did. Change the model, and the app answers again.",
       key:"In Claude, these are Haiku, Sonnet and Opus. In ChatGPT Work, Sol is the everyday model and Astra is the larger model. In Copilot, choose Claude Sonnet for everyday work and Claude Opus for larger work. In Gemini, Fast is the everyday model and Pro is the larger model.",
@@ -1682,7 +1682,7 @@ const LESSONS = [
       {title:"Claude", html:`<p>All four models think before they answer. <b>Effort</b> sets how long: Low, Medium, High, Extra or Max.</p><p>Claude recommends Medium.</p>`},
       {title:"Gemini", html:`<p><b>Thinking</b> offers Low, Medium or High. Low is the default.</p><p>With Auto on, Gemini chooses the thinking level for you.</p>`}]},
     {t:"table", head:["The task","What to choose"], rows:[
-      ["A short email, a quick rewrite, or one simple step repeated many times","Less thinking"],
+      ["A short email, a quick rewrite or one simple step repeated many times","Less thinking"],
       ["A summary of one file or a first draft","The app’s default"],
       ["An exact length or count, exact math, or checking a draft against a contract","More thinking. For exact math, also have the app run code, as Lesson 2 shows. When a count matters, count it yourself."]]},
     {t:"sim", prompt:"Try each task in the sample app. Every reply is real: we sent each task to Claude’s Haiku, the smallest model, on three thinking levels: Low, Medium and High. Claude calls this setting effort. The model stays the same. Change how long it thinks, and the app answers again.",
@@ -3419,7 +3419,7 @@ const LEAVES = {
   project: {name:"Project", why:"You use the same files or rules each time.",
             apps:{claude:"Projects", chatgpt:"Projects", copilot:"Projects for your own work, or Workspaces for a team. You may still see the older name, Notebooks."}},
   docs:    {name:"Agent for documents", why:"The AI opens files or apps and builds a document people read.",
-            apps:{claude:"Cowork", chatgpt:"Work", copilot:"Copilot Cowork, Researcher for a researched report, or Analyst for data in a spreadsheet"}},
+            apps:{claude:"Cowork", chatgpt:"Work", copilot:"Copilot Cowork, Researcher for a researched report or Analyst for data in a spreadsheet"}},
   code:    {name:"Agent for apps", why:"The result is an app people use.",
             apps:{claude:"Claude Code", chatgpt:"Codex", copilot:"This course does not cover a Copilot option for building apps."}}
 };
