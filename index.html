@@ -1332,6 +1332,8 @@ section.seg:first-of-type{padding-top:calc(var(--section-gap) - 52px)}
 .seg > :is(p,ul,ol) + :is(p:not(.statement),ul,ol),.seg > h2 + :is(p,ul,ol){margin-top:calc(var(--text-gap) - var(--block-gap))}
 .seg > h3.sub{margin-top:calc(var(--section-gap) - var(--block-gap))}
 .seg > h2 + h3.sub{margin-top:calc(42px - var(--block-gap))}
+/* Dec 12, 2026, Emily: a part's opening sentence sits between the part title and the first section heading. That heading keeps the smaller gap too. */
+.seg > h2 + p + h3.sub{margin-top:calc(42px - var(--block-gap))}
 .seg > h3.sub{margin-bottom:calc(14px - var(--block-gap))}
 .seg > :is(.vis-wrap,.fmap-wrap,.pnotes,.inj,.ladder-wrap,.flow,.tw,.ctx,.reach,.brief){margin-top:0;margin-bottom:0}
 @media (max-width:600px){:root{--block-gap:28px;--text-gap:18px;--section-gap:56px;--part-gap:76px;--band-pad:40px}}
@@ -1434,7 +1436,7 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
 
 <script>
 // Change this date whenever the course content changes.
-const UPDATED = "December 12, 2026";
+const UPDATED = "December 13, 2026";
 const L = {
   kb: "https://app.notion.com/p/416417ee1e9b81db890ac6524a2c85c8",
   date: "https://app.notion.com/p/416417ee1e9b81bbbd84d2bdd72d52ec",
@@ -1797,7 +1799,7 @@ const LESSONS = [
   intro: "Most weak replies come from what the AI was given, not from the model. Learn what to give the AI, what to leave out and where to put each piece.",
   blocks: [
     {t:"h", text:"Part 1. See what the AI reads", why:""},
-    {t:"p", html:`Let’s look at what the AI reads, so you can give it what each task needs.`},
+    {t:"p", html:`When you prompt AI, your prompt is only one part of the context that helps the model decide how to respond.`},
     {t:"sh", text:"Learn what the context is"},
     {t:"p", html:`Each time you send a message, the app sends the model a set of text to read. This set of text is called the <b>context</b>. The model has no other source, so the context decides how good the reply can be.`},
     {t:"html", html:`<figure class="ctx" aria-labelledby="ctx-t"><figcaption class="ctx-t" id="ctx-t">What the app sends the model with each message</figcaption><ol class="ctx-list">
