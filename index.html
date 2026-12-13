@@ -1797,6 +1797,7 @@ const LESSONS = [
   intro: "Most weak replies come from what the AI was given, not from the model. Learn what to give the AI, what to leave out and where to put each piece.",
   blocks: [
     {t:"h", text:"Part 1. See what the AI reads", why:""},
+    {t:"p", html:`Let’s look at what the AI reads, so you can give it what each task needs.`},
     {t:"sh", text:"Learn what the context is"},
     {t:"p", html:`Each time you send a message, the app sends the model a set of text to read. This set of text is called the <b>context</b>. The model has no other source, so the context decides how good the reply can be.`},
     {t:"html", html:`<figure class="ctx" aria-labelledby="ctx-t"><figcaption class="ctx-t" id="ctx-t">What the app sends the model with each message</figcaption><ol class="ctx-list">
@@ -1806,10 +1807,14 @@ const LESSONS = [
 <li><b>Files, connectors and web search</b><span>Files you attach, and what a connector or a web search brings back.</span></li>
 <li><b>The chat so far</b><span>Every message you sent and every reply.</span></li>
 <li class="ctx-new"><b>Your new message</b><span>The prompt you just typed.</span></li></ol><p class="ctx-end">The model reads nothing outside this list.</p></figure>`},
+    {t:"sh", text:"See how much the model can read at one time"},
+    {t:"p", html:`The <b>context window</b> is the most text a model can read at one time. It holds everything in the list above, plus the reply the model writes. Each new message and reply adds to it.`},
+    {t:"p", html:`Anthropic, the company that makes Claude, compares the context window to <b>working memory</b>. Working memory is what you hold in mind while you do a task, such as a sign-in code you read on your phone and type on your laptop. You can hold only a few things at once. In the same way, the model can use only the text in its context window, and the window has a limit. For the technical details, ${a("https://platform.claude.com/docs/en/build-with-claude/context-windows","read Anthropic’s page on context windows")}. It’s written for developers.`},
+    {t:"p", html:`The context window differs from your working memory in three ways:<ul class="list"><li><b>The app’s Memory feature is a different thing.</b> Memory, in the list above, saves facts from your past chats and adds them to the context. In this comparison, working memory is the context window itself: the text the model reads right now.</li><li><b>Text in the context window doesn’t fade with time.</b> Your working memory fades within seconds unless you keep repeating it. While a chat fits in the context window, the model reads all of it each time it replies, even a message from last week. Length is what lowers the quality, and the next section shows how.</li><li><b>The context window doesn’t train the model.</b> You can turn something in your working memory into a long-term memory and recall it next year. Text in the context window never changes the model. The next note explains why the AI can still seem to learn from you.</li></ul>`},
     {t:"note", html:`<b>Is the AI learning from you?</b> No. Your chats don’t change the model. The model changes only when the company that makes it releases a new version. The AI seems to learn because memory and project files add facts to each new chat. Those facts sit in the context, not in the model. Some apps can use your chats to train a future version, but only if the app’s settings allow it. Lesson 5 shows how to check each app.`},
     {t:"sh", text:"Give the AI enough, and nothing extra"},
-    {t:"p", html:`Too little context gives a generic reply, because the AI has to guess. Too much context also gives a worse reply. The model follows each part less closely as the context grows, and an old file can pull the reply off course.`},
-    {t:"p", html:`For example, you want a summary of Tuesday’s client call for your project lead. Select each tab to compare three amounts of context.`},
+    {t:"p", html:`Too little context gives you a generic reply, because the AI has to guess. Too much context gives you a worse reply too. The model follows each part less closely as the context grows, and an old file can mix out-of-date facts into the reply.`},
+    {t:"p", html:`Here’s an example. You want a summary of Tuesday’s client call for your project lead. Select each tab to compare three amounts of context.`},
     {t:"tabs", tabs:[
       {title:"Too little", html:`<p>You type, “Summarize the call.”</p><p>The AI has no notes from the call, so it asks you for them or writes a summary of what client calls usually cover.</p>`},
       {title:"Too much", html:`<p>You ask for a summary in a project that holds 40 files: every proposal for this client since 2023, last year’s call notes and three drafts of the brief.</p><p>The summary mixes in last year’s budget, because the AI can’t tell which files are current.</p>`},
@@ -1825,6 +1830,7 @@ const LESSONS = [
         ["Another client’s course on approving expenses.",1,"That course is another client’s content. Add it to AI only with that client’s permission, and keep it out of Acme’s chat."],
         ["Acme’s expert feedback on the first draft.",0,"Claude can check whether the new draft addresses each comment."]]},
     {t:"p", html:`Choosing what goes in the context is called <b>context engineering</b>. You may also hear <b>prompt engineering</b>, which means writing a strong prompt. A prompt is only one part of the context. Parts 2 to 4 show where each piece of the context goes.`},
+    {t:"p", html:`To recap, you can now name what the app sends the model with each message. You can explain what the context window is and three ways it differs from your working memory. You can also choose what a request needs before you send it.`},
     {t:"statement", text:"Give the AI what the task needs, and leave out the rest."},
     {t:"gate"},
     {t:"h", text:"Part 2. Put directions in a prompt or in custom instructions", why:""},
