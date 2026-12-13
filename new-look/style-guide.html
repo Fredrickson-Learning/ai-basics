@@ -1434,7 +1434,7 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
 
 <script>
 // Change this date whenever the course content changes.
-const UPDATED = "December 11, 2026";
+const UPDATED = "December 12, 2026";
 const L = {
   kb: "https://app.notion.com/p/416417ee1e9b81db890ac6524a2c85c8",
   date: "https://app.notion.com/p/416417ee1e9b81bbbd84d2bdd72d52ec",
@@ -1571,7 +1571,7 @@ const LESSONS = [
     {t:"gate"},
     {t:"h", text:"Part 2. Choose the right app for your task", why:""},
     {t:"p", html:`Copilot, ChatGPT, Claude and Gemini are each an <b>app</b>: the window you sign in to, type in and upload files to. All four can write, summarize and answer questions, so most tasks can start in any of them. They differ in three ways: what each app can read with no setup, what each one does well, and how each company handles your chats.`},
-    {t:"frd", html:`<ul class="list"><li><b>Fredrickson pays for Copilot, ChatGPT and Claude.</b> Lesson 5 covers the rules for these three apps.</li><li><b>Fredrickson does not pay for Gemini.</b><span> Keep Fredrickson and client information out of Gemini. This course still covers Gemini, so you can talk with clients about it.</span></li></ul>`},
+    {t:"frd", html:`<ul class="list"><li><b>Fredrickson pays for Copilot, ChatGPT and Claude.</b> Lesson 5 covers the rules for these three apps.</li><li><b>Fredrickson does not pay for Gemini.</b><span> Keep Fredrickson and client information out of Gemini. This course still covers Gemini, so you can compare the four apps.</span></li></ul>`},
     {t:"acc", title:"Check whether you have the paid Copilot license", html:`<p class="">Not everyone has a paid license for every app, and Copilot is the easiest to mix up. Every Fredrickson Microsoft 365 account includes Copilot Chat. Only some people also have a paid Microsoft 365 Copilot license.</p><p class="">To check, ask Copilot, “Summarize my three most recent emails.”</p><ul><li draggable="false" class="">If Copilot can read your email, you have the paid license.</li><li draggable="false" class="">If Copilot says it can’t, you have Copilot Chat. Copilot Chat follows the same security rules when you sign in with your Fredrickson account. It just can’t read your email, meetings and files.</li></ul><p>If you aren’t sure which apps you have, ask Luke.</p>`},
     {t:"appq", apps:[["Copilot","Microsoft",true],["ChatGPT","OpenAI",true],["Claude","Anthropic",true],["Gemini","Google",false]], tabs:[
       {title:"When should I use it?", cells:["Work already in Microsoft 365, such as a missed meeting or a long email thread","The most features in one app, such as images, voice and web search","Long documents, careful writing and tasks that use files on your computer","Your own work already in Google, such as a Google Doc you wrote. Not for client information."]},
@@ -2558,7 +2558,7 @@ const SETUP = {
   builds: "Download the one-page AI terms sheet to keep by your computer.",
   intro: "Print this one-page sheet before you start the course. The lessons use the same terms.",
   blocks: [
-    {t:"frd", kind:"job", html:`<p><b>Print the AI terms sheet before you start.</b> The one-page sheet defines 13 common AI terms, such as app, model and agent, with an example for each. Keep it by your computer while taking this course and to refer to when discussing AI with clients.</p><p><a class="btn" href="../files/ai-terms-sheet.pdf" download="">Download the AI terms sheet (PDF)</a></p>`},
+    {t:"frd", kind:"job", html:`<p><b>Print the AI terms sheet before you start.</b> The one-page sheet defines 13 common AI terms, such as app, model and agent, with an example for each. Keep it by your computer while you take this course.</p><p><a class="btn" href="../files/ai-terms-sheet.pdf" download="">Download the AI terms sheet (PDF)</a></p>`},
     {t:"setupend", html:`Next, the AI Skill Check shows which parts to start with and which to skim.`}
   ]
 };
@@ -4805,7 +4805,7 @@ body.sg .shell{display:block!important}
 
   const root = el("div");
   const head = el("div","lesson-head"), hero = el("div","stack hero");
-  hero.append(el("p","eyebrow","Style guide, local only"), el("h1",null,"Course style guide"), el("p","lede","Find the block you need in the index, then check its example. Every example is a real block from the course."));
+  hero.append(el("p","eyebrow","For course builders"), el("h1",null,"Course style guide"), el("p","lede","Find the block you need in the index, then check its example. Every example is a real block from the course."));
   head.append(hero); root.append(head);
   const body = el("div","sg-wrap");
 
