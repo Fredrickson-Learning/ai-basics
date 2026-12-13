@@ -1684,14 +1684,14 @@ const LESSONS = [
     {t:"table", head:["The task","What to choose"], rows:[
       ["A short email, a quick rewrite, or one simple step repeated many times","Less thinking"],
       ["A summary of one file or a first draft","The app’s default"],
-      ["An exact length or count, exact math, or checking a draft against a contract","More thinking. For exact math, also have the app run code, as Lesson 2 shows. Check a count that matters yourself."]]},
+      ["An exact length or count, exact math, or checking a draft against a contract","More thinking. For exact math, also have the app run code, as Lesson 2 shows. When a count matters, count it yourself."]]},
     {t:"sim", prompt:"Try each task in the sample app. Every reply is real: we sent each task to Claude’s Haiku, the smallest model, on three thinking levels: Low, Medium and High. Claude calls this setting effort. The model stays the same. Change how long it thinks, and the app answers again.",
       key:"Each app has its own names for its thinking levels. The tabs above list them. In this sample app, less thinking is Low and more thinking is High.",
       settings:[["Less thinking","Low"],["Default","Medium"],["More thinking","High"]], start:1,
       tasks:[
         {ask:"Split this list into a First name column and a Last name column: Ana Ruiz, Ben Okafor, Chloe Park, Dev Patel, Mia Chen, Raj Singh, Sam Lee, Lena Torres", best:0,
           replies:[
-            ["Answered without thinking", `<table><tr><th>First name</th><th>Last name</th></tr><tr><td>Ana</td><td>Ruiz</td></tr><tr><td>Ben</td><td>Okafor</td></tr><tr><td>Chloe</td><td>Park</td></tr><tr><td>Dev</td><td>Patel</td></tr><tr><td>Mia</td><td>Chen</td></tr><tr><td>Raj</td><td>Singh</td></tr><tr><td>Sam</td><td>Lee</td></tr><tr><td>Lena</td><td>Torres</td></tr></table>`, "The full table, right the first time.", "good"],
+            ["Answered without thinking", `<table><tr><th>First name</th><th>Last name</th></tr><tr><td>Ana</td><td>Ruiz</td></tr><tr><td>Ben</td><td>Okafor</td></tr><tr><td>Chloe</td><td>Park</td></tr><tr><td>Dev</td><td>Patel</td></tr><tr><td>Mia</td><td>Chen</td></tr><tr><td>Raj</td><td>Singh</td></tr><tr><td>Sam</td><td>Lee</td></tr><tr><td>Lena</td><td>Torres</td></tr></table>`, "The table is complete and right the first time.", "good"],
             ["Answered without thinking", `<table><tr><th>First name</th><th>Last name</th></tr><tr><td>Ana</td><td>Ruiz</td></tr><tr><td>Ben</td><td>Okafor</td></tr><tr><td>Chloe</td><td>Park</td></tr><tr><td>Dev</td><td>Patel</td></tr><tr><td>Mia</td><td>Chen</td></tr><tr><td>Raj</td><td>Singh</td></tr><tr><td>Sam</td><td>Lee</td></tr><tr><td>Lena</td><td>Torres</td></tr></table>`, "The same table. The model chose not to think, because the task is simple.", "ok"],
             ["Answered without thinking", `<table><tr><th>First name</th><th>Last name</th></tr><tr><td>Ana</td><td>Ruiz</td></tr><tr><td>Ben</td><td>Okafor</td></tr><tr><td>Chloe</td><td>Park</td></tr><tr><td>Dev</td><td>Patel</td></tr><tr><td>Mia</td><td>Chen</td></tr><tr><td>Raj</td><td>Singh</td></tr><tr><td>Sam</td><td>Lee</td></tr><tr><td>Lena</td><td>Torres</td></tr></table>`, "The same table again. Even on the highest setting, the model skipped thinking.", "ok"]],
           why:"Haiku gave the same table on every setting and never thought, even on High. The AI repeats one simple step for each name, so more thinking time adds nothing."},
@@ -1710,7 +1710,7 @@ const LESSONS = [
       ["Test once","For a task you repeat, send the same prompt with two settings. Compare the replies, and keep the better setting for that task."],
       ["Use Auto","In Copilot and Gemini, leave the setting on Auto. The app then chooses the setting for each message."]]},
     {t:"sh", text:"Decide whether to change the model or add thinking"},
-    {t:"p", html:`When a reply misses, look at what went wrong.`},
+    {t:"p", html:`When a reply has a problem, find the row below that matches what went wrong.`},
     {t:"table", head:["What went wrong","What to change"], rows:[
       ["The reply has the wrong tone, skips one of several rules or loses detail from a long document","Choose a larger model"],
       ["The reply gets a count, math or a step-by-step check wrong","Add thinking time. For math, have the app run code."],
@@ -1732,7 +1732,7 @@ const LESSONS = [
         right:"Correct. The replies are right, so a smaller model or less thinking gives the same fixes faster and saves your limit.", wrong:"Not quite. The replies are right, so choose a smaller model or less thinking."},
       {q:"You ask the AI to pull themes from 12 interview transcripts. The themes are right, but the report skips two of your five rules and leaves out quotes from the last transcripts.", choices:["Choose a larger model","Add thinking time","Choose a smaller model or less thinking"], correct:0,
         others:[null, "The next report may still skip rules and quotes. A larger model does better with many rules and long documents.", "The next report likely skips more rules and quotes. A smaller model does worse with many rules and long documents."],
-        right:"Correct. The reply skipped rules and lost detail from long documents, so try a larger model first. Then check the reply for each rule.", wrong:"Not quite. The reply skipped rules and lost detail from long documents, so try a larger model first."}]},
+        right:"Correct. The reply skipped rules and lost detail from long documents, so try a larger model first. Then compare the reply with each of your five rules.", wrong:"Not quite. The reply skipped rules and lost detail from long documents, so try a larger model first."}]},
     {t:"statement", text:"A larger model often handles harder work better, such as many rules at once or a long document. More thinking gives the same model time to work a problem through, step by step."},
     {t:"gate"},
     {t:"h", text:"Part 5. Choose chat, a project or an agent", why:""},
