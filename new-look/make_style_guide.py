@@ -1,5 +1,5 @@
 """Builds new-look/style-guide.html: the course page plus a script that shows one real example of every block type.
-Run after the course changes:  python make_style_guide.py   (local only, never pushed)"""
+Run after the course changes:  python make_style_guide.py   Commit the script and the page together."""
 import json
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -121,7 +121,7 @@ script = r"""
 
   const root = el("div");
   const head = el("div","lesson-head"), hero = el("div","stack hero");
-  hero.append(el("p","eyebrow","Style guide, local only"), el("h1",null,"Course style guide"), el("p","lede","Find the block you need in the index, then check its example. Every example is a real block from the course."));
+  hero.append(el("p","eyebrow","For course builders"), el("h1",null,"Course style guide"), el("p","lede","Find the block you need in the index, then check its example. Every example is a real block from the course."));
   head.append(hero); root.append(head);
   const body = el("div","sg-wrap");
 
