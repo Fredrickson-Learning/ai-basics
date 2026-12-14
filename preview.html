@@ -1418,11 +1418,11 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
 .ck-miss .q{font-weight:700}
 /* Skill Check only */
 .wrap:has(.ck-turn){padding-block:8px 0}
-.wrap:has(.ck-turn) .where:not(.on){background:var(--page);box-shadow:none}
-.ck .hero.ck-band{flex-direction:row;align-items:center;gap:16px;padding:10px 0 18px;background:transparent;box-shadow:none}
-.ck .hero.ck-band::after{content:none}
-.ck .ck-count{color:var(--muted);font:400 16px/1.5 var(--font);margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ck .ck-prog{flex:1;height:3px;background:var(--line)}
+.ck .hero.ck-band{flex-direction:row;align-items:center;gap:18px;padding:0 0 48px}
+.ck .ck-count{color:var(--brand);font:700 16px/1.5 var(--font);margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ck .ck-prog{flex:1;height:5px;background:#fff}
+.ck .ck-flight{display:block;width:132px;flex:none;line-height:0;pointer-events:none}
+.ck-flight svg{display:block;width:100%;height:auto}
 .ck-turn .btn{box-shadow:none;min-width:94px}
 .ck .ck-card{gap:14px;padding:10px 0 0;border:0;border-radius:0;box-shadow:none;background:transparent}
 .ck .ck-card h1.ck-q{margin:2px 0 0;font:700 20px/1.4 var(--font);letter-spacing:normal;color:var(--brand);text-wrap:pretty}
@@ -1436,7 +1436,8 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
 .ck-turn .ck-back{padding:0 6px 0 0;border:0;background:transparent;color:var(--brand);cursor:pointer;gap:8px;font:700 15px/1.3 var(--font-head)}
 .ck-back:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:700px){
- .ck .hero.ck-band{padding:8px 0 16px}
+ .ck .hero.ck-band{padding:4px 0 48px;gap:10px}
+ .ck .ck-flight{width:clamp(76px,24vw,112px)}
  .ck .ck-card{padding-top:6px;gap:12px}
  .ck-card .opt{padding:12px 8px;gap:10px}
  .ck-turn .ck-actions{gap:6px;padding-bottom:24px}
@@ -3078,6 +3079,16 @@ function ckStep(root){
   fill.style.width = ((pos+1)/act.length*100)+"%";
   fill.style.setProperty("--from",pos/(pos+1));
   prog.append(fill); head.append(prog);
+  const flight = el("span","ck-flight",`<svg viewBox="0 0 136 56" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 28 C19 29 24 44 44 41 C64 38 58 17 46 22 C32 28 53 60 89 32" stroke="#136977" stroke-width="1.65" stroke-dasharray="3 5"/>
+    <g stroke="#0E4B50" stroke-width="1.7">
+      <path d="M81 20 130 5 113 44 101 31 94 37 94 26Z" fill="#FEF5D4"/>
+      <path d="M81 20 130 5 94 26Z" fill="#FDCF0A"/>
+      <path d="M94 26 130 5 101 31 94 37Z" fill="#FF9C01"/>
+      <path d="M101 31 130 5 113 44Z" fill="#FEF5D4"/>
+    </g>
+  </svg>`);
+  head.append(flight);
   root.append(head);
   const card = el("div","kc ck-card");
   const next = el("button","btn",(pos === act.length - 1 ? "See my learning path" : "Next"));
