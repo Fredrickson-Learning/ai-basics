@@ -2905,7 +2905,7 @@ function renderLesson(n){
    The page scores them, so no sign-in and no AI call. Nothing is locked or hidden: the results mark each Part "Start here" (a question on it was missed) or "Skim" (all right), and lesson pages show the same tag.
    The saved result is {v, when, none, parts:{"1-1":true|false}, answers}. It stays in this browser only. */
 const CHECK_KEY = "wwai-check";
-const CK_VERSION = 17;
+const CK_VERSION = 18;
 const CK_GATE = { kind: "gate", q: "Have you used an AI app, such as Claude, ChatGPT or Copilot, for your work?", opts: [["Yes"], ["Not yet"]] };
 // Each question: part ("1-1" is Lesson 1, Part 1; a "b" is a second question on the same Part), q, assume, choices, correct, others (feedback for each wrong pick), why, sum, partName.
 const CK_Q = [
