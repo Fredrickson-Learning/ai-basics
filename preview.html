@@ -1422,21 +1422,22 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
 .wrap:has(.ck-turn){padding-top:8px}
 .ck .hero.ck-band{flex-direction:row;align-items:center;gap:18px;padding:6px 0 56px}
 .ck .ck-band .eyebrow{margin:0;white-space:nowrap}
-.ck .ck-card{gap:12px;padding:24px 28px 22px}
-.ck .ck-card>.eyebrow{margin:0 0 2px}
-.ck .ck-card h1.ck-q{margin:0}
+.ck .ck-card{gap:12px;padding:10px 0 0;border:0;border-radius:0;box-shadow:none;background:transparent}
+.ck .ck-card>.eyebrow{margin:0 0 4px;color:var(--brand)}
+.ck .ck-card>.eyebrow .icon{background:var(--butter);border-color:transparent;color:var(--turn-ink)}
+.ck .ck-card h1.ck-q{margin:0;color:var(--brand)}
 .ck-card .opts{gap:0;font-family:var(--font);font-size:18px}
 .ck-card .opt{padding:12px 10px;border:0;border-radius:0;background:transparent;box-shadow:none;line-height:1.5}
 .ck-card .opt input{margin:4px 0 0;accent-color:var(--brand)}
-.ck-card .opt+.opt{border-top:1px solid var(--line)}
+.ck-card .opt+.opt{border-top:1px solid rgba(14,75,80,.14)}
 .ck-card .opt:last-child{margin-top:10px}
-@media(hover:hover){.ck-card .opt:hover{background:var(--surface);border-radius:10px}}
-.ck-card .opt:has(input:checked){background:var(--sky);border-radius:10px;box-shadow:none;border-color:transparent}
+@media(hover:hover){.ck-card .opt:hover{background:rgba(255,255,255,.48);border-radius:10px}}
+.ck-card .opt:has(input:checked){background:var(--sky);border-radius:10px;box-shadow:inset 3px 0 var(--brand);border-color:transparent}
 .ck-card .opt:has(input:checked)+.opt{border-color:transparent}
 .ck-card .opt:has(input:focus-visible){border-radius:10px;outline:3px solid var(--focus);outline-offset:1px;z-index:1}
 @media(max-width:700px){
  .ck .hero.ck-band{padding:4px 0 52px;gap:12px}
- .ck .ck-card{padding:20px 18px 16px}
+ .ck .ck-card{padding:8px 0 0}
  .ck-card .opt{padding:11px 6px;gap:10px}
 }
 
