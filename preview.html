@@ -2908,12 +2908,12 @@ function renderLesson(n){
 }
 
 /* ---------- AI Skill Check ----------
-   Dec 9, 2026 (Emily): one assessment on #check that tests what each Part teaches. The first question asks whether the learner has used AI for work; after it come 21 scenario questions, one per Part.
+   Dec 9, 2026 (Emily): one assessment on #check that tests what each Part teaches. There are 21 scenario questions, one per Part.
    The page scores them, so no sign-in and no AI call. Nothing is locked or hidden: the results mark each Part "Start here" (a question on it was missed) or "Skim" (all right), and lesson pages show the same tag.
-   The saved result is {v, when, none, parts:{"1-1":true|false}, answers}. It stays in this browser only. */
+   The saved result is {v, when, parts:{"1-1":true|false}, answers}. It stays in this browser only. */
 const CHECK_KEY = "wwai-check";
-const CK_VERSION = 18;
-const CK_GATE = { kind: "gate", q: "Have you used an AI app, such as Claude, ChatGPT or Copilot, for your work?", opts: [["Yes"], ["Not yet"]] };
+const CK_VERSION = 19;
+const CK_UNSURE = "I’m not sure yet";
 // Each question: part ("1-1" is Lesson 1, Part 1; a "b" is a second question on the same Part), q, assume, choices, correct, others (feedback for each wrong pick), why, sum, partName.
 const CK_Q = [
   {"part": "1-1", "q": "You’re designing a new course for Acme. The AI has summarized the expert interviews, and you checked the summary. Next you need the learning objectives. How do you split this step with the AI?", "assume": "", "choices": ["The AI drafts the objectives from the summary. Then you review the draft.", "You write the objectives. Then the AI checks them against your rules.", "The AI drafts three versions. Then you pick the best one and polish it.", "You write the objectives with no AI, because the work shows your expertise."], "correct": 1, "others": ["The AI’s draft looks finished, so flaws such as an objective that can’t be measured are hard to spot. For work that shows your expertise, you write first and the AI checks.", null, "Three drafts that look finished give you three sets of hidden flaws to find. The AI is weak at first drafts of expert work and strong at checking work against rules.", "Writing the objectives yourself is right, but skipping the check gives up a strength. The AI checks work against rules well and catches what your own read misses."], "why": "The AI’s first drafts of expert work look finished, so flaws hide, but the AI checks your own work against rules well.", "sum": "Give the AI the steps it does well, such as sorting text and checking against rules, and know what your check looks for on each step.", "partName": "Choose which tasks to give the AI"},
@@ -2938,39 +2938,45 @@ const CK_Q = [
   {"part": "5-3", "q": "The Acme project is done. You used ChatGPT to gather and summarize public, non-copyrighted data on onboarding. You also used ChatGPT to draft quiz questions for ideas. You added no Acme content. What do you send Acme?", "assume": "", "choices": ["The sample wording with every line kept, so Acme sees the full list", "Nothing, because no Acme content went into the AI", "The opening line, the data and quiz lines, and “No proprietary content was used.”", "The opening line and the data and quiz lines, without the last line"], "correct": 2, "others": ["Some sample lines describe work you didn’t do, so they aren’t true. Keep only the lines that are true for your project.", "Tell each client how you used AI on their project, even when you added no client content.", null, "You added no client content, so the last line is true. Keep every line that is true, including the last line."], "why": "You keep every line that is true, and the last line stays because no client content went in.", "sum": "Tell each client how you used AI, using the sample wording: keep the true lines, and keep the last line only when no client content went in.", "partName": "Tell clients how you used AI"},
   {"part": "5-4", "q": "A colleague recommends a new AI tool that turns meeting recordings into summaries. Fredrickson has not approved the tool. You spent 15 minutes on the tool’s website. The tool is legitimate and safe, stores data securely, keeps your data inside that secure place and doesn’t train on it. What do you do next?", "assume": "", "choices": ["Test the tool with a made-up meeting that holds no Fredrickson or client data.", "Test the tool with a recording from a client project that is already finished.", "Test the tool with a recording of an internal Fredrickson team meeting.", "Start using the tool on your projects, because it passed the website check."], "correct": 0, "others": [null, "A finished project’s recording is still client data. Test a new tool only with information unrelated to Fredrickson or client data.", "An internal meeting can hold confidential Fredrickson data. Test a new tool only with information unrelated to Fredrickson or client data.", "Passing the website check lets you test the tool, not use the tool for work. Luke’s full review and approval come before you use the tool."], "why": "After the website check, step 2 is to test the tool only with information unrelated to any confidential Fredrickson data or client data.", "sum": "Follow the four steps in order: check the website, test with safe information, ask Luke for a full review, then use the tool as Luke approves.", "partName": "Ask Luke before you use a new AI tool"},
 ];
-const CK_STEPS = [CK_GATE, ...CK_Q.map(x => ({ ...x, opts: x.choices.map(c => [c]) }))];
+const CK_STEPS = CK_Q.map(q => ({ ...q, opts: [...q.choices, CK_UNSURE] }));
 
 let ck = null; // answers while the check is open: step -1 is the intro, CK_STEPS.length is the results
 function ckReset(){ ck = { v: CK_VERSION, step: -1, picks: CK_STEPS.map(() => -1) }; }
-// A check saved with the older questions is ignored, so the home page and menu offer the new check.
-function getCheck(){ try { const c = JSON.parse(localStorage.getItem("ai-basics-preview:" + CHECK_KEY) || "null"); return c && c.v === CK_VERSION ? c : null; } catch(e){ return null; } }
+// The previous version stored a screening answer before the same 21 questions.
+function getCheck(){
+  try {
+    const c = JSON.parse(localStorage.getItem("ai-basics-preview:" + CHECK_KEY) || "null");
+    if(CK_VERSION === 19 && c?.v === 18 && !c.none && c.answers?.picks?.length === CK_STEPS.length + 1){
+      c.v = CK_VERSION;
+      c.answers = {v: CK_VERSION, picks: c.answers.picks.slice(1), step: CK_STEPS.length};
+    }
+    return c?.v === CK_VERSION && ckLoad(c.answers) ? c : null;
+  } catch(e){ return null; }
+}
 const CHECK_SKIP_KEY = "wwai-check-skip";
 function ckSkipped(){ try { return localStorage.getItem("ai-basics-preview:" + CHECK_SKIP_KEY) === "1"; } catch(e){ return false; } }
 function setCkSkipped(){ try { localStorage.setItem("ai-basics-preview:" + CHECK_SKIP_KEY, "1"); } catch(e){} }
 function ckLoad(a){ return a && a.v === CK_VERSION && Array.isArray(a.picks) && a.picks.length === CK_STEPS.length ? a : null; }
-function ckNone(){ return ck.picks[0] === 1; }
-// Someone who hasn't used AI for work answers the first question only and is pointed to the whole course.
-function ckActive(){ return ckNone() ? [0] : CK_STEPS.map((_, i) => i); }
 function ckStepReady(){ return ck.picks[ck.step] >= 0; }
 const ckBase = id => id.replace(/[a-z]$/, "");
 // One result per Part: true when every question on it was right.
 function ckParts(){
   const m = {};
-  CK_Q.forEach((q, i) => { const b = ckBase(q.part); m[b] = m[b] !== false && ck.picks[i + 1] === q.correct; });
+  CK_Q.forEach((q, i) => { const b = ckBase(q.part); m[b] = m[b] !== false && ck.picks[i] === q.correct; });
   return m;
 }
 function ckSave(){
-  try { localStorage.setItem("ai-basics-preview:" + CHECK_KEY, JSON.stringify({ v: CK_VERSION, when: new Date().toISOString(), none: ckNone(), parts: ckNone() ? {} : ckParts(), answers: { ...ck, step: CK_STEPS.length } })); } catch(e){}
+  try { localStorage.setItem("ai-basics-preview:" + CHECK_KEY, JSON.stringify({ v: CK_VERSION, when: new Date().toISOString(), parts: ckParts(), answers: { ...ck, step: CK_STEPS.length } })); } catch(e){}
 }
 // What the saved result says about Part `no` of lesson index `n`: "start", "skim" or "" (no result).
 function ckPartState(n, no){
-  const c = getCheck(); if(!c || c.none || !c.parts) return "";
+  const c = getCheck(); if(!c || !c.parts) return "";
   const v = c.parts[`${n + 1}-${no}`];
   return v === true ? "skim" : v === false ? "start" : "";
 }
 // How many Parts of lesson index `n` were missed, or null when there is no result for it.
 function ckLessonMiss(n){
-  const c = getCheck(); if(!c || c.none || !c.parts) return null;
+  const c = getCheck(); if(!c || !c.parts) return null;
   const keys = Object.keys(c.parts).filter(k => k.startsWith((n + 1) + "-"));
   return keys.length ? keys.filter(k => c.parts[k] === false).length : null;
 }
@@ -3004,7 +3010,10 @@ function ckIntro(root){
   const saved = getCheck();
   const hero = el("div","stack hero");
   hero.append(el("p","eyebrow","Optional"), el("h1",null,"Find your path through the course"),
-    el("p","lede","Answer questions that test what each lesson teaches. The results mark each part Start here or Skim. Every lesson stays open, and nothing is hidden."),
+    el("p","lede","Find out what you already know and where to spend your time."),
+    el("p",null,"You’ll answer questions about situations you might encounter at Fredrickson. Based on your answers, we’ll recommend which parts of the course to focus on and which you can skim."),
+    el("p",null,"This check is optional and ungraded. You can still access every lesson."),
+    el("p",null,"If you’re unsure, select <b>“I’m not sure yet.”</b> This helps us recommend the parts of the course that will be most useful to you."),
     el("div","ck-facts",`<span class="chip">${CK_Q.length} questions</span><span class="chip">About 15 minutes</span><span class="chip">Saved only in this browser</span>`));
   root.append(hero);
   const acts = el("div","ck-actions ck-begin");
@@ -3047,10 +3056,10 @@ function ckFixQBox(box){
 window.addEventListener("resize", () => { const b = document.querySelector(".ck-qbox"); if(b) ckFixQBox(b); });
 function ckStep(root){
   const st = CK_STEPS[ck.step];
-  const act = ckActive(), pos = act.indexOf(ck.step);
+  const act = CK_STEPS, pos = ck.step;
   const head = el("div","stack hero ck-band");
   const grew = ckPrevPos >= 0 && pos > ckPrevPos; ckPrevPos = pos;
-  head.append(el("p","eyebrow", ck.step === 0 ? "AI Skill Check, to start" : `AI Skill Check, question ${ck.step} of ${CK_Q.length}`));
+  head.append(el("p","eyebrow", `AI Skill Check, question ${ck.step + 1} of ${CK_Q.length}`));
   // A progress bar: the new segment fills in when the learner moves forward.
   const prog = el("div","ck-prog"); prog.setAttribute("aria-hidden","true");
   act.forEach((_, i) => prog.append(el("span", (i <= pos ? "on" : "") + (grew && i === pos ? " now" : ""))));
@@ -3061,11 +3070,11 @@ function ckStep(root){
   head.style.setProperty("--wd", `-${(performance.now() % 16000) / 1000}s`); // the wave carries on where it was instead of starting over
   root.append(head);
   const card = el("div","kc ck-card");
-  const next = el("button","btn", ck.step === CK_STEPS.length - 1 ? "See my pathway" : ckNone() ? "See where to start" : "Next"); next.type = "button";
-  const sync = () => { next.disabled = !ckStepReady(); next.textContent = ck.step === CK_STEPS.length - 1 ? "See my pathway" : ckNone() ? "See where to start" : "Next"; };
+  const next = el("button","btn", ck.step === CK_STEPS.length - 1 ? "See my learning path" : "Next"); next.type = "button";
+  const sync = () => { next.disabled = !ckStepReady(); next.textContent = ck.step === CK_STEPS.length - 1 ? "See my learning path" : "Next"; };
   if(st.assume) card.append(el("p","ck-ctx",st.assume)); // a line that sets what to take as given, so the answer turns on the skill
-  card.append(el("p","ck-ctx", st.kind === "gate" ? "Choose the answer that fits. If you haven’t used AI for work yet, the check ends here and you start at Lesson 1." : "Choose the best answer."));
-  const opts = ckRadios("ck" + ck.step, st.opts.map(o => o[0]), ck.picks[ck.step], i => { ck.picks[ck.step] = i; sync(); });
+  card.append(el("p","ck-ctx", "Choose the best answer."));
+  const opts = ckRadios("ck" + ck.step, st.opts, ck.picks[ck.step], i => { ck.picks[ck.step] = i; sync(); });
   opts.setAttribute("aria-labelledby","ck-h");
   card.append(opts);
   const turn = el("div","ck-turn"); // the answers are your turn, so they sit on the mint band
@@ -3075,7 +3084,7 @@ function ckStep(root){
   const back = el("button","btn ghost","Back"); back.type = "button";
   back.addEventListener("click", () => ckGo(ck.step > 0 ? ck.step - 1 : -1));
   next.addEventListener("click", () => {
-    const end = ck.step === CK_STEPS.length - 1 || ckNone();
+    const end = ck.step === CK_STEPS.length - 1;
     if(end) ckSave();
     ckGo(end ? CK_STEPS.length : ck.step + 1);
   });
@@ -3083,37 +3092,21 @@ function ckStep(root){
   sync();
 }
 
-// Someone who hasn't used AI for work: no pathway, just the whole course from Lesson 1.
-function ckResultsNew(root){
-  const hero = el("div","stack hero");
-  hero.append(el("p","eyebrow","Your starting point"), el("h1",null,"Start at Lesson 1 and take the whole course"),
-    el("p","lede","You haven’t used AI for work yet, so every lesson is new to you. Take the lessons in order."));
-  root.append(hero);
-  const list = el("ol","ck-lessons");
-  LESSONS.forEach((ls, i) => {
-    const li = el("li");
-    const row = el(ls.soon ? "div" : "a","ck-lrow",`<span class="ck-num" aria-hidden="true">${i + 1}</span><span class="txt"><span class="t"><span class="vh">Lesson ${i + 1}: </span>${ls.title}</span><span class="m">${ls.min} minutes</span></span>`);
-    if(!ls.soon) row.href = "#lesson-" + (i + 1);
-    if(ls.soon) row.append(el("span","chip","Coming soon"));
-    li.append(row); list.append(li);
-  });
-  const sec = el("div","stack","<h2>Take all five lessons in order</h2><p>Every lesson stays open, and you can open any lesson in any order. If you start using AI for work later, take the check again.</p>");
-  sec.append(list);
-  const acts = el("div","ck-actions");
-  const a = el("a","btn","Start Lesson 1"); a.href = "#lesson-1"; acts.append(a);
-  const edit = el("button","textlink ck-edit","Change my answers"); edit.type = "button";
-  edit.addEventListener("click", () => ckGo(0));
-  acts.append(edit); sec.append(acts); root.append(sec);
-}
-
-// The pathway: one section per lesson, one row per Part, each marked Start here or Skim. A missed Part shows what the learner chose and what the course teaches.
 function ckResults(root){
-  if(ckNone()) return ckResultsNew(root);
   const parts = ckParts();
-  const right = CK_Q.filter((q, i) => ck.picks[i + 1] === q.correct).length;
+  const right = CK_Q.filter((q, i) => ck.picks[i] === q.correct).length;
   const hero = el("div","stack hero");
-  hero.append(el("p","eyebrow","Your pathway"), el("h1",null,"Your pathway through the course"),
-    el("p","lede",`You answered ${right} of ${CK_Q.length} questions correctly. Every lesson stays open. Start with the parts marked Start here, and skim the parts marked Skim.`));
+  const total = Object.keys(parts).length;
+  const skim = Object.values(parts).filter(Boolean).length;
+  const focus = total - skim;
+  const summary = focus === 0 ? "You can skim all the parts covered by this check. Spend more time on anything unfamiliar."
+    : skim === 0 ? "We recommend taking the lessons in order, starting with Lesson 1."
+    : `We recommend focusing on ${focus} ${focus === 1 ? "part" : "parts"} of the course. You can skim ${skim === 1 ? "the remaining part" : "the other " + skim}.`;
+  hero.append(el("p","eyebrow","AI Skill Check"), el("h1",null,"Your learning path"),
+    el("p","lede",summary),
+    el("p",null,"<b>Start here</b> — Take your time with this section and complete the practice activities."),
+    el("p",null,"<b>Skim</b> — You’re already familiar with some of this material. Review the key points and spend more time on anything unfamiliar."),
+    el("p",null,`You answered ${right} of ${CK_Q.length} questions correctly. This check is ungraded.`));
   root.append(hero);
   let first = -1;
   LESSONS.forEach((ls, i) => {
@@ -3133,12 +3126,17 @@ function ckResults(root){
       const li = el("li","ck-prow");
       li.append(el("div","hd",`<span class="chip${parts[b] ? "" : " ok"}">${parts[b] ? "Skim" : "Start here"}</span><b>Part ${no}. ${CK_Q[ks[0]].partName}</b>`));
       ks.forEach(k => {
-        const q = CK_Q[k], pick = ck.picks[k + 1];
+        const q = CK_Q[k], pick = ck.picks[k];
         if(pick === q.correct) return;
         const m = el("div","ck-miss");
         m.append(el("p","q",q.q));
-        m.append(el("p",null,`<b>You chose:</b> ${q.choices[pick]}`));
-        if(q.others && q.others[pick]) m.append(el("p",null,q.others[pick]));
+        if(q.assume) m.append(el("p",null,q.assume));
+        if(pick === q.choices.length){
+          m.append(el("p",null,"You marked this question for review by choosing “I’m not sure yet.”"));
+        } else {
+          m.append(el("p",null,`<b>You chose:</b> ${q.choices[pick]}`));
+          if(q.others && q.others[pick]) m.append(el("p",null,q.others[pick]));
+        }
         m.append(el("p",null,`<b>The course teaches:</b> ${q.choices[q.correct]}${q.why ? " " + q.why : ""}`));
         if(q.sum) m.append(el("p",null,`<b>The main point of Part ${no}:</b> ${q.sum}`));
         li.append(m);
@@ -3156,7 +3154,6 @@ function ckResults(root){
   const edit = el("button","textlink ck-edit","Change my answers"); edit.type = "button";
   edit.addEventListener("click", () => ckGo(0)); // Opens question 1 with every answer kept.
   acts.append(edit);
-  root.append(el("div","stack",first >= 0 ? "" : "<p>You answered every question correctly, so you can skim the whole course. Lesson 1 is a good place to begin.</p>"));
   root.append(acts);
 }
 
@@ -3247,7 +3244,7 @@ function buildOutline(n, heads, jump){
     const isDone = done.includes(i);
     const li = el("li","olesson" + (i === n ? " cur" : "") + (isDone ? " done" : ""));
     const miss = ckLessonMiss(i);
-    const tag = isDone || !ckSaved ? "" : miss === null ? (ckSaved.none && i === 0 ? "Start here" : "") : miss > 0 ? `${miss} to review` : "Skim";
+    const tag = isDone || !ckSaved ? "" : miss === null ? "" : miss > 0 ? `${miss} to review` : "Skim";
     const tagHtml = tag ? `<span class="otag${tag === "Skim" ? "" : " ok"}"><span class="vh">, </span>${tag}</span>` : "";
     const link = el("a", null, `<span class="num" aria-hidden="true">${i+1}</span><span><span class="vh">Lesson ${i+1}: </span>${ls.title}${isDone ? '<span class="vh">, finished</span>' : ""}${tagHtml}</span><span class="oring" aria-hidden="true">${isDone ? CHECK_SVG : ""}</span>`);
     link.href = "#lesson-" + (i+1);
