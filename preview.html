@@ -72,7 +72,10 @@ p{margin:0}
 .lrow.done .num{background:var(--good);color:var(--on-good)}
 /* AI Skill Check (#check) */
 .ck{display:flex;flex-direction:column;gap:28px}
-.ck h1.ck-q{font-size:26px;letter-spacing:-.3px}
+.ck .ck-card h1.ck-q{font-family:var(--font);font-size:18px;font-weight:700;line-height:1.45;letter-spacing:normal;text-wrap:initial;color:var(--ink);margin:0 0 6px}
+.ck-card .opt:not(:has(input:checked)){border:1px solid var(--line);padding:10px 14px}
+.ck-card .opt:has(input:checked){border-width:1px}
+@media (hover:hover){.ck-card .opt:not(:has(input:checked)):hover{border-color:var(--field-line)}}
 .ck-prog{display:flex;gap:6px}
 .ck-prog span{flex:1;height:6px;border-radius:3px;background:var(--line)}
 .ck-prog span.on{background:var(--link)}
@@ -150,7 +153,7 @@ a.ck-lrow:hover .t{text-decoration:underline}
 .btn.ghost{background:transparent;color:var(--brand-ink);border:1.5px solid var(--line);box-shadow:none}
 .textlink{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--link)}
 .hero-go{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.ck-ctx{font-size:16px;color:var(--ink)}
+.ck-ctx{font:inherit;color:var(--ink);margin:0}
 
 /* Title band, as in Rise: a light teal band behind the page title that runs to the edges of the page. */
 .hero{background:var(--surface);padding:8px 0 36px;box-shadow:0 0 0 100vmax var(--surface);clip-path:inset(-100vmax -100vmax 0 -100vmax);margin-bottom:12px}
@@ -982,14 +985,12 @@ html.motion-paused .hero::after,html.motion-paused .doodle{animation:none}
 .ck-up p{margin:0;font-size:15.5px}
 .ck-up p + p{margin-top:6px}
 .ck-up b{color:#0E4B50}
-.ck.enter .ck-qbox > *{animation:ckTextIn .4s ease-out both}
-.ck.enter .ck-qbox > * + *{animation-delay:.06s}
 .ck.enter .ck-card{animation:ckTextIn .4s .08s ease-out both}
 @keyframes ckTextIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .ck-prog span.now{transform-origin:left;animation:ckFill .45s ease-out both}
 @keyframes ckFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .hero.ck-band::after{animation-delay:var(--wd,0s)}
-@media (prefers-reduced-motion:reduce){.ck.enter .ck-qbox > *,.ck.enter .ck-card,.ck-prog span.now{animation:none}}
+@media (prefers-reduced-motion:reduce){.ck.enter .ck-card,.ck-prog span.now{animation:none}}
 .ck-band .ck-prog span:not(.on),.hero .ck-steps li:not(.on)::before{background:#fff}
 @media (max-width:700px){.hero.ck-band{padding-bottom:64px}}
 /* Skill Check question screens: sky header, wave into a full-width mint band that holds the answers, wave back to the grey page.
@@ -1280,7 +1281,6 @@ h3.sub{font-size:22px}
 /* 10. Two mint bands split only by a hidden score box join into one. */
 .ishade + .score[hidden] + .ishade{margin-top:-32px;padding-top:0}
 /* 11. Skill Check: the question sits just above its answers, with no dead gap. */
-.ck-qbox{display:flex;flex-direction:column;justify-content:center} /* Dec 8, 2026: short questions sit centred in the fixed-height box, not at the bottom (Emily: option 1) */
 /* 12. Phones: boxes keep a wider text column; wide tables show they scroll; the step explorer drops its cramped Show all table. */
 @media (max-width:600px){
   .note,.statement,.frd,.ctx,.reach,.tw,.brief,.vis-wrap,.fmap-wrap,.pnotes,.inj,.ladder-wrap,.flow,.tabs,.proc,.accg,.slist{padding-left:20px;padding-right:20px}
@@ -2999,7 +2999,6 @@ function renderCheck(){
   if(ck.step !== ckShownStep) root.classList.add("enter");
   ckShownStep = ck.step;
   app.replaceChildren(where, root);
-  const qb = root.querySelector(".ck-qbox"); if(qb) ckFixQBox(qb);
   syncBurger();
   window.scrollTo(0,0);
   autoWhere(where, root.querySelector(".hero"));
@@ -3041,19 +3040,13 @@ function ckRadios(name, items, picked, onPick){
 }
 
 let ckShownStep = null, ckPrevPos = -1;
-// Sets the question box to the height of the longest question at this width, so the band never changes size between questions.
-function ckFixQBox(box){
-  if(!box.isConnected) return;
-  const w = box.getBoundingClientRect().width; if(!w) return;
-  const probe = el("div","ck-qbox"); probe.setAttribute("aria-hidden","true");
-  probe.style.cssText = `position:absolute;visibility:hidden;left:0;top:0;width:${w}px;min-height:0`;
-  box.parentNode.append(probe);
-  let max = 0;
-  CK_STEPS.forEach(st => { probe.replaceChildren(el("h1","ck-q",st.q)); max = Math.max(max, probe.offsetHeight); });
-  probe.remove();
-  box.style.minHeight = max + "px";
+// Keep the complete wording in st.q for the results page. Split only the last question
+// from its scenario, including when the scenario ends in a closing quotation mark.
+function ckPrompt(q){
+  const match = q.match(/^(.+[.!?]”?)\s+([^.!?]+\?)$/u);
+  return match ? [match[1], match[2]] : ["", q];
 }
-window.addEventListener("resize", () => { const b = document.querySelector(".ck-qbox"); if(b) ckFixQBox(b); });
+
 function ckStep(root){
   const st = CK_STEPS[ck.step];
   const act = CK_STEPS, pos = ck.step;
@@ -3064,20 +3057,26 @@ function ckStep(root){
   const prog = el("div","ck-prog"); prog.setAttribute("aria-hidden","true");
   act.forEach((_, i) => prog.append(el("span", (i <= pos ? "on" : "") + (grew && i === pos ? " now" : ""))));
   head.append(prog);
-  const qbox = el("div","ck-qbox");
-  const h1 = el("h1","ck-q",st.q); h1.id = "ck-h"; qbox.append(h1);
-  head.append(qbox);
   head.style.setProperty("--wd", `-${(performance.now() % 16000) / 1000}s`); // the wave carries on where it was instead of starting over
   root.append(head);
   const card = el("div","kc ck-card");
   const next = el("button","btn", ck.step === CK_STEPS.length - 1 ? "See my learning path" : "Next"); next.type = "button";
   const sync = () => { next.disabled = !ckStepReady(); next.textContent = ck.step === CK_STEPS.length - 1 ? "See my learning path" : "Next"; };
-  if(st.assume) card.append(el("p","ck-ctx",st.assume)); // a line that sets what to take as given, so the answer turns on the skill
-  card.append(el("p","ck-ctx", "Choose the best answer."));
+  const [scenario, decision] = ckPrompt(st.q);
+  const context = [scenario, st.assume].filter(Boolean).join(" ");
+  if(context){
+    const p = el("p","ck-ctx",context);
+    p.id = "ck-scenario"; card.append(p);
+  }
+  const h1 = el("h1","ck-q",decision);
+  h1.id = "ck-h";
+  if(context) h1.setAttribute("aria-describedby","ck-scenario");
+  card.append(h1);
   const opts = ckRadios("ck" + ck.step, st.opts, ck.picks[ck.step], i => { ck.picks[ck.step] = i; sync(); });
   opts.setAttribute("aria-labelledby","ck-h");
+  if(context) opts.setAttribute("aria-describedby","ck-scenario");
   card.append(opts);
-  const turn = el("div","ck-turn"); // the answers are your turn, so they sit on the mint band
+  const turn = el("div","ck-turn");
   turn.append(card);
   root.append(turn);
   const acts = el("div","ck-actions");
