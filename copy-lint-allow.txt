@@ -1,4 +1,4 @@
 # Phrases this course uses on purpose that only look figurative.
 # The clear-copy checker reads this file from the folder it runs in.
 # One phrase per line, with the reason after a "#". An unrecorded exception is not an accepted one.
-working memory  # Lesson 2 Part 1 compares the context window to working memory on purpose, as Anthropic's context-windows page does. The part says where the comparison stops: the Memory feature, fading over time and training.
+working memory  # Lesson 2 Part 1 compares the context window to working memory on purpose, as Anthropic's context-windows page does. The part defines the comparison once and links that page. Emily deleted the section that said where the comparison stops (Dec 14, 2026).
