@@ -73,12 +73,9 @@ p{margin:0}
 /* AI Skill Check (#check) */
 .ck{display:flex;flex-direction:column;gap:28px}
 .ck .ck-card h1.ck-q{font-family:var(--font);font-size:18px;font-weight:700;line-height:1.45;letter-spacing:normal;text-wrap:initial;color:var(--ink);margin:0 0 6px}
-.ck-card .opt:not(:has(input:checked)){border:1px solid var(--line);padding:10px 14px}
-.ck-card .opt:has(input:checked){border-width:1px}
-@media (hover:hover){.ck-card .opt:not(:has(input:checked)):hover{border-color:var(--field-line)}}
-.ck-prog{display:flex;gap:6px}
-.ck-prog span{flex:1;height:6px;border-radius:3px;background:var(--line)}
-.ck-prog span.on{background:var(--link)}
+
+.ck-prog{flex:1;min-width:0;height:6px;background:#fff;border-radius:99px;overflow:hidden}
+.ck-prog span{display:block;height:100%;background:var(--brand);border-radius:inherit}
 .ck-facts{display:flex;gap:8px;flex-wrap:wrap}
 /* Dec 8, 2026: Emily saw the chip text sit indented from the heading. The pill edge was too faint to read as the left edge, so each pill gets a white fill and its edge lines up with the text column. */
 .ck-facts .chip{background:#fff;border-color:#fff}
@@ -988,10 +985,10 @@ html.motion-paused .hero::after,html.motion-paused .doodle{animation:none}
 .ck.enter .ck-card{animation:ckTextIn .4s .08s ease-out both}
 @keyframes ckTextIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .ck-prog span.now{transform-origin:left;animation:ckFill .45s ease-out both}
-@keyframes ckFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ckFill{from{transform:scaleX(var(--from,0))}to{transform:scaleX(1)}}
 .hero.ck-band::after{animation-delay:var(--wd,0s)}
 @media (prefers-reduced-motion:reduce){.ck.enter .ck-card,.ck-prog span.now{animation:none}}
-.ck-band .ck-prog span:not(.on),.hero .ck-steps li:not(.on)::before{background:#fff}
+.hero .ck-steps li:not(.on)::before{background:#fff}
 @media (max-width:700px){.hero.ck-band{padding-bottom:64px}}
 /* Skill Check question screens: sky header, wave into a full-width mint band that holds the answers, wave back to the grey page.
    Dec 14, 2026, Emily: "i don't like the straight lines. it doesn't flow." The lesson rule `body.in-lesson .hero::after` painted the header wave grey, which left a grey strip and a hard top edge on the mint band. The `body.in-lesson` prefix here makes the header wave mint again, so the sky flows into the mint band. The mint band's bottom wave ends on the grey page, like the lesson title bands, not on white. */
@@ -1421,8 +1418,27 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
 .ck-miss{display:flex;flex-direction:column;gap:10px;background:var(--sky);border-radius:22px;padding:20px 24px}
 .ck-miss p{margin:0}
 .ck-miss .q{font-weight:700}
-.ck-prog span.on{background:var(--brand)}
-.ck-band .ck-prog span.on{background:var(--brand)}
+/* Skill Check only. Keep the question, choices and keyboard focus together. */
+.wrap:has(.ck-turn){padding-top:8px}
+.ck .hero.ck-band{flex-direction:row;align-items:center;gap:18px;padding:6px 0 56px}
+.ck .ck-band .eyebrow{margin:0;white-space:nowrap}
+.ck .ck-card{gap:12px;padding:24px 28px 22px}
+.ck .ck-card>.eyebrow{margin:0 0 2px}
+.ck .ck-card h1.ck-q{margin:0}
+.ck-card .opts{gap:0;font-family:var(--font);font-size:18px}
+.ck-card .opt{padding:12px 10px;border:0;border-radius:0;background:transparent;box-shadow:none;line-height:1.5}
+.ck-card .opt input{margin:4px 0 0;accent-color:var(--brand)}
+.ck-card .opt+.opt{border-top:1px solid var(--line)}
+.ck-card .opt:last-child{margin-top:10px}
+@media(hover:hover){.ck-card .opt:hover{background:var(--surface);border-radius:10px}}
+.ck-card .opt:has(input:checked){background:var(--sky);border-radius:10px;box-shadow:none;border-color:transparent}
+.ck-card .opt:has(input:checked)+.opt{border-color:transparent}
+.ck-card .opt:has(input:focus-visible){border-radius:10px;outline:3px solid var(--focus);outline-offset:1px;z-index:1}
+@media(max-width:700px){
+ .ck .hero.ck-band{padding:4px 0 52px;gap:12px}
+ .ck .ck-card{padding:20px 18px 16px}
+ .ck-card .opt{padding:11px 6px;gap:10px}
+}
 
 </style>
 
@@ -3048,14 +3064,21 @@ function ckStep(root){
   const act = CK_STEPS, pos = ck.step;
   const head = el("div","stack hero ck-band");
   const grew = ckPrevPos >= 0 && pos > ckPrevPos; ckPrevPos = pos;
-  head.append(el("p","eyebrow", `AI Skill Check, question ${ck.step + 1} of ${CK_Q.length}`));
-  // A progress bar: the new segment fills in when the learner moves forward.
-  const prog = el("div","ck-prog"); prog.setAttribute("aria-hidden","true");
-  act.forEach((_, i) => prog.append(el("span", (i <= pos ? "on" : "") + (grew && i === pos ? " now" : ""))));
-  head.append(prog);
+  head.append(el("p","eyebrow","AI Skill Check"));
+  const prog = el("div","ck-prog");
+  prog.setAttribute("role","progressbar");
+  prog.setAttribute("aria-label","Question progress");
+  prog.setAttribute("aria-valuemax",act.length);
+  prog.setAttribute("aria-valuenow",pos+1);
+  prog.setAttribute("aria-valuetext",`Question ${pos+1} of ${act.length}`);
+  const fill = el("span",grew ? "now" : "");
+  fill.style.width = ((pos+1)/act.length*100)+"%";
+  fill.style.setProperty("--from",pos/(pos+1));
+  prog.append(fill); head.append(prog);
   head.style.setProperty("--wd", `-${(performance.now() % 16000) / 1000}s`); // the wave carries on where it was instead of starting over
   root.append(head);
   const card = el("div","kc ck-card");
+  card.append(el("p","eyebrow ico",`${icon("check")}Question ${pos+1} of ${act.length}`));
   const next = el("button","btn", ck.step === CK_STEPS.length - 1 ? "See my learning path" : "Next"); next.type = "button";
   const sync = () => { next.disabled = !ckStepReady(); next.textContent = ck.step === CK_STEPS.length - 1 ? "See my learning path" : "Next"; };
   const [scenario, decision] = ckPrompt(st.q);
