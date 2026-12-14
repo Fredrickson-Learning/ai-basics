@@ -46,7 +46,7 @@ Write the way a colleague talks a learner through the work. Every rule above sti
 - **Talk to the learner as "you."**
 - **Use contractions,** such as "you'll," "don't" and "here's." Use the curly apostrophe (’), like the rest of the course.
 - **Say "let's" for a step you and the learner take together,** such as "Let's look at what the app sends." Use it once or twice in a part, not at the start of every paragraph.
-- **Open each part with one sentence** that says what's coming and why it helps the learner. Put this sentence in the first paragraph under the part heading, never in the heading's grey line. Example: "Let's look at what the AI reads, so you can give it what each task needs."
+- **Open each part with one sentence** that tells the learner what the part is about. Put this sentence in the first paragraph under the part heading, never in the heading's grey line. Example: "When you prompt AI, your prompt is only one part of the context that helps the model decide how to respond."
 - **End each part with a short recap,** two or three sentences long, just before the Key point. Say what the learner can now do. Don't repeat the Key point word for word.
 - **Make the text warm by talking to the learner, not by praising them.** Don't add "Great job," exclamation marks or jokes.
 
