@@ -477,8 +477,7 @@ details.acc>summary::-webkit-details-marker{display:none}
 details.acc>summary::before{content:"+";font-size:20px;width:20px;color:var(--accent);font-weight:800}
 details.acc[open]>summary::before{content:"\2212"}
 details.acc .body{padding:0 18px 16px 48px}
-details.acc.flow-pin{position:sticky;top:var(--where-h,49px);z-index:15;box-shadow:var(--shadow)}
-details.acc.flow-pin[open]>.body{max-height:45vh;overflow-y:auto}
+/* The flowchart in the practice is not pinned and has no height cap. A pinned panel took half the screen and covered the question under it (Emily, Dec 14, 2026). It opens above the questions and scrolls with the page. */
 details.acc.flow-pin .fp-hide,details.acc.flow-pin[open] .fp-show{display:none}
 details.acc.flow-pin[open] .fp-hide{display:inline}
 
@@ -1332,6 +1331,8 @@ section.seg:first-of-type{padding-top:calc(var(--section-gap) - 52px)}
 .seg > :is(p,ul,ol) + :is(p:not(.statement),ul,ol),.seg > h2 + :is(p,ul,ol){margin-top:calc(var(--text-gap) - var(--block-gap))}
 .seg > h3.sub{margin-top:calc(var(--section-gap) - var(--block-gap))}
 .seg > h2 + h3.sub{margin-top:calc(42px - var(--block-gap))}
+/* Dec 12, 2026, Emily: a part's opening sentence sits between the part title and the first section heading. That heading keeps the smaller gap too. */
+.seg > h2 + p + h3.sub{margin-top:calc(42px - var(--block-gap))}
 .seg > h3.sub{margin-bottom:calc(14px - var(--block-gap))}
 .seg > :is(.vis-wrap,.fmap-wrap,.pnotes,.inj,.ladder-wrap,.flow,.tw,.ctx,.reach,.brief){margin-top:0;margin-bottom:0}
 @media (max-width:600px){:root{--block-gap:28px;--text-gap:18px;--section-gap:56px;--part-gap:76px;--band-pad:40px}}
@@ -1434,7 +1435,7 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
 
 <script>
 // Change this date whenever the course content changes.
-const UPDATED = "December 13, 2026";
+const UPDATED = "December 14, 2026";
 const L = {
   kb: "https://app.notion.com/p/416417ee1e9b81db890ac6524a2c85c8",
   date: "https://app.notion.com/p/416417ee1e9b81bbbd84d2bdd72d52ec",
@@ -1506,7 +1507,7 @@ const LESSONS = [
   blocks: [
     {t:"h", text:"Part 1. Choose which tasks to give the AI", why:""},
     {t:"sh", text:"Should I give this task to the AI?"},
-    {t:"p", html:`The AI doesn’t always save you time. A task is a good fit for AI when you do it often, you can check the result quickly, and the AI can get the facts it needs. If you can do a task faster than you can explain it, do it yourself.`},
+    {t:"p", html:`Using AI doesn’t always save you time. A task is a good fit for AI when you do it often, you can check the result quickly, and the AI can get the facts it needs. If you can do a task faster than you can explain it, do it yourself.`},
     {t:"p", html:`Real work rarely arrives as one task. A project is a chain of steps, and the AI does some steps well and others poorly. The table below shows which steps the AI does well and which it does poorly:`},
     {t:"table", plain:true, explore:["good","good","good","bad","bad","plain"],
       examples:["Pulling the themes from three expert interview transcripts.","Turning your meeting notes into the client’s status report template.","Checking a draft job aid against the client’s style guide.","The project budget, when no file you gave it holds the number.","Two interview notes that give different approval limits, $500 and $1,000.","Learning objectives for a new course."],
@@ -1572,7 +1573,7 @@ const LESSONS = [
     {t:"h", text:"Part 2. Choose the right app for your task", why:""},
     {t:"p", html:`Copilot, ChatGPT, Claude and Gemini are each an <b>app</b>: the window you sign in to, type in and upload files to. All four can write, summarize and answer questions, so most tasks can start in any of them. They differ in three ways: what each app can read with no setup, what each one does well and how each company handles your chats.`},
     {t:"frd", html:`<ul class="list"><li><b>Fredrickson pays for Copilot, ChatGPT and Claude.</b> Lesson 5 covers the rules for these three apps.</li><li><b>Fredrickson does not pay for Gemini.</b><span> Keep Fredrickson and client information out of Gemini. This course still covers Gemini, so you can compare the four apps.</span></li></ul>`},
-    {t:"acc", title:"Check whether you have the paid Copilot license", html:`<p class="">Not everyone has a paid license for every app, and Copilot is the easiest to mix up. Every Fredrickson Microsoft 365 account includes Copilot Chat. Only some people also have a paid Microsoft 365 Copilot license.</p><p class="">To check, ask Copilot, “Summarize my three most recent emails.”</p><ul><li draggable="false" class="">If Copilot can read your email, you have the paid license.</li><li draggable="false" class="">If Copilot says it can’t, you have Copilot Chat. Copilot Chat follows the same security rules when you sign in with your Fredrickson account. But Copilot Chat can’t read your email, meetings and files.</li></ul><p>If you aren’t sure which apps you have, ask Luke.</p>`},
+    {t:"acc", title:"Check whether you have the paid Copilot license", html:`<p class="">Not everyone has a paid license for every app, and Copilot is the easiest to mix up. Every Fredrickson Microsoft 365 account includes Copilot Chat. Only some people also have a paid Microsoft 365 Copilot license.</p><p class=""><br></p><p class="">To check, ask Copilot, “Summarize my three most recent emails.”</p><ul><li draggable="false" class="">If Copilot can read your email, you have the paid license.</li><li draggable="false" class="">If Copilot says it can’t, you have Copilot Chat. Copilot Chat follows the same security rules when you sign in with your Fredrickson account. But Copilot Chat can’t read your email, meetings and files.</li></ul><p>If you aren’t sure which apps you have, ask Luke.</p>`},
     {t:"appq", apps:[["Copilot","Microsoft",true],["ChatGPT","OpenAI",true],["Claude","Anthropic",true],["Gemini","Google",false]], tabs:[
       {title:"When should I use it?", cells:["Work already in Microsoft 365, such as a missed meeting or a long email thread","The most features in one app, such as images, voice and web search","Long documents, careful writing and tasks that use files on your computer","Your own work already in Google, such as a Google Doc you wrote. Not for client information."]},
       {title:"What can it read with no setup?", cells:["Word, Excel, PowerPoint, Outlook and Teams, including your email, meetings and files*","Only files you upload. You can link Microsoft 365.","Only files you upload. You can link Microsoft 365.","Gmail, Google Docs and Google Drive"]},
@@ -1589,8 +1590,8 @@ const LESSONS = [
     {t:"gate"},
     {t:"h", text:"Part 3. Choose the model", why:""},
     {t:"sh", text:"Learn what a model is"},
-    {t:"p", html:`The app is the window you type in. The <b>model</b> is the AI behind the app that reads your request and answers it. One app offers a family of models. Each company makes several, and you choose which one answers. Think of the app as a house and the models as the family that lives in it. For example, ChatGPT is the app, and Sol and Astra are two of the models in its family.`},
-    {t:"acc", title:"How is a model made, and why are there so many?", html:`<p><b>How a model is made</b></p><ul class="list"><li>A model is a very large computer program <b>trained on text</b>, such as books, websites and code.</li><li>Over weeks or months, computers adjust billions of numbers inside the model until it can <b>guess the next word</b> in a sentence well.</li><li>People then train it further, so it <b>follows instructions</b> and declines harmful requests.</li><li>Training takes thousands of specialized computers running for months, so <b>only a few companies</b> make the largest models.</li></ul><p><b>Why one menu shows several models</b></p><ul class="list"><li><b>Sizes:</b> Each company makes models in several sizes. A larger model often does better on hard work, but it’s slower and costlier to run.</li><li><b>Versions:</b> Each company releases new models every few months, so newer and older models sit side by side for a while.</li></ul><p><b>Expect the menu to change</b></p><ul class="list"><li>Companies keep adding new models and retiring old ones.</li><li>More apps offer <b>Auto</b>, which chooses the model for you. This is called <b>model routing</b>.</li><li>The choice stays the same: a <b>smaller model for quick work</b>, a <b>larger model for hard work</b>.</li></ul>`},
+    {t:"p", html:`The app is the window you type in. The <b>model</b> is the AI behind the app that reads your request and answers it. One app offers a family of models. Think of the app as a house and the models as the family that lives in it. For example, ChatGPT is the app, and Sol and Astra are two of the models in its family.`},
+    {t:"acc", title:"How is a model made, and why are there so many?", html:`<p><b>How a model is made</b></p><ul class="list"><li>A model is a very large computer program <b>trained on text</b>, such as books, websites and code.</li><li>Over weeks or months, computers adjust billions of numbers inside the model until it can <b>guess the next word</b> in a sentence well.</li><li>Human reviewers, and sometimes other AI models, then train it further, so it <b>follows instructions</b> and declines harmful requests.</li><li>Training takes thousands of specialized computers running for months, so <b>only a few companies</b> make the largest models.</li></ul><p><b>Why one menu shows several models</b></p><ul class="list"><li><b>Sizes:</b> Each company makes models in several sizes. A larger model often does better on hard work, but it’s slower and costlier to run.</li><li><b>Versions:</b> Each company releases new models every few months, so newer and older models sit side by side for a while.</li></ul><p><b>Expect the menu to change</b></p><ul class="list"><li>Companies keep adding new models and retiring old ones.</li><li>More apps offer <b>Auto</b>, which chooses the model for you. This is called <b>model routing</b>.</li><li>The choice stays the same: a <b>smaller model for quick work</b>, a <b>larger model for hard work</b>.</li></ul>`},
     {t:"sh", text:"Match the model size to the task"},
     {t:"p", html:`Most apps offer models in several sizes. A model’s <b>size</b> tells you how hard a task it can handle. A larger model often does better on hard work, such as a long document or many rules at once. It is also slower and uses more of your <b>usage limit</b>: the amount of AI use your plan allows before you must wait or switch to a smaller model. A smaller model answers faster and uses less of your limit.`},
     {t:"table", head:["The task","What to choose"], rows:[
@@ -1614,7 +1615,7 @@ const LESSONS = [
             ["Thought for 3 seconds", `<p>Learn the SBI model to give clear feedback in one-on-ones and follow up well. Practice with three scenarios in this 45-minute course for new managers.</p>`, "Exactly 150 characters, and it keeps every main point.", "good"],
             ["Thought for 4 seconds", `<p>New managers learn the SBI model to give clear feedback in one-on-ones and follow up well, then practice with three realistic scenarios. 45 minutes.</p>`, "148 characters, so it fits. The everyday model did the same job with less of your limit.", "ok"]],
           why:"Haiku answered without thinking and wrote 175 characters. Sonnet and Opus each thought for a few seconds, counted the characters and fit the limit. Part 4 shows a second fix on this same task: more thinking time for Haiku."}]},
-    {t:"acc", title:"Will I reach my limit, and how do I check?", html:`<p>Probably not at first. Most early chats are one question and one answer, and those use little. Long documents and agents use far more. An agent is AI that does a whole task for you, such as opening and saving files. Part 5 explains agents. Matching the model to the task now builds the habit before your work grows.</p><ul class="list"><li><b>Claude:</b> Select your name in the lower left, then select <b>Settings</b> &gt; <b>Usage</b>. The page shows how much you’ve used and when your limit resets.</li><li><b>ChatGPT:</b> ChatGPT tells you in the chat when you reach a limit, and when you can use that model again.</li><li><b>Copilot:</b> Copilot tells you when you reach the limit for a model, then switches you to Auto.</li></ul>`},
+    {t:"acc", title:"Will I reach my limit, and how do I check?", html:`<p class="">Probably not at first. Most early chats are one question and one answer, and don’t use up many tokens. Long documents and agents use far more. An agent is AI that does a whole task for you, such as opening and saving files. Part 5 explains agents. Matching the model to the task now builds the habit before your work grows.</p><ul class="list"><li draggable="false" class=""><b>Claude:</b> Select your name in the lower left, then select <b>Settings</b> &gt; <b>Usage</b>. The page shows how much you’ve used and when your limit resets.</li><li draggable="false" class=""><b>ChatGPT:</b> ChatGPT tells you in the chat when you reach a limit, and when you can use that model again.</li><li draggable="false" class=""><b>Copilot:</b> Copilot tells you when you reach the limit for a model, then switches you to Auto.</li></ul>`},
     {t:"sh", text:"Find the models in your app"},
     {t:"p", html:`Select an app to see the models in its menu as of November 2026. Companies rename and replace models every few months, so check the menu in your app. The menu usually says which model is the most capable and which is the fastest.`},
     {t:"tabs", tabs:[
@@ -1790,32 +1791,36 @@ const LESSONS = [
   ]
 },
 {
-  title: "Give the AI what it needs", min: 41,
+  title: "Give the AI what it needs", min: 43,
   terms: "",
   builds: "Choose what to give the AI and what to leave out. Choose where to put directions and files. Find out why the AI stops following your rules, and set it up to keep them. Learn which habits last when the apps change.",
   fits: "",
   intro: "Most weak replies come from what the AI was given, not from the model. Learn what to give the AI, what to leave out and where to put each piece.",
   blocks: [
     {t:"h", text:"Part 1. See what the AI reads", why:""},
+    {t:"p", html:`When you prompt AI, your prompt is only one part of the context that helps the model decide how to respond.`},
     {t:"sh", text:"Learn what the context is"},
     {t:"p", html:`Each time you send a message, the app sends the model a set of text to read. This set of text is called the <b>context</b>. The model has no other source, so the context decides how good the reply can be.`},
-    {t:"html", html:`<figure class="ctx" aria-labelledby="ctx-t"><figcaption class="ctx-t" id="ctx-t">What the app sends the model with each message</figcaption><ol class="ctx-list">
-<li><b>Custom instructions</b><span>You save them once. The app adds them to every new chat. The AI can still miss one.</span></li>
-<li><b>Project instructions and files</b><span>The app adds them to every chat inside that project.</span></li>
-<li><b>Memory</b><span>Facts the app saved from your past chats. Some apps can also look up a past chat.</span></li>
-<li><b>Files, connectors and web search</b><span>Files you attach, and what a connector or a web search brings back.</span></li>
-<li><b>The chat so far</b><span>Every message you sent and every reply.</span></li>
-<li class="ctx-new"><b>Your new message</b><span>The prompt you just typed.</span></li></ol><p class="ctx-end">The model reads nothing outside this list.</p></figure>`},
-    {t:"note", html:`<b>Is the AI learning from you?</b> No. Your chats don’t change the model. The model changes only when the company that makes it releases a new version. The AI seems to learn because memory and project files add facts to each new chat. Those facts sit in the context, not in the model. Some apps can use your chats to train a future version, but only if the app’s settings allow it. Lesson 5 shows how to check each app.`},
-    {t:"sh", text:"Give the AI enough, and nothing extra"},
-    {t:"p", html:`Too little context gives a generic reply, because the AI has to guess. Too much context also gives a worse reply. The model follows each part less closely as the context grows, and an old file can pull the reply off course.`},
-    {t:"p", html:`For example, you want a summary of Tuesday’s client call for your project lead. Select each tab to compare three amounts of context.`},
+    {t:"html", html:`<figure class="ctx" aria-labelledby="ctx-t"><figcaption class="ctx-t" id="ctx-t">CONTEXT MAY INCLUDE...</figcaption><ol class="ctx-list">
+<li draggable="false"><b>Custom instructions</b><span>You save them once. The app adds them to every new chat. The AI can still miss one.</span></li>
+<li draggable="false"><b>Project instructions and files</b><span>The app adds them to every chat inside that project.</span></li>
+<li draggable="false"><b>Memory</b><span>Facts the app saved from your past chats. Some apps can also look up a past chat.</span></li>
+<li draggable="false"><b>Files, connectors and web search</b><span>Files you attach, and what a connector or a web search brings back.</span></li>
+<li draggable="false"><b>The chat so far</b><span>Every message you sent and every reply.</span></li>
+<li class="ctx-new" draggable="false"><b>Your new message</b><span>The prompt you just typed.</span></li></ol></figure>`},
+    {t:"sh", text:"The model can only read so much at one time"},
+    {t:"p", html:`The <b>context window</b> is the most text a model can read at one time. It holds everything in the list above, plus the reply the model writes. Each new message and reply adds to it.`},
+    {t:"p", html:`You can think of the context window as <b>working memory</b>. Working memory is what you hold in mind while you do a task, such as a sign-in code you read on your phone and type on your laptop. You can hold only a few things at once. In the same way, the model can use only the text in its context window, and the window has a limit. For the technical details, ${a("https://platform.claude.com/docs/en/build-with-claude/context-windows","read Anthropic’s page on context windows")}. It’s written for developers.`},
+    {t:"note", html:`<b>Is the AI learning from you?</b> The model isn’t. Your chats don’t change the model. The model changes when the company that makes it releases or updates a version. The app can still keep facts about you. As of December 2026, Memory in Claude, ChatGPT and Copilot can save facts from your chats even when you don’t ask. The app adds those facts to the context of later chats, so they sit in the context, not in the model. You can review the memories the app saved and delete them. Whether Memory is on depends on your plan, your admin’s settings and your own settings. Some apps can use your chats to train a future version if the app’s settings allow it.`},
+    {t:"sh", text:"Context: Don’t give the model too little or too much"},
+    {t:"p", html:`Too little context gives you a generic reply, because the AI has to guess. Too much context gives you a worse reply too. The model follows each part less closely as the context grows, and an old file can mix out-of-date facts into the reply.`},
+    {t:"p", html:`Let’s look at an example. You want a summary of Tuesday’s client call for your project lead. Select each tab to compare three amounts of context.`},
     {t:"tabs", tabs:[
       {title:"Too little", html:`<p>You type, “Summarize the call.”</p><p>The AI has no notes from the call, so it asks you for them or writes a summary of what client calls usually cover.</p>`},
       {title:"Too much", html:`<p>You ask for a summary in a project that holds 40 files: every proposal for this client since 2023, last year’s call notes and three drafts of the brief.</p><p>The summary mixes in last year’s budget, because the AI can’t tell which files are current.</p>`},
       {title:"Just right", html:`<p>You attach Tuesday’s call notes and the current brief. You say the reader is your project lead, who needs the decisions and the next steps.</p><p>The summary lists the three decisions and who owns each next step.</p>`}]},
     {t:"p", html:`You know far more about your project than your request says. Before you send a request, ask what a newcomer to the project would need:<ul class="list"><li>Who is the work for?</li><li>What does a good result let them do?</li><li>Which standards apply?</li><li>What must stay as it is?</li><li>Which files should the AI use?</li></ul>`},
-    {t:"sort", goal:"You’re Dana: decide what Claude needs for a storyboard review.", prompt:`Dana, an instructional designer at Fredrickson, works in her work account. Acme agreed in writing that Fredrickson can use AI. Dana drafted the storyboard for Lesson 1 of the Acme course. She types, “Review this storyboard and suggest improvements,” and attaches the storyboard. Claude can read only the storyboard. Drag each item to the pile it fits, or select a pile.`, piles:["Add it","Leave it out"], say:"Dana should",
+    {t:"sort", goal:"You’re Dana: decide what Claude needs for a storyboard review.", prompt:`Dana, the instructional designer from Lesson 1, works in her work account. Acme agreed in writing that Fredrickson can use AI. Dana drafted the storyboard for Lesson 1 of the Acme course. She types, “Review this storyboard and suggest improvements,” and attaches the storyboard. Claude can read only the storyboard. Drag each item to the pile it fits, or select a pile.`, piles:["Add it","Leave it out"], say:"Dana should",
       cards:[["Who the learners are: Acme’s new managers, who will approve expenses for the first time.",0,"Without the learners, Claude suggests changes for a general audience."],
         ["Every proposal Fredrickson has sent Acme since 2023.",1,"Old proposals say nothing about this storyboard, and Claude may suggest changes to match them."],
         ["What a good lesson does: a manager can approve an expense under $500 correctly.",0,"The goal tells Claude what to judge each screen against."],
@@ -1825,6 +1830,7 @@ const LESSONS = [
         ["Another client’s course on approving expenses.",1,"That course is another client’s content. Add it to AI only with that client’s permission, and keep it out of Acme’s chat."],
         ["Acme’s expert feedback on the first draft.",0,"Claude can check whether the new draft addresses each comment."]]},
     {t:"p", html:`Choosing what goes in the context is called <b>context engineering</b>. You may also hear <b>prompt engineering</b>, which means writing a strong prompt. A prompt is only one part of the context. Parts 2 to 4 show where each piece of the context goes.`},
+    {t:"p", html:`To recap, you can now name what the app sends the model with each message. You can explain what the context window is. You can also choose what a request needs before you send it.`},
     {t:"statement", text:"Give the AI what the task needs, and leave out the rest."},
     {t:"gate"},
     {t:"h", text:"Part 2. Put directions in a prompt or in custom instructions", why:""},
@@ -1953,7 +1959,7 @@ const LESSONS = [
     {t:"p", html:`Use the notes file in three steps.<ol class="list"><li>Save the notes file in the project.</li><li>Start each work session in a new chat in that project.</li><li>At the end of the session, ask the AI to rewrite the notes with today’s rules, decisions and next steps. Check the notes, then replace the file in the project.</li></ol>`},
     {t:"p", html:`Write the reason with each decision. Then the AI is less likely to suggest something you already ruled out.`},
     {t:"branch", title:"You’re Dana: find out why the AI forgot a client’s rule", intro:"This story is made up. You make Dana’s choices, and each choice changes what happens.", start:"start", nodes:{
-      start:{say:"Dana, an instructional designer at Fredrickson, has spent three days on a proposal for Acme, a client. Acme agreed in writing that Fredrickson can use AI on the proposal. Dana did all the work in one Claude chat in her work account. On day one, she told Claude that Acme calls its staff “associates,” not “employees.” Today, Claude’s drafts say “employees.”", q:"You’re Dana. What do you do first?",
+      start:{say:"Dana, the instructional designer from Lesson 1, has spent three days on a proposal for Acme, a client. Acme agreed in writing that Fredrickson can use AI on the proposal. Dana did all the work in one Claude chat in her work account. On day one, she told Claude that Acme calls its staff “associates,” not “employees.” Today, Claude’s drafts say “employees.”", q:"You’re Dana. What do you do first?",
         choices:[["Tell Claude the rule again in this chat","repeat"],["Switch to Opus, a more capable model","opus"],["Start a new chat with a summary of the work","fresh"]]},
       fresh:{say:"Dana asks Claude for a handoff note. Claude’s note lists the goal, the lessons drafted and the next step, but it leaves out the “associates” rule. Dana spots the gap and adds the rule. In a new chat with the note, the drafts say “associates” again.", q:"The proposal will take two more weeks, across many chats. Where do you save the rule?",
         choices:[["In my custom instructions, since Acme is my main client this month","ci"],["In a project for Acme, in the project’s instructions","project"]]},
@@ -1991,7 +1997,7 @@ const LESSONS = [
         ["ChatGPT cannot open a job aid page in Notion.",1,"Paste the page into the chat, or use the Notion connector in ChatGPT."],
         ["Your prompt gives the goal, the reader, the format and an example. The app has every file it needs. The plan still skips steps.",3,"The prompt and the files are right, so a more capable model or more thinking time is the next change."]]},
     {t:"branch", title:"You’re Dana: recover from a generic outline", intro:"This story is made up. You make Dana’s choices, and each choice changes what happens.", start:"start", nodes:{
-      start:{say:"Dana, an instructional designer at Fredrickson, works in her work account. Acme agreed in writing that Fredrickson can use AI. Dana works in her Acme project in Claude, which holds the three interview transcripts. She types, “Write an outline for the expense approval course.” Claude replies:", dialog:["Claude’s outline","1. Introduction to business expenses. 2. Company policy overview. 3. Best practices for approvals. 4. Final quiz."], q:"The outline could be for any company. You’re Dana. What do you do first?",
+      start:{say:"Dana, the instructional designer from Lesson 1, works in her work account. Acme agreed in writing that Fredrickson can use AI. Dana works in her Acme project in Claude, which holds the three interview transcripts. She types, “Write an outline for the expense approval course.” Claude replies:", dialog:["Claude’s outline","1. Introduction to business expenses. 2. Company policy overview. 3. Best practices for approvals. 4. Final quiz."], q:"The outline could be for any company. You’re Dana. What do you do first?",
         choices:[["Switch to Opus, a more capable model, and ask again","opus"],["Tell Claude the three themes, the learners, the 20-minute length and the format you want","context"],["Write the outline yourself","self"]]},
       opus:{end:true, ok:false, say:"Opus writes a longer, more polished outline. The outline is still about business expenses in general. Nothing in Dana’s prompt names the themes, the learners or the length.", title:"A stronger model guessed the same way",
         debrief:"A generic reply usually means the prompt left something out. Rewrite the prompt first. Change the model last, after the prompt and the files are right."},
@@ -3176,7 +3182,7 @@ function mountOutline(n, heads, jump){
   if(drawer.open) drawer.close();
   document.body.classList.add("in-lesson");
   const where = el("div","where");
-  // The flowchart panel in the practice sticks just below this bar, so share the bar's height.
+  // Shares this bar's height as --where-h. Nothing uses it now that the practice flowchart is not pinned.
   if(window.ResizeObserver) new ResizeObserver(() => { if(where.isConnected && where.offsetHeight) document.documentElement.style.setProperty("--where-h", where.offsetHeight+"px"); }).observe(where);
   const wlabel = el("span","wlabel"); wlabel.setAttribute("aria-hidden","true");
   const burger = burgerButton("Course outline");
