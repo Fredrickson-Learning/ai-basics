@@ -477,8 +477,7 @@ details.acc>summary::-webkit-details-marker{display:none}
 details.acc>summary::before{content:"+";font-size:20px;width:20px;color:var(--accent);font-weight:800}
 details.acc[open]>summary::before{content:"\2212"}
 details.acc .body{padding:0 18px 16px 48px}
-details.acc.flow-pin{position:sticky;top:var(--where-h,49px);z-index:15;box-shadow:var(--shadow)}
-details.acc.flow-pin[open]>.body{max-height:45vh;overflow-y:auto}
+/* The flowchart in the practice is not pinned and has no height cap. A pinned panel took half the screen and covered the question under it (Emily, Dec 14, 2026). It opens above the questions and scrolls with the page. */
 details.acc.flow-pin .fp-hide,details.acc.flow-pin[open] .fp-show{display:none}
 details.acc.flow-pin[open] .fp-hide{display:inline}
 
@@ -3183,7 +3182,7 @@ function mountOutline(n, heads, jump){
   if(drawer.open) drawer.close();
   document.body.classList.add("in-lesson");
   const where = el("div","where");
-  // The flowchart panel in the practice sticks just below this bar, so share the bar's height.
+  // Shares this bar's height as --where-h. Nothing uses it now that the practice flowchart is not pinned.
   if(window.ResizeObserver) new ResizeObserver(() => { if(where.isConnected && where.offsetHeight) document.documentElement.style.setProperty("--where-h", where.offsetHeight+"px"); }).observe(where);
   const wlabel = el("span","wlabel"); wlabel.setAttribute("aria-hidden","true");
   const burger = burgerButton("Course outline");
