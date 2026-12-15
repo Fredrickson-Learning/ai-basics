@@ -1433,8 +1433,6 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
 @media(hover:hover){.ck-card .opt:hover{background:#EFF9FE}}
 .ck-card .opt:has(input:checked){background:#D5EFFB;box-shadow:none;color:var(--brand)}
 .ck-card .opt:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:1px}
-.ck-turn .ck-back{padding:0 6px 0 0;border:0;background:transparent;color:var(--brand);cursor:pointer;gap:8px;font:700 15px/1.3 var(--font-head)}
-.ck-back:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:700px){
  .ck .hero.ck-band{padding:4px 0 48px;gap:10px}
  .ck .ck-flight{width:clamp(76px,24vw,112px)}
@@ -1444,6 +1442,11 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
  .ck-turn .ck-actions .btn{padding-inline:16px}
 }
 @media(max-width:360px){.ck-turn .ck-actions .btn{padding-inline:10px;gap:4px}}
+.ck-turn .ck-actions{justify-content:flex-end}
+.ck-feedback{margin-top:10px;scroll-margin:14px}
+.ck-feedback:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.ck-card .opt:has(input:disabled){cursor:default}
+.ck-card .opt:has(input:disabled:not(:checked)){background:transparent}
 .ck-shortcut{display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:6px 0;line-height:1.55}
 .ck-shortcut input{width:20px;height:20px;flex:none;margin:3px 0 0;accent-color:var(--brand)}
 .ck-shortcut input:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
@@ -2862,15 +2865,14 @@ const CK_UNSURE = "I’m not sure yet";
 const CK_Q = [
   {"part":"1-1","q":"You have 30 comments about onboarding. You need to find common themes and decide what to improve first. How would you divide the work?","choices":["AI identifies themes. AI sets priorities.","AI identifies themes. You set priorities.","You identify themes. AI sets priorities.","You identify themes. You set priorities."],"correct":1,"why":"AI can group similar comments quickly. You know the program’s goals and resources, so you decide which improvements come first."},
   {"part":"1-2","q":"You have a paid Microsoft 365 Copilot license. No other AI app is connected to Outlook. Which app can summarize an email thread without you copying it?","choices":["ChatGPT","Claude","Copilot","Gemini"],"correct":2,"why":"Copilot can read the thread in Outlook. Choose an app that already has access to the material you need."},
-  {"part":"2-1","q":"You gave AI a year of meeting notes and asked it to list the decisions made at Tuesday’s meeting. It included decisions from earlier meetings. Which notes would you share in a new chat?","choices":["All the notes, with Tuesday’s first","Only Tuesday’s meeting notes","This month’s meeting notes","All the notes on the same topic"],"correct":1,"why":"Tuesday’s notes are the source for what the team decided that day. Including other meetings gives AI more chances to mix up when decisions were made."},
+  {"part":"2-1","q":"You gave AI a year of meeting notes and asked it to list the decisions made at Tuesday’s meeting. It included decisions from earlier meetings. Which notes would you share in a new chat?","choices":["All the notes, with Tuesday’s first","Only Tuesday’s meeting notes","This month’s meeting notes","All the notes on the same topic"],"correct":1,"why":"The information AI uses to answer is called <b>context</b>. Sharing only Tuesday’s notes keeps earlier decisions out of the summary."},
   {"part":"2-5b","q":"An AI draft claims a study found an 80% increase in retention. You can’t find the study. What should you do before sharing?","choices":["Ask AI how confident it is.","Check whether another chatbot agrees.","Round the figure to an estimate.","Verify the claim in a reliable source or remove it."],"correct":3,"why":"Check that the source exists and supports the figure. Agreement between chatbots doesn’t verify a claim."},
-  {"part":"3-2","q":"An AI agent can write and send emails. You want to review a client update before it goes out. Which instruction leaves the final decision with you?","choices":["Save the draft and wait for my approval to send it.","Send it after checking the facts.","Show me the draft and send it in an hour.","Send it and copy me on the email."],"correct":0,"why":"Waiting for approval gives you time to edit the message or decide against sending it. A timer or a copy of the email gives you no such control. For a draft alone, keep sending access off."},
-  {"part":"3-3","q":"An agent needs to save a table of public vendor prices. Your client folder contains a private budget. What access does the agent need?","choices":["Vendor sites and an empty folder","Vendor sites and the client folder","The client folder and email","Vendor sites and your inbox"],"correct":0,"why":"An empty folder gives the agent a place to save the table without exposing client files."},
-  {"part":"3-4","q":"You asked an agent to update a report. The budget file also shows a recent edit. What do you do first?","choices":["Share the finished report.","Restore the entire folder.","Ask the agent to undo everything.","Check who edited the budget and what changed."],"correct":3,"why":"Check version history before undoing anything. The edit might belong to a teammate."},
-  {"part":"4-1","q":"Your team has separate skills for internal and client updates. You need this week’s client update. What do you use?","choices":["Internal skill and current notes","Client skill and last week’s update","Client skill and current notes","Internal skill and last week’s update"],"correct":2,"why":"The client skill fits the audience. This week’s notes supply the facts."},
+  {"part":"3-2","q":"Your AI tool can write and send emails for you. You want to review a client update before it goes out. What would you tell the AI?","choices":["Save the draft and wait for my approval to send it.","Send it after checking the facts.","Show me the draft and send it in an hour.","Send it and copy me on the email."],"correct":0,"why":"AI that takes actions on your behalf is called an <b>agent</b>. Ask it to save a draft and wait for your approval so you can decide whether to send it."},
+  {"part":"3-3","q":"You want AI to look up public prices on vendor websites and save a comparison table. Your client folder holds a private budget. What would you give the AI access to?","choices":["Vendor sites and an empty folder","Vendor sites and the client folder","The client folder and email","Vendor sites and your inbox"],"correct":0,"why":"The AI can read the prices on the vendor sites and save the table in an empty folder. That keeps the client’s budget private."},
+  {"part":"3-4","q":"You asked AI to update a report. You notice someone also edited the budget file. What do you do first?","choices":["Share the finished report.","Restore the entire folder.","Ask AI to undo everything.","Check who edited the budget and what changed."],"correct":3,"why":"Check the file’s <b>version history</b> to see who changed what. Undoing all changes could erase a teammate’s work."},
+  {"part":"4-1","q":"Your team saved AI instructions for two kinds of updates, internal and client-facing. What would you use for this week’s client update?","choices":["Internal instructions and this week’s notes","Client instructions and last week’s report","Client instructions and this week’s notes","Internal instructions and last week’s report"],"correct":2,"why":"A saved set of instructions for a recurring task is called a <b>skill</b>. The client skill fits your audience, and this week’s notes supply the facts."},
   {"part":"5-2","q":"You’re using Claude in your Fredrickson work account. You want to paste in notes from a client kickoff call. What must happen first?","choices":["You remove the client’s name.","Luke approves Claude for work.","The client gives written permission.","You rewrite the notes in your own words."],"correct":2,"why":"Kickoff notes contain client information even in your own words. Confirm that the Engagement Lead has the client’s permission in writing before adding the notes."}
 ];
-
 const CK_STEPS = CK_Q.map(q => ({ ...q, opts: [...q.choices, CK_UNSURE] }));
 
 let ck = null; // answers while the check is open: step -1 is the intro, CK_STEPS.length is the results
@@ -2892,7 +2894,7 @@ function ckLoad(a){
   if(!a || a.v !== CK_VERSION || typeof a.skipAgents !== "boolean" || !Array.isArray(a.picks) || a.picks.length !== CK_Q.length || a.step !== CK_Q.length) return null;
   return ckRoute(a).every(i => Number.isInteger(a.picks[i]) && a.picks[i]>=0 && a.picks[i]<=CK_Q[i].choices.length) ? a : null;
 }
-function ckStepReady(){ return ck.picks[ck.step] >= 0; }
+
 function ckLessonItems(a,n){
   return ckRoute(a).filter(i=>parseInt(CK_Q[i].part,10)===n+1);
 }
@@ -2929,7 +2931,7 @@ function renderCheck(){
   ckShownStep = ck.step;
   app.replaceChildren(where, root);
   syncBurger();
-  window.scrollTo(0,0);
+  if(ck.step<0 || ck.step>=CK_STEPS.length || ck.picks[ck.step]<0) window.scrollTo(0,0);
   autoWhere(where, root.querySelector(".hero"));
 }
 function ckGo(step){ ck.step = step; renderCheck(); const h = app.querySelector("h1"); if(h){ h.tabIndex = -1; h.focus({preventScroll:true}); } }
@@ -2939,7 +2941,7 @@ function ckIntro(root){
   const hero = el("div","stack hero");
   hero.append(el("p","eyebrow","Optional"), el("h1",null,"Find your path through the course"),
     el("p","lede","See where to focus and which lessons you can skim."),
-    el("p",null,"Choose what you’d do at work. “I’m not sure yet” flags a topic for practice. This check is ungraded and every lesson stays open."),
+    el("p",null,"Choose what you’d do at work or select “I’m not sure yet.” Once you submit, you’ll see feedback and can’t change that answer. This check is ungraded."),
     el("div","ck-facts",'<span class="chip" id="ck-total"></span><span class="chip">About 4–6 minutes</span><span class="chip">Saved in this browser</span>'));
   root.append(hero);
   const shortcut=el("label","ck-shortcut");
@@ -2947,13 +2949,13 @@ function ckIntro(root){
   const total=hero.querySelector("#ck-total"); total.setAttribute("aria-live","polite");
   const syncCount=()=>{ total.textContent=ckRoute(ck).length+" questions"; };
   box.addEventListener("change",()=>{ck.skipAgents=box.checked;syncCount();});
-  shortcut.append(box,el("span",null,"<b>I haven’t used an AI agent yet.</b><br>Skip the three agent questions and recommend Lesson 3 for me."));
+  shortcut.append(box,el("span",null,"<b>I haven’t used AI to take actions for me, like organizing files or sending emails.</b><br>Skip those three questions and recommend Lesson 3 for me."));
   root.append(shortcut); syncCount();
 
   const acts = el("div","ck-actions ck-begin");
   const home = el("a","textlink", saved ? "Go to the home page" : "Skip to Lesson 1"); home.href = saved ? "#home" : "#lesson-1";
   if(!saved) home.addEventListener("click", setCkSkipped);
-  const start = el("button","btn", ck.picks.some(p=>p>=0) ? "Continue" : saved ? "Take the check again" : "Start"); start.type = "button";
+  const start = el("button","btn", saved ? "Start a new check" : "Start"); start.type = "button";
   start.addEventListener("click", () => ckGo(0));
   acts.append(start, home); root.append(acts);
   if(saved && ckLoad(saved.answers)){
@@ -3010,9 +3012,12 @@ function ckStep(root){
   head.append(flight);
   root.append(head);
   const card = el("div","kc ck-card");
-  const next = el("button","btn",(pos === act.length - 1 ? "See my learning path" : "Next"));
-  next.type = "button";
-  const sync = () => { next.disabled = !ckStepReady(); };
+  const index=ck.step;
+  let pick=ck.picks[index];
+  const submitted=pick>=0;
+  const next=el("button","btn",submitted ? (pos===act.length-1 ? "See my learning path" : "Next") : "Submit");
+  next.type="button";
+  next.disabled=!submitted;
   const [scenario, decision] = ckPrompt(st.q);
   const context = [scenario, st.assume].filter(Boolean).join(" ");
   if(context){
@@ -3023,7 +3028,10 @@ function ckStep(root){
   h1.id = "ck-h";
   if(context) h1.setAttribute("aria-describedby","ck-scenario");
   card.append(h1);
-  const opts = ckRadios("ck" + ck.step, st.opts, ck.picks[ck.step], i => { ck.picks[ck.step] = i; sync(); });
+  const opts = ckRadios("ck"+index,st.opts,pick,i=>{
+    if(submitted || ck.picks[index]>=0) return;
+    pick=i; next.disabled=false;
+  });
   opts.setAttribute("aria-labelledby","ck-h");
   if(context) opts.setAttribute("aria-describedby","ck-scenario");
   card.append(opts);
@@ -3031,15 +3039,35 @@ function ckStep(root){
   turn.append(card);
   root.append(turn);
   const acts = el("div","ck-actions");
-  const back = el("button","textlink ck-back","Back"); back.type = "button";
-  back.addEventListener("click", () => ckGo(pos > 0 ? act[pos-1] : -1));
-  next.addEventListener("click", () => {
-    const end = pos === act.length - 1;
-    if(end) ckSave();
-    ckGo(end ? CK_STEPS.length : act[pos+1]);
+  if(submitted){
+    opts.querySelectorAll("input").forEach(input=>{input.disabled=true;});
+    const correct=pick===st.correct, unsure=pick===st.choices.length;
+    const label=correct ? "That’s right." : unsure ? "You’ll practice this in Lesson "+parseInt(st.part,10)+"." : "Best choice";
+    const feedback=el("div","ck-miss ck-feedback");
+    feedback.tabIndex=-1;
+    feedback.setAttribute("role","group");
+    feedback.setAttribute("aria-labelledby","ck-feedback-title");
+    feedback.setAttribute("aria-describedby","ck-feedback-reason");
+    const title=el("p","q",label); title.id="ck-feedback-title";
+    const reason=el("p",null,(correct ? "" : "<b>"+st.choices[st.correct]+"</b><br>")+st.why);
+    reason.id="ck-feedback-reason";
+    feedback.append(title,reason);turn.append(feedback);
+  }
+  next.addEventListener("click",()=>{
+    if(index!==ck.step || pick<0) return;
+    if(!submitted){
+      if(ck.picks[index]>=0) return;
+      ck.picks[index]=pick;
+      if(pos===act.length-1) ckSave();
+      renderCheck();
+      const feedback=app.querySelector(".ck-feedback");
+      feedback.focus({preventScroll:true});
+      feedback.parentElement.querySelector(".ck-actions").scrollIntoView({block:"nearest"});
+      return;
+    }
+    ckGo(pos===act.length-1 ? CK_STEPS.length : act[pos+1]);
   });
-  acts.append(back, next); turn.append(acts);
-  sync();
+  acts.append(next);turn.append(acts);
 }
 
 function ckResults(root){
@@ -3049,46 +3077,31 @@ function ckResults(root){
   const hero=el("div","stack hero");
   hero.append(el("p","eyebrow","AI Skill Check"),el("h1",null,"Your learning path"),
     el("p","lede",n===5 ? "Start with Lesson 5. You can skim the earlier lessons and slow down anywhere you need practice." : "Start with Lesson "+n+". Complete Lesson 5 for Fredrickson’s rules on client work."),
-    el("p",null,"This is a suggested path. You can open any lesson and change your answers anytime."));
+    el("p",null,"You can open any lesson. Retake the full check anytime for a new recommendation."));
   root.append(hero);
   const reasons=[
     "Decide what to delegate and which app can access your material.",
     "Choose the right sources and verify claims before sharing.",
-    "Set limits for an agent and check what it changed.",
+    "Decide what AI can do for you and check its changes.",
     "Choose a team skill that fits your audience and use current information.",
     "Complete this lesson even if you know the permission rule. It also covers approved accounts, client disclosures and new tools."
   ];
   LESSONS.forEach((ls,i)=>{
     const sec=el("div","stack");
     const tag=plan[i];
-    const ids=ckLessonItems(ck,i);
-    const intro=tag==="Skim" ? "Skim the key points. " : tag==="Review" ? "Revisit the question you flagged or missed. " : tag==="Focus here" ? "Work through the practice. " : "";
-    const reason=i===2 && ck.skipAgents ? "You skipped the agent questions. Practice giving an agent a brief, limiting access and reviewing edits." : intro+reasons[i];
+    const intro=tag==="Skim" ? "Skim the key points. " : tag==="Review" ? "Review the examples. " : tag==="Focus here" ? "Work through the practice. " : "";
+    const reason=i===2 && ck.skipAgents ? "Learn how to give AI a task, limit what it can access and review its changes." : intro+reasons[i];
     const head=el("h2",null,"Lesson "+(i+1)+". "+ls.title);
     sec.append(head,el("p","ck-lsum",'<span class="chip'+(tag==="Skim"?"":" ok")+'">'+tag+'</span>'),el("p",null,reason));
-    const missed=ids.filter(k=>ck.picks[k]!==CK_Q[k].correct);
-    if(missed.length){
-      const detail=el("details","kb-check");
-      detail.append(el("summary",null,missed.length===1 ? "Review this question" : "Review these questions"));
-      const list=el("ul","ck-prows");
-      missed.forEach(k=>{
-        const q=CK_Q[k],pick=ck.picks[k];
-        const li=el("li","ck-prow"),m=el("div","ck-miss");
-        m.append(el("p","q",q.q),el("p",null,"<b>Your answer</b> · "+CK_STEPS[k].opts[pick]),
-          el("p",null,"<b>Best choice</b> · "+q.choices[q.correct]),el("p",null,q.why));
-        li.append(m); list.append(li);
-      });
-      detail.append(list); sec.append(detail);
-    }
     const go=el("a","textlink","Open Lesson "+(i+1)); go.href="#lesson-"+(i+1);
     sec.append(go);root.append(sec);
   });
 
   const acts = el("div","ck-actions");
   const a = el("a","btn",`Start Lesson ${n}`); a.href = "#lesson-" + n; acts.append(a);
-  const edit = el("button","textlink ck-edit","Change my answers"); edit.type = "button";
-  edit.addEventListener("click", () => ckGo(-1));
-  acts.append(edit);
+  const retry=el("button","textlink ck-edit","Retake the Skill Check");retry.type="button";
+  retry.addEventListener("click",()=>{ckReset();ckGo(-1);});
+  acts.append(retry);
   root.append(acts);
 }
 
