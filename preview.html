@@ -237,7 +237,9 @@ a.ck-lrow:hover .t{text-decoration:underline}
 .stepx-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:10px 26px;align-items:stretch}
 .stepx-grid[hidden],.stepx .tbl[hidden]{display:none}
 .stepx-step{grid-column:1;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:13px 16px;min-height:64px;font:700 17px/1.32 var(--font);color:var(--brand-ink);background:var(--bg);cursor:pointer;width:100%}
-.stepx-step[aria-expanded="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.stepx-step[aria-expanded="true"]{background:#E3F4FC;color:#0E4B50;border-color:#0E4B50;box-shadow:inset 0 0 0 1px #0E4B50}
+.stepx-step:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(max-width:720px){.stepx-step[aria-expanded="true"] .stepx-chev{transform:rotate(135deg)}}
 .stepx-step[aria-expanded="false"]:hover{border-color:var(--brand)}
 .stepx-chev{flex:0 0 8px;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-right:3px}
 .stepx-detail{grid-column:2;grid-row:1 / span 6;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);box-shadow:var(--shadow);min-width:0;align-self:stretch;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
@@ -918,14 +920,10 @@ a,.otitle:hover,.howto>summary,details.acc>summary,.btn.ghost,.copybtn,.burger,.
   --font:Corbel,"Segoe UI",system-ui,sans-serif;
   --font-head:"Century Gothic",CenturyGothic,system-ui,sans-serif;
 }
-/* Step explorer audit fixes (Dec 9, 2026): coloured edge and word on each step button, readable hint, stacked cards on phones. */
+/* Step explorer: align ratings and keep the selected row the same size. */
 .stepx-hint{color:var(--ink)}
-.stepx-step{border-left-width:6px}
-.stepx-step.good{border-left-color:#5B8A00}
-.stepx-step.bad{border-left-color:#B4382A}
-.stepx-step.plain{border-left-color:#B8960A}
-.stepx-step[aria-expanded="true"]{border-left-color:#fff}
-.stepx-mark{margin-left:auto;font:800 12px var(--font-head);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.stepx-mark{margin-left:auto;flex:0 0 4em;text-align:right;font:600 15px/1.4 var(--font);white-space:nowrap}
+@media(max-width:480px){.stepx-step{gap:9px;padding:12px}.stepx-mark{flex-basis:auto}}
 .stepx .tbl th{font-size:14px;letter-spacing:.04em}
 @media (max-width:600px){
   .stepx .tbl thead{position:absolute;left:-9999px}
@@ -1430,11 +1428,8 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
 .ck-card .opt{align-items:flex-start;padding:13px 14px;border:none;border-radius:12px;background:transparent;box-shadow:none}
 .ck-card .opt input{margin:4px 0 0;accent-color:var(--brand)}
 .ck-card .opt:last-child{margin-top:8px}
-@media(hover:hover){.ck-card .opt:hover{background:rgba(14,75,80,.05)}}
-.ck-card .opt:has(input:checked){background:#fff;box-shadow:none}
-@media(forced-colors:none){
- .ck-card .opt input:checked{appearance:none;box-sizing:border-box;border:2px solid var(--brand);border-radius:50%;background:var(--brand);box-shadow:inset 0 0 0 3px #fff;opacity:1}
-}
+@media(hover:hover){.ck-card .opt:hover{background:#EFF9FE}}
+.ck-card .opt:has(input:checked){background:#D5EFFB;box-shadow:none;color:var(--brand)}
 .ck-card .opt:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:1px}
 @media(max-width:700px){
  .ck .hero.ck-band{padding:4px 0 48px;gap:10px}
