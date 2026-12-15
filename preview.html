@@ -1444,6 +1444,9 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
  .ck-turn .ck-actions .btn{padding-inline:16px}
 }
 @media(max-width:360px){.ck-turn .ck-actions .btn{padding-inline:10px;gap:4px}}
+.ck-shortcut{display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:6px 0;line-height:1.55}
+.ck-shortcut input{width:20px;height:20px;flex:none;margin:3px 0 0;accent-color:var(--brand)}
+.ck-shortcut input:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 .kb-nav{margin:14px 22px 0;padding-top:10px;border-top:1px solid var(--line)}
 .kb-nav a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700}
 .kb-map{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:18px 32px}
@@ -2491,7 +2494,7 @@ const SETUP = {
   intro: "Print this one-page sheet before you start the course. The lessons use the same terms.",
   blocks: [
     {t:"frd", kind:"job", html:`<p><b>Keep the AI terms sheet handy.</b> Download or print this one-page reference for definitions and examples of 13 common AI terms.</p><p><a class="btn" href="files/ai-terms-sheet.pdf" download="">Download the AI terms sheet (PDF)</a></p>`},
-    {t:"setupend", html:`Next, the AI Skill Check shows which parts to start with and which to skim.`}
+    {t:"setupend", html:`Next, the AI Skill Check shows where to focus across the five lessons.`}
   ]
 };
 
@@ -2658,8 +2661,8 @@ function renderHome(){
   next.append(el("h2",null, back ? "Pick up where you left off" : "Find your path through the course"));
   next.append(el("p",null, back
     ? "The side menu lists every lesson and shows what you’ve finished."
-    : "Already comfortable using AI? Take the optional AI Skill Check to find out which parts of the course you can skim and which deserve more attention."));
-  if(!back) next.append(el("p",null,"The check includes 21 questions and takes about 15 minutes. You’ll still have access to every lesson."));
+    : "Take the optional AI Skill Check to see which lessons deserve more of your time."));
+  if(!back) next.append(el("p",null,"Allow about 4–6 minutes for 6–9 questions. You can open every lesson."));
   if(!back){
     const nrow = el("div","ck-actions ck-begin");
     const nb = el("a","btn","Take the AI Skill Check"); nb.href = "#check";
@@ -2691,8 +2694,8 @@ function renderLessons(){
   const wrap = el("div","home lessons-page");
   const ckSaved0 = getCheck();
   wrap.append(el("div","stack hero",`<h1>All lessons</h1><p class="lede">${ckSaved0
-    ? "Start with the lessons marked Recommended. You can open any lesson in any order."
-    : "You can open any lesson in any order. To find out which lessons you can skip, take the AI Skill Check."}</p>`));
+    ? "Use your learning path to decide where to spend your time. Everyone should complete Lesson 5."
+    : "You can open any lesson in any order. To find out where to focus, take the AI Skill Check."}</p>`));
   const sDone = setupDone();
   const pre = el("li","lrow pre"+(sDone?" done":""));
   pre.append(el("span","num",sDone?"✓":icon("settings")));
@@ -2704,8 +2707,9 @@ function renderLessons(){
   const crow = el("li","lrow ck-row"+(ckSaved?" done":""));
   crow.append(el("span","num",ckSaved?"✓":"?"));
   crow.append(el("div","txt", ckSaved
-    ? `<span class="t">AI Skill Check: you start at stage ${ckSaved.overall} of 5</span><span class="b">Each lesson below shows whether your answers made it Recommended or Optional.</span><span class="pm">Saved only in this browser.</span>`
-    : `<span class="t">Optional: Find out which lessons you can skip</span><span class="b">Answer up to 10 short questions about how you use AI at work. Each lesson then shows as Recommended or Optional for you.</span><span class="pm">About 6 minutes.</span>`));
+    ? '<span class="t">Your AI Skill Check results</span><span class="b">See your recommendation beside each lesson.</span><span class="pm">Saved in this browser.</span>'
+    : '<span class="t">Find your path through the course</span><span class="b">Take the optional AI Skill Check.</span><span class="pm">6–9 questions · About 4–6 minutes</span>'));
+
   const cgo = el("div","go"); const cb = el("a","btn ghost", ckSaved?"See my results":"Take the check"); cb.href = "#check";
   cb.addEventListener("click", () => { ck = ckSaved ? ckLoad(ckSaved.answers) : null; });
   cgo.append(cb); crow.append(cgo);
@@ -2716,8 +2720,9 @@ function renderLessons(){
     li.append(el("span","num",isDone?"✓":String(i+1)));
     li.append(el("div","txt",`<span class="t">${ls.title}</span><span class="b">${ls.builds}</span><span class="m">${ls.min} minutes.${ls.terms ? ` ${ls.terms}.` : ""}</span>`));
     const go = el("div","go");
-    const tag = ckSaved && ckSaved.plan && ckSaved.plan[i];
-    if(tag && !isDone) go.append(el("span","chip"+(tag.skip?"":" ok"), i === LESSONS.length-1 ? "Everyone" : tag.skip ? "Optional" : "Recommended"));
+    const tag = ckSaved && ckPlan(ckSaved.answers)[i];
+    if(tag && !isDone) go.append(el("span","chip"+(tag==="Skim"?"":" ok"),tag));
+
     if(ls.soon){ go.append(el("span","chip","Coming soon")); }
     else {
       const b = el("a","btn"+(isDone?" ghost":""), isDone?"Review":"Start"); b.href = "#lesson-"+(i+1);
@@ -2747,6 +2752,8 @@ function renderLesson(n){
   const h1 = el("h1",null,ls.title); hero.append(h1);
   // Basics look: the intro sits in the title band. The side menu lists the parts.
   hero.append(el("p","lede",ls.intro));
+  const savedPath = getCheck();
+  if(savedPath) hero.append(el("p","pathtag",'<span class="chip"><span class="vh">Skill Check recommendation </span>'+ckPlan(savedPath.answers)[n]+'</span>'));
   heroArt(hero, `lesson-${n+1}`); head.append(hero);
   if(ls.fits){ const frame = el("div","frame"); frame.append(el("p","fits",ls.fits)); head.append(frame); }
   if(ls.scenario) head.append(el("p","scenario",`<b>The example.</b> ${ls.scenario}`));
@@ -2782,9 +2789,9 @@ function renderLesson(n){
       s.prepend(el("span","pstab",`Part ${pm[1]} of ${total}`));
       const h2 = s.querySelector("h2");
       if(h2){ h2.textContent = ""; h2.append(el("span","vh",`Part ${pm[1]}. `), document.createTextNode(pm[2]));
-        // Skill Check result for this part: Start here (a question was missed) or Skim (all right). Nothing is hidden either way.
-        const ps = ckPartState(n, pm[1]);
-        if(ps) h2.after(el("p","pathtag",`<span class="chip${ps === "start" ? " ok" : ""}"><span class="vh">Skill Check result: </span>${ps === "start" ? "Start here" : "Skim"}</span>`));
+
+
+
       }
     }
     if(si < segs.length - 1){
@@ -2846,40 +2853,28 @@ function renderLesson(n){
 }
 
 /* ---------- AI Skill Check ----------
-   Dec 9, 2026 (Emily): one assessment on #check that tests what each Part teaches. There are 21 scenario questions, one per Part.
-   The page scores them, so no sign-in and no AI call. Nothing is locked or hidden: the results mark each Part "Start here" (a question on it was missed) or "Skim" (all right), and lesson pages show the same tag.
-   The saved result is {v, when, parts:{"1-1":true|false}, answers}. It stays in this browser only. */
+   Optional lesson placement. The three agent scenarios can be bypassed together. */
+
+
 const CHECK_KEY = "wwai-check";
-const CK_VERSION = 22;
+const CK_VERSION = 23;
 const CK_UNSURE = "I’m not sure yet";
-// Each question: part ("1-1" is Lesson 1, Part 1; a "b" is a second question on the same Part), q, assume, choices, correct, others (feedback for each wrong pick), why, sum, partName.
 const CK_Q = [
-  {"part":"1-1","q":"You have 30 employee comments about a new onboarding program. You need to identify common themes and decide which improvements to prioritize. How would you divide the work?","assume":"","choices":["AI identifies themes. AI sets priorities.","AI identifies themes. You set priorities.","You identify themes. AI sets priorities.","You identify themes. You set priorities."],"correct":1,"others":["The most common complaint may be a minor inconvenience. A problem that only one person mentions could prevent new hires from getting paid.",null,"The comments tell you what employees experienced. They may leave out what each change would cost or how urgent it is.","You can do both steps yourself. Having AI group similar comments can save you time on the first step."],"why":"AI can group similar comments quickly. You know the program’s goals and resources, so you decide which improvements come first.","sum":"Check each theme against the original comments. Look for feedback the AI missed or grouped incorrectly.","partName":"Choose which tasks to give the AI"},
-  {"part":"1-2","q":"You have a paid Microsoft 365 Copilot license. You need a summary of a long email conversation in Outlook. You haven’t connected any other AI apps to your Microsoft account. Which app can summarize the conversation without you copying or uploading it?","assume":"","choices":["ChatGPT","Claude","Copilot","Gemini"],"correct":2,"others":["ChatGPT isn’t connected to your Outlook mailbox in this scenario.","Claude hasn’t been given access to this Outlook conversation.",null,"The conversation is in Outlook, and Gemini isn’t connected to that account."],"why":"Copilot can access the email conversation directly in Outlook. With the other apps, you’d need to provide the conversation or connect them to your Microsoft account first.","sum":"When choosing an app, check whether it can already access the information you need.","partName":"Choose the right app for your task"},
-  {"part": "1-3", "q": "You’re in Copilot with the model menu on Auto. You ask Copilot to rewrite a 20-page client report so it follows all 15 rules in Acme’s style guide. The rewrite breaks four rules. As of November 2026, what do you try first?", "assume": "Your admin has turned on the Claude models in Copilot.", "choices": ["Choose Claude Opus 5.5 in the model menu, then run the same request.", "Leave the menu on Auto, then run the same request again.", "Choose GPT-6.1 Sol in the model menu, then run the same request.", "Leave the menu on Auto, and add “use your best model” to the request."], "correct": 0, "others": [null, "Auto chooses a model again, and you can’t see which model wrote the reply. When Auto misses on hard work, such as a long document, you choose a model yourself.", "GPT-6.1 Sol does the same everyday work as Claude Sonnet 5.5. A long document with many rules calls for a larger model, such as Claude Opus 5.5.", "Auto still chooses the model for each message, and you still can’t see which model wrote the reply. To get a larger model on hard work, you choose it yourself in the menu."], "why": "A long document with many rules is hard work, and when Auto misses on hard work, you choose a larger model yourself.", "sum": "Match the model size to the task: a smaller model for quick fixes, a larger model for long documents or many rules, and a larger model when a reply misses.", "partName": "Choose the model"},
-  {"part": "1-4", "q": "You ask the AI to check a one-page training agenda. The session lengths must add up to exactly 6 hours. The AI says they do. You add them yourself and get 6.5 hours. What do you do first?", "assume": "", "choices": ["Choose a larger model, because the agenda goes to the client.", "Ask the same question again with the same settings.", "Add thinking time, and ask the AI to check again.", "Trust your own total, and fix the agenda yourself."], "correct": 3, "others": ["A larger model helps with tone, many rules or a long document. You already have the total from your own count.", "The same model with the same setting is likely to get the math wrong again. Asking again won’t fix an agenda that adds up to 6.5 hours.", "More thinking helps with exact math, but the AI can still get it wrong, and you already have the total.", null], "why": "You already counted the sessions and got 6.5 hours, so your own count is the one to trust.", "sum": "A larger model handles many rules or a long document better, and more thinking gives the same model time to work a problem through, step by step. When a count matters, count it yourself.", "partName": "Choose how long the model thinks"},
-  {"part": "1-5", "q": "Every Friday for the next three months, you’ll draft the Acme status update. Each week you paste in that week’s notes and copy the draft into an email. The template and five style rules stay the same. Where do you work?", "assume": "", "choices": ["In an agent, because the task repeats every week.", "In a project, with the template and rules saved.", "In a new chat each week, because a chat is the simplest place.", "In a chat with more thinking time, so it follows every rule."], "correct": 1, "others": ["An agent is for tasks where the AI must open files, use other apps or build something. You paste in the notes and copy the draft out, so a chat or a project can do the task more simply.", null, "A chat can do the task, but you’d paste the template and rules in every week. When you do a task again with the same files or rules, the flowchart sends you to a project.", "More thinking doesn’t save the template and rules, so you’d still paste them in every week. A project keeps them ready for every chat inside it."], "why": "You paste in and copy out, and you repeat the task with the same template and rules, so a project is the simplest place that fits.", "sum": "Choose the simplest place that can do the task: try chat first, then a project, then an agent.", "partName": "Choose chat, a project or an agent"},
-  {"part": "2-1", "q": "You’re summarizing Tuesday’s call with Acme for your project lead. Your Acme project holds 30 files, including last year’s decisions. The summary mixes in a decision from last year. What do you do?", "assume": "", "choices": ["Add last year’s files to the chat, so the AI can tell which decisions are old.", "Ask the AI to try harder to use only recent files.", "Open a chat with only Tuesday’s call notes and the current brief, and name your project lead as the reader.", "Switch to a larger model, so it sorts the 30 files better."], "correct": 2, "others": ["More files make the problem worse. The AI can’t tell which files are current, so old decisions keep mixing in.", "The AI reads every file in the context and has no way to rank them. Asking it to try harder doesn’t change what it reads.", null, "A larger model reads the same 30 files. The extra files are the cause, not the model."], "why": "The AI reads only what is in the context, so a chat with only this week’s notes and the brief, and a named reader, leaves out last year’s decisions.", "sum": "Give the AI what the task needs and leave out the rest, because too much context gives a worse reply.", "partName": "See what the AI reads"},
-  {"part": "2-2", "q": "This month, you want every draft you write, for any client, to use plain language. Today, you also want one reply to lead with cost, because the reader is a client’s CFO. Where does each rule go?", "assume": "", "choices": ["Both rules in custom instructions, so you write each rule only once.", "Plain language in custom instructions, and the cost rule in today’s prompt.", "Both rules in today’s prompt, and ask the AI to remember them for later chats.", "The cost rule in custom instructions, and plain language in each prompt."], "correct": 1, "others": ["Custom instructions reach every chat, so every reply would lead with cost, even replies for readers who don’t care about cost.", null, "A prompt stays in one chat. Memory keeps short notes that the app chooses, so a rule you want in every chat belongs in custom instructions, where the app adds every word.", "That reverses the two rules. The cost rule would reach every chat you start, and you would retype the plain-language rule in every prompt."], "why": "Plain language is wanted in every chat, so it goes in custom instructions, and the cost rule is for only this reply, so it goes in the prompt.", "sum": "Ask whether you want a direction in every chat or only now: every chat goes in custom instructions, and only now goes in the prompt.", "partName": "Put directions in a prompt or in custom instructions"},
-  {"part": "2-3", "q": "In March, you saved Acme’s style guide in your Acme project. In May, Acme’s team updates the guide in SharePoint. Today, the AI’s Acme drafts still follow the March rules. What do you do?", "assume": "", "choices": ["Start a new chat in the project, so the AI opens the guide again.", "Turn on web search, so the AI finds the newest guide.", "Replace the copy in the project with May’s version of the guide.", "Switch to a more capable model, so the AI reads the guide more closely."], "correct": 2, "others": ["A project keeps a saved copy. Every new chat in the project reads the same March copy.", "Web search reads public pages. The guide is in Acme’s SharePoint, and the project still holds the March copy.", null, "A different model reads the same March copy. The old file is the cause, not the model."], "why": "A project holds a copy, so edits to the original don’t reach the AI until you replace the copy in the project.", "sum": "Uploads and projects hold copies that you replace when the file changes, while a connector or an agent’s folder reads the current file.", "partName": "Put files where the AI can read them"},
-  {"part": "2-4", "q": "You’ve worked on one proposal in a single chat for four days, and the chat is now longer than the context window. On day one, you told the AI that the client calls its courses “programs.” Today, the drafts say “courses.” What do you do first?", "assume": "", "choices": ["Repeat the “programs” rule at the end of your next prompt in this chat.", "Switch to a more capable model, so the AI reads the whole chat more closely.", "Ask the AI to save the rule to memory, then keep working in this chat.", "Start a new chat, and paste in a handoff note that includes the rule."], "correct": 3, "others": ["Repeating a rule works while the chat still fits in the context window. Once the chat is longer than the context window, the app keeps dropping older messages, and soon it drops the repeated rule too.", "No model can read a message the app already dropped. A more capable model reads the same shortened chat.", "Memory keeps a short note, and the app chooses what to save. The chat is still too long, so the app keeps dropping older messages.", null], "why": "The chat has grown longer than the context window, so the app dropped the early rule, and a new chat with a handoff note brings the rule back.", "sum": "When the AI stops following a rule, ask where the information was, because each cause has its own fix.", "partName": "Find out why the AI stops following your rules"},
-  {"part": "2-5b", "q": "An AI draft of an Acme proposal says, “A 2024 Harvard study found that microlearning raises retention by 80%.” You search, and no such study exists. Which setup guards against this kind of error in future chats?", "assume": "", "choices": ["Turn on web search, and add a custom instruction to link a source for every fact.", "Add a custom instruction to check today’s date and search for recent changes.", "Choose a model with a later knowledge cutoff.", "Turn on code, so the app calculates figures like the 80%."], "correct": 0, "others": [null, "That guard is for facts that were true before the knowledge cutoff. This study was never true, so the guard is a source for every fact.", "A later knowledge cutoff helps with recent events. The study was never true, and a model never checks whether a fact is true, so any model can still invent one.", "Code calculates numbers from data you have. The study doesn’t exist, so there is nothing to calculate."], "why": "A made-up study is a hallucination, which was never true, so the guard is web search plus a source for every fact.", "sum": "Ask whether a wrong answer was ever true: if never, require a source for every fact, and if it was true before the cutoff, check the date and search the web.", "partName": "Fix weak or false replies"},
-  {"part": "2-6", "q": "A colleague shares four prompt tips for writing client proposals. Which tip is most likely to keep working when the apps change?", "assume": "", "choices": ["Paste in one past proposal the client liked, as an example of good work.", "Start the prompt with “You are a world-class proposal writer.”", "Write the page limit in capital letters, and repeat it three times.", "Add a phrase a coworker says turns on a hidden expert mode."], "correct": 0, "others": [null, "Telling the AI it’s an expert is a magic-words trick from 2022 to 2023. The line doesn’t say who reads the proposal or what good looks like, so it wouldn’t help a new colleague either.", "Capital letters and repeats are a trick that stops working. A new colleague wouldn’t need a rule shouted three times, so the habit is unlikely to last.", "A phrase that turns on a hidden mode is a trick that works on one model and stops working on the next. Apps change every few months, and tricks like this drop away."], "why": "An example of good work would help a new colleague as much as the AI, so the habit lasts when the apps change.", "sum": "Spend your effort on clear goals, good sources, checking and your setup, because these help every model.", "partName": "Build habits that last"},
-  {"part": "3-1", "q": "Your team is looking at four AI tools. Which one is an agent, in the way this course uses the word?", "assume": "", "choices": ["Every Friday, an app pulls the team’s notes, has the AI summarize them and posts the summary in Teams.", "A Copilot agent that someone set up to answer questions about the Acme team’s SharePoint site.", "Claude searches the web once for a client’s training budget, answers and waits for your next message.", "You ask for one status report from a folder, and the AI decides which files to open and in what order."], "correct": 3, "others": ["This app runs without you, but someone set its steps in advance and the AI never changes them. That makes it a workflow, not an agent.", "Copilot uses the word “agent” for an assistant set up for one job. It mostly answers questions in a chat, so it is not an agent in this course’s sense.", "Claude took one action, then stopped and waited for you. That is a chat, because you still decide the next step.", null], "why": "An agent gets a goal from you and works out the steps itself.", "sum": "To tell a chat, a workflow and an agent apart, ask who decides the steps.", "partName": "Learn how an agent works"},
-  {"part": "3-2", "q": "You give an agent this brief: “Write this week’s status report for Acme’s training director from the five notes in Acme > Week 46. Save it there as a one-page Word file.” What should you add before the agent starts?", "assume": "", "choices": ["A role, such as “You’re an expert project manager.”", "What the agent must not do, such as overwrite a file without asking you.", "Access to the whole Acme folder, so the agent can find anything useful.", "A quality goal, such as “Make it clear, accurate and professional.”"], "correct": 1, "others": ["A role doesn’t fill a gap here. The brief already says what the report is for, where the sources are and what done looks like, but it sets no limits.", null, "A bigger folder makes the agent guess what is useful and puts more files in reach. Give the agent the smallest folder that holds what the task needs.", "Words like “clear” and “professional” don’t tell the agent anything new. The missing part is the limits: what the agent must not do without asking you."], "why": "The brief already has a goal, sources and what done looks like, so the missing part is the limits.", "sum": "A brief gives the agent the goal, the sources, what done looks like and the limits, with the smallest folder the task needs.", "partName": "Brief an agent"},
-    {"part":"3-3","assume":"","q":"You need a table of public vendor prices. Your client folder also holds a private budget. What should the agent use?","choices":["Vendor sites and an empty folder","Vendor sites and the client folder","The client folder and email","Vendor sites and your inbox"],"correct":0,"others":[null,"The budget is unrelated to public prices.","Neither source is needed for this comparison.","The agent doesn’t need email."],"why":"An empty folder gives the agent a place to save the table without exposing client files.","sum":"Give an agent only the access the task requires.","partName":"Use an agent safely"},
-    {"part":"3-4","assume":"","q":"You asked an agent to update a report. The folder shows a change to the budget, too. What do you do first?","choices":["Share the finished report.","Restore the entire folder.","Ask the agent to undo everything.","Check who changed the budget and what changed."],"correct":3,"others":["The budget change is still unexplained.","You could lose a teammate’s edits.","Some edits may be valid.",null],"why":"Check the file’s history to separate unexpected changes from other people’s work.","sum":"Review unexpected edits before sharing the result.","partName":"Check and undo what an agent changed"},
-    {"part":"4-1","assume":"","q":"Your team has approved skills for internal and client updates. You need this week’s client update. What do you use?","choices":["Internal skill and current notes","Client skill and last week’s update","Client skill and current notes","Internal skill and last week’s update"],"correct":2,"others":["Internal updates can include private details.","The previous update lacks current facts.",null,"Both the audience and the dates are wrong."],"why":"The client skill fits the audience. This week’s notes supply the facts.","sum":"Choose a skill that fits the audience and give it current sources.","partName":"Use an existing skill"},
-    {"part":"4-2","assume":"","q":"A scheduled report ran at 9 a.m. A teammate corrected a total at 9:15. What do you do before sharing?","choices":["Confirm the task ran.","Check the total and related figures.","Check the report’s layout.","Wait for next week’s report."],"correct":1,"others":["The task ran before the correction.",null,"Layout won’t reveal an outdated number.","The team needs an accurate report this week."],"why":"The corrected total may affect other figures in the report.","sum":"Check when a scheduled draft ran and what changed afterward.","partName":"Review a scheduled draft"},
-  {"part": "5-1", "q": "A colleague messages you: “I signed up for ChatGPT Plus with my Fredrickson email, so it’s my work account, right? I want to use it on a client project.” What tells you whether the account is a work account?", "assume": "", "choices": ["Whether she signed up with her Fredrickson email address", "Who set up the account, and whether a company contract covers it", "Whether she pays for a paid plan rather than the free plan", "Whether she uses the account only for work tasks"], "correct": 1, "others": ["A work email does not make an account a work account. An account she signed up for herself is her own account, even with her Fredrickson email.", null, "Paying for a plan does not make an account a work account. An account you pay for yourself is your own account.", "Using an account only for work does not make it a work account. The company must set up the account, under a company contract."], "why": "A work account is one the company set up for you, which a company contract covers.", "sum": "Use an approved app (Claude, ChatGPT or Copilot), and sign in to the work account the company set up, not an account you set up yourself.", "partName": "Use an approved app in your work account"},
-  {"part": "5-2", "q": "You’re on the Acme project. You have Claude open in your Fredrickson work account. You want to paste in your own notes from the kickoff call with Acme. What must be true first?", "assume": "", "choices": ["You take Acme’s name out of the notes before you paste them in.", "Luke has approved Claude for use on Acme’s project.", "The notes are your own words, not a document Acme sent you.", "Acme gave permission, and the Engagement Lead has it in writing."], "correct": 3, "others": ["Notes still describe Acme’s business with the name taken out, so they are still client content. Client content needs the client’s permission first.", "Luke reviews and approves AI tools, not client projects. The client’s permission comes from the client, through the Engagement Lead or project manager.", "Call notes describe the client’s business, so they are client content even in your own words. Client content needs the client’s permission first.", null], "why": "Kickoff notes are client content, so you need the client’s permission, which the Engagement Lead gets in writing, as well as an approved app in your work account.", "sum": "Add client content only when both are true: you are in an approved app in your work account, and the client gave permission.", "partName": "Get the client’s permission before you add client content"},
-  {"part": "5-3", "q": "The Acme project is done. You used ChatGPT to gather and summarize public, non-copyrighted data on onboarding. You also used ChatGPT to draft quiz questions for ideas. You added no Acme content. What do you send Acme?", "assume": "", "choices": ["The sample wording with every line kept, so Acme sees the full list", "Nothing, because no Acme content went into the AI", "The opening line, the data and quiz lines, and “No proprietary content was used.”", "The opening line and the data and quiz lines, without the last line"], "correct": 2, "others": ["Some sample lines describe work you didn’t do, so they aren’t true. Keep only the lines that are true for your project.", "Tell each client how you used AI on their project, even when you added no client content.", null, "You added no client content, so the last line is true. Keep every line that is true, including the last line."], "why": "You keep every line that is true, and the last line stays because no client content went in.", "sum": "Tell each client how you used AI, using the sample wording: keep the true lines, and keep the last line only when no client content went in.", "partName": "Tell clients how you used AI"},
-  {"part": "5-4", "q": "A colleague recommends a new AI tool that turns meeting recordings into summaries. Fredrickson has not approved the tool. You spent 15 minutes on the tool’s website. The tool is legitimate and safe, stores data securely, keeps your data inside that secure place and doesn’t train on it. What do you do next?", "assume": "", "choices": ["Test the tool with a made-up meeting that holds no Fredrickson or client data.", "Test the tool with a recording from a client project that is already finished.", "Test the tool with a recording of an internal Fredrickson team meeting.", "Start using the tool on your projects, because it passed the website check."], "correct": 0, "others": [null, "A finished project’s recording is still client data. Test a new tool only with information unrelated to Fredrickson or client data.", "An internal meeting can hold confidential Fredrickson data. Test a new tool only with information unrelated to Fredrickson or client data.", "Passing the website check lets you test the tool, not use the tool for work. Luke’s full review and approval come before you use the tool."], "why": "After the website check, step 2 is to test the tool only with information unrelated to any confidential Fredrickson data or client data.", "sum": "Follow the four steps in order: check the website, test with safe information, ask Luke for a full review, then use the tool as Luke approves.", "partName": "Ask Luke before you use a new AI tool"},
+  {"part":"1-1","q":"You have 30 comments about onboarding. You need to find common themes and decide what to improve first. How would you divide the work?","choices":["AI identifies themes. AI sets priorities.","AI identifies themes. You set priorities.","You identify themes. AI sets priorities.","You identify themes. You set priorities."],"correct":1,"why":"AI can group similar comments quickly. You know the program’s goals and resources, so you decide which improvements come first."},
+  {"part":"1-2","q":"You have a paid Microsoft 365 Copilot license. No other AI app is connected to Outlook. Which app can summarize an email thread without you copying it?","choices":["ChatGPT","Claude","Copilot","Gemini"],"correct":2,"why":"Copilot can read the thread in Outlook. Choose an app that already has access to the material you need."},
+  {"part":"2-1","q":"Your AI project contains a year of meeting notes. A summary of Tuesday’s call includes old decisions. What would you give AI for a fresh summary?","choices":["All notes, sorted by date","Only Tuesday’s notes and your brief","Last week’s summary and the old decisions","The full project and a shorter word limit"],"correct":1,"why":"Limit the sources to Tuesday’s call and explain who will read the summary. That keeps earlier decisions out of the draft."},
+  {"part":"2-5b","q":"An AI draft claims a study found an 80% increase in retention. You can’t find the study. What should you do before sharing?","choices":["Ask AI how confident it is.","Check whether another chatbot agrees.","Round the figure to an estimate.","Verify the claim in a reliable source or remove it."],"correct":3,"why":"Check that the source exists and supports the figure. Agreement between chatbots doesn’t verify a claim."},
+  {"part":"3-2","q":"You ask an agent to draft a one-page report for your team from five notes. You want to protect the originals. What would you add to the brief?","choices":["Save a new file. Leave the notes unchanged.","Use the notes in date order.","List the files you changed afterward.","Check each fact against the notes."],"correct":0,"why":"Set limits before the agent starts. A list of changes afterward helps you review edits, but it won’t prevent them."},
+  {"part":"3-3","q":"An agent needs to save a table of public vendor prices. Your client folder contains a private budget. What access does the agent need?","choices":["Vendor sites and an empty folder","Vendor sites and the client folder","The client folder and email","Vendor sites and your inbox"],"correct":0,"why":"An empty folder gives the agent a place to save the table without exposing client files."},
+  {"part":"3-4","q":"You asked an agent to update a report. The budget file also shows a recent edit. What do you do first?","choices":["Share the finished report.","Restore the entire folder.","Ask the agent to undo everything.","Check who edited the budget and what changed."],"correct":3,"why":"Check version history before undoing anything. The edit might belong to a teammate."},
+  {"part":"4-1","q":"Your team has separate skills for internal and client updates. You need this week’s client update. What do you use?","choices":["Internal skill and current notes","Client skill and last week’s update","Client skill and current notes","Internal skill and last week’s update"],"correct":2,"why":"The client skill fits the audience. This week’s notes supply the facts."},
+  {"part":"5-2","q":"You’re using Claude in your Fredrickson work account. You want to paste in notes from a client kickoff call. What must happen first?","choices":["You remove the client’s name.","Luke approves Claude for work.","The client gives written permission.","You rewrite the notes in your own words."],"correct":2,"why":"Kickoff notes contain client information even in your own words. Confirm that the Engagement Lead has the client’s permission in writing before adding the notes."}
 ];
+
 const CK_STEPS = CK_Q.map(q => ({ ...q, opts: [...q.choices, CK_UNSURE] }));
 
 let ck = null; // answers while the check is open: step -1 is the intro, CK_STEPS.length is the results
-function ckReset(){ ck = { v: CK_VERSION, step: -1, picks: CK_STEPS.map(() => -1) }; }
+function ckReset(){ ck = { v: CK_VERSION, step: -1, skipAgents: false, picks: CK_STEPS.map(() => -1) }; }
 // Answers to earlier versions refer to different questions.
 function getCheck(){
   try {
@@ -2890,29 +2885,29 @@ function getCheck(){
 const CHECK_SKIP_KEY = "wwai-check-skip";
 function ckSkipped(){ try { return localStorage.getItem("ai-basics-preview:" + CHECK_SKIP_KEY) === "1"; } catch(e){ return false; } }
 function setCkSkipped(){ try { localStorage.setItem("ai-basics-preview:" + CHECK_SKIP_KEY, "1"); } catch(e){} }
-function ckLoad(a){ return a && a.v === CK_VERSION && Array.isArray(a.picks) && a.picks.length === CK_STEPS.length ? a : null; }
+function ckRoute(state){
+  return CK_Q.map((q,i)=>i).filter(i=>!state.skipAgents || !CK_Q[i].part.startsWith("3-"));
+}
+function ckLoad(a){
+  if(!a || a.v !== CK_VERSION || typeof a.skipAgents !== "boolean" || !Array.isArray(a.picks) || a.picks.length !== CK_Q.length || a.step !== CK_Q.length) return null;
+  return ckRoute(a).every(i => Number.isInteger(a.picks[i]) && a.picks[i]>=0 && a.picks[i]<=CK_Q[i].choices.length) ? a : null;
+}
 function ckStepReady(){ return ck.picks[ck.step] >= 0; }
-const ckBase = id => id.replace(/[a-z]$/, "");
-// One result per Part: true when every question on it was right.
-function ckParts(){
-  const m = {};
-  CK_Q.forEach((q, i) => { const b = ckBase(q.part); m[b] = m[b] !== false && ck.picks[i] === q.correct; });
-  return m;
+function ckLessonItems(a,n){
+  return ckRoute(a).filter(i=>parseInt(CK_Q[i].part,10)===n+1);
+}
+function ckPlan(a){
+  return LESSONS.map((_,n)=>{
+    if(n===4) return "For everyone";
+    const ids=ckLessonItems(a,n);
+    const correct=ids.filter(i=>a.picks[i]===CK_Q[i].correct).length;
+    return !correct ? "Focus here" : correct===ids.length ? "Skim" : "Review";
+  });
 }
 function ckSave(){
-  try { localStorage.setItem("ai-basics-preview:" + CHECK_KEY, JSON.stringify({ v: CK_VERSION, when: new Date().toISOString(), parts: ckParts(), answers: { ...ck, step: CK_STEPS.length } })); } catch(e){}
-}
-// What the saved result says about Part `no` of lesson index `n`: "start", "skim" or "" (no result).
-function ckPartState(n, no){
-  const c = getCheck(); if(!c || !c.parts) return "";
-  const v = c.parts[`${n + 1}-${no}`];
-  return v === true ? "skim" : v === false ? "start" : "";
-}
-// How many Parts of lesson index `n` were missed, or null when there is no result for it.
-function ckLessonMiss(n){
-  const c = getCheck(); if(!c || !c.parts) return null;
-  const keys = Object.keys(c.parts).filter(k => k.startsWith((n + 1) + "-"));
-  return keys.length ? keys.filter(k => c.parts[k] === false).length : null;
+  const answers={...ck,step:CK_Q.length,picks:ck.picks.map((p,i)=>ckRoute(ck).includes(i)?p:-1)};
+  if(!ckLoad(answers)) return;
+  try { localStorage.setItem("ai-basics-preview:" + CHECK_KEY, JSON.stringify({v:CK_VERSION,when:new Date().toISOString(),answers})); } catch(e){}
 }
 
 function renderCheck(){
@@ -2943,16 +2938,22 @@ function ckIntro(root){
   const saved = getCheck();
   const hero = el("div","stack hero");
   hero.append(el("p","eyebrow","Optional"), el("h1",null,"Find your path through the course"),
-    el("p","lede","Find out what you already know and where to spend your time."),
-    el("p",null,"You’ll answer questions about situations you might encounter at Fredrickson. Based on your answers, we’ll recommend which parts of the course to focus on and which you can skim."),
-    el("p",null,"This check is optional and ungraded. You can still access every lesson."),
-    el("p",null,"If you’re unsure, select <b>“I’m not sure yet.”</b> This helps us recommend the parts of the course that will be most useful to you."),
-    el("div","ck-facts",`<span class="chip">${CK_Q.length} questions</span><span class="chip">About 15 minutes</span><span class="chip">Saved only in this browser</span>`));
+    el("p","lede","See where to focus and which lessons you can skim."),
+    el("p",null,"Choose what you’d do at work. “I’m not sure yet” flags a topic for practice. This check is ungraded and every lesson stays open."),
+    el("div","ck-facts",'<span class="chip" id="ck-total"></span><span class="chip">About 4–6 minutes</span><span class="chip">Saved in this browser</span>'));
   root.append(hero);
+  const shortcut=el("label","ck-shortcut");
+  const box=document.createElement("input"); box.type="checkbox"; box.checked=ck.skipAgents;
+  const total=hero.querySelector("#ck-total"); total.setAttribute("aria-live","polite");
+  const syncCount=()=>{ total.textContent=ckRoute(ck).length+" questions"; };
+  box.addEventListener("change",()=>{ck.skipAgents=box.checked;syncCount();});
+  shortcut.append(box,el("span",null,"<b>I haven’t used an AI agent yet.</b><br>Skip the three agent questions and recommend Lesson 3 for me."));
+  root.append(shortcut); syncCount();
+
   const acts = el("div","ck-actions ck-begin");
   const home = el("a","textlink", saved ? "Go to the home page" : "Skip to Lesson 1"); home.href = saved ? "#home" : "#lesson-1";
   if(!saved) home.addEventListener("click", setCkSkipped);
-  const start = el("button","btn", saved ? "Take the check again" : "Start"); start.type = "button";
+  const start = el("button","btn", ck.picks.some(p=>p>=0) ? "Continue" : saved ? "Take the check again" : "Start"); start.type = "button";
   start.addEventListener("click", () => ckGo(0));
   acts.append(start, home); root.append(acts);
   if(saved && ckLoad(saved.answers)){
@@ -2983,7 +2984,7 @@ function ckPrompt(q){
 
 function ckStep(root){
   const st = CK_STEPS[ck.step];
-  const act = CK_STEPS, pos = ck.step;
+  const act = ckRoute(ck), pos = act.indexOf(ck.step);
   const head = el("div","stack hero ck-band");
   const grew = ckPrevPos >= 0 && pos > ckPrevPos; ckPrevPos = pos;
   head.append(el("p","ck-count",`Question ${pos+1} of ${act.length}`));
@@ -3031,77 +3032,62 @@ function ckStep(root){
   root.append(turn);
   const acts = el("div","ck-actions");
   const back = el("button","textlink ck-back","Back"); back.type = "button";
-  back.addEventListener("click", () => ckGo(ck.step > 0 ? ck.step - 1 : -1));
+  back.addEventListener("click", () => ckGo(pos > 0 ? act[pos-1] : -1));
   next.addEventListener("click", () => {
-    const end = ck.step === CK_STEPS.length - 1;
+    const end = pos === act.length - 1;
     if(end) ckSave();
-    ckGo(end ? CK_STEPS.length : ck.step + 1);
+    ckGo(end ? CK_STEPS.length : act[pos+1]);
   });
   acts.append(back, next); turn.append(acts);
   sync();
 }
 
 function ckResults(root){
-  const parts = ckParts();
-  const right = CK_Q.filter((q, i) => ck.picks[i] === q.correct).length;
-  const hero = el("div","stack hero");
-  const total = Object.keys(parts).length;
-  const skim = Object.values(parts).filter(Boolean).length;
-  const focus = total - skim;
-  const summary = focus === 0 ? "You can skim all the parts covered by this check. Spend more time on anything unfamiliar."
-    : skim === 0 ? "We recommend taking the lessons in order, starting with Lesson 1."
-    : `We recommend focusing on ${focus} ${focus === 1 ? "part" : "parts"} of the course. You can skim ${skim === 1 ? "the remaining part" : "the other " + skim}.`;
-  hero.append(el("p","eyebrow","AI Skill Check"), el("h1",null,"Your learning path"),
-    el("p","lede",summary),
-    el("p",null,"<b>Start here</b> — Take your time with this section and complete the practice activities."),
-    el("p",null,"<b>Skim</b> — You’re already familiar with some of this material. Review the key points and spend more time on anything unfamiliar."),
-    el("p",null,`You answered ${right} of ${CK_Q.length} questions correctly. This check is ungraded.`));
+  const plan=ckPlan(ck);
+  const first=plan.indexOf("Focus here"), review=plan.indexOf("Review");
+  const n=(first>=0 ? first : review>=0 ? review : 4)+1;
+  const hero=el("div","stack hero");
+  hero.append(el("p","eyebrow","AI Skill Check"),el("h1",null,"Your learning path"),
+    el("p","lede",n===5 ? "Start with Lesson 5. You can skim the earlier lessons and slow down anywhere you need practice." : "Start with Lesson "+n+". Complete Lesson 5 for Fredrickson’s rules on client work."),
+    el("p",null,"This is a suggested path. You can open any lesson and change your answers anytime."));
   root.append(hero);
-  let first = -1;
-  LESSONS.forEach((ls, i) => {
-    const qi = CK_Q.map((q, k) => k).filter(k => parseInt(CK_Q[k].part, 10) === i + 1);
-    if(!qi.length) return;
-    const bases = [...new Set(qi.map(k => ckBase(CK_Q[k].part)))];
-    const missed = bases.filter(b => parts[b] === false).length;
-    if(missed && first < 0) first = i;
-    const sec = el("div","stack");
-    const head = el("h2",null,`Lesson ${i + 1}: ${ls.title}`);
-    const link = el("p","ck-lsum",`<span class="chip${missed ? " ok" : ""}">${missed ? `${missed} ${missed === 1 ? "part" : "parts"} to review` : "All correct"}</span>`);
-    sec.append(head, link);
-    const list = el("ul","ck-prows");
-    bases.forEach(b => {
-      const ks = qi.filter(k => ckBase(CK_Q[k].part) === b);
-      const no = b.split("-")[1];
-      const li = el("li","ck-prow");
-      li.append(el("div","hd",`<span class="chip${parts[b] ? "" : " ok"}">${parts[b] ? "Skim" : "Start here"}</span><b>Part ${no}. ${CK_Q[ks[0]].partName}</b>`));
-      ks.forEach(k => {
-        const q = CK_Q[k], pick = ck.picks[k];
-        if(pick === q.correct) return;
-        const m = el("div","ck-miss");
-        m.append(el("p","q",q.q));
-        if(q.assume) m.append(el("p",null,q.assume));
-        if(pick === q.choices.length){
-          m.append(el("p",null,"You marked this question for review by choosing “I’m not sure yet.”"));
-        } else {
-          m.append(el("p",null,`<b>You chose:</b> ${q.choices[pick]}`));
-          if(q.others && q.others[pick]) m.append(el("p",null,q.others[pick]));
-        }
-        m.append(el("p",null,`<b>The course teaches:</b> ${q.choices[q.correct]}${q.why ? " " + q.why : ""}`));
-        if(q.sum) m.append(el("p",null,`<b>The main point of Part ${no}:</b> ${q.sum}`));
-        li.append(m);
+  const reasons=[
+    "Decide what to delegate and which app can access your material.",
+    "Choose the right sources and verify claims before sharing.",
+    "Set limits for an agent and check what it changed.",
+    "Choose a team skill that fits your audience and use current information.",
+    "Complete this lesson even if you know the permission rule. It also covers approved accounts, client disclosures and new tools."
+  ];
+  LESSONS.forEach((ls,i)=>{
+    const sec=el("div","stack");
+    const tag=plan[i];
+    const ids=ckLessonItems(ck,i);
+    const intro=tag==="Skim" ? "Skim the key points. " : tag==="Review" ? "Revisit the question you flagged or missed. " : tag==="Focus here" ? "Work through the practice. " : "";
+    const reason=i===2 && ck.skipAgents ? "You skipped the agent questions. Practice giving an agent a brief, limiting access and reviewing edits." : intro+reasons[i];
+    const head=el("h2",null,"Lesson "+(i+1)+". "+ls.title);
+    sec.append(head,el("p","ck-lsum",'<span class="chip'+(tag==="Skim"?"":" ok")+'">'+tag+'</span>'),el("p",null,reason));
+    const missed=ids.filter(k=>ck.picks[k]!==CK_Q[k].correct);
+    if(missed.length){
+      const detail=el("details","kb-check");
+      detail.append(el("summary",null,missed.length===1 ? "Review this question" : "Review these questions"));
+      const list=el("ul","ck-prows");
+      missed.forEach(k=>{
+        const q=CK_Q[k],pick=ck.picks[k];
+        const li=el("li","ck-prow"),m=el("div","ck-miss");
+        m.append(el("p","q",q.q),el("p",null,"<b>Your answer</b> · "+CK_STEPS[k].opts[pick]),
+          el("p",null,"<b>Best choice</b> · "+q.choices[q.correct]),el("p",null,q.why));
+        li.append(m); list.append(li);
       });
-      list.append(li);
-    });
-    sec.append(list);
-    const go = el("a","textlink",`Open Lesson ${i + 1}`); go.href = "#lesson-" + (i + 1);
-    sec.append(go);
-    root.append(sec);
+      detail.append(list); sec.append(detail);
+    }
+    const go=el("a","textlink","Open Lesson "+(i+1)); go.href="#lesson-"+(i+1);
+    sec.append(go);root.append(sec);
   });
-  const n = first >= 0 ? first + 1 : 1;
+
   const acts = el("div","ck-actions");
   const a = el("a","btn",`Start Lesson ${n}`); a.href = "#lesson-" + n; acts.append(a);
   const edit = el("button","textlink ck-edit","Change my answers"); edit.type = "button";
-  edit.addEventListener("click", () => ckGo(0)); // Opens question 1 with every answer kept.
+  edit.addEventListener("click", () => ckGo(-1));
   acts.append(edit);
   root.append(acts);
 }
@@ -3186,14 +3172,14 @@ function buildOutline(n, heads, jump){
   const sli = el("li","olesson pre" + (n === -3 ? " cur" : "") + (ckSaved ? " done" : ""));
   const slink = el("a", null, `<span class="num" aria-hidden="true"></span><span>AI Skill Check${ckSaved ? '<span class="vh">, finished</span>' : ""}</span><span class="oring" aria-hidden="true">${ckSaved ? CHECK_SVG : ""}</span>`);
   slink.href = "#check";
-  slink.addEventListener("click", () => { ck = ckSaved ? ckLoad(ckSaved.answers) : null; });
+  slink.addEventListener("click", () => { if(n!==-3) ck = ckSaved ? ckLoad(ckSaved.answers) : null; });
   if(n === -3) slink.setAttribute("aria-current","page");
   sli.append(slink); list.append(sli);
   LESSONS.forEach((ls, i) => {
     const isDone = done.includes(i);
     const li = el("li","olesson" + (i === n ? " cur" : "") + (isDone ? " done" : ""));
-    const miss = ckLessonMiss(i);
-    const tag = isDone || !ckSaved ? "" : miss === null ? "" : miss > 0 ? `${miss} to review` : "Skim";
+    const tag = isDone || !ckSaved ? "" : ckPlan(ckSaved.answers)[i];
+
     const tagHtml = tag ? `<span class="otag${tag === "Skim" ? "" : " ok"}"><span class="vh">, </span>${tag}</span>` : "";
     const link = el("a", null, `<span class="num" aria-hidden="true">${i+1}</span><span><span class="vh">Lesson ${i+1}: </span>${ls.title}${isDone ? '<span class="vh">, finished</span>' : ""}${tagHtml}</span><span class="oring" aria-hidden="true">${isDone ? CHECK_SVG : ""}</span>`);
     link.href = "#lesson-" + (i+1);
