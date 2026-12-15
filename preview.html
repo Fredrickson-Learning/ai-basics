@@ -2860,10 +2860,10 @@ function renderLesson(n){
 
 
 const CHECK_KEY = "wwai-check";
-const CK_VERSION = 23;
+const CK_VERSION = 24;
 const CK_UNSURE = "I’m not sure yet";
 const CK_Q = [
-  {"part":"1-1","q":"You have 30 comments about onboarding. You need to find common themes and decide what to improve first. How would you divide the work?","choices":["AI identifies themes. AI sets priorities.","AI identifies themes. You set priorities.","You identify themes. AI sets priorities.","You identify themes. You set priorities."],"correct":1,"why":"AI can group similar comments quickly. You know the program’s goals and resources, so you decide which improvements come first."},
+  {"part":"1-1","q":"You are using AI to help you write a report based on 12 interview transcripts. Which task needs the most careful checking before you use the result?","choices":["Find comments about the same idea, even when interviewees used different words.","Sort 300 interview comments into a small number of themes.","Give you exact quotes from the transcripts to use in your report.","Rewrite your summary of the findings in plain language for frontline staff."],"correct":2,"feedback":["This task needs less checking. AI is good at finding comments about the same idea, even when people describe it in different words. This takes a person a long time, but it is one of AI's strengths. A quick review is enough.","This task needs less checking. AI is good at sorting a large number of comments into groups. Check a sample of comments in each theme. Also make sure the total number of comments matches what you started with, because AI sometimes leaves comments out without telling you.","This task needs the most checking. It seems like the easiest task, but AI sometimes changes a quote slightly, combines words from two people, or writes a quote that no one said. These errors are hard to notice because the quotes sound real. Find each quote in the original transcript before you use it.","This task needs less checking. AI is good at rewriting text for a different audience. Read the result once. Make sure it did not drop words like \"some\" or \"might,\" which can make a finding sound stronger than it is."]},
   {"part":"1-2","q":"You have a paid Microsoft 365 Copilot license. No other AI app is connected to Outlook. Which app can summarize an email thread without you copying it?","choices":["ChatGPT","Claude","Copilot","Gemini"],"correct":2,"why":"Copilot can read the thread in Outlook. Choose an app that already has access to the material you need."},
   {"part":"2-1","q":"You gave AI a year of meeting notes and asked it to list the decisions made at Tuesday’s meeting. It included decisions from earlier meetings. Which notes would you share in a new chat?","choices":["All the notes, with Tuesday’s first","Only Tuesday’s meeting notes","This month’s meeting notes","All the notes on the same topic"],"correct":1,"why":"The information AI uses to answer is called <b>context</b>. Sharing only Tuesday’s notes keeps earlier decisions out of the summary."},
   {"part":"2-5b","q":"An AI draft claims a study found an 80% increase in retention. You can’t find the study. What should you do before sharing?","choices":["Ask AI how confident it is.","Check whether another chatbot agrees.","Round the figure to an estimate.","Verify the claim in a reliable source or remove it."],"correct":3,"why":"Check that the source exists and supports the figure. Agreement between chatbots doesn’t verify a claim."},
@@ -3042,14 +3042,18 @@ function ckStep(root){
   if(submitted){
     opts.querySelectorAll("input").forEach(input=>{input.disabled=true;});
     const correct=pick===st.correct, unsure=pick===st.choices.length;
-    const label=correct ? "That’s right." : unsure ? "You’ll practice this in Lesson "+parseInt(st.part,10)+"." : "Best choice";
+    const label=correct ? "That’s right." : unsure ? "You’ll practice this in Lesson "+parseInt(st.part,10)+"." : st.feedback ? "Not quite." : "Best choice";
     const feedback=el("div","ck-miss ck-feedback");
     feedback.tabIndex=-1;
     feedback.setAttribute("role","group");
     feedback.setAttribute("aria-labelledby","ck-feedback-title");
     feedback.setAttribute("aria-describedby","ck-feedback-reason");
     const title=el("p","q",label); title.id="ck-feedback-title";
-    const reason=el("p",null,(correct ? "" : "<b>"+st.choices[st.correct]+"</b><br>")+st.why);
+    const best="<b>"+st.choices[st.correct]+"</b>";
+    const explanation=st.feedback?.[pick] ?? st.why ?? st.feedback[st.correct];
+    const reason=el("p",null,st.feedback && !correct && !unsure
+      ? explanation+"<br><br><b>Best choice</b><br>"+st.choices[st.correct]
+      : (correct ? "" : best+"<br>")+explanation);
     reason.id="ck-feedback-reason";
     feedback.append(title,reason);turn.append(feedback);
   }
