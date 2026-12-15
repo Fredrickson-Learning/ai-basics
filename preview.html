@@ -1457,6 +1457,21 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
 .kb-check{margin-top:6px}
 .kb-check summary{cursor:pointer;color:var(--link);font-weight:700;padding:10px 0}
 .kb-check[open] summary{margin-bottom:3px}
+/* Lesson 1: thinking illustration */
+.scratch-note{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:24px;align-items:center}
+.scratch-note p{margin:0}
+.scratch-note svg{display:block;width:100%;max-width:288px;fill:#0e4b50;text-anchor:middle;font-family:var(--font)}
+.scratch-note .extend{height:257px}
+@media(max-width:660px){.scratch-note{grid-template-columns:1fr;gap:16px}.scratch-note svg{justify-self:center}}
+@media screen and (prefers-reduced-motion:no-preference){
+.scratch-note .appear{animation:scratchShow .4s var(--t) both}
+.scratch-note .draw{stroke-dasharray:1;animation:scratchInk .32s var(--t) ease-in-out both}
+.scratch-note .extend{animation:scratchStretch .95s 2.34s ease-in-out both}
+.scratch-note.waiting *{animation-play-state:paused}
+}
+@keyframes scratchStretch{from{height:128px}to{height:257px}}
+@keyframes scratchInk{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes scratchShow{from{opacity:0}to{opacity:1}}
 </style>
 
 <header class="top"><div class="top-in">
@@ -1704,10 +1719,26 @@ const LESSONS = [
     {t:"gate"},
     {t:"h", text:"Part 4. Choose how long the model thinks", why:""},
     {t:"sh", text:"What is “thinking”?"},
-    {t:"p", html:`Many apps also let a model <b>think</b> before it answers. Thinking works like scratch paper. Before the model writes the answer you see, it writes notes to itself. Many apps show a short summary of these notes above the reply.`},
-    {t:"p", html:`To see why scratch paper helps, try to multiply 47 by 86 in your head. It’s hard, because you have to hold every step in memory at once. On paper, you write 47 × 6 = 282, then 47 × 80 = 3,760, then add the two. Each step builds on the one you wrote down.`},
-    {t:"p", html:`A model has a similar limit. Recall from Part 3 that a model writes its reply by guessing the next word, one word at a time. It can’t pause to think quietly between words. Without thinking, it has to get the hard part right while it writes the answer.`},
-    {t:"p", html:`Thinking gives the model room to work. First it writes notes, such as “Option A misses the deadline. Try B. Wait, B breaks the client’s rule. Check C.” Then it writes the answer and builds on its notes, the way you add up the steps on your paper. Models are trained to use these notes well: try an approach, check it, catch a mistake and try again. So thinking helps most on tasks with several steps, such as a plan, an analysis or a choice between options.`},
+    {t:"scratch", html:`<p>Think of the thinking setting as giving AI more or less scratch paper. More scratch paper gives it room to work through a problem, check its work and try another approach before answering.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 370" role="img" aria-labelledby="scratch-title scratch-desc"><title id="scratch-title">Less thinking and more thinking</title><desc id="scratch-desc">With less thinking, two lines appear on a small slip of paper. With more thinking, the sheet grows. A line is crossed out, a new idea is added and the work is checked before answering.</desc><g transform="translate(200 0)">
+<text y="52" font-size="44" font-weight="700">Less thinking</text>
+<g class="appear" style="--t:0.00s"><g transform="rotate(-2 0 150)">
+<rect class="" x="-141" y="98" width="282" height="128" rx="6" fill="#dfebe9"/>
+<rect class="" x="-141" y="91" width="282" height="128" rx="6" fill="#fff5cf" stroke="#e4ce84" stroke-width="2"/>
+<path fill="#ffda58" opacity=".86" d="M-51 81l101 -6 -3 9 5 6 -4 12 -100 6 4 -9 -4 -7z"/>
+<g transform="translate(-108 142)"><path d="M0 7H216" stroke="#c1d8da" stroke-width="1.6" class="appear" style="--t:0.08s"/><g transform="scale(1.24 1)"><path class="draw" style="--t:0.25s" d="M0 0 q15 -14 9 -2 t14 -3 q4 -6 1 4 t13 -5 q5 -8 3 3 q3 6 10 -1 t9 0 l13 -2 m12 2 q14 -20 9 -3 t16 -4 q6 -6 4 6 q8 0 12 -4 t10 2 l13 -1" pathLength="1" fill="none" stroke="#136977" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(-108 185)"><path d="M0 7H216" stroke="#c1d8da" stroke-width="1.6" class="appear" style="--t:0.33s"/><g transform="scale(0.92 1)"><path class="draw" style="--t:0.59s" d="M0 0 q15 -14 9 -2 t14 -3 q4 -6 1 4 t13 -5 q5 -8 3 3 q3 6 10 -1 t9 0 l13 -2 m12 2 q14 -20 9 -3 t16 -4 q6 -6 4 6 q8 0 12 -4 t10 2 l13 -1" pathLength="1" fill="none" stroke="#136977" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+
+</g>
+</g></g><g transform="translate(620 0)">
+<text y="52" font-size="44" font-weight="700">More thinking</text>
+<g class="appear" style="--t:1.97s"><g transform="rotate(2 0 150)">
+<rect class="extend" x="-141" y="98" width="282" height="128" rx="6" fill="#dfebe9"/>
+<rect class="extend" x="-141" y="91" width="282" height="128" rx="6" fill="#fff5cf" stroke="#e4ce84" stroke-width="2"/>
+<path fill="#ffda58" opacity=".86" d="M-51 81l101 -6 -3 9 5 6 -4 12 -100 6 4 -9 -4 -7z"/>
+<g transform="translate(-108 142)"><path d="M0 7H216" stroke="#c1d8da" stroke-width="1.6" class="appear" style="--t:2.05s"/><g transform="scale(1.24 1)"><path class="draw" style="--t:2.22s" d="M0 0 q15 -14 9 -2 t14 -3 q4 -6 1 4 t13 -5 q5 -8 3 3 q3 6 10 -1 t9 0 l13 -2 m12 2 q14 -20 9 -3 t16 -4 q6 -6 4 6 q8 0 12 -4 t10 2 l13 -1" pathLength="1" fill="none" stroke="#136977" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(-108 185)"><path d="M0 7H216" stroke="#c1d8da" stroke-width="1.6" class="appear" style="--t:2.30s"/><g transform="scale(0.92 1)"><path class="draw" style="--t:2.57s" d="M0 0 q15 -14 9 -2 t14 -3 q4 -6 1 4 t13 -5 q5 -8 3 3 q3 6 10 -1 t9 0 l13 -2 m12 2 q14 -20 9 -3 t16 -4 q6 -6 4 6 q8 0 12 -4 t10 2 l13 -1" pathLength="1" fill="none" stroke="#136977" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(-108 228)"><path d="M0 7H216" stroke="#c1d8da" stroke-width="1.6" class="appear" style="--t:2.55s"/><g transform="scale(1.37 1)"><path class="draw" style="--t:2.91s" d="M0 0 q15 -14 9 -2 t14 -3 q4 -6 1 4 t13 -5 q5 -8 3 3 q3 6 10 -1 t9 0 l13 -2 m12 2 q14 -20 9 -3 t16 -4 q6 -6 4 6 q8 0 12 -4 t10 2 l13 -1" pathLength="1" fill="none" stroke="#136977" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(-108 271)"><path d="M0 7H216" stroke="#c1d8da" stroke-width="1.6" class="appear" style="--t:2.80s"/><g transform="scale(1.06 1)"><path class="draw" style="--t:3.61s" d="M0 0 q15 -14 9 -2 t14 -3 q4 -6 1 4 t13 -5 q5 -8 3 3 q3 6 10 -1 t9 0 l13 -2 m12 2 q14 -20 9 -3 t16 -4 q6 -6 4 6 q8 0 12 -4 t10 2 l13 -1" pathLength="1" fill="none" stroke="#136977" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(-108 314)"><path d="M0 7H216" stroke="#c1d8da" stroke-width="1.6" class="appear" style="--t:3.05s"/><g transform="scale(1.14 1)"><path class="draw" style="--t:3.95s" d="M0 0 q15 -14 9 -2 t14 -3 q4 -6 1 4 t13 -5 q5 -8 3 3 q3 6 10 -1 t9 0 l13 -2 m12 2 q14 -20 9 -3 t16 -4 q6 -6 4 6 q8 0 12 -4 t10 2 l13 -1" pathLength="1" fill="none" stroke="#136977" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<path class="draw" style="--t:3.25s" d="M-111 231L92 220L-107 222L92 234" pathLength="1" fill="none" stroke="#c55b00" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path class="draw" style="--t:4.27s" d="M75 311l11 11 26 -33" pathLength="1" fill="none" stroke="#347323" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g></g></svg>`},
+    {t:"p", html:`More thinking can help when a task involves several steps, such as comparing plans against a deadline and a budget. Some apps show a brief summary of how the model approached the task.`},
     {t:"p", html:`With less thinking, you can still ask for steps. Add “Work through this step by step before you answer” to your prompt. The steps the model writes become notes it can build on, so you get some of the same benefit.`},
     {t:"note", html:`<b>Thinking can’t add facts.</b> Thinking helps the model reason with what it already knows and with what’s in the chat. If the model is missing a fact, more thinking won’t find it. Add the file, or turn on web search.`},
     {t:"p", html:`Thinking time is a separate setting from the model, so you can give the same model more time or less. The notes take time to write and use part of your usage limit, so more thinking makes a slower reply.`},
@@ -3342,6 +3373,20 @@ function renderBlock(b, ctx, seg, n){
     case "write": return shade(writeBlock(b, ctx, seg));
     case "score": { const s = el("div","score"); s.hidden = true; ctx.scoreEls.push({s, pass:b.pass}); return s; }
     case "end": return endBlock(b, n);
+    case "scratch": {
+      const note = el("div","scratch-note",b.html);
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        note.classList.add("waiting");
+        const observer = new IntersectionObserver(entries => {
+          if(entries.some(e=>e.intersectionRatio >= 0.5)){
+            note.classList.remove("waiting");
+            observer.disconnect();
+          }
+        },{threshold:0.5});
+        observer.observe(note.querySelector("svg"));
+      }
+      return note;
+    }
     case "html": return el("div","stack",b.html);
     case "hub": return hubBlock(b);
     // A sample brief: one message, as the learner would send it. Each part sits on its own line, with its label in a column on the left.
