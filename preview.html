@@ -1444,6 +1444,15 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
  .ck-turn .ck-actions .btn{padding-inline:16px}
 }
 @media(max-width:360px){.ck-turn .ck-actions .btn{padding-inline:10px;gap:4px}}
+.kb-nav{margin:14px 22px 0;padding-top:10px;border-top:1px solid var(--line)}
+.kb-nav a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700}
+.kb-map{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:18px 32px}
+.kb-map dt{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink)}
+.kb-map dd{margin:2px 0 0 27px}
+.kb-map .icon{color:var(--link)}
+.kb-check{margin-top:6px}
+.kb-check summary{cursor:pointer;color:var(--link);font-weight:700;padding:10px 0}
+.kb-check[open] summary{margin-bottom:3px}
 </style>
 
 <header class="top"><div class="top-in">
@@ -1457,18 +1466,22 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
 
 <script>
 // Change this date whenever the course content changes.
-const UPDATED = "December 14, 2026";
+const UPDATED = "December 15, 2026";
 const L = {
-  kb: "https://app.notion.com/p/416417ee1e9b81db890ac6524a2c85c8",
-  date: "https://app.notion.com/p/416417ee1e9b81bbbd84d2bdd72d52ec",
-  directions: "https://app.notion.com/p/416417ee1e9b81feb5bbe02cf9fd9201",
-  limits: "https://app.notion.com/p/416417ee1e9b810f8e9fec4091545f55",
-  tool: "https://app.notion.com/p/416417ee1e9b8127ba62cadeb37188e2",
+  kb: "https://sable-gateway-51d.notion.site/AI-Knowledge-Base-416417ee1e9b81db890ac6524a2c85c8",
+  date: "https://sable-gateway-51d.notion.site/Get-AI-to-Use-Today-s-Date-416417ee1e9b81bbbd84d2bdd72d52ec",
+  directions: "https://sable-gateway-51d.notion.site/Get-AI-to-Follow-Your-Directions-416417ee1e9b81feb5bbe02cf9fd9201",
+  limits: "https://sable-gateway-51d.notion.site/Make-Your-AI-Usage-Limits-Last-Longer-416417ee1e9b810f8e9fec4091545f55",
+  tool: "https://sable-gateway-51d.notion.site/Choose-the-Right-AI-Tool-for-a-Task-416417ee1e9b8127ba62cadeb37188e2",
   versions: "https://app.notion.com/p/416417ee1e9b81e08c27f1e86b3e21ef",
   github: "https://app.notion.com/p/416417ee1e9b81d2a0adc629f2adbd1d",
   teams: "https://teams.cloud.microsoft/l/channel/19%3A5cdf03c2d3bf44e384af8531e758435c%40thread.tacv2/Learning%20and%20practicing%20with%20AI%20tools?groupId=2687cae3-e256-4ff6-9286-0e1845d7b0b8"
 };
 const a = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
+const kbLink = (label="Open the AI Knowledge Base") => a(L.kb, label+'<span aria-hidden="true"> ↗</span><span class="vh"> (opens in a new tab)</span>');
+function kbActivity(task,question,feedback,shortcut=""){
+  return {t:"frd",kind:"kb",html:'<p>'+task+'</p><p>'+kbLink()+'</p><p><b>'+question+'</b></p><details class="kb-check"><summary>Check your thinking</summary><p>'+feedback+'</p>'+ (shortcut ? '<p>'+shortcut+'</p>' : '')+'</details>'};
+}
 
 const copyBox = t => `<div class="copybox"><p class="copytext">${t}</p><button type="button" class="copybtn">Copy</button></div>`;
 // Where to add custom instructions in each app. Lesson 1 shows it in full. Later lessons point back to it.
@@ -1771,7 +1784,10 @@ const LESSONS = [
     {t:"flow"},
     {t:"practice"},
     {t:"statement", text:"Choose the simplest place that can do the task. Try chat first, then a project, then an agent."},
-    {t:"frd", kind:"job", html:`${a(L.tool,"Choose the Right AI Tool for a Task")} has a table for Claude, ChatGPT and Copilot, and a checklist to follow before you start an agent.`},
+    kbActivity("You have eight interview files and need one report. Expand <b>AI Job Aids</b> and select <b>By topic</b>. Under <b>Choosing a tool</b>, open <b>Choose the Right AI Tool for a Task</b>.",
+      "If you want AI to open the files and save the report for you, which option fits?",
+      "An agent can open the files and save a draft. Give it access only to the eight files it needs, then check the report against the interviews.",
+      a(L.tool,"Go directly to the job aid")),
     {t:"gate"},
     {t:"h", text:"Part 6. Add to your setup list", why:""},
     {t:"ci", n:1, intro:`<b>Custom instructions</b> are saved directions the app adds to every chat you start. You build yours one step at a time: one step at the end of each lesson. Lesson 2 covers custom instructions in full. This first step tells the AI who you are, sets one format rule and asks it to say when a task needs a larger model or more thinking.`, test:`Write a two-sentence introduction of me for an email to a new client. Then suggest three ways to open my first call with that client.`, lines:`About me: I work at Fredrickson Learning. My job title is [job title]. My audience is usually [who reads my work].<br>- Write in short paragraphs. Use bullet points only when I ask for a list.<br>- If a task needs a larger model or more thinking time than this setting gives, say so in one line before you answer.`, where:`<p>As of November 2026, here’s where each app keeps custom instructions.</p>${CI_WHERE}<p>In Claude, Fredrickson plans a Starter Pack: shared instructions turned on for every Claude account. Until Fredrickson tells you the Starter Pack is on, add every step in this course.</p>`, look:`The first reply had to guess who you are, so it likely used blanks or made up details, and it likely listed the three ways as bullets. The second reply names Fredrickson and your job title, and gives the three ways in a short paragraph, because your rule says no bullets unless you ask. On a long or hard task, the AI now tells you in one line when a larger model or more thinking would help.`},
@@ -1998,7 +2014,10 @@ const LESSONS = [
     {t:"p", html:`Some rules are too important to leave to the AI’s reading. A wrong word for a client’s staff is a small miss. A draft that posts before anyone approves it is a bigger one. Instructions are the weakest place to keep a rule like that, because the AI can miss them for any of the seven reasons above.`},
     {"t":"p","html":"If you only need a draft, work in a chat without access to the publishing tool. Review the draft yourself and post it once it’s approved. Lesson 3 covers what access to give an agent."},
 
-    {t:"p", html:`Then try to break the rule before you trust it. Set a draft’s status to Draft, run the step and confirm that nothing posts and that you get the reason. If it posts anyway, the rule is still only text.`},
+    kbActivity("You asked for three short bullets. The AI gave you six paragraphs. Find <b>Get AI to Follow Your Directions</b> in AI Job Aids and look under <b>If it doesn’t work</b>.",
+      "What would you change before trying again?",
+      "One option is to put the format in the current request and give a clear limit. Try “Summarize the decision in three bullets of up to 12 words each.” Then check the count and the meaning.",
+      a(L.directions,"Go directly to the job aid")),
     {t:"statement", text:"When the AI stops following a rule, ask where the information was: earlier in this chat, in another chat, in a file or in another set of instructions. The fix depends on where it was. If a rule must hold every time, put it in a check or a setting, not in instructions."},
     {t:"gate"},
     {t:"h", text:"Part 5. Fix weak or false replies", why:""},
@@ -2132,6 +2151,9 @@ const LESSONS = [
         ["ChatGPT drafts an email. You copy it into Outlook.",0,"You decide what to send and send it yourself."],["ChatGPT Work researches three competitors and builds a briefing.",2,"ChatGPT Work searches, reads and builds the briefing itself."],
         ["Claude searches the web once for a definition and answers.",0,"The search is part of one reply, and Claude then waits for you."]]},
     {t:"statement", text:"A chat answers one message and waits for you. A workflow runs steps someone set in advance. An agent works out its own steps and keeps working between your messages."},
+    kbActivity("Find <b>Newsletter System</b> in the <b>AI Project Showcase</b>. Read how a newsletter gets from a draft to Teams.",
+      "Which step stays with a person, and what would you check at that point?",
+      "Claude drafts the issue in Notion. A person reviews it before it goes to Teams. You could open each source and check that it supports the claim in the draft."),
     {t:"gate"},
     {t:"h", text:"Part 2. Brief an agent", why:""},
     {t:"sh", text:"Write a brief"},
@@ -2259,6 +2281,9 @@ const LESSONS = [
     {"t":"p","html":"A <b>skill</b> is a saved set of instructions for a particular task. Suppose your team has an approved weekly report skill. It groups notes under three headings and flags decisions that still need an owner."},
     {"t":"sh","text":"Check the fit"},
     {"t":"p","html":"Read the description. Who is the report for? What files does the skill expect? Your team’s internal report includes staffing concerns. For a client update, choose a client-facing method or give a fresh brief."},
+    kbActivity("You have 20 wordy slides to edit. Find <b>Clear copy</b> in the <b>AI Skills Library</b>. Check where it works, its stage and the before-and-after examples. You can do this activity without installing anything.",
+      "Which edits could the skill help with? What would you still check?",
+      "Clear copy can tighten slide titles and remove filler. Compare the edits with the original for changes to meaning, facts and required wording. The listing says Piloting, so check with the owner before using it on a project."),
     {"t":"sort","goal":"Choose what to reuse for Friday’s report.","prompt":"Where would you put each direction?","piles":["This week’s prompt","Custom instructions","Existing team skill"],"cards":[["Use only the notes from May 6–10.",0,"The date range changes next week."],["Use short paragraphs in every reply.",1,"This preference applies across tasks."],["Follow the team’s standard weekly report format.",2,"The approved skill already includes the team’s format."],["Flag the decision about the pilot for Friday’s meeting.",0,"This priority belongs to the current report."]]},
     {"t":"sh","text":"Give the skill this week’s details"},
     {"t":"p","html":"Select the approved skill in your app or ask for it by name. Provide the current notes and spell out any limits for this run."},
@@ -2358,6 +2383,9 @@ const LESSONS = [
     {t:"note", html:`“Generative AI was used as part of the process of creating this [eLearning, deliverable], in the following ways:<ul class="list"><li>Gathering and summarizing non-copyrighted data about [topic]</li><li>Reviewing of a writing sample for tone and against a style guide</li><li>Creating initial drafts of content or assets to provide initial sample examples for discussion prior to developing training</li><li>Initial drafts of outlines, quiz questions and scenarios for ideation purposes</li></ul>No proprietary content was used in these processes.”`},
     {t:"p", html:`Keep the last line only when it is true. If you added client content with the client’s permission, remove that line.`},
     {t:"note", html:`<b>Filled in for one project.</b> Dana built an eLearning course on new-hire onboarding for Acme. She used AI for research and for first drafts, and she added no Acme content. She kept the opening line, two of the four bullets and the last line.<br><br>“Generative AI was used as part of the process of creating this eLearning course, in the following ways:<ul class="list"><li>Gathering and summarizing non-copyrighted data about new-hire onboarding</li><li>Initial drafts of outlines, quiz questions and scenarios for ideation purposes</li></ul>No proprietary content was used in these processes.”`},
+    kbActivity("A client gave you permission to use their notes. You used AI to draft a course outline from those notes. Find Fredrickson’s guidance on client permission and disclosure in the Knowledge Base.",
+      "What would you tell the client when you deliver the course?",
+      "Describe what you actually did. For example, “We used AI to draft the course outline from the notes you shared with us.” Leave out any claim that no client content went into the tool. For the full sample, follow <b>Read the AI Policy and Guidelines</b> on the Knowledge Base home page."),
     {t:"note", html:`[unconfirmed, needs content: where the wording goes, such as the email that sends the deliverable, the deliverable itself or the handoff document.]`},
     {t:"branch", title:"You’re Dana again: follow the rules on a client project", intro:"This story is made up. You make Dana’s choices, and each choice changes what happens.", start:"start", nodes:{
       start:{say:"Acme’s project has started, and Dana has notes from the kickoff call. She wants a first draft of the project outline. A colleague says a new AI tool turns call notes into an outline in seconds.", q:"You’re Dana. Where do you draft the outline?",
@@ -2414,7 +2442,7 @@ const LESSONS = [
     {t:"gate"},
     {t:"h", text:"Part 6. Do one task from start to finish", why:""},
     {t:"sh", text:"Work through every lesson on one task"},
-    {t:"p", html:`Choose one good-fit task from your own week, as Lesson 1, Part 1 shows. Then do the task with the steps below. Each step comes from a lesson in this course. Check the rules first, because the rules decide which app and files you may use.`},
+    {t:"p", html:`Choose a task you’ll do this week. Use the ${kbLink("AI Knowledge Base")} and find one resource that could help. It might be a job aid, a colleague’s project or a skill available to your team. Decide how you’ll use it, which steps to give AI and what you’ll check yourself.`},
     {t:"table", plain:true, head:["Step","What to do","Lesson"], rows:[
       ["1. Check the rules","If the task uses client content, confirm the client gave permission. Use an approved app in your work account.","Lesson 5"],
       ["2. Start in the right place","Choose the app, the model, the thinking setting and whether to use a chat, a project or an agent.","Lesson 1"],
@@ -2423,8 +2451,8 @@ const LESSONS = [
       ["5. Check the reply","Check the reply against the six kinds of wrong answers.","Lesson 2, Part 5"],
     ["6. Decide what to reuse","Which parts could an approved skill handle next time? What will you check yourself?","Lesson 4"],
       ["7. Tell the client","If the task was client work, tell the client how you used AI.","Lesson 5"]]},
-    {t:"note", html:`<b>Try it on your own task.</b> Do your task now, or put 30 minutes on your calendar this week to do it. When you finish, answer three questions for yourself.<ul class="list"><li>How long did the task take with the AI, compared with doing it yourself?</li><li>What did you have to fix in the reply, and which step would have prevented it?</li><li>Will you do this task again? If so, which instructions could you reuse? What information will change?</li></ul>`},
-    {t:"p", html:`Post what you tried in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams. Say which task you chose and one thing you’d do differently next time.`},
+    {t:"note", html:`<b>Try it on your own task.</b> Do your task now, or put 30 minutes on your calendar this week to do it. When you finish, answer three questions for yourself.<ul class="list"><li>Which resource did you use, and how did it change the way you worked?</li><li>What did you have to fix in the reply, and which step would have prevented it?</li><li>Will you do this task again? If so, which instructions could you reuse? What information will change?</li></ul>`},
+    {t:"p", html:`Post what you tried in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams. Say which resource helped and one thing you’d do differently next time.`},
     {t:"statement", text:"Check the rules first, then work through the lessons in order."},
     {t:"gate"},
     {t:"h", text:"Knowledge Check: apply the rules"},
@@ -2604,10 +2632,24 @@ function renderHome(){
   // One description per lesson: the same text shows here, on All lessons and on the Skill Check results.
   const lessonsBox = el("div","stack",`<h2>What the lessons cover</h2>
     <p>You don’t need any experience with AI to take this course.</p><ul class="list">${LESSONS.map((ls, i) => `<li><b>Lesson ${i + 1}: ${ls.title}.</b> ${ls.builds}</li>`).join("")}</ul>`);
-  // Keep the reference sheet after the complete lesson list.
+  // Keep the printable sheet with the Knowledge Base guide.
   const termsNode = renderBlock(SETUP.blocks[0], { interactives: [], checks: [], scoreEls: [] }, 0, -2);
-  if(termsNode) lessonsBox.append(termsNode);
+
   wrap.append(lessonsBox);
+  const guide = el("section","stack kb-guide",`<h2>Your AI Knowledge Base</h2>
+    <p>You’ll learn to find and use Fredrickson’s AI resources to choose a tool, solve a problem and check your work. Bookmark the Knowledge Base or open it from the course menu anytime.</p>
+    <p>${kbLink()}</p>
+    <dl class="kb-map">${[
+      ["ask","Get Started with AI at Fredrickson","Get a work account."],
+      ["fred","AI Policy and Guidelines","Check what’s allowed."],
+      ["job","AI Job Aids","Follow steps for a task."],
+      ["folder","AI Project Showcase","See how colleagues use AI."],
+      ["loop","AI Skills Library","Find a skill for a task you repeat."],
+      ["terms","AI Terms Sheet","Look up an unfamiliar term."]
+    ].map(([k,label,why])=>`<div><dt>${icon(k)}${label}</dt><dd>${why}</dd></div>`).join("")}</dl>
+    <p>Look for <b>In the Knowledge Base</b> in each lesson. The links open in a new tab. The activities are ungraded.</p>`);
+  if(termsNode) guide.append(termsNode);
+  wrap.append(guide);
   wrap.append(el("div","stack",`<h2>How the course works</h2>
     <p>Use the Finish button at the end of each of the five lessons to complete the course. Each Knowledge Check gives you a score to aim for. You can finish the lesson at any score.</p>
     <p>This browser saves the lessons you’ve completed. Come back on the same device and browser to see your progress in the course menu.</p>
@@ -3171,7 +3213,7 @@ function buildOutline(n, heads, jump){
     }
     list.append(li);
   });
-  nav.append(sbox, list);
+  nav.append(sbox, list, el("div","kb-nav",kbLink("AI Knowledge Base")));
   return nav;
 }
 
@@ -3205,7 +3247,7 @@ function renderBlock(b, ctx, seg, n){
       if(job) head.innerHTML = `<svg class="frd-doc" viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path d="M4 2h22l10 10v32a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="#fff" stroke="#136977" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 2v10h10" fill="#54B7CA" stroke="#136977" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 22h20M9 29h20M9 36h13" stroke="#136977" stroke-width="2.5" stroke-linecap="round"/></svg>`;
       else head.innerHTML = `<img class="frd-mark" src="img/fredrickson-mark.png" alt="" width="3018" height="1850">`;
       const lab = el("div","frd-labels");
-      lab.append(el("p","frd-label", job ? "Job aid" : "At Fredrickson"));
+      lab.append(el("p","frd-label", b.kind === "kb" ? "In the Knowledge Base" : job ? "Job aid" : "At Fredrickson"));
       if(job && !pdf) lab.append(el("p","frd-kind", "Notion page"));
       head.append(lab);
       d.append(head, el("div","frd-body",b.html)); return d; }
