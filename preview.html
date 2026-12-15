@@ -1430,8 +1430,11 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
 .ck-card .opt{align-items:flex-start;padding:13px 14px;border:none;border-radius:12px;background:transparent;box-shadow:none}
 .ck-card .opt input{margin:4px 0 0;accent-color:var(--brand)}
 .ck-card .opt:last-child{margin-top:8px}
-@media(hover:hover){.ck-card .opt:hover{background:#EFF9FE}}
-.ck-card .opt:has(input:checked){background:#D5EFFB;box-shadow:none;color:var(--brand)}
+@media(hover:hover){.ck-card .opt:hover{background:rgba(14,75,80,.05)}}
+.ck-card .opt:has(input:checked){background:#fff;box-shadow:none}
+@media(forced-colors:none){
+ .ck-card .opt input:checked{appearance:none;box-sizing:border-box;border:2px solid var(--brand);border-radius:50%;background:var(--brand);box-shadow:inset 0 0 0 3px #fff;opacity:1}
+}
 .ck-card .opt:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:1px}
 @media(max-width:700px){
  .ck .hero.ck-band{padding:4px 0 48px;gap:10px}
