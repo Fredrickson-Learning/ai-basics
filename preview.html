@@ -1577,6 +1577,7 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 .prompt-sheet{padding:18px;background:white;border-radius:14px}
 .prompt-sheet p,.prompt-detail{margin:0}
 .prompt-sheet p+p{margin-top:8px}
+.prompt-lab .prompt-sheet .eyebrow{margin:18px 0 0}
 .prompt-sheet .added{background:#d9f2da;padding:6px 10px;margin-inline:-6px;border-radius:8px}
 .prompt-lab .prompt-detail{margin:16px 0}
 .prompt-buttons{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -2097,7 +2098,7 @@ const LESSONS = [
     {t:"statement",text:"Save what stays the same. Put what changes in your prompt."},
     {t:"gate"},
     {t:"h",text:"Part 3. Write an effective prompt",why:""},
-    {t:"p",html:`Dana has saved Acme’s standing instructions. Now she needs feedback on one storyboard. What does she still need to tell the AI?`},
+    {t:"p",html:`Dana has saved Acme’s standing instructions. Now she wants feedback on a storyboard. She attaches the draft and asks the AI to review it.`},
     {t:"sh",text:"Build a prompt for the storyboard review"},
     {t:"p",html:`Start with the task. Add the details the AI needs for this reply. You can skip anything that’s already clear from the conversation or project.`},
     {t:"buildPrompt",base:"Review this storyboard and suggest improvements.",steps:[
@@ -3597,11 +3598,13 @@ function renderBlock(b, ctx, seg, n){
         const end=step===b.steps.length;
         title.textContent=step ? "Step "+step+" of "+b.steps.length+" · "+b.steps[step-1][0] : "Starting prompt";
         body.replaceChildren();
-        if(!step)body.append(el("p",null,b.base));
+        if(!step)body.append(el("p",null,b.base),
+          el("p","eyebrow","Sample AI response"),
+          el("p",null,"Consider adding more visuals, simplifying the language and including more interactive activities."));
         b.steps.slice(0,step).forEach((part,i)=>{
           const line=el("p",i===step-1?"added":"");line.textContent=part[1];body.append(line);
         });
-        note.textContent=step ? b.steps[step-1][2] : "What should the AI review? Make the task specific, then add one detail at a time.";
+        note.textContent=step ? b.steps[step-1][2] : "Could Dana use this feedback to revise her storyboard?";
         prev.disabled=!step;
         next.textContent=end?"Start over":step?["","Add the audience","Name the sources","Set requirements","Choose the output"][step]:"Clarify the task";
       }
