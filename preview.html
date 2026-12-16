@@ -1495,23 +1495,23 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
 @keyframes scratchInk{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes scratchShow{from{opacity:0}to{opacity:1}}
 
-/* Lesson 1 spacing pilot. Space reflects the relationship between adjacent blocks. */
-section.seg.spacing-pilot{
+/* Course lesson spacing. Space reflects the relationship between adjacent blocks. */
+section.seg.lesson-spacing{
   --part-gap:96px;--section-gap:56px;--block-gap:24px;--text-gap:16px;
   --heading-gap:12px;--band-pad:40px;
 }
-section.seg.spacing-pilot:not(:first-of-type){margin-top:var(--part-gap)}
-.spacing-pilot.seg > h3.sub{margin-bottom:calc(var(--heading-gap) - var(--block-gap))}
-.spacing-pilot.seg > h2 + :is(p,ul,ol){margin-top:calc(var(--heading-gap) - var(--block-gap))}
-.spacing-pilot.seg > h2 + h3.sub,.spacing-pilot.seg > h2 + p + h3.sub{margin-top:16px}
-.spacing-pilot.seg > p:not(.statement) + :is(.note,.scratch-note,.vis-wrap,.tbl,.acc),
-.spacing-pilot.seg > :is(.note,.scratch-note) + p:not(.statement){margin-top:calc(var(--text-gap) - var(--block-gap))}
-.spacing-pilot.seg > :not(.ishade,.score,h2,.pstab) + .ishade{margin-top:calc(var(--band-pad) - var(--block-gap))}
-.spacing-pilot > .ishade > h3.sub{margin:0 0 var(--heading-gap)}
-.spacing-pilot > .ishade > .stack:has(> .kc){gap:var(--text-gap)}
-.spacing-pilot > .ishade > .stack > h3 + p{margin-top:-4px}
-.spacing-pilot > .ishade > .stack > .kc + .kc{margin-top:calc(var(--block-gap) - var(--text-gap))}
-@media(max-width:600px){section.seg.spacing-pilot{--part-gap:56px;--section-gap:44px;--band-pad:32px}}
+section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
+.lesson-spacing.seg > h3.sub{margin-bottom:calc(var(--heading-gap) - var(--block-gap))}
+.lesson-spacing.seg > h2 + :is(p,ul,ol){margin-top:calc(var(--heading-gap) - var(--block-gap))}
+.lesson-spacing.seg > h2 + h3.sub,.lesson-spacing.seg > h2 + p + h3.sub{margin-top:16px}
+.lesson-spacing.seg > p:not(.statement) + :is(.note,.scratch-note,.vis-wrap,.tbl,.acc),
+.lesson-spacing.seg > :is(.note,.scratch-note) + p:not(.statement){margin-top:calc(var(--text-gap) - var(--block-gap))}
+.lesson-spacing.seg > :not(.ishade,.score,h2,.pstab) + .ishade{margin-top:calc(var(--band-pad) - var(--block-gap))}
+.lesson-spacing > .ishade > h3.sub{margin:0 0 var(--heading-gap)}
+.lesson-spacing > .ishade > .stack:has(> .kc){gap:var(--text-gap)}
+.lesson-spacing > .ishade > .stack > h3 + p{margin-top:-4px}
+.lesson-spacing > .ishade > .stack > .kc + .kc{margin-top:calc(var(--block-gap) - var(--text-gap))}
+@media(max-width:600px){section.seg.lesson-spacing{--part-gap:56px;--section-gap:44px;--band-pad:32px}}
 </style>
 
 <header class="top"><div class="top-in">
@@ -2862,7 +2862,7 @@ function renderLesson(n){
   const heads = []; // every part and the check, for the outline
   ctx.lesson = n; ctx.heads = heads; ctx.root = root;
   const segEls = segs.map((blocks, si) => {
-    const s = el("section","seg"); if(n===0) s.classList.add("spacing-pilot"); if(si > 0) s.hidden = true;
+    const s = el("section","seg lesson-spacing"); if(si > 0) s.hidden = true;
     blocks.forEach(b => {
       const node = renderBlock(b, ctx, si, n); if(!node) return;
       if(b.t === "h"){
