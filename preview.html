@@ -768,7 +768,7 @@ a,.otitle:hover,.howto>summary,details.acc>summary,.btn.ghost,.copybtn,.burger,.
 .flow .leaf[data-leaf="chat"]{border-top-color:var(--c-chat);background:var(--c-chat-soft)}
 .flow .leaf[data-leaf="project"]{border-top-color:var(--c-proj);background:var(--c-proj-soft)}
 .flow .leaf[data-leaf="docs"],.flow .leaf[data-leaf="code"]{border-top-color:var(--c-agent);background:var(--c-agent-soft)}
-/* File map (Lesson 2, Part 2): the four ways to give the AI a file, in two groups. Matches the ChatGPT mock Emily chose (Nov 23, 2026).
+/* Legacy file map styles. Matches the ChatGPT mock Emily chose (Nov 23, 2026).
    Warm = a copy; seafoam = the current file. Both boxes share one set of rows, so their dividers line up. */
 :root{--fm-copy:#E5B560;--fm-copy-soft:#FBF8EE;--fm-live:#3D9CA4;--fm-live-soft:#EEF8F7;--fm-label:#106D7A}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fm-copy-soft:#3A2F14;--fm-live-soft:#163A3C;--fm-label:#8ECFDC}}
@@ -1583,6 +1583,34 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 .prompt-buttons .btn{white-space:normal;max-width:100%}
 @media(max-width:710px){.direction-scope li{grid-template-columns:minmax(76px,32%) minmax(0,1fr);gap:12px;padding:16px}.direction-scope p{grid-column:1/-1}.prompt-lab,.prompt-sheet{padding:16px}}
 @media(max-width:480px){.prompt-buttons .btn{width:100%}}
+
+.file-choice{container-type:inline-size;min-width:0}
+.file-choice>p{margin:0 0 16px}
+.file-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.file-group{padding:16px;display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:10px;background:#e3f4fc;border-radius:20px}
+.file-group.project{background:#d9f2da}.file-group.live{background:#fef5d4}
+.file-group h4,.file-detail h4{margin:0 0 4px;color:#0e4b50;font:700 18px/1.3 var(--font-head)}
+.file-group button{position:relative;flex-direction:column;justify-content:center;display:flex;align-items:center;gap:10px;color:#0e4b50;background:white;border:2px solid transparent;border-radius:12px;text-align:center;font:700 17px/1.25 var(--font);padding:8px 10px;cursor:pointer}
+.file-group svg{width:44px;flex-shrink:0}
+.file-group button:hover{border-color:#6ba6a7}
+.file-group button[aria-pressed=true]{border-color:#136977;box-shadow:inset 0 0 0 1px #136977}
+.file-group button[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:9px;color:#136977;font-weight:bold}
+.file-group button:focus-visible{outline:3px solid #0e4b50;outline-offset:2px}
+.file-detail{padding:20px 4px 0}
+.file-detail p{margin:6px 0 14px}
+.file-detail dl{margin:0}
+.file-detail dl div{display:grid;grid-template-columns:30% 1fr;gap:12px;border-top:1px solid #cadfdf;padding:10px 0}
+.file-detail dt{font-weight:700;color:#0e4b50}
+.file-detail dd{margin:0}
+.file-compare .tbl.cmp{margin:0 12px 16px;background:white;border-radius:12px;mask-image:none}
+.file-compare .cmp table{min-width:570px}
+@container(max-width:620px){
+.file-groups{grid-template-columns:1fr}
+.file-group{grid-row:auto;grid-template-rows:auto auto;padding:12px;gap:6px}
+.file-group button{flex-direction:row;justify-content:flex-start;padding:6px 30px 6px 10px}
+.file-group svg{width:32px}
+.file-detail dl div{grid-template-columns:1fr;gap:2px}
+}
 </style>
 
 <header class="top"><div class="top-in">
@@ -2084,40 +2112,40 @@ const LESSONS = [
     {t:"statement",text:"Give the AI enough detail to do the task and enough direction to produce something you can use."},
     {t:"gate"},
     {t:"h", text:"Part 4. Put files where the AI can read them", why:""},
-    {t:"sh", text:"Choose one of four ways to give the AI a file"},
-    {t:"p", html:`The AI reads only what you give it and what the app can open. You have four ways to give it files: upload them to a chat, save them in a project, link another app, or point an agent at a folder on your computer. A <b>connector</b> is a link that lets the AI reach another app, such as Outlook. An <b>agent</b> is AI that opens files and apps for you. Lesson 3 covers agents.`},
-    {t:"filemap", label:"Four ways to provide a file", groups:[
-      {kind:"copy", title:"Working from a copy", sub:"Later edits to the original won’t update this copy.", items:[
-        ["upload","Upload to a chat","A copy is available to <b>that conversation only</b>. Upload the new file if it changes."],
-        ["project","Save in a project","Every chat <b>in that project</b> can use the saved copy. Replace it when it changes."]]},
-      {kind:"live", title:"Accessing the current file", sub:"AI can read updated versions when it accesses them.", items:[
-        ["connector","Use a connector","Read a file <b>in another app</b>, such as Outlook or SharePoint. Access depends on the connector."],
-        ["folder","Point an agent to a folder","The agent works with <b>original files</b> and may change them."]]}]},
-    {t:"compare", cols:["Upload to a chat","Project","Connector","Folder on your computer"], rows:[
-      ["What it is","A file you add to one chat","A workspace that keeps files and instructions ready for every chat in it","A link to another app, such as Outlook, SharePoint or Notion","A folder on your computer that an agent opens and works in"],
-      ["Where the file is","A <b>copy</b> in that chat","A <b>copy</b> in the project","The <b>original</b>, in the other app","The <b>original</b>, in your folder"],
-      ["Who can read the file","That chat only","Every chat in the project","Any chat with the connector turned on","The agent you point at the folder, such as Claude Cowork"],
-      ["If you edit the file later","The AI reads the <b>old copy</b>. Upload the file again.","The AI reads the <b>old copy</b>. Replace it in the project.","+The AI reads the new version, once the app has synced it.","+The agent reads the new version."],
-      ["Can the AI change your original file","<b>No.</b> It works on a copy.","<b>No.</b> It works on a copy.","<b>Only if</b> the connector allows it","<b>Yes.</b> The agent saves its changes in the folder."],
-      ["Use it when","You need the file once.","You repeat a task with the same files.","The file is kept in another app and changes often.","The task uses many files, or the AI should change them."]]},
-    {t:"p", html:`Each app has its own name for a project. Claude and ChatGPT call it a project. In Copilot, look for Projects for your own work or Workspaces for a team. You may still see the older name, Notebooks. Gemini calls a project a notebook.`},
-    {t:"p",html:`Dana keeps Acme’s current brand guide in the course project. When Acme sends a new version, she replaces the old copy and checks that the AI used the latest version.`},
-    {t:"sort", goal:"Before you start a task, you decide where each file goes. Practice that choice with five files.", prompt:"Drag each item to where it belongs, or select a pile.", piles:["Upload to a chat","Project","Connector"],
-      cards:[["A 12-page PDF you need summarized once",0,"You need it once."],
-        ["A client’s brand guide, for every chat about that client",1,"Every chat about that client needs the same file."],
-        ["Your Outlook calendar, which changes every day",2,"It is kept in another app and changes every day."],
-        ["The approved newsletter template you’ll reuse in several chats for the newsletter",1,"Save the template in the newsletter project so those chats can use it."],
-        ["Your team’s project folder in Fredrickson’s SharePoint, updated every week",2,"The files change each week, so the connector reads the current version."]]},
+    {t:"p",html:`Dana needs AI to read a file. Should she attach a copy, save it for several chats or connect to the place where the file is kept?`},
+    {t:"sh",text:"Which option fits your task?"},
+    {t:"filemap",label:"Choose a situation to see which file the AI can read and what to check.",groups:[
+      {kind:"copy",title:"I need it once",items:[
+        ["upload","Upload to a chat","Dana needs a summary of one interview for tomorrow’s meeting. She attaches the approved transcript to her chat.","The copy attached to this conversation.","No. The original stays where it is.","If the transcript changes, attach the revised copy and say which version to use."]]},
+      {kind:"project",title:"I’ll reuse it across chats",items:[
+        ["project","Save in a project","Dana is drafting six lessons for Acme. She uploads the approved brand guide once so she can use it in separate chats within the project.","The copy stored in the project.","No. Edits to the original won’t update this copy.","Replace outdated copies and check that the draft follows the current guide."]]},
+      {kind:"live",title:"I need the latest version",items:[
+        ["connector","Use a connector","Dana needs today’s dates from a SharePoint schedule that changes every week. A connector links the AI app to another service so it can look up information there.","The version the approved connector can retrieve. Recent edits may take time to sync.","Only if the connection and your permissions allow edits.","Check the file name and last update. Use read-only access when all you need is information."]]}]},
+    {t:"statement",text:"If you share a copy, keep it current. If you connect to a source, check the version and what the app can access."},
+    {t:"sort",goal:"Which option fits each task?",prompt:"Choose the option that fits each task. Assume you have approval to use these materials. Drag a card or select a pile.",piles:["Upload to a chat","Project","Connector"],cards:[
+      ["Summarize a PDF once for tomorrow’s meeting.",0,"Attach the PDF to that conversation."],
+      ["Use the same approved learning objectives in separate chats for six lessons.",1,"Save one copy in the course project for all six chats."],
+      ["Find an opening on your current Outlook calendar without exporting it.",2,"An approved Outlook connection can look up current availability."],
+      ["Read the latest figures from a SharePoint tracker that changes daily, without uploading a copy.",2,"Use the approved connection and verify the last update."],
+      ["Compare two attached drafts for a one-time review.",0,"Both drafts can go in one conversation."],
+      ["Reuse a stable set of interview notes across several chats for one client.",1,"Keep those notes in that client’s project."]]},
+    {t:"pq",title:"What if the original changes?",intro:"Dana uploaded Acme’s brand guide to her project last month. Acme has since revised the original in SharePoint.",items:[{q:"Before asking AI to check a storyboard against the new guide, what should Dana do first?",choices:["Start a new chat in the same project.","Replace the old project copy with the revised guide and confirm the version.","Ask AI to follow the latest guide without changing the project files."],correct:1,others:["A new chat still has access to the old copy.",null,"Asking for the newest version doesn’t give the AI access to it."],right:"The upload is a separate copy. Replacing it gives the AI the revised standards to check against.",wrong:"An upload doesn’t sync with SharePoint. Update the project copy first."}]},
+    {t:"compare",optional:"Compare all three options",cols:["Upload to a chat","Project","Connector"],rows:[
+      ["What it is","An attachment","A shared source for related chats","A link to another service"],
+      ["Where the file is","A copy in the chat","A copy in the project","In the connected service"],
+      ["Where it’s available","This conversation","Chats in this project","Where the connection and permissions allow"],
+      ["After an edit","Upload the new copy.","Replace the project copy.","Check that the update has synced."],
+      ["Can AI change the original?","No","No","Only with edit permissions"],
+      ["When to use it","One task","Several related chats","Information that changes often"]]},
+    {t:"acc",title:"What do different apps call a project?",html:`<p>In Claude and ChatGPT, look for <b>Projects</b>. In Copilot, you may see <b>Projects</b>, <b>Workspaces</b> or <b>Notebooks</b>. In Gemini, look for <b>Notebooks</b>. Check how your app handles files and updates before relying on a saved copy.</p>`},
     {t:"sh", text:"Learn how connectors work"},
-    {t:"p", html:`The AI can read or change anything a connector allows. In ChatGPT, connectors are called “apps.” In Gemini, they are called “connected apps.” In Copilot, an admin sets up connectors for the whole organization.`},
-    {t:"p", html:`Many connectors are built on <b>MCP (Model Context Protocol)</b>, a shared standard for building connectors. Because of MCP, one connector can work in Claude, ChatGPT and Copilot. You may see the letters MCP when you add a connector.`},
-    {t:"acc", title:"Learn more about MCP", html:`<p>Anthropic, the company that makes Claude, released MCP in November 2024 as an open standard, so any company can use it for free. OpenAI, Google and Microsoft added MCP to their apps in 2025. In December 2025, Anthropic gave MCP to the Linux Foundation, a nonprofit group, so no single company controls it.</p><p>To make a connector, a developer builds an <b>MCP server</b>: a small program that tells the AI what it can do in one app, such as “search email” or “create a page.” Your AI app connects to the MCP server and asks for those actions when your request needs them. The MCP server runs each action in the other app and sends the result back to the AI.</p><p>Three facts matter for your work.</p><ul class="list"><li>A connector can do only the actions its MCP server offers. Before you turn a connector on, read what it can read and change.</li><li>Anyone can build an MCP server, so a connector is only as trustworthy as the company that built it. Lesson 5 shows how to check a new AI tool with Luke before you use it.</li><li>A connector can bring text from email or web pages into the chat, and that text can hide an instruction for the AI. Lesson 3 covers this risk, called prompt injection.</li></ul><p>To stay current, check your app’s list of connectors every few months. Companies add new connectors often, so a connector you need may already exist.</p>`},
+    {t:"p", html:`A connector can help you find a file without downloading and uploading it. Ask for the source link and open it to confirm the AI used the right file. If you can’t verify the source, provide an approved copy instead.`},
     {t:"sh", text:"Turn on web search"},
     {t:"p", html:`Files and connectors give the AI facts you already have. Web search gives it facts it doesn’t have, such as news from this week. Turning it on lets your AI app include facts newer than what the model learned, with links to the sources so you can check them.`},
     {t:"p", html:`<b>Is it safe to turn on?</b> Yes. Web search is a setting in your own account. Turning it on installs nothing on your computer, and the search runs on the app maker’s servers. You don’t need to ask IT first. Fredrickson’s admins control which settings you see.`},
     {t:"html", html:`<p>As of November 2026, here’s where each app keeps the setting.</p><ul class="list"><li><b>Copilot:</b> In the Copilot app, select the gear next to your name in the lower left. Select <b>Personalization</b> &gt; <b>Advanced</b>, then turn on <b>Web search</b>. In a browser, select <b>... Settings and more</b> &gt; <b>Chat settings</b> &gt; <b>Personalization</b> &gt; <b>Advanced</b>. If the setting is missing, Fredrickson has turned it off.<img class="shot" style="margin-top:10px" src="img/copilot-web-search.png" width="550" height="115" alt="Copilot Settings, Advanced section, with the Web search switch outlined" loading="lazy"><!-- screenshot checked Nov 23, 2026 --></li><li><b>ChatGPT:</b> ChatGPT has no setting that keeps search on, and it may search on its own. To make it search, type <b>/</b> in the message box and choose <b>Search</b>. Or type “Search the web and cite current sources” in the prompt.</li><li><b>Claude:</b> In the newer Claude app, including the desktop app, you won’t find a web search switch. Claude searches the web on its own when a question needs it. In an older version, select <b>+</b> in the message box, then select <b>Web search</b>. A check mark shows that web search is on.</li></ul>`},
     {t:"p", html:`<b>Check that it works.</b> Open a new chat and send this prompt.${copyBox("Search the web for one news headline from this week, with a link to the source.")}A headline with a link means web search works. No link, or a headline that’s months old, means it is off. Go back to the steps above, or ask the app, “Where do I turn on web search in this app?”`},
-    {t:"statement",text:"Attach a file for one conversation. Save it in a project for repeated use. If the original changes often, check whether an approved connector can reach the current version."},
+    {t:"p",html:`Some AI tools can also organize and edit files on your computer. Lesson 3 shows how to use those capabilities safely.`},
     {t:"frd", kind:"job", html:`${a(L.directions,"Get AI to Follow Your Directions")} shows how to set up projects in Claude, ChatGPT and Copilot.`},
     {t:"gate"},
     {t:"h", text:"Part 5. Find out why the AI stops following your rules", why:""},
@@ -2128,7 +2156,7 @@ const LESSONS = [
       ["The rule is in the middle of a long chat","Even when the whole chat fits in the context window, models follow the start and the end of a chat more closely than the middle.", qrows([["What you see","The AI follows some of your earlier rules and skips others."],["The fix",`Repeat the rule at the end of your prompt. Paste the rule itself, instead of pointing back to it.${copyBox("You broke this rule: [the rule]. Here are all my rules again: [your rules]. Redo your last reply and follow each rule.")}`]], true)],
       ["A newer message disagrees with an older rule","The AI usually follows what it read most recently.", qrows([["What you see","You asked for 100 words, then pasted a long example. The reply is as long as the example."],["The fix","Repeat the rule in the same prompt as the example, after the example. For example: “[the long example] Write a summary like this one. Keep it under 100 words.”"]], true)],
       ["Memory did not save it",`Memory keeps only some facts between chats, and the app chooses which ones. Memory keeps a short note, not the whole chat.`, qrows([["What you see","The AI uses some facts from past chats, but not the one you need."],["The fix",`Check what memory saved in the app’s settings. ${a(L.directions,"Get AI to Follow Your Directions")} shows where. Put rules you need every time in custom instructions, not memory.`]], true)],
-      ["It is a new chat","Each new chat starts with an empty context window. The AI sees none of your other chats, except what memory brings in. Memory adds saved facts, and in some apps it can look up a past chat.", qrows([["What you see","The AI does not know what you told it yesterday."],["The fix",`Put rules you use in every chat in custom instructions. Put files and rules for one client or task in a project. Save a method you repeat for one kind of task as a <b>skill</b>: a saved set of instructions the AI loads only when that task needs it. Lesson 4 covers skills.`]], true)],
+      ["It is a new chat","A new chat may not include the directions you gave in a previous conversation.",qrows([["What you see","Yesterday’s draft followed your formatting rule. Today’s new chat uses a different format."],["The fix","For this draft, put the rule in your prompt. For one client, save it in the project. For a general preference, use custom instructions."]],true)],
       ["It never read the whole file","The file was too long, a scanned image, or a type the app cannot open.", qrows([["What you see","The AI knows nothing about part of a file you attached."],["The fix","Ask which pages it could read, and ask for the page of each point."]], true)],
       ["Two sets of instructions disagree","A saved preference can conflict with your prompt or project rules. A memory can also bring an old preference into a new chat.", qrows([["What you see","You asked for short replies, but the app remembers that you prefer detailed reports."],["The fix","Check the prompt, project instructions, custom instructions and saved memories. Update or remove the conflicting preference and test the request in a fresh chat."]], true)]]},
     // Dec 10, 2026: three habits from the learner review (new-look/editor/learner-review-2026-12-09.md). The examples for each fix sit in the seven causes above.
@@ -2167,9 +2195,8 @@ const LESSONS = [
       project:{end:true, ok:true, say:"Dana makes an Acme project and saves the rule in the project’s instructions. She also saves the handoff note in the project as a notes file. Every new Acme chat starts with both. Chats about her other clients never see the rule.", title:"The rule reaches every Acme chat, and only those",
         debrief:"Put one client’s rules in its project. Start each work session in a new chat in the project, and update the notes file at the end."}}},
     {t:"acc", title:"See what Dana’s handoff note looks like", html:`<p>Claude wrote this note for Dana. Dana read it against her rules and added the “associates” line, because Claude had left it out.</p><div class="copybox"><p class="copytext"><b>Goal:</b> Write a proposal for Acme’s onboarding training. It is due in two weeks.<br><br><b>Rules:</b><br>Call Acme’s staff “associates,” never “employees.”<br>Keep each sentence under 20 words.<br><br><b>Decisions:</b><br>The program has three modules, not five, because the sponsor wants a short program.<br><br><b>Done:</b> The summary and the module list.<br><br><b>Next:</b> Write the budget section.</p><button type="button" class="copybtn">Copy</button></div><p>Check a note for three things before you paste it into a new chat. Every rule you gave is on the list. Each decision has its reason. The next step is clear.</p>`},
-    {t:"sh", text:"When a rule must hold every time, don’t leave it in instructions"},
-    {t:"p", html:`Some rules are too important to leave to the AI’s reading. A wrong word for a client’s staff is a small miss. A draft that posts before anyone approves it is a bigger one. Instructions are the weakest place to keep a rule like that, because the AI can miss them for any of the seven reasons above.`},
-    {"t":"p","html":"If you only need a draft, work in a chat without access to the publishing tool. Review the draft yourself and post it once it’s approved. Lesson 3 covers what access to give an agent."},
+    {t:"sh",text:"Check important rules yourself"},
+    {t:"p",html:`A draft can sound polished and still break an important rule. If Acme requires exact policy wording, compare the draft with the approved text before you share it.`},
 
     kbActivity("You asked for three short bullets. The AI gave you six paragraphs. Find <b>Get AI to Follow Your Directions</b> in AI Job Aids and look under <b>If it doesn’t work</b>.",
       "What would you change before trying again?",
@@ -2216,21 +2243,21 @@ const LESSONS = [
     {t:"p", html:`The lines you add to your custom instructions at the end of this lesson, with web search from Part 4 and code from this part, set up most of these guards. The guards make wrong answers rarer, but they don’t stop them all. The “Still up to you” row in each kind is what no setting does for you.`},
     {t:"sh", text:"Let the app run code to calculate"},
     {t:"p", html:`Turning on code lets your AI app calculate numbers instead of guessing them. A model writes each reply by predicting the most likely next word, and it predicts digits the same way. So without code, a total, a percentage or a count of days can look right and still be wrong. With code turned on, the app runs a real calculation and shows you the result.`},
-    {t:"p", html:`<b>Is it safe to turn on?</b> Yes, in the chat apps in this lesson. The code runs on the app maker’s servers, in a closed space apart from your computer. The code can’t reach your files or Fredrickson’s network, and nothing installs on your computer. You don’t need to ask IT first. Fredrickson’s admins control which settings you see. An agent that works on your computer is different, because it can reach your files. Lesson 3 covers agents.`},
+    {t:"p",html:`Use the calculation features available in your approved work account. Check the inputs and assumptions before relying on a result. For a date calculation, for example, confirm whether the count includes the start date.`},
     {t:"html", html:`<p>As of November 2026, here’s how each app does it.</p><ul class="list"><li><b>Claude:</b> Code is on by default. To check it, select your name in the lower left, then select <b>Settings</b> &gt; <b>Capabilities</b>. Make sure <b>Create and edit files</b> is on. An older version calls the setting <b>Code execution and file creation</b>.</li><li><b>ChatGPT</b> and <b>Copilot:</b> No setting is needed. In the prompt, type “Run code to calculate this, and show me the output.”</li></ul><p><b>Check that the code ran.</b> When the code runs, ChatGPT shows <b>Analyzed</b> and Copilot shows <b>Coding and executing</b>, with the output below the code. If the reply shows only a number, or code with a <b>Run</b> button, the app didn’t run the code. Ask, “Run the code and show me the output.”</p>`},
     {t:"p", html:`<b>Try it.</b> Open a new chat and send this prompt. A day count with the code output means the code ran.${copyBox("Run code to count the days from January 1, 2026 to today, and show me the output.")}`},
     {t:"statement", text:"Set up once what you can: turn on web search and code, and add the Part 8 lines. Then check the facts a client will rely on."},
     {t:"gate"},
     {t:"h", text:"Part 7. Build habits that last", why:""},
     {t:"sh", text:"See how AI practices have changed"},
-    {t:"p", html:`Using AI effectively is a mix of setting up your tools so the right step happens every time and building habits. To further add complication, some habits that used to be relevant for using AI well are no longer relevant. AI apps change every few months, and some advice stops working when they do. For example, the table below summarizes what skills and habits were most important for using ChatGPT from 2022 to present day.`},
+    {t:"p",html:`AI apps change often. A shortcut you learned last month may disappear, but the habits that help you explain a task and check the result still apply.`},
     {t:"table", head:["Stage","What people focused on","What it looked like"], rows:[
       ["Magic words (2022 to 2023)","Finding phrases that got better replies","“Act as an expert.” “Think step by step.” Offering the AI a tip."],
       ["Better context (2024 to 2025)","Giving the AI what it needs to know","Attaching files, saying who reads the work, saving files in a project."],
-      ["Designing your setup (2025 on)","Setting the AI up once, so every task starts right","Custom instructions, skills, connectors and agents with a brief."]]},
+      ["Designing your setup (2025 on)","Setting the AI up once, so every task starts right","Custom instructions, project files and approved connections to current sources."]]},
     {t:"p", html:`Many magic words stopped mattering because the apps built them in. “Think step by step” became the thinking setting in Lesson 1, Part 4. Each stage kept what worked from the one before. What dropped away were the tricks: phrases that worked on one model and stopped working on the next.`},
     {t:"sh", text:"Spend your effort on habits that last"},
-    {t:"p", html:`Nobody knows which of today’s tips will last. A tip such as asking an agent to split a big job among helper agents, called subagents, helps today. Use today’s tips, but don’t build your setup on them.`},
+    {t:"p",html:`The button for attaching a file might move. Checking whether you attached the right version still matters.`},
     {t:"p", html:`Before you adopt a new tip, ask this test question: would this help a new colleague as much as it helps the AI? If it would, the tip likely lasts.`},
     {t:"table", head:["Habits that last","Tricks that stop working"], rows:[
       ["Say who reads the work and what it’s for.","Tell the AI it’s a world-class expert."],
@@ -2267,13 +2294,12 @@ const LESSONS = [
       ["Prompt","The request and directions you give the AI for a task."],
       ["Custom instructions","Saved directions for your usual preferences across chats, such as tone or format."],
       ["Connector","A link that lets an AI tool read or change data in another app, such as Outlook, SharePoint or Notion."],
-      ["MCP (Model Context Protocol)","A shared standard for building connectors, so one connector works with many AI tools."],
       ["Context window","The amount of information the model can work with at once, including its reply."],
       ["Token","The small piece of text an AI app counts to measure how much you send and get back. One piece is about three-quarters of an English word."],
       ["Memory","A feature that saves facts about you between chats. The app chooses what to save. Some apps can also look up a past chat."],
       ["Knowledge cutoff","The date the model’s learning stops. The model has no record of later events unless it searches the web or you tell it."],
       ["Hallucination","A false statement the AI makes up and gives as fact, such as a study, quote or number. This course treats an out-of-date answer as a separate problem."]]},
-    {t:"end", html:`You can now choose where to put a direction and a file, find the cause when the AI stops following a rule, set up once what you can to prevent wrong answers, and tell a habit that lasts from a trick that fades. Post a question or something you tried in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams. Lesson 3 shows how to let an agent do the work.`}
+    {t:"end", html:`You can now choose where to put a direction and a file, find the cause when the AI stops following a rule, set up once what you can to prevent wrong answers, and tell a habit that lasts from a trick that fades. Post a question or something you tried in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams.`}
   ]
 },
 {
@@ -2337,7 +2363,11 @@ const LESSONS = [
     {t:"p", html:`<b>Where do format rules go?</b> In Done, because they describe the finished work. For example: “Use three headings: Goal, Steps and Check. Keep sentences under 20 words.”`},
     {t:"p", html:`<b>Where does the brief go?</b> Type or paste it in the message box where you start the task. If your agent has no folder to open, attach the files to the same message instead. Then write the Sources line like this: “Read the five attached team notes, and use the attached report from last week as the model. Don’t use anything else.”`},
     {t:"sh", text:"Give the agent only what it needs"},
-    {t:"p", html:`An agent can open only the folders, apps and websites you give it. Choose the smallest folder that holds what the task needs, and turn on only the connectors the task uses. A connector is a link that lets the AI reach another app, such as Outlook.`},
+    {t:"p", html:`Giving an agent folder access is different from uploading a copy to a chat. With write access, the agent can change files in that folder. Check which folders and apps it can already reach. Give it only the access this task requires.`},
+    {t:"note",html:`<b>Dana needs to rename 30 files.</b> She puts copies in a separate working folder and asks the agent to show the proposed names before it changes anything. She checks the names for errors and duplicates, then approves the changes to the copies.`},
+    {t:"pq",title:"Choose what the agent can change",intro:"You have approval to use these files. Decide how to limit the work.",items:[
+      {q:"The agent asks for the whole client drive to rename Dana’s 30 files. What should she do?",choices:["Allow the drive and list the 30 files in the prompt.","Decline and give access only to the working folder.","Upload a list of names to a chat and expect the files to change."],correct:1,others:["A list in the prompt does not restrict drive access.",null,"A chat can suggest names without renaming the files."],right:"The working folder limits what the agent can reach and leaves the originals untouched.",wrong:"Keep the originals separate and restrict access to the working copies."},
+      {q:"You want files organized into monthly subfolders by interview date. Some files have no interview date. What should your brief say?",choices:["Show a proposed move list first. Leave undated files in place and flag them for review.","Move everything immediately using the last edit date.","Use the nearest folder name to guess missing dates."],correct:0,others:[null,"The last edit date may be months after the interview.","A folder name is not reliable evidence of an interview date."],right:"Check the move list before approving it. Afterward, verify the folders and confirm that undated files stayed put.",wrong:"Preview the moves and keep uncertain files in place."}]},
     {t:"p", html:`An agent run uses far more of your usage limit than a chat, because it reads files and checks its own work many times. Try a small version of the task first, such as one file instead of fifty. ${a(L.limits,"Make Your AI Usage Limits Last Longer")} shows other ways to save usage.`},
     {t:"sort", goal:"Practice sorting a brief into its four parts.", prompt:"Here is a brief for a new task: summarize a training survey. Drag each line to the part of the brief it covers, or select a pile.", piles:["Goal","Sources","Done","Limits"],
       cards:[["The summary helps our team choose which workshop to run next quarter.",0,"It says what the work is for."],
@@ -3444,10 +3474,25 @@ function renderBlock(b, ctx, seg, n){
         project:`<path d="M8 26h19l6 7h29v25H8z" fill="#e5f0cf" stroke="#387a56" stroke-width="2"/><rect fill="#fff" height="36" rx="2" stroke="#126f7c" stroke-width="2" width="27" x="28" y="9"/><path d="M35 19h13M35 25h13M35 31h9" stroke="#72bec8" stroke-linecap="round" stroke-width="2.5"/><path d="M8 37h54l-5 23H13z" fill="#d5e6af" stroke="#387a56" stroke-linejoin="round" stroke-width="2"/>`,
         connector:`<rect fill="#d8f0f0" height="37" rx="5" stroke="#126f7c" stroke-width="2" width="24" x="5" y="17"/><path d="M11 27h12M11 33h12" stroke="#72bec8" stroke-linecap="round" stroke-width="2.5"/><rect fill="#fff" height="37" rx="5" stroke="#126f7c" stroke-width="2" width="24" x="42" y="17"/><path d="M48 27h12M48 33h12" stroke="#72bec8" stroke-linecap="round" stroke-width="2.5"/><path d="M28 36h14" stroke="#d69b37" stroke-linecap="round" stroke-width="2.5"/><path d="m37 32 5 4-5 4" fill="none" stroke="#d69b37" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>`,
         folder:`<rect fill="#d8f0f0" height="47" rx="5" stroke="#126f7c" stroke-width="2.5" width="60" x="5" y="8"/><rect fill="#fff" height="33" rx="2" width="48" x="11" y="15"/><path d="M21 25h14l5 6h12v12H21z" fill="#f7da97" stroke="#bd862b" stroke-width="2"/><path d="M6 60h58" stroke="#126f7c" stroke-linecap="round" stroke-width="3"/>`};
-      const wrap = el("div","fmap-wrap");
-      const w = el("div","fmap");
-      w.innerHTML = b.groups.map(g => `<section class="fg fg-${g.kind}"><div class="fg-head"><h3>${g.title}</h3><p>${g.sub}</p></div><ul>${g.items.map(it => `<li><svg viewBox="0 0 70 70" aria-hidden="true" focusable="false">${pics[it[0]]}</svg><div><h4>${it[1]}</h4><p>${it[2]}</p></div></li>`).join("")}</ul></section>`).join("");
-      wrap.append(el("p","fmap-label",b.label), w);
+      const wrap=el("div","file-choice"), grid=el("div","file-groups"), panel=el("div","file-detail");
+      const buttons=[];
+      panel.id="file-result-"+(++uid);panel.setAttribute("aria-live","polite");panel.setAttribute("aria-atomic","true");
+      function selectFile(btn,it){
+        buttons.forEach(x=>x.setAttribute("aria-pressed",String(x===btn)));
+        panel.innerHTML='<h4>'+it[1]+'</h4><p>'+it[2]+'</p><dl>'+["Which version?","Can AI edit the original?","What to check"].map((l,k)=>'<div><dt>'+l+'</dt><dd>'+it[k+3]+'</dd></div>').join("")+'</dl>';
+      }
+      b.groups.forEach(g=>{
+        const group=el("div","file-group "+g.kind);
+        group.append(el("h4",null,g.title));
+        g.items.forEach(it=>{
+          const btn=el("button",null,'<svg viewBox="0 0 70 70" aria-hidden="true" focusable="false">'+pics[it[0]]+'</svg><span>'+it[1]+'</span>');
+          btn.type="button";btn.setAttribute("aria-controls",panel.id);
+          btn.onclick=()=>selectFile(btn,it);buttons.push(btn);group.append(btn);
+        });
+        grid.append(group);
+      });
+      selectFile(buttons[0],b.groups[0].items[0]);
+      wrap.append(el("p",null,b.label),grid,panel);
       return wrap;
     }
     // Good fit or poor fit: one row per question, the good answer and the poor answer side by side.
@@ -3460,6 +3505,11 @@ function renderBlock(b, ctx, seg, n){
       const w = el("div","tbl cmp");
       const cell = c => c.startsWith("+") ? `<td class="yes">${c.slice(1)}</td>` : `<td>${c}</td>`;
       w.innerHTML = `<table><thead><tr><td></td>${b.cols.map(c=>`<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(cell).join("")}</tr>`).join("")}</tbody></table>`;
+      if(b.optional){
+        const d=el("details","acc file-compare");
+        w.tabIndex=0;w.setAttribute("role","region");w.setAttribute("aria-label",b.optional);
+        d.append(el("summary",null,b.optional),w);return d;
+      }
       return w;
     }
     case "apps": {
@@ -4893,3 +4943,4 @@ refresh(); loadShared();
 })();
 new MutationObserver(()=>document.querySelectorAll(".tbl:not([tabindex])").forEach(t=>t.tabIndex=0)).observe(document.body,{childList:true,subtree:true});
 </script>
+
