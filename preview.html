@@ -1542,6 +1542,32 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 .context-merge figcaption::before{content:"↓";display:block;font:700 22px/1 var(--font-head);margin-bottom:6px}
 .context-merge figcaption{margin-top:10px}
 }
+
+/* Lesson 2: the scope of directions and a worked prompt. */
+.direction-scope{display:grid;list-style:none;gap:10px;margin:0;padding:0}
+.direction-scope li{display:grid;grid-template-columns:96px minmax(144px,1fr) 1.75fr;align-items:center;gap:16px;background:#e3f4fc;color:#0e4b50;padding:18px;border-radius:18px;margin:0}
+.direction-scope li:nth-child(2){background:#d9f2da}
+.direction-scope li:nth-child(3){background:#fef5d4}
+.direction-scope small,.direction-scope strong{display:block}
+.direction-scope small{font-size:15px;line-height:1.35}
+.direction-scope strong{font:700 17px/1.35 var(--font-head);margin-top:3px}
+.direction-scope p{font:17px/1.45 var(--font);margin:0}
+.scope-map{display:grid;gap:5px}
+.scope-group{background:#ffffffd9;border-radius:9px;display:flex;gap:6px;padding:8px;justify-content:center}
+.scope-group i{width:21px;height:15px;background:#c9dadd;border-radius:5px;position:relative}
+.scope-group i:after{content:"";position:absolute;bottom:-3px;left:4px;border:4px solid transparent;border-left-color:inherit;background:inherit;clip-path:polygon(0 0,100% 0,0 100%)}
+.scope-group i.lit{background:#136977}
+.prompt-lab{background:#e3f4fc;color:#0e4b50;border-radius:22px;padding:24px}
+.prompt-lab .eyebrow{margin:0 0 12px;color:#136977}
+.prompt-sheet{padding:18px;background:white;border-radius:14px}
+.prompt-sheet p,.prompt-detail{margin:0}
+.prompt-sheet p+p{margin-top:8px}
+.prompt-sheet .added{background:#d9f2da;padding:6px 10px;margin-inline:-6px;border-radius:8px}
+.prompt-lab .prompt-detail{margin:16px 0}
+.prompt-buttons{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.prompt-buttons .btn{white-space:normal;max-width:100%}
+@media(max-width:710px){.direction-scope li{grid-template-columns:88px 1fr;gap:12px;padding:16px}.direction-scope p{grid-column:1/-1}.prompt-lab,.prompt-sheet{padding:16px}}
+@media(max-width:480px){.prompt-buttons .btn{width:100%}}
 </style>
 
 <header class="top"><div class="top-in">
@@ -1897,7 +1923,7 @@ const LESSONS = [
     {t:"p",html:`What if you want AI to open a folder of notes and save a report for you? An <b>agent</b> can take actions like these on your behalf. In Lesson 3, you’ll learn how to decide what it can do and check its work.`},
     {t:"gate"},
     {t:"h", text:"Part 6. Add to your setup list", why:""},
-    {t:"ci", n:1, intro:`<b>Custom instructions</b> are saved directions the app adds to every chat you start. You build yours one step at a time: one step at the end of each lesson. Lesson 2 covers custom instructions in full. This first step tells the AI who you are, sets one format rule and asks it to say when a task needs a larger model or more thinking.`, test:`Write a two-sentence introduction of me for an email to a new client. Then suggest three ways to open my first call with that client.`, lines:`About me: I work at Fredrickson Learning. My job title is [job title]. My audience is usually [who reads my work].<br>- Write in short paragraphs. Use bullet points only when I ask for a list.<br>- If a task needs a larger model or more thinking time than this setting gives, say so in one line before you answer.`, where:`<p>As of November 2026, here’s where each app keeps custom instructions.</p>${CI_WHERE}<p>In Claude, Fredrickson plans a Starter Pack: shared instructions turned on for every Claude account. Until Fredrickson tells you the Starter Pack is on, add every step in this course.</p>`, look:`The first reply had to guess who you are, so it likely used blanks or made up details, and it likely listed the three ways as bullets. The second reply names Fredrickson and your job title, and gives the three ways in a short paragraph, because your rule says no bullets unless you ask. On a long or hard task, the AI now tells you in one line when a larger model or more thinking would help.`},
+    {t:"ci", n:1, intro:`<b>Custom instructions</b> are saved directions for how you usually want the AI to respond across chats. You build yours one step at a time: one step at the end of each lesson. Lesson 2 covers custom instructions in full. This first step tells the AI who you are, sets one format rule and asks it to say when a task needs a larger model or more thinking.`, test:`Write a two-sentence introduction of me for an email to a new client. Then suggest three ways to open my first call with that client.`, lines:`About me: I work at Fredrickson Learning. My job title is [job title]. My audience is usually [who reads my work].<br>- Write in short paragraphs. Use bullet points only when I ask for a list.<br>- If a task needs a larger model or more thinking time than this setting gives, say so in one line before you answer.`, where:`<p>As of November 2026, here’s where each app keeps custom instructions.</p>${CI_WHERE}<p>In Claude, Fredrickson plans a Starter Pack: shared instructions turned on for every Claude account. Until Fredrickson tells you the Starter Pack is on, add every step in this course.</p>`, look:`The first reply had to guess who you are, so it likely used blanks or made up details, and it likely listed the three ways as bullets. The second reply names Fredrickson and your job title, and gives the three ways in a short paragraph, because your rule says no bullets unless you ask. On a long or hard task, the AI now tells you in one line when a larger model or more thinking would help.`},
     {t:"gate"},
     {t:"h", text:"Knowledge Check: apply what you learned"},
     {t:"p", html:`Answer all seven. Your score appears after the last question.`},
@@ -1936,7 +1962,7 @@ const LESSONS = [
 {
   title: "Give the AI what it needs", min: 43,
   terms: "",
-  builds: "Learn what information to share, where to put it and how to help AI follow your instructions consistently.",
+  builds: "Choose what to share, decide where instructions belong and write a prompt for the task.",
   fits: "",
   intro: "The same prompt can produce very different replies. Learn how to choose what to share with AI, what to leave out and where to put it.",
   blocks: [
@@ -1982,56 +2008,67 @@ const LESSONS = [
         ["Acme’s expert feedback on the first draft.",0,"Claude can check whether the new draft addresses each comment."]]},
     {t:"statement",text:"Give the AI what it needs for this task. Leave out anything that could distract it or lead it in the wrong direction."},
     {t:"gate"},
-    {t:"h", text:"Part 2. Put directions in a prompt or in custom instructions", why:""},
-    {t:"sh", text:"Choose a prompt or custom instructions"},
-    {t:"p", html:`You can give the AI directions in three ways. The difference is how far each one reaches: one chat, or every chat you start.`},
-    {t:"html", html:`<figure class="reach" aria-labelledby="reach-t"><p class="vh" id="reach-t">How far a prompt, custom instructions and memory reach across three chats</p><div class="reach-grid">
-<div aria-hidden="true"></div><div class="reach-col" aria-hidden="true">Chat 1<small>Monday</small></div><div class="reach-col" aria-hidden="true">Chat 2<small>Tuesday</small></div><div class="reach-col" aria-hidden="true">Chat 3<small>Friday</small></div>
-<div class="reach-name"><b>Prompt</b>Everything you send in one message: your request, instructions, examples and files. You write it, and it stays in that chat.</div>
-<div class="reach-cell p"><span class="cl">Chat 1</span>“Summarize this email in three bullets.”</div>
-<div class="reach-cell gone"><span class="cl">Chat 2:</span>Not here</div>
-<div class="reach-cell gone"><span class="cl">Chat 3:</span>Not here</div>
-<div class="reach-name"><b>Custom instructions</b>Directions you save once in the app’s settings, such as your role or your tone. The app adds every word to every new chat.</div>
-<div class="reach-cell ci"><span class="cl">Chats 1, 2 and 3</span>“I’m an instructional designer, and I write for HR leaders. Use plain language.”<span class="reach-tag">Every chat, word for word</span></div>
-<div class="reach-name"><b>Memory</b>Details the app saves as you work, such as a format you keep asking for or a standard your team follows. Memory catches the details you wouldn’t think to write down.</div>
-<div class="reach-cell mem"><span class="cl">Chat 1</span>You ask for a table to compare options, as you often do. You type, “Remember that our job aids fit on one page.”</div>
-<div class="reach-cell mem mem2"><span class="cl">Chats 2 and 3</span><ul class="reach-facts" aria-label="What memory saved"><li>Prefers a table when comparing options<b>Saved by the app</b></li><li>Job aids fit on one page<b>Saved because you asked</b></li></ul></div>
-</div><p class="reach-end">Sometimes a memory disagrees with your custom instructions. For example, memory saved “Wants detailed reports,” and your custom instructions say “Keep replies short.” The AI may follow either one, so the replies change from chat to chat. Delete the memory, or update your custom instructions, so only one direction is left.</p></figure>`},
-    {t:"statement", text:"Ask: do I want this in every chat, or only now? Every chat: custom instructions. Only now: the prompt. A rule for only one client goes in a project, which Part 3 covers."},
-    {t:"note", html:`<b>Watch for one-sided answers too.</b> A model learned from text people wrote, so its replies can repeat their blind spots. For example, a scenario can make every manager a man, or every learner a native English speaker. Read the names, roles and examples in a reply as a learner from a different background would. The Lesson 2 custom instructions step adds a line that guards against this in every chat.`},
-    {t:"sh", text:"Write strong prompts"},
-    {t:"p", html:`A good prompt holds four parts: the <b>goal</b>, the <b>reader</b>, the <b>format</b> and an <b>example</b> when you have one. Your custom instructions already say who you are, so the prompt holds what changes with each task.`},
-    {t:"tabs", tabs:[
-      {title:"Prompt missing parts", html:`<p>“Help me plan the workshop.”</p><p>The AI has to guess the goal, the audience, the length and what you want back, so the reply is generic.</p>`},
-      {title:"Prompt with all four parts", html:`<p class="pp-intro">This is the prompt, with each part labelled and coloured.</p><div class="pp-box"><p><span class="pp pp-goal"><span class="pp-l">Goal</span>Plan a 90-minute workshop on giving feedback, so new managers leave able to give one piece of feedback this week.</span></p><p><span class="pp pp-reader"><span class="pp-l">Reader</span>The HR lead who approves the agenda.</span></p><p><span class="pp pp-format"><span class="pp-l">Format</span>A table with the time, the activity and the materials.</span></p><p><span class="pp pp-example"><span class="pp-l">Example</span>The attached agenda from last year’s workshop.</span></p></div>`}]},
-    {t:"sim", prompt:"Where should each rule go: in your prompt, or in custom instructions?", unit:"Rule", label:"Put the rule in", newChat:"New chat, different task",
-      steps:["The app adds the rule to your first message. Then the app opens a new chat and asks for something else.","Read the reply in the new chat. Check whether the AI followed the rule there.","Select Custom instructions at the top of the app. The app saves the rule instead and runs the same two chats again.","Compare the two replies in the new chat. The best place for the rule shows below the replies. Then select Next rule."], settings:[["Prompt"],["Custom instructions"]], start:0, ruleIn:1,
+    {t:"h",text:"Part 2. Decide where your instructions belong",why:""},
+    {t:"p",html:`You ask AI to write in plain language. It does. The next day, you start a new chat and find yourself typing the same direction again. Which instructions are worth saving?`},
+    {t:"sh",text:"Where should this direction apply?"},
+    {t:"p",html:`Think about Dana’s storyboard review. Some directions belong to this one review. Others apply to the whole Acme project or to Dana’s work across clients.`},
+    {t:"scopeRows",rows:[
+      ["This task","Prompt","Flag accessibility issues in this draft of Lesson 1."],
+      ["This project","Project instructions","Follow Acme’s accessibility standards for every lesson in this course."],
+      ["Across my work","Custom instructions","Use plain language and explain recommendations with examples."]]},
+    {t:"p",html:`Use custom instructions for your usual preferences. In ChatGPT, project instructions take priority over your general custom instructions inside that project.`},
+    {t:"acc",title:"What about memory?",html:`<p>With memory enabled, the app may bring details from earlier chats into a new one. It might remember that you’re an instructional designer or that you prefer tables.</p><p>For an important rule, write it where it belongs and check that the AI followed it.</p>`},
+    {t:"sh",text:"See what happens when you save a direction"},
+    {t:"sim",prompt:"Try the same direction in a prompt and in custom instructions. Watch what happens in the second chat.",unit:"Rule",label:"Put the rule in",newChat:"New chat, different task",
+      settings:[["Prompt"],["Custom instructions"]], start:0, ruleIn:1, quickDemo:true,
       bestLabel:"Best place for this rule",
       tasks:[
         {rule:"Use plain language, with no jargon.", asks:["Draft a welcome note for new learners.","Write a reminder about Friday’s workshop."], best:1,
           replies:[
             [[`<p>Welcome! Over the next four weeks, you’ll learn how to give feedback your team can act on. Each week takes about an hour.</p>`, `<p>Reminder: Friday’s workshop will leverage best-practice frameworks to drive alignment on feedback culture and optimize team performance outcomes.</p>`], "The welcome note is plain. The rule was only in the first chat’s prompt, so the reminder in the new chat is full of jargon.", "poor"],
             [[`<p>Welcome! Over the next four weeks, you’ll learn how to give feedback your team can act on. Each week takes about an hour.</p>`, `<p>Reminder: Friday’s workshop is about giving feedback. Bring one conversation you’ve been putting off, and we’ll practice it together.</p>`], "Both drafts are plain. The saved rule reached the new chat, and you wrote the rule once.", "good"]],
-          why:"You want plain language in every chat, so the rule goes in custom instructions."},
+          why:"Plain language is your usual preference. Save it in custom instructions so you don’t have to keep asking."},
         {rule:"The reader is the client’s CFO, so lead with cost.", asks:["Summarize this proposal for the client.","Write a thank-you note to Amara, who led yesterday’s session."], file:"Client proposal.pdf", best:0,
           replies:[
             [[`<ul class="list"><li>Cost: $48,000, paid in two parts.</li><li>Return: managers trained in 12 weeks instead of 6 months.</li><li>Scope: 40 managers across three sites.</li></ul>`, `<p>Amara, thank you for yesterday. The group was engaged the whole time, and three people asked when you’re coming back.</p>`], "The summary leads with cost. The rule stayed in the first chat, so the thank-you note in the new chat sounds like a thank-you note.", "good"],
             [[`<ul class="list"><li>Cost: $48,000, paid in two parts.</li><li>Return: managers trained in 12 weeks instead of 6 months.</li><li>Scope: 40 managers across three sites.</li></ul>`, `<p>Amara, thank you for yesterday. At $3,200, the session came in under budget, at $160 per participant.</p>`], "The thank-you note in the new chat leads with cost too. The saved rule reached a chat that didn’t need it.", "poor"]],
           why:"The reader changes with each task, so the rule goes in the prompt."},
-        {rule:"Check today’s date before you answer.", asks:["How many weeks until our March 3 launch?","Draft an invite to next Friday’s planning meeting."], best:1,
+        {rule:"Spell out abbreviations the first time you use them.",asks:["Explain what an LMS does.","Write a sentence inviting staff to the Q&A."],best:1,
           replies:[
-            [[`<p>I checked today’s date. The March 3 launch is about 16 weeks away.</p>`, `<p>Please join us for planning next Friday, [date], at 10 a.m. in the main conference room.</p>`], "The first reply counts from today. The new chat didn’t check the date, so the invite has a blank where the date belongs.", "poor"],
-            [[`<p>I checked today’s date. The March 3 launch is about 16 weeks away.</p>`, `<p>Please join us for planning next Friday, the 20th, at 10 a.m. in the main conference room.</p>`], "Both chats checked the date, so the invite is ready to send.", "good"]],
-          why:"You want every chat to know the date, so the rule goes in custom instructions."},
+            [[`<p>A learning management system (LMS) helps you assign courses and track completion.</p>`,`<p>Join us for a Q&amp;A with the design team.</p>`],"The first reply explains LMS. The next chat uses Q&A without explaining it.","plain"],
+            [[`<p>A learning management system (LMS) helps you assign courses and track completion.</p>`,`<p>Join us for a question and answer (Q&amp;A) session with the design team.</p>`],"Both replies explain the abbreviation on first use.","good"]],
+          why:"You want this writing convention across your work. Save it in custom instructions."},
         {rule:"Make the case against my proposal.", asks:["Here’s my proposal for a mentoring program.","Write a note congratulating Priya on her promotion."], file:"Mentoring proposal.docx", best:0,
           replies:[
             [[`<ul class="list"><li>Mentors give up two hours a month, and the proposal doesn’t say what they stop doing.</li><li>There’s no way to measure success after the first year.</li><li>Pairing by department limits what new hires learn.</li></ul>`, `<p>Congratulations, Priya! The promotion is well earned, and your team is lucky to have you.</p>`], "You got the case against your proposal. The rule stayed in the first chat, so the note to Priya in the new chat stayed warm.", "good"],
             [[`<ul class="list"><li>Mentors give up two hours a month, and the proposal doesn’t say what they stop doing.</li><li>There’s no way to measure success after the first year.</li><li>Pairing by department limits what new hires learn.</li></ul>`, `<p>Congratulations, Priya. Before you celebrate, here are three risks in your new role: a larger team, less time for your own work and higher expectations.</p>`], "The saved rule reached the new chat, so the note to Priya became a list of risks.", "poor"]],
           why:"You want criticism of this proposal only, so the rule goes in the prompt."}]},
-    {t:"statement", text:"A prompt stays in one chat. Custom instructions reach every chat."},
+    {t:"sort",goal:"Where would you put each direction?",prompt:"Choose the narrowest place that covers all the work described. Drag each card or select a pile.",piles:["Prompt","Project instructions","Custom instructions"],cards:[
+      ["For this review, return only the three most important changes.",0,"The limit belongs to this review. Another task may need more detail."],
+      ["Use “associates” for staff throughout Acme’s onboarding course.",1,"Save Acme’s terminology in the course project so it stays with that client."],
+      ["For all my work, use short paragraphs and descriptive headings.",2,"This writing preference applies across clients and tasks."],
+      ["For every draft in the Northside project, follow Northside’s style guide.",1,"Only chats in the Northside project need this guide."],
+      ["For this email to the sponsor, lead with the revised deadline.",0,"The deadline belongs in this email."],
+      ["Whenever you recommend a change, explain why. I want this across all projects.",2,"Save the preference in custom instructions. Check whether a project has its own rules."]]},
     {t:"frd", kind:"job", html:`${a(L.directions,"Get AI to Follow Your Directions")} shows how to set up custom instructions in Claude, ChatGPT and Copilot.`},
+    {t:"statement",text:"Save what stays the same. Put what changes in your prompt."},
     {t:"gate"},
-    {t:"h", text:"Part 3. Put files where the AI can read them", why:""},
+    {t:"h",text:"Part 3. Write an effective prompt",why:""},
+    {t:"p",html:`Dana has saved Acme’s standing instructions. Now she needs feedback on one storyboard. What does she still need to tell the AI?`},
+    {t:"sh",text:"Build a prompt for the storyboard review"},
+    {t:"p",html:`Start with the task. Add the details the AI needs for this reply. You can skip anything that’s already clear from the conversation or project.`},
+    {t:"buildPrompt",base:"Review this storyboard and suggest improvements.",steps:[
+      ["Task","Review the attached storyboard for Acme’s expense approval course.","Identify the draft and the work you want done."],
+      ["Audience","The learners are new managers approving expenses for the first time.","This helps the AI spot steps an experienced manager might take for granted."],
+      ["Source material","Use Acme’s accessibility standards and the approved learning objectives in the project.","Name the sources to use. Check that the AI can access them."],
+      ["Requirements","Flag unclear directions and accessibility issues. Keep the approved policy wording unchanged.","Specify what to check and what to preserve."],
+      ["Output","Return a table with the screen number, issue and recommended change.","Choose a format you can use while revising the draft."]]},
+    {t:"acc",title:"When would I include an example?",html:`<p>If the format is hard to describe, show one sample row. For example, “Screen 4 | The button says ‘Click here’ | Rename it ‘Submit expense report’.” Tell the AI the row shows the format and should only appear in the review if the issue is actually present.</p>`},
+    {t:"sh",text:"Try a different task"},
+    {t:"write",eyebrow:"Practice",unit:"prompt",rows:6,q:"An HR lead needs to approve a 90-minute workshop where new managers practice giving feedback. You’ve attached last year’s agenda. Write a prompt for a new agenda that keeps the role-play and shows the timing and materials for each activity.",model:"Draft a 90-minute feedback workshop agenda for new managers to practice giving feedback. The HR lead will review it for approval. Use last year’s attached agenda as a starting point and keep the role-play. Give me a table with each activity, its duration and the materials needed. Check that the times add up to 90 minutes.",checks:["Did you say what the managers should practice and who will approve the agenda?","Did you name the attached agenda and specify what to keep?","Did you include the time limit and ask for timing and materials for each activity?"]},
+    {t:"statement",text:"Give the AI enough detail to do the task and enough direction to produce something you can use."},
+    {t:"gate"},
+    {t:"h", text:"Part 4. Put files where the AI can read them", why:""},
     {t:"sh", text:"Choose one of four ways to give the AI a file"},
     {t:"p", html:`The AI reads only what you give it and what the app can open. You have four ways to give it files: upload them to a chat, save them in a project, link another app, or point an agent at a folder on your computer. A <b>connector</b> is a link that lets the AI reach another app, such as Outlook. An <b>agent</b> is AI that opens files and apps for you. Lesson 3 covers agents.`},
     {t:"filemap", label:"Four ways to provide a file", groups:[
@@ -2049,18 +2086,12 @@ const LESSONS = [
       ["Can the AI change your original file","<b>No.</b> It works on a copy.","<b>No.</b> It works on a copy.","<b>Only if</b> the connector allows it","<b>Yes.</b> The agent saves its changes in the folder."],
       ["Use it when","You need the file once.","You repeat a task with the same files.","The file is kept in another app and changes often.","The task uses many files, or the AI should change them."]]},
     {t:"p", html:`Each app has its own name for a project. Claude and ChatGPT call it a project. In Copilot, look for Projects for your own work or Workspaces for a team. You may still see the older name, Notebooks. Gemini calls a project a notebook.`},
-    {t:"sh", text:"Put one client’s rules in its project"},
-    {t:"p", html:`A project has instructions too. If the instructions apply only to chats about one client or one task, put them in the project, not in your custom instructions.`},
-    {t:"table", head:["Where the rule goes","Use it for","Example"], rows:[
-      ["Your prompt","This one task","“Write this email in three sentences.”"],
-      ["Custom instructions","Every chat you start","“Use plain words. Keep sentences under 20 words.”"],
-      ["A project’s instructions","Every chat about one client or task","“Say ‘associates,’ not ‘employees.’”"]]},
-    {t:"note", html:`<b>What a project’s instructions hold.</b> For Dana’s Acme project, they could say:<ul class="list"><li>This project is for Acme’s new-manager course.</li><li>Say “associates,” not “employees.”</li><li>Use three headings: Goal, Steps and Check.</li></ul><p>The project’s files, such as Acme’s brand guide, sit beside these instructions. Every new chat in the project reads both.</p>`},
+    {t:"p",html:`Dana keeps Acme’s current brand guide in the course project. When Acme sends a new version, she replaces the old copy and checks that the AI used the latest version.`},
     {t:"sort", goal:"Before you start a task, you decide where each file goes. Practice that choice with five files.", prompt:"Drag each item to where it belongs, or select a pile.", piles:["Upload to a chat","Project","Connector"],
       cards:[["A 12-page PDF you need summarized once",0,"You need it once."],
         ["A client’s brand guide, for every chat about that client",1,"Every chat about that client needs the same file."],
         ["Your Outlook calendar, which changes every day",2,"It is kept in another app and changes every day."],
-        ["Instructions for the weekly newsletter, used only in newsletter chats",1,"Only newsletter chats need them."],
+        ["The approved newsletter template you’ll reuse in several chats for the newsletter",1,"Save the template in the newsletter project so those chats can use it."],
         ["Your team’s project folder in Fredrickson’s SharePoint, updated every week",2,"The files change each week, so the connector reads the current version."]]},
     {t:"sh", text:"Learn how connectors work"},
     {t:"p", html:`The AI can read or change anything a connector allows. In ChatGPT, connectors are called “apps.” In Gemini, they are called “connected apps.” In Copilot, an admin sets up connectors for the whole organization.`},
@@ -2071,10 +2102,10 @@ const LESSONS = [
     {t:"p", html:`<b>Is it safe to turn on?</b> Yes. Web search is a setting in your own account. Turning it on installs nothing on your computer, and the search runs on the app maker’s servers. You don’t need to ask IT first. Fredrickson’s admins control which settings you see.`},
     {t:"html", html:`<p>As of November 2026, here’s where each app keeps the setting.</p><ul class="list"><li><b>Copilot:</b> In the Copilot app, select the gear next to your name in the lower left. Select <b>Personalization</b> &gt; <b>Advanced</b>, then turn on <b>Web search</b>. In a browser, select <b>... Settings and more</b> &gt; <b>Chat settings</b> &gt; <b>Personalization</b> &gt; <b>Advanced</b>. If the setting is missing, Fredrickson has turned it off.<img class="shot" style="margin-top:10px" src="img/copilot-web-search.png" width="550" height="115" alt="Copilot Settings, Advanced section, with the Web search switch outlined" loading="lazy"><!-- screenshot checked Nov 23, 2026 --></li><li><b>ChatGPT:</b> ChatGPT has no setting that keeps search on, and it may search on its own. To make it search, type <b>/</b> in the message box and choose <b>Search</b>. Or type “Search the web and cite current sources” in the prompt.</li><li><b>Claude:</b> In the newer Claude app, including the desktop app, you won’t find a web search switch. Claude searches the web on its own when a question needs it. In an older version, select <b>+</b> in the message box, then select <b>Web search</b>. A check mark shows that web search is on.</li></ul>`},
     {t:"p", html:`<b>Check that it works.</b> Open a new chat and send this prompt.${copyBox("Search the web for one news headline from this week, with a link to the source.")}A headline with a link means web search works. No link, or a headline that’s months old, means it is off. Go back to the steps above, or ask the app, “Where do I turn on web search in this app?”`},
-    {t:"statement", text:"Custom instructions apply to every chat. A project’s files and instructions apply only to chats inside it. A connector lets the AI read another app. Web search lets it read the web."},
+    {t:"statement",text:"Attach a file for one conversation. Save it in a project for repeated use. If the original changes often, check whether an approved connector can reach the current version."},
     {t:"frd", kind:"job", html:`${a(L.directions,"Get AI to Follow Your Directions")} shows how to set up projects in Claude, ChatGPT and Copilot.`},
     {t:"gate"},
-    {t:"h", text:"Part 4. Find out why the AI stops following your rules", why:""},
+    {t:"h", text:"Part 5. Find out why the AI stops following your rules", why:""},
     {t:"sh", text:"Learn the seven reasons the AI misses a rule"},
     {t:"p", html:`Sometimes the AI stops following the rules and feedback you gave it. The AI can miss them for seven reasons.`},
     {t:"process", label:"Cause", listSteps:true, intro:"Select Start to see each cause, what it looks like in the chat and how to fix it.", steps:[
@@ -2084,7 +2115,7 @@ const LESSONS = [
       ["Memory did not save it",`Memory keeps only some facts between chats, and the app chooses which ones. Memory keeps a short note, not the whole chat.`, qrows([["What you see","The AI uses some facts from past chats, but not the one you need."],["The fix",`Check what memory saved in the app’s settings. ${a(L.directions,"Get AI to Follow Your Directions")} shows where. Put rules you need every time in custom instructions, not memory.`]], true)],
       ["It is a new chat","Each new chat starts with an empty context window. The AI sees none of your other chats, except what memory brings in. Memory adds saved facts, and in some apps it can look up a past chat.", qrows([["What you see","The AI does not know what you told it yesterday."],["The fix",`Put rules you use in every chat in custom instructions. Put files and rules for one client or task in a project. Save a method you repeat for one kind of task as a <b>skill</b>: a saved set of instructions the AI loads only when that task needs it. Lesson 4 covers skills.`]], true)],
       ["It never read the whole file","The file was too long, a scanned image, or a type the app cannot open.", qrows([["What you see","The AI knows nothing about part of a file you attached."],["The fix","Ask which pages it could read, and ask for the page of each point."]], true)],
-      ["Two sets of instructions disagree","Your custom instructions, a project’s instructions and your prompt say different things, so the AI follows one of them.", qrows([["What you see","The AI follows one rule and ignores a rule you wrote somewhere else."],["The fix","Delete the rule from the place where it does not belong."]], true)]]},
+      ["Two sets of instructions disagree","A saved preference can conflict with your prompt or project rules. A memory can also bring an old preference into a new chat.", qrows([["What you see","You asked for short replies, but the app remembers that you prefer detailed reports."],["The fix","Check the prompt, project instructions, custom instructions and saved memories. Update or remove the conflicting preference and test the request in a fresh chat."]], true)]]},
     // Dec 10, 2026: three habits from the learner review (new-look/editor/learner-review-2026-12-09.md). The examples for each fix sit in the seven causes above.
     {t:"sh", text:"Make your rules easier to keep"},
     {t:"p", html:`Even with the right fix, the AI can still miss a rule. These three habits make a miss less likely, and easier to catch.`},
@@ -2117,7 +2148,7 @@ const LESSONS = [
       opus:{end:true, ok:false, say:"Opus writes a stronger draft, but the draft still says “employees.” The app had already dropped the first messages, where the rule was.", title:"A better model read the same chat",
         debrief:"No model can read a message the app already dropped. When a long chat forgets its start, start a new chat with a handoff note."},
       ci:{end:true, ok:false, say:"Every Acme draft says “associates.” The next week, Dana’s proposal for another client says “associates” too. That client’s HR director spots the wrong word.", title:"Acme’s rule reached another client",
-        debrief:"Custom instructions reach every chat you start. A rule for one client goes in that client’s project, where only chats about that client read it."},
+        debrief:"Custom instructions can affect unrelated chats. A rule for one client goes in that client’s project, where only chats about that client read it."},
       project:{end:true, ok:true, say:"Dana makes an Acme project and saves the rule in the project’s instructions. She also saves the handoff note in the project as a notes file. Every new Acme chat starts with both. Chats about her other clients never see the rule.", title:"The rule reaches every Acme chat, and only those",
         debrief:"Put one client’s rules in its project. Start each work session in a new chat in the project, and update the notes file at the end."}}},
     {t:"acc", title:"See what Dana’s handoff note looks like", html:`<p>Claude wrote this note for Dana. Dana read it against her rules and added the “associates” line, because Claude had left it out.</p><div class="copybox"><p class="copytext"><b>Goal:</b> Write a proposal for Acme’s onboarding training. It is due in two weeks.<br><br><b>Rules:</b><br>Call Acme’s staff “associates,” never “employees.”<br>Keep each sentence under 20 words.<br><br><b>Decisions:</b><br>The program has three modules, not five, because the sponsor wants a short program.<br><br><b>Done:</b> The summary and the module list.<br><br><b>Next:</b> Write the budget section.</p><button type="button" class="copybtn">Copy</button></div><p>Check a note for three things before you paste it into a new chat. Every rule you gave is on the list. Each decision has its reason. The next step is clear.</p>`},
@@ -2131,18 +2162,19 @@ const LESSONS = [
       a(L.directions,"Go directly to the job aid")),
     {t:"statement", text:"When the AI stops following a rule, ask where the information was: earlier in this chat, in another chat, in a file or in another set of instructions. The fix depends on where it was. If a rule must hold every time, put it in a check or a setting, not in instructions."},
     {t:"gate"},
-    {t:"h", text:"Part 5. Fix weak or false replies", why:""},
+    {t:"h", text:"Part 6. Fix weak or false replies", why:""},
     {t:"sh", text:"Check the causes in order"},
-    {t:"p", html:`When a reply fails, check the causes in this order. First, the prompt: most weak replies come from a prompt that leaves out the goal, the reader or the format. Second, what the app can read. Third, the <b>knowledge cutoff</b>: the date the model’s learning stops. The model knows nothing that happened after that date, in any chat. Change the model last, after the prompt and the files are right.`},
+    {t:"p", html:`Start with the prompt. Is the task clear? Did you specify the audience, requirements and output where needed? Next, check whether the app could read the right sources. For recent facts, consider the model’s <b>knowledge cutoff</b>, the date its training information ends. It may need a current source. Try a different model after checking those basics.`},
     {t:"note", html:`<b>Prompt or model?</b> Imagine giving the same prompt and files to a capable new hire. If the new hire would need to ask questions or guess, the prompt is missing something, so rewrite the prompt. If the new hire would get it right and the AI does not, choose a more capable model or more thinking time.`},
     {t:"p", html:`Some apps search the web when a question needs current facts. The app runs the search and lists the sources, and the model still writes the summary. Check the summary against the sources.`},
+    {t:"note",html:`<b>Check for one-sided examples.</b> AI can repeat biases in the material it learned from. If every manager in a scenario is a man or every learner speaks English as a first language, who’s missing? Review the roles, names and assumptions with your learners in mind.`},
     {t:"sort", goal:"Practice finding the cause of a wrong reply, so you change the right thing first.", prompt:"Drag each problem to the change that fixes it, or select a pile.", piles:["Rewrite the prompt","Upload the file or use a connector","Turn on web search","Choose a different model"],
       cards:[["You ask, “Help me plan the workshop,” and the reply is generic.",0,"Add the goal, the audience, the length and what you want back."],
         ["Claude cannot see a client email in your Outlook inbox.",1,"An email is kept in another app, so Claude needs a connector to read it. Use the Microsoft 365 connector in Claude, or ask Copilot, which already reads Outlook. A different model cannot read the email either."],
         ["You need a press release the client posted on its public website this week.",2,"The page is newer than the model’s knowledge cutoff, and it is public, so a search can find it. A search cannot find news that is not public."],
         ["The draft uses the wrong tone, and your prompt never said who will read it.",0,"Say who the reader is."],
         ["ChatGPT cannot open a job aid page in Notion.",1,"Paste the page into the chat, or use the Notion connector in ChatGPT."],
-        ["Your prompt gives the goal, the reader, the format and an example. The app has every file it needs. The plan still skips steps.",3,"The prompt and the files are right, so a more capable model or more thinking time is the next change."]]},
+        ["Your prompt gives the task, audience, sources, requirements and output. The app has every file it needs. The plan still skips steps.",3,"The prompt and the files are right, so a more capable model or more thinking time is the next change."]]},
     {t:"branch", title:"You’re Dana: recover from a generic outline", intro:"This story is made up. You make Dana’s choices, and each choice changes what happens.", start:"start", nodes:{
       start:{say:"Dana, the instructional designer from Lesson 1, works in her work account. Acme agreed in writing that Fredrickson can use AI. Dana works in her Acme project in Claude, which holds the three interview transcripts. She types, “Write an outline for the expense approval course.” Claude replies:", dialog:["Claude’s outline","1. Introduction to business expenses. 2. Company policy overview. 3. Best practices for approvals. 4. Final quiz."], q:"The outline could be for any company. You’re Dana. What do you do first?",
         choices:[["Switch to Opus, a more capable model, and ask again","opus"],["Give Claude all seven topics, the audience, the 20-minute limit and the format","context"],["Write the outline yourself","self"]]},
@@ -2166,15 +2198,15 @@ const LESSONS = [
       ["Long files and files it cannot read", `<p>In a long file, it can skip sections. If you paste part of a file, it can reply as if it read all of it.</p>${qrows([["Set up once","Add a custom instruction: give the page or section for each point, and say what you could not read."],["Still up to you","Compare a few points with the file."]], true)}`],
       ["Questions that suggest an answer", `<p>Ask “Isn’t this the best option?” and the reply usually says yes.</p>${qrows([["Set up once","Add a custom instruction: name weaknesses, and disagree when the evidence does."],["Still up to you","Ask a neutral question. No setting can rewrite your question for you."]], true)}`]]},
     {t:"note", html:`<b>Easy to mix up.</b> A hallucination and an out-of-date answer need different guards. Ask: was this ever true? If never, the guard is a source for every fact. If it was true before the cutoff, the guard is the date and a web search.`},
-    {t:"p", html:`The lines you add to your custom instructions at the end of this lesson, with web search from Part 3 and code from this part, set up most of these guards. The guards make wrong answers rarer, but they don’t stop them all. The “Still up to you” row in each kind is what no setting does for you.`},
+    {t:"p", html:`The lines you add to your custom instructions at the end of this lesson, with web search from Part 4 and code from this part, set up most of these guards. The guards make wrong answers rarer, but they don’t stop them all. The “Still up to you” row in each kind is what no setting does for you.`},
     {t:"sh", text:"Let the app run code to calculate"},
     {t:"p", html:`Turning on code lets your AI app calculate numbers instead of guessing them. A model writes each reply by predicting the most likely next word, and it predicts digits the same way. So without code, a total, a percentage or a count of days can look right and still be wrong. With code turned on, the app runs a real calculation and shows you the result.`},
     {t:"p", html:`<b>Is it safe to turn on?</b> Yes, in the chat apps in this lesson. The code runs on the app maker’s servers, in a closed space apart from your computer. The code can’t reach your files or Fredrickson’s network, and nothing installs on your computer. You don’t need to ask IT first. Fredrickson’s admins control which settings you see. An agent that works on your computer is different, because it can reach your files. Lesson 3 covers agents.`},
     {t:"html", html:`<p>As of November 2026, here’s how each app does it.</p><ul class="list"><li><b>Claude:</b> Code is on by default. To check it, select your name in the lower left, then select <b>Settings</b> &gt; <b>Capabilities</b>. Make sure <b>Create and edit files</b> is on. An older version calls the setting <b>Code execution and file creation</b>.</li><li><b>ChatGPT</b> and <b>Copilot:</b> No setting is needed. In the prompt, type “Run code to calculate this, and show me the output.”</li></ul><p><b>Check that the code ran.</b> When the code runs, ChatGPT shows <b>Analyzed</b> and Copilot shows <b>Coding and executing</b>, with the output below the code. If the reply shows only a number, or code with a <b>Run</b> button, the app didn’t run the code. Ask, “Run the code and show me the output.”</p>`},
     {t:"p", html:`<b>Try it.</b> Open a new chat and send this prompt. A day count with the code output means the code ran.${copyBox("Run code to count the days from January 1, 2026 to today, and show me the output.")}`},
-    {t:"statement", text:"Set up once what you can: turn on web search and code, and add the Part 7 lines. Then check the facts a client will rely on."},
+    {t:"statement", text:"Set up once what you can: turn on web search and code, and add the Part 8 lines. Then check the facts a client will rely on."},
     {t:"gate"},
-    {t:"h", text:"Part 6. Build habits that last", why:""},
+    {t:"h", text:"Part 7. Build habits that last", why:""},
     {t:"sh", text:"See how AI practices have changed"},
     {t:"p", html:`Using AI effectively is a mix of setting up your tools so the right step happens every time and building habits. To further add complication, some habits that used to be relevant for using AI well are no longer relevant. AI apps change every few months, and some advice stops working when they do. For example, the table below summarizes what skills and habits were most important for using ChatGPT from 2022 to present day.`},
     {t:"table", head:["Stage","What people focused on","What it looked like"], rows:[
@@ -2192,15 +2224,15 @@ const LESSONS = [
       ["Check the facts a client will rely on.","Use a phrase someone says turns on a hidden mode."]]},
     {t:"statement", text:"Spend your effort on clear goals, good sources, checking and your setup. These help every model, so they last when the apps change."},
     {t:"gate"},
-    {t:"h", text:"Part 7. Add to your setup list", why:""},
-    {t:"ci", n:2, intro:`Part 5 showed six kinds of answers where AI is often wrong. These lines guard against most of them in every chat. They work best with web search turned on (Part 3) and code turned on (Part 5).`, test:`How many weekdays are left in this year? Then give me one news story from this month about AI at work.`, lines:`- When I give a length, format or number of items, match it exactly.<br>- If my rules conflict or are unclear, ask me one question first.<br>Fact checks:<br>- Check today’s date. Search the web for anything that may have changed since your knowledge cutoff.<br>- Link a source for every fact. If you found no source, say so.<br>- Calculate numbers with code. Do not estimate.<br>- For each point from a file, give the page or section. Say what you could not read.<br>- Name the weaknesses in my ideas, and disagree with me when the evidence does.<br>- Vary the names, roles and backgrounds in the examples you write.`, where:`<p>Open your custom instructions the way you did in Lesson 1.</p>`, look:`The first reply may have guessed today’s date, estimated the count or given a story with no link. The second reply checks the date, calculates the count and links its source.`},
+    {t:"h", text:"Part 8. Add to your setup list", why:""},
+    {t:"ci", n:2, intro:`Part 6 showed six kinds of answers where AI is often wrong. These lines guard against most of them in every chat. They work best with web search turned on (Part 4) and code turned on (Part 6).`, test:`How many weekdays are left in this year? Then give me one news story from this month about AI at work.`, lines:`- When I give a length, format or number of items, match it exactly.<br>- If my rules conflict or are unclear, ask me one question first.<br>Fact checks:<br>- Check today’s date. Search the web for anything that may have changed since your knowledge cutoff.<br>- Link a source for every fact. If you found no source, say so.<br>- Calculate numbers with code. Do not estimate.<br>- For each point from a file, give the page or section. Say what you could not read.<br>- Name the weaknesses in my ideas, and disagree with me when the evidence does.<br>- Vary the names, roles and backgrounds in the examples you write.`, where:`<p>Open your custom instructions the way you did in Lesson 1.</p>`, look:`The first reply may have guessed today’s date, estimated the count or given a story with no link. The second reply checks the date, calculates the count and links its source.`},
     {t:"gate"},
     {t:"h", text:"Knowledge Check: apply what you learned"},
     {t:"p", html:`Answer all six. Your score appears after the last question.`},
     {t:"kc", check:true, others:["ChatGPT still can’t see the proposal. The app has no way into your OneDrive until you upload the file or link Microsoft 365.", "ChatGPT still cannot see the proposal. A web search finds public pages, and your OneDrive is private.", "ChatGPT still has no file, because naming a file does not open it.", null], q:"ChatGPT cannot see a proposal saved in your OneDrive. What fixes it?",
       choices:["Choose a more capable model.", "Turn on web search.", "Name the file in your prompt.", "Upload the file, or link Microsoft 365 to ChatGPT."], correct:3,
       right:"Correct. The app could not read the file, and a different model cannot read it either.", wrong:"Not quite. The app could not read the file, and a different model cannot read it either. Upload it or link Microsoft 365."},
-    {t:"kc", check:true, others:[null, "Custom instructions apply to every chat, not only the chats inside one workspace.", "A connector links the AI to another app, such as OneDrive. A connector is not a workspace for a set of chats.", "Memory saves a few facts about you for all your chats. Memory does not keep a file ready for one set of chats."], q:"Every chat inside a workspace called “Quarterly report” can read last quarter’s report. Chats outside it cannot. What is the workspace?",
+    {t:"kc", check:true, others:[null, "Custom instructions set general preferences across chats.", "A connector links the AI to another app, such as OneDrive. A connector is not a workspace for a set of chats.", "Memory saves a few facts about you for all your chats. Memory does not keep a file ready for one set of chats."], q:"Every chat inside a workspace called “Quarterly report” can read last quarter’s report. Chats outside it cannot. What is the workspace?",
       choices:["A project", "Custom instructions", "A connector", "Memory"], correct:0,
       right:"Correct. Only the chats inside the workspace get the file.", wrong:"Not quite. Only the chats inside the workspace get the file, so it is a project."},
     {t:"kc", check:true, others:["A long chat drops its earliest messages. These replies change even in new, short chats, so the chat’s length isn’t the cause.", null, "The app adds the project’s instructions to every chat in the project. Memory has nothing to do with them.", "The knowledge cutoff limits what the model learned in training. Your instructions are in the context, so the cutoff has nothing to do with them."], q:"Your custom instructions say “Keep replies short.” Your Acme project’s instructions say “Explain each step in detail.” In the Acme project, replies are sometimes short and sometimes long, even in new, short chats. What is the most likely cause?",
@@ -2217,11 +2249,11 @@ const LESSONS = [
       right:"Correct. Page numbers let you find a skipped or made-up requirement.", wrong:"Not quite. Claude’s own answer about completeness is not a check. Ask for page numbers and compare a few with the RFP."},
     {t:"score", pass:5},
     {t:"cards", cards:[
-      ["Prompt","Everything you send in one message: your request, instructions, examples and attached files."],
-      ["Custom instructions","Saved directions the app adds to every chat, such as your role, tone or preferred format."],
+      ["Prompt","The request and directions you give the AI for a task."],
+      ["Custom instructions","Saved directions for your usual preferences across chats, such as tone or format."],
       ["Connector","A link that lets an AI tool read or change data in another app, such as Outlook, SharePoint or Notion."],
       ["MCP (Model Context Protocol)","A shared standard for building connectors, so one connector works with many AI tools."],
-      ["Context window","The most text a model can read at one time: the whole chat, any files and its own replies."],
+      ["Context window","The amount of information the model can work with at once, including its reply."],
       ["Token","The small piece of text an AI app counts to measure how much you send and get back. One piece is about three-quarters of an English word."],
       ["Memory","A feature that saves facts about you between chats. The app chooses what to save. Some apps can also look up a past chat."],
       ["Knowledge cutoff","The date the model’s learning stops. The model has no record of later events unless it searches the web or you tell it."],
@@ -2575,7 +2607,7 @@ const LESSONS = [
       ["2. Start in the right place","Choose the app, the model, the thinking setting and whether to use a standalone chat or a project.","Lesson 1"],
       ["3. Give the AI what it needs","Write the prompt, and add the files or connect the app the AI needs.","Lesson 2"],
       ["4. Brief and check an agent","Decide whether to delegate any actions. If you use an agent, set limits, check its work and undo unwanted changes.","Lesson 3"],
-      ["5. Check the reply","Check the reply against the six kinds of wrong answers.","Lesson 2, Part 5"],
+      ["5. Check the reply","Check the reply against the six kinds of wrong answers.","Lesson 2, Part 6"],
     ["6. Decide what to reuse","Which parts could an approved skill handle next time? What will you check yourself?","Lesson 4"],
       ["7. Tell the client","If the task was client work, tell the client how you used AI.","Lesson 5"]]},
     {t:"note", html:`<b>Try it on your own task.</b> Do your task now, or put 30 minutes on your calendar this week to do it. When you finish, answer three questions for yourself.<ul class="list"><li>Which resource did you use, and how did it change the way you worked?</li><li>What did you have to fix in the reply, and which step would have prevented it?</li><li>Will you do this task again? If so, which instructions could you reuse? What information will change?</li></ul>`},
@@ -2987,7 +3019,7 @@ const CK_Q = [
   {"part":"1-1","q":"You are using AI to help you write a report based on 12 interview transcripts. Which task needs the most careful checking before you use the result?","choices":["Find comments about the same idea, even when interviewees used different words.","Sort 300 interview comments into a small number of themes.","Give you exact quotes from the transcripts to use in your report.","Rewrite your summary of the findings in plain language for frontline staff."],"correct":2,"feedback":["This task needs less checking. AI is good at finding comments about the same idea, even when people describe it in different words. This takes a person a long time, but it is one of AI's strengths. A quick review is enough.","This task needs less checking. AI is good at sorting a large number of comments into groups. Check a sample of comments in each theme. Also make sure the total number of comments matches what you started with, because AI sometimes leaves comments out without telling you.","This task needs the most checking. It seems like the easiest task, but AI sometimes changes a quote slightly, combines words from two people, or writes a quote that no one said. These errors are hard to notice because the quotes sound real. Find each quote in the original transcript before you use it.","This task needs less checking. AI is good at rewriting text for a different audience. Read the result once. Make sure it did not drop words like \"some\" or \"might,\" which can make a finding sound stronger than it is."]},
   {"part":"1-2","q":"You have a paid Microsoft 365 Copilot license. No other AI app is connected to Outlook. Which app can summarize an email thread without you copying it?","choices":["ChatGPT","Claude","Copilot","Gemini"],"correct":2,"why":"Copilot can read the thread in Outlook. Choose an app that already has access to the material you need."},
   {"part":"2-1","q":"You gave AI a year of meeting notes and asked it to list the decisions made at Tuesday’s meeting. It included decisions from earlier meetings. Which notes would you share in a new chat?","choices":["All the notes, with Tuesday’s first","Only Tuesday’s meeting notes","This month’s meeting notes","All the notes on the same topic"],"correct":1,"why":"The information AI uses to answer is called <b>context</b>. Sharing only Tuesday’s notes keeps earlier decisions out of the summary."},
-  {"part":"2-5b","q":"An AI draft claims a study found an 80% increase in retention. You can’t find the study. What should you do before sharing?","choices":["Ask AI how confident it is.","Check whether another chatbot agrees.","Round the figure to an estimate.","Verify the claim in a reliable source or remove it."],"correct":3,"why":"Check that the source exists and supports the figure. Agreement between chatbots doesn’t verify a claim."},
+  {"part":"2-6b","q":"An AI draft claims a study found an 80% increase in retention. You can’t find the study. What should you do before sharing?","choices":["Ask AI how confident it is.","Check whether another chatbot agrees.","Round the figure to an estimate.","Verify the claim in a reliable source or remove it."],"correct":3,"why":"Check that the source exists and supports the figure. Agreement between chatbots doesn’t verify a claim."},
   {"part":"3-2","q":"Your AI tool can write and send emails for you. You want to review a client update before it goes out. What would you tell the AI?","choices":["Save the draft and wait for my approval to send it.","Send it after checking the facts.","Show me the draft and send it in an hour.","Send it and copy me on the email."],"correct":0,"why":"AI that takes actions on your behalf is called an <b>agent</b>. Ask it to save a draft and wait for your approval so you can decide whether to send it."},
   {"part":"3-3","q":"You want AI to look up public prices on vendor websites and save a comparison table. Your client folder holds a private budget. What would you give the AI access to?","choices":["Vendor sites and an empty folder","Vendor sites and the client folder","The client folder and email","Vendor sites and your inbox"],"correct":0,"why":"The AI can read the prices on the vendor sites and save the table in an empty folder. That keeps the client’s budget private."},
   {"part":"3-4","q":"You asked AI to update a report. You notice someone also edited the budget file. What do you do first?","choices":["Share the finished report.","Restore the entire folder.","Ask AI to undo everything.","Check who edited the budget and what changed."],"correct":3,"why":"Check the file’s <b>version history</b> to see who changed what. Undoing all changes could erase a teammate’s work."},
@@ -3455,6 +3487,43 @@ function renderBlock(b, ctx, seg, n){
     case "ladder": { const w = el("div","ladder-wrap"); w.innerHTML = `<ol class="ladder">${b.steps.map(x => `<li><h4>${x[0]}</h4><p>${x[1]}</p><p>${x[2]}</p><p class="uses">${x[3]}</p></li>`).join("")}</ol>`; return w; }
     case "cards": return cardsBlock(b);
     case "kc": return shade(kcBlock(b, ctx, seg));
+    case "scopeRows": {
+      const w=el("ol","direction-scope");
+      w.setAttribute("aria-label","Where to put a direction");
+      b.rows.forEach(([scope,location,example],i)=>{
+        const row=el("li"), picture=el("span","scope-map");
+        picture.setAttribute("aria-hidden","true");
+        for(let g=0;g<2;g++){
+          const group=el("span","scope-group");
+          for(let j=0;j<3;j++)group.append(el("i",i===2||(!g&&(i===1||!j))?"lit":""));
+          picture.append(group);
+        }
+        row.append(picture,el("div",null,"<small>"+scope+"</small><strong>"+location+"</strong>"),el("p",null,"“"+example+"”"));w.append(row);
+      });
+      return w;
+    }
+    case "buildPrompt": {
+      const w=el("div","prompt-lab"), title=el("p","eyebrow"), body=el("div","prompt-sheet"),
+        note=el("p","prompt-detail"), actions=el("div","prompt-buttons"),
+        prev=el("button","btn ghost","Back"),next=el("button","btn"),live=el("div","prompt-live");
+      prev.type=next.type="button";live.setAttribute("aria-live","polite");live.setAttribute("aria-atomic","true");
+      let step=0;
+      function draw(){
+        const end=step===b.steps.length;
+        title.textContent=step ? "Step "+step+" of "+b.steps.length+" · "+b.steps[step-1][0] : "Starting prompt";
+        body.replaceChildren();
+        if(!step)body.append(el("p",null,b.base));
+        b.steps.slice(0,step).forEach((part,i)=>{
+          const line=el("p",i===step-1?"added":"");line.textContent=part[1];body.append(line);
+        });
+        note.textContent=step ? b.steps[step-1][2] : "What should the AI review? Make the task specific, then add one detail at a time.";
+        prev.disabled=!step;
+        next.textContent=end?"Start over":step?["","Add the audience","Name the sources","Set requirements","Choose the output"][step]:"Clarify the task";
+      }
+      next.onclick=()=>{step=(step+1)%(b.steps.length+1);draw()};
+      prev.onclick=()=>{if(step>0)step--;draw();if(!step)next.focus({preventScroll:true})};
+      live.append(title,body,note);actions.append(prev,next);w.append(live,actions);draw();return w;
+    }
     case "sort": return shade(sortBlock(b, ctx, seg));
     case "branch": return shade(branchBlock(b, ctx, seg));
     case "split": return shade(splitBlock(b, ctx, seg));
@@ -4216,7 +4285,7 @@ function simBlock(b, ctx, seg){
   const thread = el("div","simthread"); thread.setAttribute("aria-live","polite");
   const hello = el("div","simhello");
   const go = el("button","btn","Start"); go.type = "button";
-  hello.append(el("span","simlogo","AI"), el("p","simhi","What can I help with?"), go);
+  hello.append(el("span","simlogo","AI"), el("p","simhi",b.quickDemo ? b.prompt : "What can I help with?"), go);
   thread.append(hello);
   const box = el("div","siminput"); box.setAttribute("aria-hidden","true");
   const field = el("div","simfield");
@@ -4243,6 +4312,7 @@ function simBlock(b, ctx, seg){
 
   // Start shows the directions inside the app. The second button starts the first task.
   go.addEventListener("click", () => {
+    if(b.quickDemo){begin2(hello);return;}
     hello.remove();
     const guide = el("div","simguide");
     guide.append(el("p",null,`<b>${b.prompt}</b>`));
