@@ -1545,18 +1545,15 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 
 /* Lesson 2: the scope of directions and a worked prompt. */
 .direction-scope{display:grid;list-style:none;gap:10px;margin:0;padding:0}
-.direction-scope li{display:grid;grid-template-columns:96px minmax(144px,1fr) 1.75fr;align-items:center;gap:16px;background:#e3f4fc;color:#0e4b50;padding:18px;border-radius:18px;margin:0}
+.direction-scope li{display:grid;grid-template-columns:124px minmax(148px,1fr) 1.7fr;align-items:center;gap:16px;background:#e3f4fc;color:#0e4b50;padding:18px;border-radius:18px;margin:0}
 .direction-scope li:nth-child(2){background:#d9f2da}
 .direction-scope li:nth-child(3){background:#fef5d4}
 .direction-scope small,.direction-scope strong{display:block}
 .direction-scope small{font-size:15px;line-height:1.35}
 .direction-scope strong{font:700 17px/1.35 var(--font-head);margin-top:3px}
 .direction-scope p{font:17px/1.45 var(--font);margin:0}
-.scope-map{display:grid;gap:5px}
-.scope-group{background:#ffffffd9;border-radius:9px;display:flex;gap:6px;padding:8px;justify-content:center}
-.scope-group i{width:21px;height:15px;background:#c9dadd;border-radius:5px;position:relative}
-.scope-group i:after{content:"";position:absolute;bottom:-3px;left:4px;border:4px solid transparent;border-left-color:inherit;background:inherit;clip-path:polygon(0 0,100% 0,0 100%)}
-.scope-group i.lit{background:#136977}
+.scope-map{display:block;width:100%;max-width:124px;justify-self:center}
+.scope-map svg{width:100%;height:auto;display:block}
 .prompt-lab{background:#e3f4fc;color:#0e4b50;border-radius:22px;padding:24px}
 .prompt-lab .eyebrow{margin:0 0 12px;color:#136977}
 .prompt-sheet{padding:18px;background:white;border-radius:14px}
@@ -1566,7 +1563,7 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 .prompt-lab .prompt-detail{margin:16px 0}
 .prompt-buttons{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .prompt-buttons .btn{white-space:normal;max-width:100%}
-@media(max-width:710px){.direction-scope li{grid-template-columns:88px 1fr;gap:12px;padding:16px}.direction-scope p{grid-column:1/-1}.prompt-lab,.prompt-sheet{padding:16px}}
+@media(max-width:710px){.direction-scope li{grid-template-columns:minmax(76px,32%) minmax(0,1fr);gap:12px;padding:16px}.direction-scope p{grid-column:1/-1}.prompt-lab,.prompt-sheet{padding:16px}}
 @media(max-width:480px){.prompt-buttons .btn{width:100%}}
 </style>
 
@@ -3490,14 +3487,34 @@ function renderBlock(b, ctx, seg, n){
     case "scopeRows": {
       const w=el("ol","direction-scope");
       w.setAttribute("aria-label","Where to put a direction");
+      // Reuse the same chat window at three scales to show where directions apply.
+      const chat = (x,y,width,angle=0)=>`<g transform="translate(${x} ${y}) scale(${width/84}) rotate(${angle} 42 32)">
+        <rect width="84" height="65" rx="9" fill="#fff"/>
+        <path d="M0 13V9Q0 0 9 0H75Q84 0 84 9V13Z" fill="#136977"/>
+        <circle cx="9" cy="6.5" r="2" fill="#fff"/><circle cx="16" cy="6.5" r="2" fill="#92d8d3"/>
+        <path d="M9 25Q9 19 15 19H42A6 6 0 0 1 42 31H15L9 34Z" fill="#a6dff5"/>
+        <path d="M75 42Q75 36 69 36H47A6 6 0 0 0 47 48H69L75 51Z" fill="#67c8b2"/>
+        <rect x="9" y="54" width="66" height="5" rx="2.5" fill="#dcebec"/></g>`;
+      const diagrams=[
+        `${chat(17,7,94)}<rect x="22" y="65" width="84" height="18" rx="9" fill="#ffb434"/>
+          <rect x="30" y="70" width="2.5" height="8" rx="1" fill="#0e4b50"/>
+          <rect x="36" y="72" width="35" height="4" rx="2" fill="#fff"/>
+          <circle cx="97" cy="74" r="7" fill="#0e4b50"/><path d="M97 77V71M94 74L97 71L100 74" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        `<path fill="#e89915" d="M12 76V26Q12 19 19 19H43L52 28H107Q114 28 114 35V76Z"/>
+          ${chat(19,13,53,-10)}${chat(57,9,53,9)}
+          <path d="M9 48Q8 42 15 42H53L60 36H112Q120 36 119 44L113 77Q112 84 105 84H23Q16 84 15 77Z" fill="#ffbe42"/>
+          <rect x="47" y="53" width="34" height="15" rx="5" fill="#fff7db"/><rect x="54" y="59" width="20" height="3" rx="1.5" fill="#a96400"/>`,
+        `<path d="M64 38V47M24 56V51Q24 47 28 47H100Q104 47 104 51V56M64 47V56" fill="none" stroke="#136977" stroke-width="2.5"/>
+          <rect x="24" y="3" width="80" height="37" rx="10" fill="#136977"/>
+          <g transform="translate(44 21.5)" fill="white">${Array.from({length:8},(_,j)=>'<rect x="-2.8" y="-13.5" width="5.6" height="7" rx="1.5" transform="rotate('+j*45+')"/>').join('')}<circle r="10.6"/><circle r="5" fill="#136977"/></g>
+          <path d="M66 16H94M66 27H94" stroke="#bcebe4" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="85" cy="16" r="4.6" fill="#ffbd42"/><circle cx="73" cy="27" r="4.6" fill="#fff"/>
+          ${chat(6,54,36)}${chat(46,54,36)}${chat(86,54,36)}`
+      ];
       b.rows.forEach(([scope,location,example],i)=>{
         const row=el("li"), picture=el("span","scope-map");
         picture.setAttribute("aria-hidden","true");
-        for(let g=0;g<2;g++){
-          const group=el("span","scope-group");
-          for(let j=0;j<3;j++)group.append(el("i",i===2||(!g&&(i===1||!j))?"lit":""));
-          picture.append(group);
-        }
+        picture.innerHTML='<svg viewBox="0 0 128 90" focusable="false" aria-hidden="true">'+diagrams[i]+'</svg>';
         row.append(picture,el("div",null,"<small>"+scope+"</small><strong>"+location+"</strong>"),el("p",null,"“"+example+"”"));w.append(row);
       });
       return w;
