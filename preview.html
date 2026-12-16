@@ -1512,6 +1512,36 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 .lesson-spacing > .ishade > .stack > h3 + p{margin-top:-4px}
 .lesson-spacing > .ishade > .stack > .kc + .kc{margin-top:calc(var(--block-gap) - var(--text-gap))}
 @media(max-width:600px){section.seg.lesson-spacing{--part-gap:56px;--section-gap:44px;--band-pad:32px}}
+
+/* Lesson 2, Part 1 — sources of context and briefing checklist */
+.context-merge{margin:0;color:#0e4b50;font-size:17px;line-height:1.45}
+.cm-inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cm-inputs>div,.context-merge figcaption,.context-check{border-radius:20px;padding:20px 24px}
+.cm-inputs>div{background:#e3f4fc}
+.cm-inputs>div+div{background:#d9f2da}
+.context-merge strong{display:block;font:700 18px/1.35 var(--font-head);margin-bottom:8px}
+.cm-inputs ul{padding:0 0 0 19px;margin:0}
+.cm-inputs li+li{margin-top:6px}
+.context-merge svg{width:100%;height:42px;display:block}
+.context-merge figcaption{background:#0e4b50;color:white;text-align:center;max-width:560px;margin:auto}
+.context-merge figcaption strong{color:inherit}
+.cw-note:has(>div){align-items:start}
+.cw-note>div p+p{margin-top:16px}
+.context-check{background:#fef5d4;color:#0e4b50}
+.context-check p{margin:0 0 14px}
+.context-check ol{margin:0;padding:0;list-style:none;counter-reset:briefq}
+.context-check li{counter-increment:briefq;display:flex;gap:12px;align-items:baseline;font-weight:700}
+.context-check li+li{margin-top:10px}
+.context-check li::before{content:counter(briefq);background:white;color:#0e4b50;font:700 15px/28px var(--font-head);border-radius:50%;flex:0 0 28px;text-align:center}
+@media(max-width:650px){
+.cm-inputs{grid-template-columns:1fr;gap:0}
+.cm-inputs>div,.context-merge figcaption,.context-check{padding:16px 18px}
+.cm-inputs>div+div::before{content:"+";position:absolute;left:50%;top:-15px;transform:translateX(-50%);background:white;border-radius:50%;width:30px;text-align:center;font:700 23px/30px var(--font-head)}
+.cm-inputs>div+div{position:relative;padding-top:24px;margin-top:10px}
+.context-merge svg{display:none}
+.context-merge figcaption::before{content:"↓";display:block;font:700 22px/1 var(--font-head);margin-bottom:6px}
+.context-merge figcaption{margin-top:10px}
+}
 </style>
 
 <header class="top"><div class="top-in">
@@ -1908,21 +1938,21 @@ const LESSONS = [
   terms: "",
   builds: "Learn what information to share, where to put it and how to help AI follow your instructions consistently.",
   fits: "",
-  intro: "Most weak replies come from what the AI was given, not from the model. Learn what to give the AI, what to leave out and where to put each piece.",
+  intro: "The same prompt can produce very different replies. Learn how to choose what to share with AI, what to leave out and where to put it.",
   blocks: [
     {t:"h", text:"Part 1. See what the AI reads", why:""},
-    {t:"p", html:`When you prompt AI, your prompt is only one part of the context that helps the model decide how to respond.`},
-    {t:"sh", text:"Learn what the context is"},
-    {t:"p", html:`Each time you send a message, the app sends the model a set of text to read. This set of text is called the <b>context</b>. The model has no other source, so the context decides how good the reply can be.`},
-    {t:"html", html:`<figure class="ctx" aria-labelledby="ctx-t"><figcaption class="ctx-t" id="ctx-t">CONTEXT MAY INCLUDE...</figcaption><ol class="ctx-list">
-<li draggable="false"><b>Custom instructions</b><span>You save them once. The app adds them to every new chat. The AI can still miss one.</span></li>
-<li draggable="false"><b>Project instructions and files</b><span>The app adds them to every chat inside that project.</span></li>
-<li draggable="false"><b>Memory</b><span>Facts the app saved from your past chats. Some apps can also look up a past chat.</span></li>
-<li draggable="false"><b>Files, connectors and web search</b><span>Files you attach, and what a connector or a web search brings back.</span></li>
-<li draggable="false"><b>The chat so far</b><span>Every message you sent and every reply.</span></li>
-<li class="ctx-new" draggable="false"><b>Your new message</b><span>The prompt you just typed.</span></li></ol></figure>`},
-    {t:"sh", text:"The model can only read so much at one time"},
-    {t:"cw", html:`<p>The <b>context window</b> is the most text a model can read at one time. It holds everything in the list above, plus the reply the model writes. Each new message and reply adds to it.</p><figure><svg viewBox="0 0 228 210" role="img" aria-label="Six chat bubbles gradually fill the available space in the context window.">
+    {t:"p", html:`You send a colleague a storyboard and ask, “Can you review this and suggest improvements?”`},
+    {t:"p", html:`Would they know who the learners are or which parts of the draft you’re allowed to change? AI needs those details, too.`},
+    {t:"sh", text:"What is context?"},
+    {t:"p", html:`Each time you send a message, the app puts together information for the model to use in its reply. That information is called <b>context</b>. Your prompt is one part of it.`},
+    {t:"html",html:`<figure class="context-merge" aria-label="How the app puts context together for one reply">
+      <div class="cm-inputs"><div><strong>What you send</strong><ul><li>Your prompt, such as “Review this storyboard and suggest improvements.”</li><li>Files you attach, such as the draft storyboard</li></ul></div>
+      <div><strong>What the app may add</strong><ul><li>Earlier messages and saved memories</li><li>Custom or project instructions</li><li>Relevant material from project files, connected apps or a web search</li></ul></div></div>
+      <svg aria-hidden="true" viewBox="0 0 600 42" preserveAspectRatio="none"><path d="M145 0 V7 Q145 19 158 19 H442 Q455 19 455 7 V0 M300 19 V37 M293 30 L300 38 L307 30" stroke="#136977" stroke-width="2" stroke-linejoin="round" fill="none"/></svg>
+      <figcaption><strong>What the model receives for this reply</strong>If the app includes Acme’s style guide with your storyboard, the model can check the draft against that guide.</figcaption>
+    </figure>`},
+    {t:"sh",text:"How much can the AI read?"},
+    {t:"cw",html:`<div><p>Think of the <b>context window</b> as the model’s working memory. It limits how much information the model can work with at once, including the reply it writes.</p><p>Messages and files take up space. In a long chat, the app may summarize or leave out earlier details. If a rule matters, check that the reply follows it.</p></div><figure><svg viewBox="0 0 228 210" role="img" aria-label="Six chat bubbles gradually fill the available space in the context window.">
 <defs><clipPath id="cwInside"><rect x="5" y="5" width="218" height="200" rx="16"/></clipPath></defs>
 <g clip-path="url(#cwInside)"><g transform="translate(215 12) scale(-1 1)"><path class="b0" fill="#a3dbf5" d="M14 0 H92 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
 <g transform="translate(13 44) scale(1 1)"><path class="b1" fill="#a8e0d2" d="M14 0 H128 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
@@ -1932,16 +1962,15 @@ const LESSONS = [
 <g transform="translate(13 172) scale(1 1)"><path class="b5" fill="#a8e0d2" d="M14 0 H180 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g></g>
 <rect x="2" y="2" width="224" height="206" rx="19" fill="none" stroke="#0e4b50" stroke-width="3"/>
 </svg><button type="button" aria-label="Pause animation"></button></figure>`},
-    {t:"p", html:`You can think of the context window as <b>working memory</b>. Working memory is what you hold in mind while you do a task, such as a sign-in code you read on your phone and type on your laptop. You can hold only a few things at once. In the same way, the model can use only the text in its context window, and the window has a limit. For the technical details, ${a("https://platform.claude.com/docs/en/build-with-claude/context-windows","read Anthropic’s page on context windows")}. It’s written for developers.`},
-    {t:"note", html:`<b>Is the AI learning from you?</b> The model isn’t. Your chats don’t change the model. The model changes when the company that makes it releases or updates a version. The app can still keep facts about you. As of December 2026, Memory in Claude, ChatGPT and Copilot can save facts from your chats even when you don’t ask. The app adds those facts to the context of later chats, so they sit in the context, not in the model. You can review the memories the app saved and delete them. Whether Memory is on depends on your plan, your admin’s settings and your own settings. Some apps can use your chats to train a future version if the app’s settings allow it.`},
-    {t:"sh", text:"Context: Don’t give the model too little or too much"},
-    {t:"p", html:`Too little context gives you a generic reply, because the AI has to guess. Too much context gives you a worse reply too. The model follows each part less closely as the context grows, and an old file can mix out-of-date facts into the reply.`},
-    {t:"p", html:`Let’s look at an example. You want a summary of Tuesday’s client call for your project lead. Select each tab to compare three amounts of context.`},
-    {t:"tabs", tabs:[
-      {title:"Too little", html:`<p>You type, “Summarize the call.”</p><p>The AI has no notes from the call, so it asks you for them or writes a summary of what client calls usually cover.</p>`},
-      {title:"Too much", html:`<p>You ask for a summary in a project that holds 40 files: every proposal for this client since 2023, last year’s call notes and three drafts of the brief.</p><p>The summary mixes in last year’s budget, because the AI can’t tell which files are current.</p>`},
-      {title:"Just right", html:`<p>You attach Tuesday’s call notes and the current brief. You say the reader is your project lead, who needs the decisions and the next steps.</p><p>The summary lists the three decisions and who owns each next step.</p>`}]},
-    {t:"p", html:`You know far more about your project than your request says. Before you send a request, ask what a newcomer to the project would need:<ul class="list"><li>Who is the work for?</li><li>What does a good result let them do?</li><li>Which standards apply?</li><li>What must stay as it is?</li><li>Which files should the AI use?</li></ul>`},
+    {t:"acc",title:"Is the AI learning from you?",html:`<p>The model draws on what it learned during training. Giving it your storyboard changes what it can use for this reply. It doesn’t immediately retrain the model.</p><p>Depending on your settings, the app may save details and bring them into later chats. That’s memory. Whether a provider can use chats to train a future model depends on the service, account and settings.</p>`},
+    {t:"sh",text:"How much context should you provide?"},
+    {t:"p",html:`Your project lead missed Tuesday’s client call. Compare the three requests to see how the materials you include can change the summary.`},
+    {t:"tabs",tabs:[
+      {title:"Too little",html:`<p>“Summarize Tuesday’s call.”</p><p>The AI has no notes or transcript. It can ask for the notes, but it can’t reliably tell you what the client decided.</p>`},
+      {title:"Too much",html:`<p>“Summarize Tuesday’s call using these project files.”</p><p>You include the call notes, old proposals and three versions of the brief. Without a clear source for the current budget, the AI might report last year’s figure.</p>`},
+      {title:"Just right",html:`<p>“Use Tuesday’s notes and the current brief to summarize the call for my project lead. List decisions, next steps and owners. Flag any missing owners.”</p><p>Now you can check the summary against two current sources and follow up on any gaps.</p>`}]},
+    {t:"sh",text:"What does the AI need to know?"},
+    {t:"html",html:`<div class="context-check"><p>Before you send a request, imagine you’re briefing a colleague who’s new to the project.</p><ol><li>Who is the work for?</li><li>What should the result help them do?</li><li>Which standards apply?</li><li>What must stay the same?</li><li>Which information should they use?</li></ol></div>`},
     {t:"sort", goal:"You’re Dana: decide what Claude needs for a storyboard review.", prompt:`Dana, the instructional designer from Lesson 1, works in her work account. Acme agreed in writing that Fredrickson can use AI. Dana drafted the storyboard for Lesson 1 of the Acme course. She types, “Review this storyboard and suggest improvements,” and attaches the storyboard. Claude can read only the storyboard. Drag each item to the pile it fits, or select a pile.`, piles:["Add it","Leave it out"], say:"Dana should",
       cards:[["Who the learners are: Acme’s new managers, who will approve expenses for the first time.",0,"Without the learners, Claude suggests changes for a general audience."],
         ["Every proposal Fredrickson has sent Acme since 2023.",1,"Old proposals say nothing about this storyboard, and Claude may suggest changes to match them."],
@@ -1951,9 +1980,7 @@ const LESSONS = [
         ["Fredrickson’s design standards and Acme’s accessibility rules.",0,"Claude can check the storyboard against rules only if it has them."],
         ["Another client’s course on approving expenses.",1,"That course is another client’s content. Add it to AI only with that client’s permission, and keep it out of Acme’s chat."],
         ["Acme’s expert feedback on the first draft.",0,"Claude can check whether the new draft addresses each comment."]]},
-    {t:"p", html:`Choosing what goes in the context is called <b>context engineering</b>. You may also hear <b>prompt engineering</b>, which means writing a strong prompt. A prompt is only one part of the context. Parts 2 to 4 show where each piece of the context goes.`},
-    {t:"p", html:`To recap, you can now name what the app sends the model with each message. You can explain what the context window is. You can also choose what a request needs before you send it.`},
-    {t:"statement", text:"Give the AI what the task needs, and leave out the rest."},
+    {t:"statement",text:"Give the AI what it needs for this task. Leave out anything that could distract it or lead it in the wrong direction."},
     {t:"gate"},
     {t:"h", text:"Part 2. Put directions in a prompt or in custom instructions", why:""},
     {t:"sh", text:"Choose a prompt or custom instructions"},
