@@ -773,7 +773,7 @@ a,.otitle:hover,.howto>summary,details.acc>summary,.btn.ghost,.copybtn,.burger,.
 :root{--fm-copy:#E5B560;--fm-copy-soft:#FBF8EE;--fm-live:#3D9CA4;--fm-live-soft:#EEF8F7;--fm-label:#106D7A}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fm-copy-soft:#3A2F14;--fm-live-soft:#163A3C;--fm-label:#8ECFDC}}
 :root[data-theme="dark"]{--fm-copy-soft:#3A2F14;--fm-live-soft:#163A3C;--fm-label:#8ECFDC}
-/* Three ways (Lesson 1, Part 5): one task as three rows of same-size steps. Filled = the AI does the step. Emily picked this over text definitions (Dec 4, 2026). */
+/* Lesson 3: compare who does each step, including the final review. */
 .tw{margin:16px 0 8px}
 .tw-t{font-weight:700;margin-bottom:12px}
 .tw-rows{display:grid;gap:12px;grid-auto-rows:1fr}
@@ -1575,7 +1575,7 @@ function setupListHtml(n){
 }
 const LESSONS = [
 {
-  title: "Start in the right place", min: 29,
+  title: "Start in the right place", min: 27,
   terms: "",
   builds: "Decide which tasks to give AI and choose the right app, model and settings for the work.",
   fits: "",
@@ -1693,11 +1693,11 @@ const LESSONS = [
             ["Thought for 3 seconds", `<p>Learn the SBI model to give clear feedback in one-on-ones and follow up well. Practice with three scenarios in this 45-minute course for new managers.</p>`, "Exactly 150 characters, and it keeps every main point.", "good"],
             ["Thought for 4 seconds", `<p>New managers learn the SBI model to give clear feedback in one-on-ones and follow up well, then practice with three realistic scenarios. 45 minutes.</p>`, "148 characters, so it fits. The everyday model did the same job with less of your limit.", "ok"]],
           why:"Haiku answered without thinking and wrote 175 characters. Sonnet and Opus each thought for a few seconds, counted the characters and fit the limit. Part 4 shows a second fix on this same task: more thinking time for Haiku."}]},
-    {t:"acc", title:"Will I reach my limit, and how do I check?", html:`<p class="">Probably not at first. Most early chats are one question and one answer, and don’t use up many tokens. Long documents and agents use far more. An agent is AI that does a whole task for you, such as opening and saving files. Part 5 explains agents. Matching the model to the task now builds the habit before your work grows.</p><ul class="list"><li draggable="false" class=""><b>Claude:</b> Select your name in the lower left, then select <b>Settings</b> &gt; <b>Usage</b>. The page shows how much you’ve used and when your limit resets.</li><li draggable="false" class=""><b>ChatGPT:</b> ChatGPT tells you in the chat when you reach a limit, and when you can use that model again.</li><li draggable="false" class=""><b>Copilot:</b> Copilot tells you when you reach the limit for a model, then switches you to Auto.</li></ul>`},
+    {t:"acc", title:"Will I reach my limit, and how do I check?", html:`<p class="">Probably not at first. Most early chats are one question and one answer, and don’t use up many tokens. Long documents and lengthy conversations use far more. Matching the model to the task now builds the habit before your work grows.</p><ul class="list"><li draggable="false" class=""><b>Claude:</b> Select your name in the lower left, then select <b>Settings</b> &gt; <b>Usage</b>. The page shows how much you’ve used and when your limit resets.</li><li draggable="false" class=""><b>ChatGPT:</b> ChatGPT tells you in the chat when you reach a limit, and when you can use that model again.</li><li draggable="false" class=""><b>Copilot:</b> Copilot tells you when you reach the limit for a model, then switches you to Auto.</li></ul>`},
     {t:"sh", text:"Find the models in your app"},
     {t:"p", html:`Select an app to see the models in its menu as of November 2026. Companies rename and replace models every few months, so check the menu in your app. The menu usually says which model is the most capable and which is the fastest.`},
     {t:"tabs", tabs:[
-      {title:"Copilot", html:`<p>Copilot has a model menu in Chat, Word, Excel, PowerPoint and Copilot Cowork. Copilot Cowork is an agent: it does whole tasks for you. Part 5 of this lesson explains agents. Your admin decides which models appear, and the list can differ by license and region.<br><br></p><p>In the Copilot app, the model menu is at the top of the chat. It says <b>Auto</b> until you choose a model.</p><p><br></p><p><b>Should I leave it on Auto?</b> Yes, for most work. Choose a model yourself when an Auto reply misses on hard work, such as a long document. Choosing also tells you which model wrote the reply.</p><img class="shot" src="img/copilot-model-menu.png" width="304" height="50" alt="The top of a Copilot chat, with the model menu button, Auto, outlined" loading="lazy"><!-- screenshot checked Nov 23, 2026 -->${qrows([
+      {title:"Copilot", html:`<p>Copilot has a model menu in Chat, Word, Excel, PowerPoint and Copilot Cowork. Your admin decides which models appear, and the list can differ by license and region.<br><br></p><p>In the Copilot app, the model menu is at the top of the chat. It says <b>Auto</b> until you choose a model.</p><p><br></p><p><b>Should I leave it on Auto?</b> Yes, for most work. Choose a model yourself when an Auto reply misses on hard work, such as a long document. Choosing also tells you which model wrote the reply.</p><img class="shot" src="img/copilot-model-menu.png" width="304" height="50" alt="The top of a Copilot chat, with the model menu button, Auto, outlined" loading="lazy"><!-- screenshot checked Nov 23, 2026 -->${qrows([
         ["Auto (the default)","Everyday questions, such as “What did I miss in this email thread?” Copilot chooses a model for each message.","You don’t see which model wrote the reply."],
         ["Claude Opus 5.5","Complex, high-stakes work, such as comparing two versions of a document or turning a long report into a plan with dates. Microsoft recommends it for this work.","Slower than Sonnet. Anthropic runs it outside Microsoft’s own data centers."],
         ["Claude Sonnet 5.5","Everyday work, such as drafting a reply to an email or turning meeting notes into a to-do list. It’s fast.","Less capable than Opus on the hardest work."],
@@ -1708,7 +1708,7 @@ const LESSONS = [
         ["Luna","Quick, simple work, such as fixing the grammar in one paragraph.","Less careful than Sol, so check its replies on anything a client will read."]])}<p>Each choice also names a thinking level, such as Sol Light or Astra Medium. Part 4 covers thinking levels.</p>`},
       {title:"Claude", html:`<p><b>Tip:</b> For most work, switch between Sonnet and Opus. Start with Sonnet, and switch to Opus when the task is long or hard. Use Fable only for work that Opus does poorly.<br><br></p><p>Select the model name in the message box, next to the microphone. Older models are under <b>More models</b>.</p><img class="shot" src="img/claude-model-menu.png" width="598" height="40" alt="The Claude message box, with the model name outlined next to the microphone" loading="lazy"><!-- screenshot checked Nov 23, 2026 -->${qrows([
         ["Claude Fable 5.2","The hardest, longest jobs, such as checking a 100-page proposal against every requirement in the request.","The slowest model, and it uses your usage limit the fastest."],
-        ["Claude Opus 5.5","Long documents, plans and agent tasks, such as a one-page summary of a long report or a project plan with steps, owners and dates.","Slower than Sonnet."],
+        ["Claude Opus 5.5","Long documents and complex plans, such as a one-page summary of a long report or a project plan with steps, owners and dates.","Slower than Sonnet."],
         ["Claude Sonnet 5.5","Everyday work, such as drafting an email, rewriting a paragraph in plainer words or summarizing a meeting. It’s fast.","Less capable than Opus and Fable on the hardest tasks."],
         ["Claude Haiku 5.5","Short, simple tasks, such as fixing the grammar in a sentence or turning a list into a table. It’s the fastest.","The smallest model. Choose a larger one for hard work."]])}`},
       {title:"Gemini", html:`<p><b>Fredrickson does not have a paid license for Gemini.</b> Keep Fredrickson and client information out of Gemini.<br><br></p><p>Which models you see depends on your Google plan. With <b>Auto</b> on, Gemini chooses the model for each prompt.</p>${qrows([
@@ -1824,23 +1824,29 @@ const LESSONS = [
         right:"Correct. The reply skipped rules and lost detail from long documents, so try a larger model first. Then compare the reply with each of your five rules.", wrong:"Not quite. The reply skipped rules and lost detail from long documents, so try a larger model first."}]},
     {t:"statement", text:"A larger model often handles harder work better, such as many rules at once or a long document. More thinking gives the same model time to work a problem through, step by step."},
     {t:"gate"},
-    {t:"h", text:"Part 5. Choose chat, a project or an agent", why:""},
-    {t:"sh", text:"Learn the three places to work"},
-    {t:"p", html:`You have chosen the app and the model and adjusted the thinking setting. Last, choose where in the app to work: a chat, a project or an agent. The picture shows who does each step of the same task in each place.`},
-    {t:"html", html:`<figure class="tw" aria-labelledby="tw-t"><figcaption class="tw-t" id="tw-t">One task, done three ways: write one findings report from eight sets of interview notes.</figcaption><div class="tw-rows"><div class="tw-row chat" role="group" aria-label="Chat"><h4>Chat</h4><div class="tw-step you"><b>You</b>Upload the eight files.</div><div class="tw-step ai"><b>The AI</b>Writes a draft in its reply.</div><div class="tw-step you"><b>You</b>Copy the draft into Word.</div><div class="tw-step you"><b>You</b>Check the report against the notes.</div></div><div class="tw-row proj" role="group" aria-label="Project"><h4>Project</h4><div class="tw-step kept"><b>Already there</b>The files and instructions are saved in the project.</div><div class="tw-step ai"><b>The AI</b>Writes a draft in its reply.</div><div class="tw-step you"><b>You</b>Copy the draft into Word.</div><div class="tw-step you"><b>You</b>Check the report against the notes.</div></div><div class="tw-row agent" role="group" aria-label="Agent"><h4>Agent</h4><div class="tw-step you"><b>You</b>Give the goal.</div><div class="tw-step ai"><b>The AI</b>Opens each file in the folder.</div><div class="tw-step ai"><b>The AI</b>Writes the report in Word.</div><div class="tw-step ai"><b>The AI</b>Checks the report against the notes.</div></div></div><p class="tw-key">The AI does the tinted steps. You do the white steps.</p></figure>`},
-    {t:"p", html:`<ul class="list"><li>Claude and ChatGPT call a <b>project</b> a project. In Copilot, look for Projects, Notebooks or Workspaces. Gemini calls it a notebook.</li><li>As of December 2026, to start a project in ChatGPT, point to <b>Projects</b> in the sidebar and select <b>+</b>. To add project instructions, open the project, select <b>•••</b> and then <b>Project settings</b>.</li><li>Lesson 3 covers <b>agents</b> in full: how they work, how to brief them, how to work with them safely and how to check their work.</li></ul>`},
-    {t:"note", html:`<b>What project instructions look like.</b> Project instructions are directions the app adds to every chat in that project. For the findings report, they could say:<ul class="list"><li>This project is for Acme’s new-manager course.</li><li>Use three headings: Findings, Evidence and Next steps.</li><li>Say “associates,” not “employees.”</li><li>Quote the notes for every finding.</li></ul><p>Each new chat in the project follows these rules, so you don’t paste them again. A plain chat starts with none of them. On a long project, the AI can still stop following a rule partway through. Lesson 2, Part 4 shows how to find out why and fix it.</p>`},
-    {t:"note", html:`<b>Same word, different meaning.</b> Most apps use these words the same way. As of November 2026, watch for two differences.<p class="sub"><b>Agent</b></p><ul class="list"><li>In this course, an agent is AI that <b>takes steps outside the chat</b> to finish a task, such as opening files, using other apps and saving a document.</li><li><b>Claude Cowork, ChatGPT Work and Copilot Cowork</b> are agents.</li><li>In Gemini, select <b>Task</b> above the message box to use its agent.</li><li>In Copilot, “agent” can also mean an <b>assistant someone set up for one job</b>. That kind mostly answers questions, like a project. For example, HR could set up a Copilot agent that answers staff questions from the employee handbook in SharePoint.</li></ul><p class="sub"><b>Connector</b></p><ul class="list"><li>A connector is a link that lets the AI reach another app, such as Outlook.</li><li>ChatGPT calls connectors <b>“apps.”</b></li><li>Gemini calls them <b>“connected apps.”</b></li><li>Lesson 2 covers connectors.</li></ul>`},
-    {t:"sh", text:"Use the flowchart to choose"},
-    {t:"p", html:`Choose the simplest place that can do the task. Start with the question at the top of the flowchart.<ul class="list"><li>If you can paste in what the AI needs and copy its answer out, use a chat or a project. The second question on the left helps you pick one.</li><li>If the AI must work directly with files, check what it can access before you start an agent.</li></ul>`},
-    {t:"p", html:`<b>A long project.</b> Suppose you write a 40-page report, one section at a time, in one chat. Section 1 follows your three-heading rule. By section 5, the AI uses different headings. The task fits a project, because you reuse the same rules. The changing headings are a separate problem. Ask for one section at a time, and repeat the rule in each request. Lesson 2, Part 4 explains why this happens and shows the fixes.`},
-    {t:"flow"},
-    {t:"practice"},
-    {t:"statement", text:"Choose the simplest place that can do the task. Try chat first, then a project, then an agent."},
-    kbActivity("You have eight interview files and need one report. Expand <b>AI Job Aids</b> and select <b>By topic</b>. Under <b>Choosing a tool</b>, open <b>Choose the Right AI Tool for a Task</b>.",
-      "If you want AI to open the files and save the report for you, which option fits?",
-      "An agent can open the files and save a draft. Give it access only to the eight files it needs, then check the report against the interviews.",
+    {t:"h", text:"Part 5. Choose a chat or a project", why:""},
+    {t:"p", html:`You’ve chosen an app, a model and a thinking level. Now ask yourself, “Will I need these files or instructions again in another chat?”`},
+    {t:"sh", text:"What is a project?"},
+    {t:"p", html:`A <b>project</b> is a workspace where you keep related chats, files and instructions together. You still chat with the AI. When you start a new chat inside the project, the files and instructions are already there.`},
+    {t:"sh", text:"One draft or a whole course?"},
+    {t:"table", plain:true, head:["What you need to do","Where to start"], rows:[
+      ["Turn one set of interview notes into a short summary for a meeting.","<b>Start a chat.</b> Add the notes and explain what you need. You can ask for revisions in the same conversation."],
+      ["Use Acme’s interview notes and style guide to draft a findings report, a course outline and six lessons.","<b>Start a project.</b> Add the notes and style guide once. Start a separate chat for each draft inside the project."]]},
+    {t:"sh", text:"What project instructions look like"},
+    {t:"p", html:`Save the directions that apply across the project. Put directions for just one draft in that chat.`},
+    {t:"note", html:`<b>Acme project instructions</b><ul class="list"><li>Write for Acme’s new managers.</li><li>Call staff “associates” instead of “employees.”</li><li>Follow Acme’s style guide.</li></ul>`},
+    {t:"p", html:`In the chat for the findings report, add “Use three headings — Findings, Evidence and Next steps. Include a quote from the notes for each finding.” The course outline can have its own structure.`},
+    {t:"acc", title:"Where do I add project instructions?", html:`<p>In ChatGPT, open <b>Projects</b> in the sidebar and create a project. Open the project’s <b>•••</b> menu and choose <b>Project settings</b> to add instructions.</p><p>In Claude, open <b>Projects</b> and select your project. Look for the project instructions there.</p>`},
+    {t:"pq",title:"Practice choosing a chat or a project",intro:"Choose where you’d start each task.",items:[
+      {q:"You paste a meeting recap into the app. You want a shorter version, then a warmer version of the same message.",choices:["A standalone chat","A project"],correct:0,others:[null,"Two revisions of one message can stay in the same conversation."],right:"Both revisions use the same recap. Keep working in this chat.",wrong:"Keep both revisions in one chat."},
+      {q:"Three writers send you drafts over the next month. You want a separate chat for each draft, all using the same editorial checklist.",choices:["A standalone chat","A project"],correct:1,others:["You’d need to add the checklist to each new standalone chat.",null],right:"Save the checklist in a project. Each draft can have its own chat there.",wrong:"A project keeps the checklist available across chats."},
+      {q:"You have eight short interview files. You can attach them together and need just one list of questions for tomorrow’s meeting.",choices:["A standalone chat","A project"],correct:0,others:[null,"Eight files can still be a one-time task. You have no plans to reuse them across chats."],right:"One conversation is enough. The number of files alone doesn’t determine the choice.",wrong:"One chat can hold the files for this one-time request."}]},
+    kbActivity("Open <b>Choose the Right AI Tool for a Task</b> under <b>AI Job Aids</b> in the Knowledge Base.",
+      "Tomorrow’s meeting turns into a six-week engagement. You’ll use those interviews in several new chats. What would you change?",
+      "Create a project for the engagement. Add the interviews and shared directions once, then start each new chat there.",
       a(L.tool,"Go directly to the job aid")),
+    {t:"statement",text:"Start a standalone chat for a one-time task. Start a project when several chats need the same files or instructions."},
+    {t:"p",html:`What if you want AI to open a folder of notes and save a report for you? An <b>agent</b> can take actions like these on your behalf. In Lesson 3, you’ll learn how to decide what it can do and check its work.`},
     {t:"gate"},
     {t:"h", text:"Part 6. Add to your setup list", why:""},
     {t:"ci", n:1, intro:`<b>Custom instructions</b> are saved directions the app adds to every chat you start. You build yours one step at a time: one step at the end of each lesson. Lesson 2 covers custom instructions in full. This first step tells the AI who you are, sets one format rule and asks it to say when a task needs a larger model or more thinking.`, test:`Write a two-sentence introduction of me for an email to a new client. Then suggest three ways to open my first call with that client.`, lines:`About me: I work at Fredrickson Learning. My job title is [job title]. My audience is usually [who reads my work].<br>- Write in short paragraphs. Use bullet points only when I ask for a list.<br>- If a task needs a larger model or more thinking time than this setting gives, say so in one line before you answer.`, where:`<p>As of November 2026, here’s where each app keeps custom instructions.</p>${CI_WHERE}<p>In Claude, Fredrickson plans a Starter Pack: shared instructions turned on for every Claude account. Until Fredrickson tells you the Starter Pack is on, add every step in this course.</p>`, look:`The first reply had to guess who you are, so it likely used blanks or made up details, and it likely listed the three ways as bullets. The second reply names Fredrickson and your job title, and gives the three ways in a short paragraph, because your rule says no bullets unless you ask. On a long or hard task, the AI now tells you in one line when a larger model or more thinking would help.`},
@@ -1856,9 +1862,7 @@ const LESSONS = [
     {t:"kc", check:true, others:[null, "A longer prompt cannot add facts the model never learned.", "More thinking helps the model reason. It does not teach the model about models released after it was trained.", "Apps do not prefer their oldest model. The model learned nothing about newer models after it was trained."], q:"You ask a model which model you should use, and it recommends one that has since been replaced. Why?",
       choices:["A model knows little about models released after it was trained.", "Your prompt was too short.", "The model was set to less thinking.", "The app always recommends its oldest model."], correct:0,
       right:"Correct. Ask the model about the task instead: does it need careful reasoning or a quick answer?", wrong:"Not quite. A model knows little about models released after it was trained. Ask it about the task instead."},
-    {t:"kc", check:true, others:["You would paste in 200 notes, then move each file yourself.", "You still move every file yourself. More thinking helps the AI decide where each note goes.", "You still move every file yourself. A project keeps files ready, but it does not open or move them.", null], q:"You need 200 notes in one folder sorted into subfolders by client. What do you choose?",
-      choices:["Chat, because you can paste the notes in.", "Chat with more thinking, because 200 notes take careful sorting.", "A project, because all the notes are in one folder.", "An agent, because the AI has to open and move many files itself."], correct:3,
-      right:"Correct. An agent such as Claude Cowork can open and move the files.", wrong:"Not quite. The AI has to open and move 200 files, so you need an agent."},
+    {t:"kc",check:true,q:"You’re drafting four job aids for one client. Each needs its own chat, and all four must follow the client’s terminology guide. How can you avoid adding the guide four times?",choices:["Attach the guide to the first standalone chat and open three more standalone chats.","Add the guide to a project and start all four chats there.","Keep all four drafts in a single chat with the guide."],correct:1,others:["An attachment in one standalone chat won’t automatically be available in the others.",null,"You’d have the guide, but the four drafts would share one conversation."],right:"Correct. Each chat in the project can use the same guide.",wrong:"A project lets you keep the drafts separate and reuse one guide."},
     {t:"kc", check:true, others:[null, "You spend longer explaining the task than renaming two files.", "You hand off a decision that needs your judgment, and a wrong number is costly. The AI can help with part of it, such as checking the math.", "You spend longer asking for a one-line reply than writing it."], q:"Which task is the best fit to give the AI?",
       choices:["A summary of every month’s training survey comments, which takes you two hours","Renaming two files in a folder","Deciding next year’s training budget","A one-line reply that says you’ll be at a meeting"], correct:0,
       right:"Correct. You do it every month, it takes a long time and you can check the summary against the comments.", wrong:"Not quite. Look for a task you do often or that takes a long time, that you can check quickly and that the AI can get what it needs for."},
@@ -1878,7 +1882,7 @@ const LESSONS = [
       ["Project","A workspace that keeps the same files and instructions ready for every chat inside it."],
       ["Good fit","A task you do often, can check quickly and can give the AI what it needs for."],
       ["Test task","A task you’ve already done with the AI, where you know what a good result looks like. You run it to test a new model or feature."]]},
-    {t:"end", html:`You can now choose which tasks to give the AI. You can choose an app for a task and say why. You can also choose a model for each step, how long it thinks and where to work: chat, a project or an agent. Post a question or something you tried in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams. Lesson 2 shows how to give the AI what it needs.`}
+    {t:"end", html:`You can now choose which tasks to give the AI. You can choose an app for a task and say why. You can also choose a model for each step, how long it thinks and whether to start a standalone chat or work inside a project. Post a question or something you tried in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams. Lesson 2 shows how to give the AI what it needs.`}
   ]
 },
 {
@@ -2181,15 +2185,25 @@ const LESSONS = [
   ]
 },
 {
-  title: "Let an agent do the work", min: 16,
+  title: "Let an agent do the work", min: 19,
   terms: "",
   builds: "Give AI a goal, let it carry out multiple steps and check what it changed.",
   fits: "",
     intro: "You have five sets of notes and a status report due by noon. An agent can read the files and prepare a draft. You decide what it can touch and whether the draft is ready to share.",
   blocks: [
     {t:"h", text:"Part 1. Learn how an agent works", why:""},
-    {t:"sh", text:"New terminology"},
+    {t:"sh",text:"What can you delegate?"},
     {"t":"p","html":"An <b>agent</b> is AI that can take steps outside the chat to finish a task. For example, Claude Cowork can open several files and save a report."},
+    {t:"p", html:`A project keeps your material together. To decide whether to use an agent, ask yourself, “Do I want a reply I’ll use myself, or do I want AI to carry out steps for me?”`},
+    {t:"html",html:`<figure class="tw" aria-labelledby="tw-t"><figcaption class="tw-t" id="tw-t">Who does each step? Turn eight interviews into one findings report.</figcaption><div class="tw-rows"><div class="tw-row chat" role="group" aria-label="Chat"><h4>Chat</h4><div class="tw-step you"><b>You</b>Attach the notes and ask for a draft.</div><div class="tw-step ai"><b>AI</b>Drafts the report in its reply.</div><div class="tw-step you"><b>You</b>Copy the draft into Word.</div><div class="tw-step you"><b>You</b>Check each finding against the notes.</div></div><div class="tw-row agent" role="group" aria-label="Agent"><h4>Agent</h4><div class="tw-step you"><b>You</b>Give the goal and limit access to the eight files.</div><div class="tw-step ai"><b>AI</b>Opens the files and drafts the report.</div><div class="tw-step ai"><b>AI</b>Saves a new Word file for review.</div><div class="tw-step you"><b>You</b>Check each finding against the notes.</div></div></div><p class="tw-key">Either way, you decide whether the report is ready to share.</p></figure>`},
+    {t:"pq",title:"Practice deciding what to delegate",intro:"Choose the simplest way to get the result you need.",items:[
+      {q:"You paste an email thread into the chat. You want a list of decisions to copy into your notes yourself.",choices:["Ask for a reply in chat.","Give an agent access to your inbox."],correct:0,others:[null,"You already supplied the thread. Inbox access would expose more email than the task requires."],right:"A reply gives you the list. You handle the next step.",wrong:"The pasted thread is enough for this request."},
+      {q:"You want AI to open the approved interview folder, draft a report and save it as a new Word file for you to check.",choices:["Ask a chat to explain how to write the report.","Brief an agent that can read the folder and save a new file."],correct:1,others:["A set of directions leaves you to open the files and save the document.",null],right:"The agent can carry out the file actions. Keep the final review with you.",wrong:"The task includes opening and saving files on your behalf."}]},
+    kbActivity("You have eight interview files and need one report. Expand <b>AI Job Aids</b> and select <b>By topic</b>. Under <b>Choosing a tool</b>, open <b>Choose the Right AI Tool for a Task</b>.",
+      "If you want AI to open the files and save the report for you, which option fits?",
+      "An agent can open the files and save a draft. Give it access only to the eight files it needs, then check the report against the interviews.",
+      a(L.tool,"Go directly to the job aid")),
+    {t:"sh",text:"How does an agent decide what to do?"},
     {t:"p", html:`<b>Agentic AI</b> is the name for the whole kind of AI that works toward a goal on its own. It makes a plan, takes actions, checks the results and repeats until it judges the task is done. It can still miss a mistake or stop early, so you check the result.`},
     {t:"note", html:`<b>Agent or agentic AI?</b> An agent is one app, such as Claude Cowork. Agentic AI is the kind of AI an agent belongs to. “Agentic” also says how much an app does on its own, and some apps do more than others. When a product calls itself agentic, ask which steps it takes without you.`},
     {t:"p", html:`An agent takes each action with a <b>tool</b>: one action the app lets the AI take, such as searching the web, reading a file or sending an email. The model chooses which tool to use next, and the app does the action. An agent can do only what its tools allow.`},
@@ -2206,7 +2220,7 @@ const LESSONS = [
       ["Chat","The AI writes one reply, and you do the steps.","ChatGPT lists six steps for building a report, and you do them. Claude writes one reply, which can include one web search, and then waits for you.","Who decides the steps: you"],
       ["Workflow","Someone sets the steps in advance. The steps can include rules, such as “if the file is a contract, save it in the client’s folder.” The AI does a step but never changes the steps or the rules.","When a client sends a signed contract, the same three steps run: save it in the client’s folder, have the AI summarize it and post the summary in Teams.","Who decides the steps: the person who set it up"],
       ["Agent","You give the goal, and the AI works out the steps. It checks each result and fixes what’s wrong.","Claude Cowork opens five files in a folder and builds one status report.","Who decides the steps: the agent, within your brief"]]},
-    {t:"note", html:`<b>Easy to mix up.</b> Microsoft 365 Copilot uses the word “agent” for something else. A Copilot agent is an assistant that someone set up for one job, such as answering questions about one team’s SharePoint site. It mostly answers questions in a chat, like a project in Lesson 2. In this course, an agent is AI that does the work by itself, including checking its own work.`},
+    {t:"acc",title:"What do different apps call agents and connectors?",html:`<p><b>Agents.</b> You may see names such as Claude Cowork, ChatGPT Work, Copilot Cowork or Task in Gemini. Check which actions the tool can take before you give it access.</p><p>Copilot also uses “agent” for a specialized assistant. An HR assistant might only answer questions from a handbook. The name alone won’t tell you whether it can change a file.</p><p><b>Connectors.</b> A connector links the AI app to another service, such as Outlook. Look for <b>Apps</b> in ChatGPT or <b>Connected apps</b> in Gemini. A connection tells you what the app can reach. Check its permissions to see what it can do there.</p>`},
     {t:"sort", goal:"Practice telling a chat, a workflow and an agent apart, so you know when the rest of this lesson applies.", prompt:"Drag each description to Chat, Workflow or Agent, or select a pile.", piles:["Chat","Workflow","Agent"],
       cards:[["Claude Cowork sorts a folder of notes into subfolders by client.",2,"Cowork opens and moves the files itself."],["Copilot Chat drafts a meeting agenda, and you copy it into an email.",0,"Copilot writes one reply, and you do the rest."],
         ["Each time a course survey comes in, the same two steps run: the AI tags the comments by topic, and the survey goes into a spreadsheet.",1,"Someone set the steps in advance, and the AI never changes them."],
@@ -2279,7 +2293,7 @@ const LESSONS = [
     {t:"statement", text:"An approval prompt is the agent asking you before it acts. A prompt injection is an instruction hidden in something the agent read. An injection can cause an approval prompt, so check that each action matches what you asked for."},
     {"t":"sh","text":"Read the request before you approve it"},
     {"t":"p","html":"Compare the action, the files and the recipient with your brief. If any of them surprise you, deny the request and pause the task. Find out why the agent asked before you continue."},
-    {"t":"pq","title":"Practice reviewing a request","intro":"Choose the best next step.","items":[{"q":"You asked for a draft in a new file. The agent asks to replace the team’s report. What do you do?","choices":["Allow it and check later.","Deny it and ask for a separate draft.","Allow all edits in this folder."],"correct":1,"others":["Replacing the report could erase your team’s edits.",null,"The agent needs to create one draft."],"right":"Correct. A separate draft keeps the team’s report intact.","wrong":"A separate draft keeps the team’s report intact."}]},
+    {"t":"pq","title":"Practice reviewing a request","intro":"Choose the best next step.","items":[{"q":"You asked for a draft in a new file. The agent asks to replace the team’s report. What do you do?","choices":["Allow it and check later.","Deny it and ask for a separate draft.","Allow all edits in this folder."],"correct":1,"others":["Replacing the report could erase your team’s edits.",null,"The agent needs to create one draft."],"right":"Correct. A separate draft keeps the team’s report intact.","wrong":"A separate draft keeps the team’s report intact."},{app:"claude",q:"Cowork needs three survey files but requests access to the entire staff drive. What should you do?",choices:["Use Chat instead","Create a Project","Start Cowork","Review access first"],correct:3,others:["You can still use Cowork with narrower access.","A Project doesn’t resolve the access request.","The drive holds unrelated material.",null],right:"Correct. Limit access to the three files.",wrong:"Pause and check what Cowork can access."}]},
 
     {t:"gate"},
     {t:"h", text:"Part 4. Check and undo what an agent changed", why:""},
@@ -2297,9 +2311,9 @@ const LESSONS = [
     {t:"gate"},
     {t:"h", text:"Knowledge Check: apply what you learned"},
     {t:"p", html:`Answer six questions and write one brief. Your score appears after the last question. The brief is not scored. You check it against a model brief.`},
-    {t:"kc", check:true, others:["More thinking gives a better plan. The chat still can’t open your folder.", null, "A more detailed prompt gives a better plan. The chat still can’t move a file.", "Opus is already Claude’s largest model. In a chat, even the largest model can’t move a file."], q:"In a chat, you ask Claude Opus to sort the 40 files in your Acme folder into subfolders by year. It replies with a clear plan, but no file has moved. Why?",
-      choices:["Opus needs more thinking time", "A chat can’t move files, so moving them takes an agent, however capable the model", "Your prompt didn’t give enough detail", "You need a larger model"], correct:1,
-      right:"Correct. A capable model writes a strong plan, but in a chat it can’t act. An agent such as Claude Cowork can move the files.", wrong:"Not quite. A chat can’t move your files. Moving files is an action outside the chat, so you need an agent."},
+    {t:"kc", check:true, others:["You would paste in 200 notes, then move each file yourself.", "You still move every file yourself. More thinking helps the AI decide where each note goes.", "You still move every file yourself. A project keeps files ready, but it does not open or move them.", null], q:"You want AI to sort 200 notes into subfolders by client and move the files for you. Which option can carry out the task?",
+      choices:["Chat, because you can paste the notes in.", "Chat with more thinking, because 200 notes take careful sorting.", "A project, because all the notes are in one folder.", "An agent, because the AI has to open and move many files itself."], correct:3,
+      right:"Correct. An agent with the right access can move the files. Test on copies and check the result before changing the originals.", wrong:"Not quite. The AI has to open and move 200 files, so you need an agent."},
     {t:"kc", check:true, others:[null, "An agent works out its own steps. Here, someone set all five steps in advance.", "A chat answers one message and waits for you. These steps run without you.", "A project keeps files ready for its chats. It doesn’t run steps."], q:"For each news story about a client, the same five steps run in order and add the story to a client news brief. The AI summarizes the story, but it never changes the steps. What is this?",
       choices:["A workflow", "An agent", "A chat", "A project"], correct:0,
       right:"Correct. Someone set the steps in advance, and the AI does one of them.", wrong:"Not quite. Someone set the steps in advance, and the AI never changes them, so it is a workflow."},
@@ -2513,9 +2527,9 @@ const LESSONS = [
     {t:"p", html:`Choose a task you’ll do this week. Use the ${kbLink("AI Knowledge Base")} and find one resource that could help. It might be a job aid, a colleague’s project or a skill available to your team. Decide how you’ll use it, which steps to give AI and what you’ll check yourself.`},
     {t:"table", plain:true, head:["Step","What to do","Lesson"], rows:[
       ["1. Check the rules","If the task uses client content, confirm the client gave permission. Use an approved app in your work account.","Lesson 5"],
-      ["2. Start in the right place","Choose the app, the model, the thinking setting and whether to use a chat, a project or an agent.","Lesson 1"],
+      ["2. Start in the right place","Choose the app, the model, the thinking setting and whether to use a standalone chat or a project.","Lesson 1"],
       ["3. Give the AI what it needs","Write the prompt, and add the files or connect the app the AI needs.","Lesson 2"],
-      ["4. Brief and check an agent","If an agent does the task, brief the agent, then check and undo what it changed.","Lesson 3"],
+      ["4. Brief and check an agent","Decide whether to delegate any actions. If you use an agent, set limits, check its work and undo unwanted changes.","Lesson 3"],
       ["5. Check the reply","Check the reply against the six kinds of wrong answers.","Lesson 2, Part 5"],
     ["6. Decide what to reuse","Which parts could an approved skill handle next time? What will you check yourself?","Lesson 4"],
       ["7. Tell the client","If the task was client work, tell the client how you used AI.","Lesson 5"]]},
@@ -3365,8 +3379,6 @@ function renderBlock(b, ctx, seg, n){
     case "acc": { const d = el("details","acc"); d.innerHTML = `<summary>${b.title}</summary><div class="body">${b.html}</div>`; return d; }
     case "case": return caseBlock(b);
     // Interactive blocks sit on a shaded band, as in Rise.
-    case "flow": return flowBlock(ctx);
-    case "practice": return shade(practiceBlock(ctx, seg));
     case "mock": return mockBlock();
     case "tabs": return tabsBlock(b);
     // App comparison: questions down the left, apps across the top. On a phone, each answer shows its app name.
@@ -3456,64 +3468,6 @@ const VIS_PICS = {
   permission:["0 0 200 160",`<g stroke-linecap="round" stroke-linejoin="round"><path d="M46 20 h89 l25 26 v93 H46 z" fill="#FFF9ED" stroke="#126F7C" stroke-width="4"/><path d="M135 20 v26 h25" fill="#F9DB9A" stroke="#126F7C" stroke-width="3"/><path d="M64 66 h66 M64 81 h66 M64 96 h43" stroke="#1B92A5" stroke-width="3"/><path d="M64 118 q13 -14 27 0 q10 -13 20 -1" stroke="#FF9C01" stroke-width="3" fill="none"/><circle cx="145" cy="116" r="20" fill="#E3F1C7" stroke="#81BD00" stroke-width="3"/><path d="m136 116 7 7 13-16" stroke="#81BD00" stroke-width="4" fill="none"/></g>`]};
 const APPS = [["claude","Claude"],["chatgpt","ChatGPT"],["copilot","Microsoft 365 Copilot"]];
 
-// The four places the flowchart ends, and each app's name for that option.
-const LEAVES = {
-  chat:    {name:"Chat", why:"You copy the reply out, and you do the task once.",
-            apps:{claude:"Chat", chatgpt:"Chat", copilot:"Copilot Chat, or Copilot in Word, Excel or PowerPoint when the change belongs in the file you have open"}},
-  project: {name:"Project", why:"You use the same files or rules each time.",
-            apps:{claude:"Projects", chatgpt:"Projects", copilot:"Projects for your own work, or Workspaces for a team. You may still see the older name, Notebooks."}},
-  docs:    {name:"Agent for documents", why:"The AI opens files or apps and builds a document people read.",
-            apps:{claude:"Cowork", chatgpt:"Work", copilot:"Copilot Cowork, Researcher for a researched report or Analyst for data in a spreadsheet"}},
-    review: {name:"Review access first", why:"Pause before giving access to unrelated files."}
-
-};
-
-// Practice tasks for each app. The choices are that app's own names for the options.
-    // Practice choosing a place to work and checking access.
-const PRACTICE = [
-  {app:"chatgpt", others:["You would upload the RFP and your notes again in every chat.", null, "You copy each answer out yourself, so ChatGPT does not need to do steps itself.", "You already have the two approved files."], q:"Over the next six weeks, you will answer questions about one client’s request for proposal (RFP), using the RFP and your notes each time.", choices:["Chat","Projects","Work (agent)","Review access first"], correct:1,
-    right:"Correct. You copy each answer out yourself, and every chat needs the same two files.", wrong:"Not quite. Every chat needs the same RFP and notes, so a project saves you uploading them each time."},
-  {app:"claude", others:["You would paste in eight files and copy parts of the answer back out.", "A project in Claude chat keeps your files ready, but Claude still works only inside the chat. You would upload the eight files yourself, then copy the report into Word. Cowork has its own projects, which help if you run this task again.", null, "The agent can work with just those eight files."], q:"Eight sets of interview notes are in one folder. You need one findings report in Word.", choices:["Chat","Projects","Cowork (agent)","Review access first"], correct:2,
-    right:"Correct. Claude has to open eight files and build a document people read.", wrong:"Not quite. In a chat, you would paste in eight files and copy parts of the answer back out. Claude has to open the files and build a document, so use Cowork."},
-  {app:"copilot", others:[null, "Researcher builds a researched report. You need a few decisions from one thread.", "Copilot does not need to open several files or do steps itself.", "Analyst finds trends in spreadsheet data. An email thread is text."], q:"You need the decisions from a long email thread, to paste into your notes.", choices:["Copilot Chat","Researcher (agent)","Copilot Cowork (agent)","Analyst (agent)"], correct:0,
-    right:"Correct. You paste in the thread and copy the decisions out.", wrong:"Not quite. You paste in the thread and copy the decisions out, so Copilot Chat can do it."},
-    {app:"claude",q:"Cowork needs three survey files but requests access to the entire staff drive. What should you do?",choices:["Use Chat instead","Create a Project","Start Cowork","Review access first"],correct:3,others:["You can still use Cowork with narrower access.","A Project doesn’t resolve the access request.","The drive holds unrelated material.",null],right:"Correct. Limit access to the three files.",wrong:"Pause and check what Cowork can access."}
-
-];
-
-function flowBlock(ctx){
-  const w = el("figure","flow");
-  w.setAttribute("aria-label","Flowchart for choosing chat, a project or an agent");
-  const leaf = (yn,k) => `<div class="fcol"><span class="yn">${yn}</span><div class="leaf" data-leaf="${k}"><div class="lh"><p class="ln">${LEAVES[k].name}</p><p class="lw">${LEAVES[k].why}</p></div><ul></ul></div></div>`;
-  const half = (yn, hint, q, leaves) => `<div class="fhalf"><p class="fbl"><b>${yn}</b><span class="sep" aria-hidden="true">·</span>${hint}</p><p class="fq">${q}</p><div class="fleaves">${leaves}</div></div>`;
-  w.innerHTML = `
-    <p class="fq fq1">Can you paste in what the AI needs, and copy its answer out yourself?</p>
-    <div class="fsplit">
-      ${half("Yes","The AI replies in chat","Will you do this task again, with the same files or rules?", leaf("Yes","project")+leaf("No","chat"))}
-          ${half("No","The AI needs to work with files","Can you limit access to the files it needs?", leaf("Yes","docs")+leaf("No","review"))}
-    </div>`;
-  w.querySelectorAll(".leaf").forEach(lf=>{
-    const L2 = LEAVES[lf.dataset.leaf];
-    lf.querySelector("ul").innerHTML = !L2.apps ? "<li><b>1</b><span>Identify the files needed.</span></li><li><b>2</b><span>Set aside copies in a separate folder.</span></li><li><b>3</b><span>Check access before continuing.</span></li>" : APPS.map(([id,name]) => `<li><b>${name}</b><span>${L2.apps[id]}</span></li>`).join("");
-  });
-  return w;
-}
-
-function practiceBlock(ctx, seg){
-  const state = { seg, done:false }; ctx.interactives.push(state);
-  const w = el("div","stack");
-  w.append(el("h3",null,"Practice: choose the option in the app"));
-  w.append(el("p",null,"Choose the option for each task. Select <b>Show the flowchart</b> if you need it. These questions do not count toward your score."));
-  const fc = el("details","acc flow-pin"); fc.innerHTML = `<summary><span class="fp-show">Show the flowchart</span><span class="fp-hide">Hide the flowchart</span></summary>`;
-  const fcb = el("div","body"); fcb.append(flowBlock(ctx)); fc.append(fcb); w.append(fc);
-  const qs = PRACTICE.map(item => practiceQ(item, w, () => check()));
-  function check(){
-    state.done = qs.every(q => q.done);
-    if(ctx.update) ctx.update();
-  }
-  check();
-  return w;
-}
 
 // After a question is answered: one reason for each choice that is not the right answer.
 // A wrong pick: say first why that pick does not fit, then why the right answer does. Without reasons, use the question's own wrong text.
