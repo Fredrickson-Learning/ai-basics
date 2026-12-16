@@ -1458,6 +1458,28 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
 .kb-check summary{cursor:pointer;color:var(--link);font-weight:700;padding:10px 0}
 .kb-check[open] summary{margin-bottom:3px}
 /* Lesson 1: thinking illustration */
+.cw-note{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,238px);align-items:center;gap:24px}
+.cw-note figure,.cw-note p{margin:0}
+.cw-note svg{display:block;width:100%}
+@media(max-width:660px){.cw-note{grid-template-columns:1fr;gap:16px}.cw-note figure{width:min(100%,210px);justify-self:center}}
+.cw-note button{border:0;background:transparent;padding:0;width:32px;height:32px;margin:0 auto;display:grid;place-items:center;cursor:pointer;border-radius:50%;color:#136977}
+.cw-note button:hover{background:#e3f4fc}.cw-note button:before{content:"";border-inline:3px solid;width:4px;height:13px}
+.cw-note .paused button:before{border:7px solid transparent;border-left:11px solid #136977;border-right:0;width:0;height:0}
+.cw-note path{transform-box:fill-box;transform-origin:left bottom;animation:8s ease-out infinite}
+.cw-note .b0{animation-name:cwPop0}
+@keyframes cwPop0{0%,4%{opacity:0;transform:scale(.55)}10%,90%{opacity:1;transform:scale(1)}98%,100%{opacity:0;transform:scale(1)}}
+.cw-note .b1{animation-name:cwPop1}
+@keyframes cwPop1{0%,14%{opacity:0;transform:scale(.55)}20%,90%{opacity:1;transform:scale(1)}98%,100%{opacity:0;transform:scale(1)}}
+.cw-note .b2{animation-name:cwPop2}
+@keyframes cwPop2{0%,24%{opacity:0;transform:scale(.55)}30%,90%{opacity:1;transform:scale(1)}98%,100%{opacity:0;transform:scale(1)}}
+.cw-note .b3{animation-name:cwPop3}
+@keyframes cwPop3{0%,34%{opacity:0;transform:scale(.55)}40%,90%{opacity:1;transform:scale(1)}98%,100%{opacity:0;transform:scale(1)}}
+.cw-note .b4{animation-name:cwPop4}
+@keyframes cwPop4{0%,44%{opacity:0;transform:scale(.55)}50%,90%{opacity:1;transform:scale(1)}98%,100%{opacity:0;transform:scale(1)}}
+.cw-note .b5{animation-name:cwPop5}
+@keyframes cwPop5{0%,54%{opacity:0;transform:scale(.55)}60%,90%{opacity:1;transform:scale(1)}98%,100%{opacity:0;transform:scale(1)}}
+.cw-note .paused path{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce),print{.cw-note button{display:none}.cw-note path{animation:none}}
 .scratch-note{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:24px;align-items:center}
 .scratch-note p{margin:0}
 .scratch-note svg{display:block;width:100%;max-width:288px;fill:#0e4b50;text-anchor:middle;font-family:var(--font)}
@@ -1485,7 +1507,7 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
 
 <script>
 // Change this date whenever the course content changes.
-const UPDATED = "December 15, 2026";
+const UPDATED = "December 16, 2026";
 const L = {
   kb: "https://sable-gateway-51d.notion.site/AI-Knowledge-Base-416417ee1e9b81db890ac6524a2c85c8",
   date: "https://sable-gateway-51d.notion.site/Get-AI-to-Use-Today-s-Date-416417ee1e9b81bbbd84d2bdd72d52ec",
@@ -1718,8 +1740,7 @@ const LESSONS = [
     {t:"statement", text:"To make the most of your usage limit, start with a smaller model when you're unsure which one to use. If the results don't meet your needs, try a larger model."},
     {t:"gate"},
     {t:"h", text:"Part 4. Choose how long the model thinks", why:""},
-    {t:"sh", text:"What is “thinking”?"},
-    {t:"scratch", html:`<p>Think of the thinking setting as giving AI more or less scratch paper. More scratch paper gives it room to work through a problem, check its work and try another approach before answering.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 370" role="img" aria-labelledby="scratch-title scratch-desc"><title id="scratch-title">Less thinking and more thinking</title><desc id="scratch-desc">With less thinking, two lines appear on a small slip of paper. With more thinking, the sheet grows. A line is crossed out, a new idea is added and the work is checked before answering.</desc><g transform="translate(200 0)">
+    {t:"scratch", html:`<p>With some models, you can adjust the thinking level without switching models. Adjusting the thinking level is like giving AI more or less scratch paper. More scratch paper gives it room to work through a problem, check its work and try another approach before answering.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 370" role="img" aria-labelledby="scratch-title scratch-desc"><title id="scratch-title">Less thinking and more thinking</title><desc id="scratch-desc">With less thinking, two lines appear on a small slip of paper. With more thinking, the sheet grows. A line is crossed out, a new idea is added and the work is checked before answering.</desc><g transform="translate(200 0)">
 <text y="52" font-size="44" font-weight="700">Less thinking</text>
 <g class="appear" style="--t:0.00s"><g transform="rotate(-2 0 150)">
 <rect class="" x="-141" y="98" width="282" height="128" rx="6" fill="#dfebe9"/>
@@ -1738,14 +1759,10 @@ const LESSONS = [
 <path class="draw" style="--t:3.25s" d="M-111 231L92 220L-107 222L92 234" pathLength="1" fill="none" stroke="#c55b00" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path class="draw" style="--t:4.27s" d="M75 311l11 11 26 -33" pathLength="1" fill="none" stroke="#347323" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 </g></g></svg>`},
-    {t:"p", html:`More thinking can help when a task involves several steps, such as comparing plans against a deadline and a budget. Some apps show a brief summary of how the model approached the task.`},
-    {t:"p", html:`With less thinking, you can still ask for steps. Add “Work through this step by step before you answer” to your prompt. The steps the model writes become notes it can build on, so you get some of the same benefit.`},
-    {t:"note", html:`<b>Thinking can’t add facts.</b> Thinking helps the model reason with what it already knows and with what’s in the chat. If the model is missing a fact, more thinking won’t find it. Add the file, or turn on web search.`},
-    {t:"p", html:`Thinking time is a separate setting from the model, so you can give the same model more time or less. The notes take time to write and use part of your usage limit, so more thinking makes a slower reply.`},
+    {t:"html", html:`<p>Adjusting thinking changes two things:</p><ul class="list"><li><b>Response time:</b> More thinking makes the reply take longer, from several seconds to a few minutes.</li><li><b>Accuracy:</b> More thinking often helps on difficult tasks, but it doesn’t guarantee a right answer. More thinking can’t add facts. It can only help the model break down what it already knows.</li></ul>`},
     {t:"vis", layout:"pair", label:"Two different settings", items:[
       ["model","Choose a model","Change which model answers the task. A larger model may handle harder work.","warm"],
       ["thinking","Choose thinking time","Keep the same model. Give it more or less time to work through the problem."]]},
-    {t:"p", html:`<div>Thinking changes two things:</div><ul class="list"><li>Response time: more thinking makes the reply take longer, from several seconds to a few minutes.</li><li>Accuracy: more thinking often helps on difficult tasks, but it doesn’t guarantee a right answer. On easy tasks, the reply stays the same. The model often skips thinking.</li></ul>`},
     {t:"sh", text:"Find the thinking setting in your app"},
     {t:"p", html:`Find where to set the thinking level in each app:`},
     {t:"tabs", hint:"Select an app to see where to set thinking time.", tabs:[
@@ -1883,7 +1900,16 @@ const LESSONS = [
 <li draggable="false"><b>The chat so far</b><span>Every message you sent and every reply.</span></li>
 <li class="ctx-new" draggable="false"><b>Your new message</b><span>The prompt you just typed.</span></li></ol></figure>`},
     {t:"sh", text:"The model can only read so much at one time"},
-    {t:"p", html:`The <b>context window</b> is the most text a model can read at one time. It holds everything in the list above, plus the reply the model writes. Each new message and reply adds to it.`},
+    {t:"cw", html:`<p>The <b>context window</b> is the most text a model can read at one time. It holds everything in the list above, plus the reply the model writes. Each new message and reply adds to it.</p><figure><svg viewBox="0 0 228 210" role="img" aria-label="Six chat bubbles gradually fill the available space in the context window.">
+<defs><clipPath id="cwInside"><rect x="5" y="5" width="218" height="200" rx="16"/></clipPath></defs>
+<g clip-path="url(#cwInside)"><g transform="translate(215 12) scale(-1 1)"><path class="b0" fill="#a3dbf5" d="M14 0 H92 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
+<g transform="translate(13 44) scale(1 1)"><path class="b1" fill="#a8e0d2" d="M14 0 H128 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
+<g transform="translate(215 76) scale(-1 1)"><path class="b2" fill="#a3dbf5" d="M14 0 H112 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
+<g transform="translate(13 108) scale(1 1)"><path class="b3" fill="#a8e0d2" d="M14 0 H152 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
+<g transform="translate(215 140) scale(-1 1)"><path class="b4" fill="#a3dbf5" d="M14 0 H144 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
+<g transform="translate(13 172) scale(1 1)"><path class="b5" fill="#a8e0d2" d="M14 0 H180 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g></g>
+<rect x="2" y="2" width="224" height="206" rx="19" fill="none" stroke="#0e4b50" stroke-width="3"/>
+</svg><button type="button" aria-label="Pause animation"></button></figure>`},
     {t:"p", html:`You can think of the context window as <b>working memory</b>. Working memory is what you hold in mind while you do a task, such as a sign-in code you read on your phone and type on your laptop. You can hold only a few things at once. In the same way, the model can use only the text in its context window, and the window has a limit. For the technical details, ${a("https://platform.claude.com/docs/en/build-with-claude/context-windows","read Anthropic’s page on context windows")}. It’s written for developers.`},
     {t:"note", html:`<b>Is the AI learning from you?</b> The model isn’t. Your chats don’t change the model. The model changes when the company that makes it releases or updates a version. The app can still keep facts about you. As of December 2026, Memory in Claude, ChatGPT and Copilot can save facts from your chats even when you don’t ask. The app adds those facts to the context of later chats, so they sit in the context, not in the model. You can review the memories the app saved and delete them. Whether Memory is on depends on your plan, your admin’s settings and your own settings. Some apps can use your chats to train a future version if the app’s settings allow it.`},
     {t:"sh", text:"Context: Don’t give the model too little or too much"},
@@ -2315,8 +2341,10 @@ const LESSONS = [
   blocks: [
     {"t":"h","text":"Part 1. Use an existing skill","why":""},
     {"t":"p","html":"A <b>skill</b> is a saved set of instructions for a particular task. Suppose your team has an approved weekly report skill. It groups notes under three headings and flags decisions that still need an owner."},
+    {t:"p", html:`Think of a task you keep explaining to the AI. If you could reuse the directions next week by changing just the dates and files, look for a team skill that already covers the task.`},
+    {t:"acc", title:"What’s inside the weekly report skill?", html:`<p><b>Description</b> — Draft an internal Friday update from team notes. Use this to decide when the skill fits.</p><p><b>Instructions</b> — Group the updates by topic. If a decision has no owner, flag it for review.</p><p><b>Template</b> — Use the headings Progress, Decisions and Next steps. Some skills include a template or an example to show what the result should look like.</p>`},
     {"t":"sh","text":"Check the fit"},
-    {"t":"p","html":"Read the description. Who is the report for? What files does the skill expect? Your team’s internal report includes staffing concerns. For a client update, choose a client-facing method or give a fresh brief."},
+    {"t":"p","html":"Who is the report for? What files does the skill expect? Your team’s internal report includes staffing concerns. For a client update, choose a client-facing method or give a fresh brief."},
     kbActivity("You have 20 wordy slides to edit. Find <b>Clear copy</b> in the <b>AI Skills Library</b>. Check where it works, its stage and the before-and-after examples. You can do this activity without installing anything.",
       "Which edits could the skill help with? What would you still check?",
       "Clear copy can tighten slide titles and remove filler. Compare the edits with the original for changes to meaning, facts and required wording. The listing says Piloting, so check with the owner before using it on a project."),
@@ -2324,6 +2352,9 @@ const LESSONS = [
     {"t":"sh","text":"Give the skill this week’s details"},
     {"t":"p","html":"Select the approved skill in your app or ask for it by name. Provide the current notes and spell out any limits for this run."},
     {"t":"note","html":"<b>Try this prompt</b><p>Use the weekly report skill to draft an internal update from the five May 6–10 notes. Flag missing decisions. Use last week’s report for layout only. Leave the draft here for my review.</p>"},
+    {t:"sh", text:"Try the skill on a case you know"},
+    {t:"p", html:`Before you rely on the skill, try it with a short sample. Decide what a good draft should say before you read the result.`},
+    {t:"pq", title:"Test the missing-owner rule", intro:"The note says, “Decision made to extend the pilot. Owner to be confirmed.”", items:[{q:"Which result shows that the skill followed the rule?",choices:["The draft lists the decision and leaves the owner blank.","The draft names the person who wrote the note as the owner.","The draft lists the decision and flags the missing owner for review."],correct:2,others:["A blank field is easy to miss. The skill should draw attention to it.","Writing the note doesn’t make someone responsible for the decision.",null],right:"The draft keeps the decision and calls out the gap. Check for the same behavior in this week’s report.",wrong:"Look for both the decision and a clear flag for the missing owner."}]},
     {"t":"sh","text":"Check what the draft says"},
     {"t":"p","html":"The team’s notes say, “Review booked for Friday. Approval pending.” The draft says, “The team approved the pilot Friday.”"},
     {"t":"pq","title":"Practice checking a claim","intro":"Choose the best next step.","items":[{"q":"Which line can you share based on the notes?","choices":["The team expects Friday approval.","The review is set for Friday. Approval is pending.","The team approved the pilot on Friday."],"correct":1,"others":["The notes give a review date, with no prediction about approval.",null,"A scheduled review doesn’t establish approval."],"right":"Correct. This preserves both the date and the decision status.","wrong":"This preserves both the date and the decision status."}]},
@@ -2335,6 +2366,7 @@ const LESSONS = [
     {"t":"sh","text":"Check what the task could see"},
     {"t":"p","html":"A <b>connector</b> lets the app work with another service, such as a shared drive. Check which folder the task used, which files it read and when it ran. A draft can look complete even when an update arrived too late."},
     {"t":"frd","html":"A <b>plugin</b> can bundle skills and connectors. If a task asks you to install a new plugin, pause. Luke reviews any part that runs or connects to another app before installation."},
+    {t:"acc", title:"Which part of the setup does what?", html:`<p>Suppose your team uses a shared drive for Friday’s report. Here’s how the pieces can work together.</p><ul class="list"><li><b>Project</b> — Keeps the client’s files and instructions together.</li><li><b>Skill</b> — Gives the AI the steps for drafting the report.</li><li><b>Connector</b> — Lets the app read the notes you have permission to use.</li><li><b>Scheduled task</b> — Starts the draft at 9 a.m. on Friday.</li><li><b>Hook</b> — Runs automatically when a specific event happens. In Claude Code, a hook could check the destination folder before a file is saved.</li><li><b>Plugin</b> — Packages tools such as the skill and connector so teammates can install them together.</li></ul><p>A folder check can catch a draft headed to the wrong place. You still need to check whether the draft includes the 9:15 correction.</p>`},
     {"t":"sh","text":"Compare the draft with the latest notes"},
     {"t":"table","plain":true,"head":["What you find","What to do"],"rows":[["The draft lists 12 participants. The 9:15 correction says 10.","Update the count and check any totals that depend on it."],["The task skipped a file it couldn’t open.","Get the missing information from an approved source before sharing."],["An internal note appears in a client draft.","Remove it and check the rest of the draft for details the client shouldn’t see."]]},
     {"t":"pq","title":"Practice reviewing Friday’s draft","intro":"Choose the best next step.","items":[{"q":"The draft has all three headings. It cites four of the five notes. What should you check?","choices":["Whether the fifth note changes the report","Whether the draft used last week’s font","Whether the scheduled task finished on time"],"correct":0,"others":[null,"The formatting doesn’t tell you whether a decision is missing.","A task can finish on time with incomplete inputs."],"right":"Correct. Read the fifth note and update the draft if needed.","wrong":"Read the fifth note and update the draft if needed."},{"q":"The task has missed late corrections three weeks in a row. What would help next week?","choices":["Ask for a shorter report.","Give the task access to more folders.","Tell the task owner when corrections arrive."],"correct":2,"others":["A shorter draft would still miss late updates.","More folders won’t include notes that arrive after the run.",null],"right":"Correct. The owner can review the timing. Keep checking the latest notes yourself.","wrong":"The owner can review the timing. Keep checking the latest notes yourself."}]},
@@ -3373,6 +3405,12 @@ function renderBlock(b, ctx, seg, n){
     case "write": return shade(writeBlock(b, ctx, seg));
     case "score": { const s = el("div","score"); s.hidden = true; ctx.scoreEls.push({s, pass:b.pass}); return s; }
     case "end": return endBlock(b, n);
+    case "cw": {
+      const note = el("div","cw-note",b.html);
+      const fig = note.querySelector("figure"), btn = fig.querySelector("button");
+      btn.onclick = () => btn.setAttribute("aria-label",fig.classList.toggle("paused") ? "Play animation" : "Pause animation");
+      return note;
+    }
     case "scratch": {
       const note = el("div","scratch-note",b.html);
       if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
