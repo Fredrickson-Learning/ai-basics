@@ -2099,13 +2099,13 @@ const LESSONS = [
     {t:"h",text:"Part 3. Write an effective prompt",why:""},
     {t:"p",html:`Dana has saved Acme’s standing instructions. Now she needs feedback on one storyboard. What does she still need to tell the AI?`},
     {t:"sh",text:"Build a prompt for the storyboard review"},
-    {t:"p",html:`Start with the task. Add the details the AI needs for this reply. You can skip anything that’s already clear from the conversation or project.`},
+    {t:"p",html:`Use these five questions to decide what to include in a prompt. You can skip any that don’t apply or that your conversation or project already answers.`},
     {t:"buildPrompt",base:"Review this storyboard and suggest improvements.",steps:[
-      ["Task","Review the attached storyboard for Acme’s expense approval course.","Identify the draft and the work you want done."],
-      ["Audience","The learners are new managers approving expenses for the first time.","This helps the AI spot steps an experienced manager might take for granted."],
-      ["Source material","Use Acme’s accessibility standards and the approved learning objectives in the project.","Name the sources to use. Check that the AI can access them."],
-      ["Requirements","Flag unclear directions and accessibility issues. Keep the approved policy wording unchanged.","Specify what to check and what to preserve."],
-      ["Output","Return a table with the screen number, issue and recommended change.","Choose a format you can use while revising the draft."]]},
+      ["Task","Review the attached storyboard for Acme’s expense approval course.","What do I want the AI to do? Naming the course and the attached draft tells the AI which storyboard to review."],
+      ["Audience","The learners are new managers approving expenses for the first time.","Who is this for? Knowing the learners are new managers helps the AI spot missing steps an experienced manager might take for granted."],
+      ["Source material","Use Acme’s accessibility standards and the approved learning objectives in the project.","What should the AI use? Acme’s standards and objectives give the AI criteria for the review. Dana checks that both files are available in the project."],
+      ["Requirements","Flag unclear directions and accessibility issues. Keep the approved policy wording unchanged.","What should the AI flag or leave alone? Dana wants feedback on directions and accessibility while keeping the approved policy wording intact."],
+      ["Output","Return a table with the screen number, issue and recommended change.","How will I use the response? A table organized by screen number lets Dana find each issue as she revises the storyboard."]]},
     {t:"acc",title:"When would I include an example?",html:`<p>If the format is hard to describe, show one sample row. For example, “Screen 4 | The button says ‘Click here’ | Rename it ‘Submit expense report’.” Tell the AI the row shows the format and should only appear in the review if the issue is actually present.</p>`},
     {t:"sh",text:"Try a different task"},
     {t:"write",eyebrow:"Practice",unit:"prompt",rows:6,q:"An HR lead needs to approve a 90-minute workshop where new managers practice giving feedback. You’ve attached last year’s agenda. Write a prompt for a new agenda that keeps the role-play and shows the timing and materials for each activity.",model:"Draft a 90-minute feedback workshop agenda for new managers to practice giving feedback. The HR lead will review it for approval. Use last year’s attached agenda as a starting point and keep the role-play. Give me a table with each activity, its duration and the materials needed. Check that the times add up to 90 minutes.",checks:["Did you say what the managers should practice and who will approve the agenda?","Did you name the attached agenda and specify what to keep?","Did you include the time limit and ask for timing and materials for each activity?"]},
@@ -3601,7 +3601,7 @@ function renderBlock(b, ctx, seg, n){
         b.steps.slice(0,step).forEach((part,i)=>{
           const line=el("p",i===step-1?"added":"");line.textContent=part[1];body.append(line);
         });
-        note.textContent=step ? b.steps[step-1][2] : "What should the AI review? Make the task specific, then add one detail at a time.";
+        note.textContent=step ? b.steps[step-1][2] : "Follow along as Dana uses the five questions to refine her prompt.";
         prev.disabled=!step;
         next.textContent=end?"Start over":step?["","Add the audience","Name the sources","Set requirements","Choose the output"][step]:"Clarify the task";
       }
