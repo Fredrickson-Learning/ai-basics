@@ -1308,8 +1308,26 @@ h3.sub{font-size:22px}
 .ishade:has(+ .ishade),.ishade:has(+ .score[hidden] + .ishade){--b:0px}
 .where.on{border-bottom-color:transparent}
 /* Doodles in the wavy mint bands (Emily liked the little illustrations in the background). Dec 8, 2026, Emily: "too distracting": far fewer, spread evenly, full colour. */
-.ishade::after{content:"";position:absolute;z-index:-1;top:20px;bottom:20px;left:50%;width:100vw;margin-left:-50vw;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='840' viewBox='0 0 110 840'%3E%3Cpath d='M40.0,54.0 L42.9,67.1 L56.0,70.0 L42.9,72.9 L40.0,86.0 L37.1,72.9 L24.0,70.0 L37.1,67.1 Z' fill='%23E5A93B' stroke='%230E4B50' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='80' cy='250' r='5' fill='%23FF9C01'/%3E%3Cpath d='M20,440 q8,-10 16,0 t16,0 t16,0' fill='none' stroke='%230E4B50' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M66.0,621.0 L67.6,628.4 L75.0,630.0 L67.6,631.6 L66.0,639.0 L64.4,631.6 L57.0,630.0 L64.4,628.4 Z' fill='%23E5A93B' stroke='%230E4B50' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='770' r='4' fill='%230E4B50'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='840' viewBox='0 0 110 840'%3E%3Ccircle cx='30' cy='150' r='5' fill='%230E4B50'/%3E%3Cpath d='M68.0,327.0 L70.3,337.7 L81.0,340.0 L70.3,342.3 L68.0,353.0 L65.7,342.3 L55.0,340.0 L65.7,337.7 Z' fill='%23E5A93B' stroke='%230E4B50' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='78' cy='540' r='5' fill='%23FF9C01'/%3E%3Cpath d='M40,640 q8,-10 16,0 t16,0 t16,0' fill='none' stroke='%230E4B50' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M36.0,762.0 L37.4,768.6 L44.0,770.0 L37.4,771.4 L36.0,778.0 L34.6,771.4 L28.0,770.0 L34.6,768.6 Z' fill='%23E5A93B' stroke='%230E4B50' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:repeat-y,repeat-y;background-position:left 24px top 0,right 24px top 0;background-size:110px 840px,110px 840px}
+/* Keep complete motifs in the two sheet margins, even when an activity grows. */
+.ishade::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  --sheet-side:clamp(16px,calc((100cqi - 688px) / 2),64px);
+  top:22px;bottom:22px;inset-inline:calc(0px - var(--sheet-side));
+  --mid:calc(var(--sheet-side) / 2);
+  --spark:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M16%202%2019%2013%2030%2016%2019%2019%2016%2030%2013%2019%202%2016%2013%2013Z%22%20fill%3D%22%23E5A93B%22%20stroke%3D%22%230E4B50%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+  --squiggle:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M2%2016q4.67-7%209.33%200t9.34%200t9.33%200%22%20fill%3D%22none%22%20stroke%3D%22%230E4B50%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+  --orange-dot:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%23FF9C01%22%2F%3E%3C%2Fsvg%3E");
+  --teal-dot:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%230E4B50%22%2F%3E%3C%2Fsvg%3E");
+  background:
+    var(--spark) left calc(var(--mid) - 14px) top 12% / 28px 28px no-repeat,
+    var(--orange-dot) left calc(var(--mid) - 16px) top 46% / 32px 32px no-repeat,
+    var(--squiggle) left calc(var(--mid) - 16px) top 83% / 32px 32px no-repeat,
+    var(--teal-dot) right calc(var(--mid) - 16px) top 23% / 32px 32px no-repeat,
+    var(--spark) right calc(var(--mid) - 12px) top 60% / 24px 24px no-repeat,
+    var(--orange-dot) right calc(var(--mid) - 16px) top 92% / 32px 32px no-repeat;
+}
+body.in-lesson .wrap{container-name:lesson-page;container-type:inline-size}
+@container lesson-page (width < 792px){.ishade::after{display:none}}
 @media (max-width:900px){.ishade::after{display:none}}
 /* Block spacing (Dec 8, 2026, Emily: "rise sets a standard amount of padding around blocks, please do the same").
    One gap between blocks, the same inside the mint bands. Text that runs on from text, and a heading's own text, stay close. */
