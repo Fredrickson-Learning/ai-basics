@@ -19,13 +19,33 @@ If the file is missing, say so and stop.
 1. Take the top open item in the plan's work queue, unless the user names another job. Say which item you're on in one line.
 2. Check the lesson's status in the plan before you change the lesson. Change a lesson's look only when its status is "Content locked" or later. If the user asks for look work on an open lesson, say so in one line and ask whether to go ahead.
 
+## Keep two copies of the course
+
+The repo root holds two copies of the course. Never make a third copy or a draft file.
+
+- `preview.html` is the working copy. Make every course change in this file. ChatGPT edits it too, and pushes its changes straight to `main`. The file has a noindex tag, so search engines skip it. It saves learner progress under its own storage keys, which start with "ai-basics-preview:", so progress in the working copy stays apart from the live course.
+- `index.html` is the live copy that staff see at the main course link. Change it only when you publish.
+
+Run `git fetch` before you start, and start each branch from `origin/main`, because ChatGPT may have pushed new changes.
+
+The course editor (`new-look/editor/edit_copy.py`) still saves to `index.html`, the live copy. Don't use the editor to change the course until it saves to `preview.html`. The style guide builder (`new-look/make_style_guide.py`) also still reads `index.html`.
+
+### Publish the working copy
+
+Publish only when the user says so. Then follow these steps in order:
+
+1. Check every fact about models, plans and products in `preview.html` against the vendor's own pages.
+2. Copy `preview.html` into `index.html`.
+3. In `index.html`, delete the noindex tag (`<meta name="robots" content="noindex,nofollow">`) and remove "ai-basics-preview:" from the start of every storage key. Leave `preview.html` as it is.
+4. Commit on its own branch. Put the date you checked the facts in the commit message.
+5. Merge to `main` only with the user's OK.
+
 ## Work on one change at a time
 
-- Keep one course file only: `index.html` at the repo root. Never make a second copy or a draft file.
 - Make one branch per change. Merging to `main` deploys the live site, so nothing goes to `main` without the user's OK.
 - After a branch is merged, delete the branch and its worktree, with the user's OK.
 - This repo and its live site are public. Never commit client names, the course plan, handoff notes or review files. The `.gitignore` blocks those files. Never force-add one.
-- To preview the course, start the server in `.claude/launch.json`. It runs on port 8765.
+- To preview the course, start the server in `.claude/launch.json`. It runs on port 8765. The working copy is at `/preview.html`.
 
 ## Write and check the course content
 
@@ -35,7 +55,6 @@ If the file is missing, say so and stop.
 - A comparison the course teaches on purpose, such as working memory in Lesson 2 Part 1, is listed in `copy-lint-allow.txt` with its reason. The course defines it once and says where the comparison stops. Don't remove it as a metaphor.
 - Never use client names or client data. Worked cases use Dana or Acme.
 - Don't add warm-up questions.
-- Before you publish, check every fact about models, plans and products against the vendor's own pages. Put the date you checked in the commit message.
 
 ## Write in a warm, spoken tone (pilot)
 
