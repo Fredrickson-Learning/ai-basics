@@ -1,9 +1,13 @@
 # This repo and its live site are public.
 # These files must never be committed. Never force-add one.
 
-# The course plan lives on OneDrive, outside this repo.
+# The course plan lives on OneDrive, outside this repo, in three files.
 COURSE-PLAN.md
 course-plan.md
+DECISIONS.md
+decisions.md
+QUESTIONS.md
+questions.md
 
 # Handoff notes
 *handoff*.md
