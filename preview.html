@@ -513,6 +513,10 @@ details.acc.flow-pin[open] .fp-hide{display:inline}
 .agent-scene .appear.on{opacity:1;transform:none}
 .agent-scene .on{transition-delay:var(--lag,0s)}
 .agent-copy{align-self:start}
+.agent-update{grid-column:1/-1;background:var(--sky);border-radius:14px;padding:14px 18px;line-height:1.5}
+.agent-update strong{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--brand-ink);margin-bottom:5px}
+.agent-update svg{flex:none}
+.agent-update .pfit{min-width:0}
 .agent-tabs .ptab,.agent-tabs .pnum{transition:background-color .22s,color .22s}
 @media(prefers-reduced-motion:reduce){.agent-tabs *{transition:none!important}}
 .pfit{display:grid}
@@ -2344,26 +2348,16 @@ const LESSONS = [
     {t:"frd",kind:"job",html:`${a(L.tool,"Choose the Right AI Tool for a Task")} helps you decide when a chat is enough and when to use an agent to work with files.`},
     {t:"sh",text:"How does an agent decide what to do?"},
     {t:"p", html:`An agent takes each action with a <b>tool</b>: one action the app lets the AI take, such as searching the web, reading a file or sending an email. The model chooses which tool to use next, and the app does the action. An agent can do only what its tools allow.`},
+    {t:"acc",title:"What do different apps call agents and connectors?",html:`<p>Some apps use <b>agent</b> for an assistant that answers questions. Others let an agent change files or send messages. Check which actions it can take before giving it access.</p><p>A <b>connector</b> links your AI app to another service, such as Outlook. Look for settings labeled <b>Apps</b> or <b>Connected apps</b> and check what the connection allows the AI to read or change.</p>`},
     {t:"sh", text:"See how an agent works through a task"},
-    {t:"process", tabs:true, tabsLabel:"How an agent works", intro:"An agent works through a task in four steps. Select each step to see it.", steps:[
-      ["Plan","The agent reads your brief: the goal, the files to use, what done looks like and what it must not do. Then it breaks the task into smaller steps, like a checklist. Nothing is done yet. Part 2 shows how to write a brief.", `<img class="stepart" src="img/agent-plan.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`],
-      ["Act","The agent takes one step, such as searching the web, reading the files in a folder or drafting one part of a report. It opens only the folders, apps and websites you give it. Before it deletes, sends or overwrites something, most agents ask for your approval."],
-      ["Check","The agent checks the result against your brief. If something is wrong or missing, the agent goes back and fixes it. The agent can still miss a mistake, so you check the final result too."],
-      ["Repeat","The agent takes the next step and checks it, until every step on the list is done. Then it gives you the finished work, such as a report saved in a folder."]]},
-    {t:"note", html:`<b>What a run can look like.</b> Each app words its progress messages differently. This made-up run builds the status report from Part 2.<ul class="list"><li><b>Plan:</b> “I will read the five notes in the Week 46 folder, write the report, and check it against last week’s report.”</li><li><b>Act:</b> “Reading note 1 of 5. Reading note 2 of 5. Reading note 5 of 5. Writing the draft in Word.”</li><li><b>Check:</b> “The draft leaves out the delayed survey. Adding it.”</li><li><b>Done:</b> “Saved Status report Week 46 in the Week 46 folder. Files changed: 1.”</li></ul>`},
-    {t:"sh", text:"Tell a chat, a workflow and an agent apart"},
-    {t:"p", html:`People call many AI apps agents. To tell them apart, ask who decides the steps. From top to bottom, the AI decides more of them.`},
-    {t:"ladder", steps:[
-      ["Chat","The AI writes one reply, and you do the steps.","ChatGPT lists six steps for building a report, and you do them. Claude writes one reply, which can include one web search, and then waits for you.","Who decides the steps: you"],
-      ["Workflow","Someone sets the steps in advance. The steps can include rules, such as “if the file is a contract, save it in the client’s folder.” The AI does a step but never changes the steps or the rules.","When a client sends a signed contract, the same three steps run: save it in the client’s folder, have the AI summarize it and post the summary in Teams.","Who decides the steps: the person who set it up"],
-      ["Agent","You give the goal, and the AI works out the steps. It checks each result and fixes what’s wrong.","Claude Cowork opens five files in a folder and builds one status report.","Who decides the steps: the agent, within your brief"]]},
-    {t:"acc",title:"What do different apps call agents and connectors?",html:`<p><b>Agents.</b> You may see names such as Claude Cowork, ChatGPT Work, Copilot Cowork or Task in Gemini. Check which actions the tool can take before you give it access.</p><p>Copilot also uses “agent” for a specialized assistant. An HR assistant might only answer questions from a handbook. The name alone won’t tell you whether it can change a file.</p><p><b>Connectors.</b> A connector links the AI app to another service, such as Outlook. Look for <b>Apps</b> in ChatGPT or <b>Connected apps</b> in Gemini. A connection tells you what the app can reach. Check its permissions to see what it can do there.</p>`},
-    {t:"sort", goal:"Practice telling a chat, a workflow and an agent apart, so you know when the rest of this lesson applies.", prompt:"Drag each description to Chat, Workflow or Agent, or select a pile.", piles:["Chat","Workflow","Agent"],
-      cards:[["Claude Cowork sorts a folder of notes into subfolders by client.",2,"Cowork opens and moves the files itself."],["Copilot Chat drafts a meeting agenda, and you copy it into an email.",0,"Copilot writes one reply, and you do the rest."],
-        ["Each time a course survey comes in, the same two steps run: the AI tags the comments by topic, and the survey goes into a spreadsheet.",1,"Someone set the steps in advance, and the AI never changes them."],
-        ["ChatGPT drafts an email. You copy it into Outlook.",0,"You decide what to send and send it yourself."],["ChatGPT Work researches three competitors and builds a briefing.",2,"ChatGPT Work searches, reads and builds the briefing itself."],
-        ["Claude searches the web once for a definition and answers.",0,"The search is part of one reply, and Claude then waits for you."]]},
-    {t:"statement", text:"A chat answers one message and waits for you. A workflow runs steps someone set in advance. An agent works out its own steps and keeps working between your messages."},
+    {t:"process", tabs:true, tabsLabel:"How an agent works", intro:"A <b>run</b> is one attempt by an agent to complete a task, from start to finish. Follow an agent as it prepares a weekly status report from five sets of meeting notes. The example updates show what you might see. Each app reports progress differently.", steps:[
+      ["Plan","The agent considers your goal, the information available and the limits you’ve set. It decides what steps to take.", `<img class="stepart" src="img/agent-plan.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`],
+      ["Act","The agent uses the tools available to it to carry out its plan."],
+      ["Check","The agent can compare its work against your instructions and the source material to spot mistakes or omissions."],
+      ["Repeat","The agent can revise its work and check again until it determines the task is complete or needs your input."]],
+      updates:["I’ll read the five sets of meeting notes, organize the updates by project milestone and use last week’s report as a template.","I’ve read all five sets of notes. I’m drafting the status report in Word.","The meeting notes mention a delay in the employee survey. I missed that in the first draft.","I’ve added the survey delay, checked the revised report against the notes and saved it as Status Report Week 46."]},
+    {t:"p", html:`An agent can still miss a mistake. Before you share the report, compare it with the meeting notes and check that it meets your instructions.`},
+    {t:"statement", text:"When you delegate a task to an agent, you’re also letting it decide how to complete parts of the work. Give it a clear goal, set boundaries and describe the result you expect."},
     {t:"frd",kind:"kb",html:`${a("https://sable-gateway-51d.notion.site/Newsletter-System-416417ee1e9b81ddb0daec7943b72902?pvs=25","Newsletter System")} shows how Claude drafts a newsletter for a person to review before it goes to Teams.`},
     {t:"gate"},
     {t:"h", text:"Part 2. Brief an agent", why:""},
@@ -2449,13 +2443,10 @@ const LESSONS = [
     {t:"ci", n:3, intro:`Part 2 showed the four parts of a brief, and Part 3 showed when to stop an agent before it acts. These lines ask the AI to check your brief and to ask you before it acts. Still check what the agent can access and what it changed.`, test:`Make the status report.`, lines:`Agent work:<br>- Before a task, check that I gave the goal, the sources, what done looks like and the limits. Ask me for anything missing.<br>- Ask me before you send, delete or share anything.<br>- When you finish, list every file you changed and why.`, look:`Compare the replies. Did the agent ask for the missing parts of your brief before starting?`},
     {t:"gate"},
     {t:"h", text:"Knowledge Check: apply what you learned"},
-    {t:"p", html:`Answer six questions and write one brief. Your score appears after the last question. The brief is not scored. You check it against a model brief.`},
+    {t:"p", html:`Answer five questions and write one brief. Your score appears after the last question. The brief is not scored. You check it against a model brief.`},
     {t:"kc", check:true, others:["You would paste in 200 notes, then move each file yourself.", "You still move every file yourself. More thinking helps the AI decide where each note goes.", "You still move every file yourself. A project keeps files ready, but it does not open or move them.", null], q:"You want AI to sort 200 notes into subfolders by client and move the files for you. Which option can carry out the task?",
       choices:["Chat, because you can paste the notes in.", "Chat with more thinking, because 200 notes take careful sorting.", "A project, because all the notes are in one folder.", "An agent, because the AI has to open and move many files itself."], correct:3,
       right:"Correct. An agent with the right access can move the files. Test on copies and check the result before changing the originals.", wrong:"Not quite. The AI has to open and move 200 files, so you need an agent."},
-    {t:"kc", check:true, others:[null, "An agent works out its own steps. Here, someone set all five steps in advance.", "A chat answers one message and waits for you. These steps run without you.", "A project keeps files ready for its chats. It doesn’t run steps."], q:"For each news story about a client, the same five steps run in order and add the story to a client news brief. The AI summarizes the story, but it never changes the steps. What is this?",
-      choices:["A workflow", "An agent", "A chat", "A project"], correct:0,
-      right:"Correct. Someone set the steps in advance, and the AI does one of them.", wrong:"Not quite. Someone set the steps in advance, and the AI never changes them, so it is a workflow."},
     {t:"write", eyebrow:"Write a brief", rows:6, unit:"brief",
       q:"Claude Cowork will build one findings report from eight sets of interview notes. The notes are in the Acme > Interviews folder, and the client’s training director will read the report. Write the brief you would give Cowork.",
       model:"“Read the eight interview notes in the Acme > Interviews folder, and use only those files. Build a findings report in Word for the client’s training director, with the main findings first. Keep it to three pages or fewer. Save it in the same folder as Interview findings. Do not change, move or delete any other file.”",
@@ -2472,11 +2463,10 @@ const LESSONS = [
     {"t":"kc","check":true,"q":"An agent removed a row from a shared table. A teammate has since added new figures. How do you recover the row?","choices":["Restore yesterday’s whole table.","Ask the agent to recreate the figures.","Copy the missing row from version history."],"correct":2,"others":["That could erase your teammate’s figures.","The earlier version has the actual figures.",null],"right":"Correct. Recover just the row and keep the newer edits.","wrong":"Recover just the row and keep the newer edits."},
 
 
-    {t:"score", pass:5},
+    {t:"score", pass:4},
     {t:"cards", cards:[
       ["Agentic AI","The kind of AI that works toward a goal on its own: it plans, acts, checks the results and repeats until it judges the task is done. An agent is one app of this kind."],
     ["Agent","AI that takes steps outside the chat to finish a task, such as opening files and saving a document."],
-      ["Workflow","Steps someone sets in advance. The steps can include rules, such as “if this, do that.” The AI may do a step, but it never changes the steps."],
       ["Approval prompt","A pause in which the agent asks you before it takes an action."],
       ["Prompt injection","An instruction that someone hides in a web page, email or file to make the AI do something you did not ask for."],
     ["Version history","Earlier copies of a file you can open to compare or recover changes."],
@@ -4024,12 +4014,16 @@ function processTabs(b){
   b.steps.forEach((_,k)=>{const ghost=el("div","pghost",label(k));ghost.setAttribute("aria-hidden","true");copy.append(ghost);});
   copy.append(current);
   const scene=agentIllustration(b.steps[0][2]);
-  body.append(copy,scene);
+  const update=el("div","agent-update",'<strong><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="4"/><path d="M12 7V3M9 3h6M8 12v2m8-2v2M10 17h4"/></svg>Example agent update</strong>');
+  const updates=el("div","pfit"), message=el("p");
+  b.updates.forEach(text=>{const ghost=el("p","pghost",text);ghost.setAttribute("aria-hidden","true");updates.append(ghost);});
+  updates.append(message);update.append(updates);
+  body.append(copy,scene,update);
   const nav = el("div","nav"); const back = el("button","btn ghost","‹ Back"); const next = el("button","btn","Next ›");
   back.type = next.type = "button"; nav.append(back,next);
   function draw(){
     tabs.forEach((t,k)=>{ const on = k === i; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
-    body.setAttribute("aria-labelledby", tabs[i].id); current.innerHTML = label(i);
+    body.setAttribute("aria-labelledby", tabs[i].id); current.innerHTML = label(i); message.textContent=b.updates[i];
     scene.querySelectorAll("[data-at]").forEach(part=>part.classList.toggle("on",part.dataset.at.includes(String(i))));
     back.disabled = i === 0; next.disabled = i === b.steps.length - 1;
   }
