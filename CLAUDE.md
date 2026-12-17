@@ -4,20 +4,30 @@ This repo holds the AI Basics course for Fredrickson staff. The live site is bui
 
 ## Read the course plan first
 
-The course plan is the one source of truth: audience, lessons and their status, settled decisions and the work queue. It lives outside this repo because the repo is public, so it doesn't load on its own.
+The course plan is one source of truth, split into three short files. They live outside this repo because the repo is public, so they don't load on their own. All three are in this folder:
 
-Before you do anything else in a session, read the whole plan from this path:
-
-`%USERPROFILE%/OneDrive - Fredrickson Learning/Documents/executive-assistant-repo/ai-basics-planning/COURSE-PLAN.md`
+`%USERPROFILE%/OneDrive - Fredrickson Learning/Documents/executive-assistant-repo/ai-basics-planning/`
 
 `%USERPROFILE%` is the Windows home folder of whoever is signed in.
 
-If the file is missing, say so and stop.
+- `COURSE-PLAN.md` holds the lesson status and the work queue. Before you do anything else in a session, read all of it.
+- `DECISIONS.md` holds the audience, the outline, the objectives and every settled decision, with who decided and the date. Read the parts your queue item needs.
+- `QUESTIONS.md` holds every open question, grouped by who answers it. Read it before you ask the user anything.
+
+If `COURSE-PLAN.md` is missing, say so and stop.
 
 ## Start every session the same way
 
-1. Take the top open item in the plan's work queue, unless the user names another job. Say which item you're on in one line.
-2. Check the lesson's status in the plan before you change the lesson. Change a lesson's look only when its status is "Content locked" or later. If the user asks for look work on an open lesson, say so in one line and ask whether to go ahead.
+1. Take the top open item in the work queue whose owner is "none" and that doesn't wait on someone else, unless the user names another job. Say which item you're on in one line.
+2. Before you start, write your session name and branch in the item's `Owner:` field. Each item has one owner. If you stop before the item is done, set the owner back to "none" and say what is left.
+3. Work in your own worktree. The main folder stays on `main`.
+4. Check the lesson's status in the plan before you change the lesson. Change a lesson's look only when its status is "Content locked" or later. If the user asks for look work on an open lesson, say so in one line and ask whether to go ahead.
+5. Before you ask the user a question, check `QUESTIONS.md`. If the question is there and still has no answer, don't ask it again. Say in one line that it's waiting there, and work on what it doesn't block. If it isn't there, add it under the person who answers it. Ask the user directly only when the question blocks your work.
+
+## Sign off lessons one at a time
+
+- Run one session per lesson, one at a time, in this order: Lessons 1 to 5, then the Skill Check. Each session edits only that lesson in `preview.html`.
+- Emily gives the official sign-off on each lesson. Record feedback from Mark, Robin, Zach and Heather as gathered. Only her sign-off changes a lesson's status.
 
 ## Keep two copies of the course
 
@@ -44,7 +54,7 @@ Publish only when the user says so. Then follow these steps in order:
 
 - Make one branch per change. Merging to `main` deploys the live site, so nothing goes to `main` without the user's OK.
 - After a branch is merged, delete the branch and its worktree, with the user's OK.
-- This repo and its live site are public. Never commit client names, the course plan, handoff notes or review files. The `.gitignore` blocks those files. Never force-add one.
+- This repo and its live site are public. Never commit client names, the three course plan files, handoff notes or review files. The `.gitignore` blocks those files. Never force-add one.
 - To preview the course, start the server in `.claude/launch.json`. It runs on port 8765. The working copy is at `/preview.html`.
 
 ## Write and check the course content
@@ -71,9 +81,10 @@ Write the way a colleague talks a learner through the work. Every rule above sti
 
 ## End every session the same way
 
-1. Update the course plan:
-   - Add each new decision under its heading, with who decided and the date.
+1. Update the three course plan files:
+   - Add each new decision to `DECISIONS.md` under its heading, with who decided and the date.
    - Rewrite or delete any decision a new one replaces. Don't add "(Changed ...)" notes.
-   - Mark finished queue items done, and add new items in order.
+   - Add each new open question to `QUESTIONS.md` under the person who answers it, with an empty `Answer:` line. When the user answers one, write the answer and the date, move it into `DECISIONS.md` as a decision, and delete the question.
+   - In `COURSE-PLAN.md`, mark finished queue items done with the date, and add new items at the end. Keep each item to one line, and put long histories in the handoff note. Keep the file under about 150 lines.
    - Change any lesson status that moved.
-2. Keep the handoff note short: what changed, what's next and open questions. Point to the plan for decisions. Don't copy the decisions list into the note.
+2. Keep the handoff note short: what changed, what's next and open questions. Point to the plan files for decisions and questions. Don't copy them into the note.
