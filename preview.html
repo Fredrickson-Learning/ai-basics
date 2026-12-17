@@ -267,9 +267,19 @@ h2.ico{gap:10px}h2 .icon{width:26px;height:26px}.howto{margin-top:14px;border-ra
 .fine{font-size:14px;color:var(--muted)}
 .shot{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 .copybox .copytext{margin:0 0 8px;white-space:pre-wrap}
-.ci-line{display:block;position:relative;padding-left:0}
-.ci-line.is-new{padding-left:52px}
-.ci-line.is-new::before{content:"New";position:absolute;left:0;top:.15em;font-size:12px;font-weight:700;line-height:1.6;padding:0 8px;border-radius:999px;background:var(--butter,#fbe8a6);color:var(--turn-ink,#7a3b00)}
+.ci-steps>li+li{margin-top:24px}
+.ci-profile label,.ci-label{display:block;margin:16px 0 6px;font-weight:700;color:var(--brand-ink)}
+.ci-profile input,.ci-edit{display:block;width:100%;min-width:0;box-sizing:border-box;padding:11px 14px;border:1px solid #51858a;border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-weight:400;line-height:1.55;margin-top:6px}
+.ci-edit{resize:vertical;min-height:5em;overflow-y:auto}
+.ci-edit:focus,.ci-profile input:focus{outline:3px solid var(--brand-ink);outline-offset:2px}
+.ci-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:14px 0}
+.ci-actions button{min-height:44px}
+.ci-reset,.ci-help summary{cursor:pointer;color:var(--brand-ink);font:inherit;font-weight:700}
+.ci-reset{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px}
+.ci-help{margin-top:12px}
+.ci-help .list{margin-top:12px}
+.ci-steps,.ci-steps>li{min-width:0}
+@media(max-width:560px){.ciact .ci-steps{padding-left:20px}.ci-profile input{font-size:16px}}
 .copybtn{font:inherit;font-size:14px;font-weight:700;padding:6px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--bg);color:var(--brand-ink);cursor:pointer}
 .models table{table-layout:fixed}.models thead th:first-child{width:24%}
 @media (max-width:600px){.models thead{display:none}.models tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.models td{display:block;border:0;padding:3px 0}.models td+td::before{content:attr(data-l);display:block;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);font-weight:700}}
@@ -757,9 +767,6 @@ a,.otitle:hover,.howto>summary,details.acc>summary,.btn.ghost,.copybtn,.burger,.
 .slist ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .slist li{padding-left:18px;position:relative}
 .slist li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--muted)}
-.sl-tag{display:inline-block;margin-left:8px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.6;vertical-align:1px}
-.sl-tag.new{background:var(--turn-soft);color:var(--turn-ink)}
-.sl-tag.done{background:var(--good-soft);color:var(--good)}
 .kc>.eyebrow,.sort>.eyebrow,.sim>.eyebrow,.kc .eyebrow,.ciact>.eyebrow{color:var(--turn-ink)}
 /* 3. Green means right or done; Marigold means "not quite" or a caution. Always with a word. */
 .olesson.done .oring{border-color:var(--good);background:var(--good);color:var(--on-good)}
@@ -1135,7 +1142,6 @@ details.acc{border-radius:16px}
 .fb.info{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand)}
 .appt tbody tr.open>td:nth-child(even){background:#fff}
 .ft-sky{background:var(--sky)}
-.sl-tag.new{background:var(--butter)}
 .inj-hid{background:var(--butter)}
 /* Skill Check: path rows, next-step notes and skill cards. */
 .ck-path li{background:var(--sky)}
@@ -1636,53 +1642,134 @@ const a = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${te
 const kbLink = (label="Open the AI Knowledge Base") => a(L.kb, label+'<span aria-hidden="true"> ↗</span><span class="vh"> (opens in a new tab)</span>');
 
 const copyBox = t => `<div class="copybox"><p class="copytext">${t}</p><button type="button" class="copybtn">Copy</button></div>`;
-// Where to add custom instructions in each app. Lesson 1 shows it in full. Later lessons point back to it.
+// Where to add custom instructions in each app. Available on demand in each lesson.
 const CI_WHERE = `<ul class="list"><li><b>Copilot:</b> In the Copilot app, select the gear next to your name in the lower left. Select <b>Personalization</b>, then select <b>Manage</b> next to <b>Customize Copilot</b>. Paste the lines, then select <b>Save customization</b>. In Copilot in a browser, select <b>... Settings and more</b> &gt; <b>Chat settings</b> &gt; <b>Personalization</b> &gt; <b>Custom instructions</b> &gt; <b>Edit instructions</b>.<img class='shot' style='margin-top:10px' src='img/copilot-personalization.png' width='780' height='405' alt='Copilot Settings, Personalization page, with the Manage button next to Customize Copilot outlined' loading='lazy'><img class='shot' style='margin-top:10px' src='img/copilot-customize.png' width='555' height='550' alt='The Customize Copilot page, with the box for your instructions and the Save customization button outlined' loading='lazy'><!-- screenshots checked Nov 23, 2026 --></li><li><b>ChatGPT:</b> Select your profile picture in the lower left &gt; <b>Personalization</b>. Under <b>Custom instructions</b>, select <b>Edit</b> next to <b>ChatGPT</b>. Paste the lines into the box, then select <b>Save</b> in the upper right.<img class='shot' style='margin-top:10px' src='img/chatgpt-personalization.png' width='612' height='159' alt='ChatGPT Personalization settings, with the Edit button next to ChatGPT under Custom instructions outlined' loading='lazy'><img class='shot' style='margin-top:10px' src='img/chatgpt-custom-instructions.png' width='612' height='330' alt='The ChatGPT custom instructions page, with the box for your instructions outlined' loading='lazy'><!-- screenshots checked Nov 30, 2026 --></li><li><b>Claude:</b> Select your name in the lower left &gt; <b>Settings</b> &gt; <b>Your Claude</b>, then select the <b>Instructions</b> box. Paste the lines, then save the instructions.<img class='shot' style='margin-top:10px' src='img/claude-instructions.png' width='772' height='181' alt='Claude Settings, with Your Claude and the Instructions box outlined' loading='lazy'><!-- screenshot checked Nov 30, 2026 --></li><li><b>Gemini:</b> Select <b>Settings</b> &gt; <b>Personal Intelligence</b> &gt; <b>Instructions for Gemini</b>, then select <b>Add</b>. Paste the lines, then select <b>Submit</b>. This setting needs a personal Google account with a Google AI plan. Keep Fredrickson and client information out of the lines.</li></ul>`;
-const ciLines = x => x.lines.split("<br>");
 function ciHtml(b){
-  const cis = LESSONS.map(L => L.blocks.find(x => x.t === "ci"));
-  const n = b.n;
-  let box, step2;
-  if(n === 1){
-    box = copyBox(b.lines);
-    step2 = `<li><b>Add the lines.</b> Copy these lines and paste them into your custom instructions. Replace each part in brackets with your own details.${box}${b.where}</li>`;
-  } else {
-    const line = (t, isNew) => `<span class="ci-line${isNew ? " is-new" : ""}">${t}</span>`;
-    const all = cis.slice(0, n - 1).flatMap(x => ciLines(x).map(t => line(t, false)))
-      .concat(ciLines(b).map(t => line(t, true))).join("");
-    box = `<div class="copybox"><p class="copytext ci-all">${all}</p><button type="button" class="copybtn">Copy all lines</button></div>`;
-    step2 = `<li><b>Add the new lines.</b> Below are all your custom instructions so far. Lines marked <b>New</b> are the ones this lesson adds. Copy the whole set and paste it over your current custom instructions, so nothing is added twice. Replace each part in brackets with your own details.${box}${b.where}</li>`;
-  }
-  return `<p>${b.intro}</p><ol class="list ci-steps">`
-    + `<li><b>Test first.</b> Open a new chat and send this prompt. Keep the reply open.${copyBox(b.test)}</li>`
-    + step2
-    + `<li><b>Test again.</b> Open a new chat and send the same prompt. Compare the two replies. ${b.look}</li></ol>`;
+  const first=b.n===1;
+  return `<p>${b.intro}</p><ol class="list ci-steps">
+    <li><b>Test your current setup.</b> Open a new chat and send this prompt. Keep the reply open.
+    ${copyBox(b.test).replace(">Copy<",">Copy prompt<")}</li>
+    <li><b>Personalize your instructions.</b> ${first?"Enter your details to update the text below. ":""}Edit or remove any suggestions that don’t fit your work.
+    ${first?`<div class="ci-profile"><label>Your job title<input type="text" autocomplete="off" placeholder="e.g., Senior Instructional Designer"></label>
+    <label>Who usually reads or uses your work?<input type="text" autocomplete="off" placeholder="e.g., Learning leaders and employees"></label></div>`:""}
+    <label class="ci-label" for="ci-edit-${b.n}">Lesson ${b.n} instructions</label>
+    <textarea id="ci-edit-${b.n}" class="ci-edit" rows="2" autocomplete="off"></textarea>
+    <div class="ci-actions"><button type="button" class="btn ci-copy" aria-live="polite">Copy instructions</button>
+    <button type="button" class="ci-reset">Reset to original</button></div>
+    <p>${first?"Paste the text into your AI app’s custom instructions. Keep any instructions you already have.":"Paste this text on a new line at the end of your existing custom instructions."} Save your changes.</p>
+    <details class="ci-help"><summary>Where do I find custom instructions?</summary>${LESSONS[0].blocks.find(x=>x.t==="ci").where}</details></li>
+    <li><b>Test your changes.</b> Open a new chat and send the same prompt. ${b.look}</li></ol>`;
 }
-// The running setup list. Each lesson adds its custom instructions lines and its habits.
+function bindInstructions(w,b){
+  const field=w.querySelector(".ci-edit"), copy=w.querySelector(".ci-copy");
+  const inputs=[...w.querySelectorAll(".ci-profile input")];
+  const original=b.lines.replaceAll("<br>","\n");
+  let timer, profile=inputs.map(()=>"");
+  function refresh(){
+    clearTimeout(timer);
+    copy.textContent="Copy instructions";
+    copy.disabled=!field.value.trim();
+    if(field.clientWidth){
+      field.style.height="auto";
+      field.style.height=field.scrollHeight+4+"px";
+    }
+  }
+  function updateProfile(){
+    const values=inputs.map(x=>x.value.trim().replace(/[.]$/,""));
+    const parts=["My job title is ","My audience is usually "];
+    let value=field.value;
+    parts.forEach((prefix,i)=>{
+      if(values[i]===profile[i]) return;
+      const old=profile[i]?prefix+profile[i]+".":"";
+      const next=values[i]?prefix+values[i]+".":"";
+      if(old && value.includes(old)){
+        value=value.replace(old,()=>next).replace(/ +\n/g,"\n").replace(/\.  +/g,". ");
+      }else if(next){
+        const lines=value.split("\n");
+        lines[0]=(lines[0].trimEnd()+" "+next).trimStart();
+        value=lines.join("\n");
+      }
+    });
+    profile=values;
+    field.value=value;
+    refresh();
+  }
+  function reset(){
+    profile=inputs.map(()=>"");
+    field.value=inputs.length?original.replace(/ My job title is .*?\[who reads my work\]\./,""):original;
+    updateProfile();
+  }
+  inputs.forEach(x=>x.addEventListener("input",updateProfile));
+  field.addEventListener("input",refresh);
+  w.querySelector(".ci-reset").addEventListener("click",()=>{reset();field.focus()});
+  copy.addEventListener("click",async()=>{
+    try{
+      await navigator.clipboard.writeText(field.value);
+      copy.textContent="✓ Copied";
+    }catch{
+      field.focus();field.select();copy.textContent="Copy the selected text";
+    }
+    clearTimeout(timer);
+    timer=setTimeout(()=>copy.textContent="Copy instructions",2400);
+  });
+  reset();
+  let width=0;
+  new ResizeObserver(()=>{
+    if(field.clientWidth && width!==field.clientWidth){width=field.clientWidth;refresh()}
+  }).observe(field);
+}
 const SETUP_LIST = [
-  {ci:"who you are, a format rule (no bullets unless you ask), and a note when a task needs a larger model or more thinking", habits:["Choose the app that fits the task.","Match the model and the thinking time to the task."]},
-  {ci:"match your format exactly, check dates, numbers and sources, and vary the names, roles and backgrounds in examples", habits:["Start a new chat for each task.","Check the sources before anyone relies on a fact.","Ask a neutral question, not one that suggests the answer."]},
-  {ci:"check your brief, ask before you send or delete, and list every file the agent changed", habits:["Give an agent a brief before it starts.","Save a version before an agent starts.","Read each approval prompt before you allow it."]},
-    {ci:"flag missing or outdated sources", habits:["Choose an approved skill that fits the task.","Check each scheduled draft against current sources before sharing."]},
-  {ci:"ask about the client’s permission, and remind you to tell the client how you used AI", habits:["Get the client’s permission before you add client content.","Tell each client how you used AI on their project.","Ask Luke before you use a new AI tool for work."]}
+  {
+    "once": [
+      "Personalize your custom instructions."
+    ],
+    "habits": [
+      "Choose the right app, model and thinking time for the task."
+    ]
+  },
+  {
+    "once": [
+      "Check which search and calculation tools are available."
+    ],
+    "habits": [
+      "Give the AI the context it needs.",
+      "Start a fresh chat when earlier context gets in the way.",
+      "Verify important claims, calculations and assumptions.",
+      "Revisit how you use AI as its capabilities change."
+    ]
+  },
+  {
+    "once": [],
+    "habits": [
+      "Give an agent a brief before it starts.",
+      "Save a version before an agent starts.",
+      "Read each approval prompt before you allow it."
+    ]
+  },
+  {
+    "once": [],
+    "habits": [
+      "Choose an approved skill that fits the task.",
+      "Check each scheduled draft against current sources before sharing."
+    ]
+  },
+  {
+    "once": [],
+    "habits": [
+      "Get the client’s permission before you add client content.",
+      "Tell each client how you used AI on their project.",
+      "Ask Luke before you use a new AI tool for work."
+    ]
+  }
 ];
-    const SETUP_PDF = "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9Db3VudCAyIC9LaWRzIFs1IDAgUiA3IDAgUl0gPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkID4+CmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNjEyIDc5Ml0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgL0YyIDQgMCBSID4+ID4+IC9Db250ZW50cyA2IDAgUiA+PgplbmRvYmoKNiAwIG9iago8PCAvTGVuZ3RoIDMzMDIgPj4Kc3RyZWFtCjAgLjQwIC40NiByZyBCVCAvRjIgMjEgVGYgNjIgNzM3IFRkIChZb3VyIEFJIHNldHVwIGxpc3QpIFRqIEVUCjAgLjQwIC40NiByZyBCVCAvRjIgMTQgVGYgNjIgNzAyIFRkIChCZWZvcmUgeW91IHN0YXJ0KSBUaiBFVAouMDYgLjIxIC4yNSBSRyA2MyA2ODIgOCA4IHJlIFMKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDEwLjUgVGYgODAgNjgyIFRkIChUdXJuIG9uIHdlYiBzZWFyY2ggZm9yIGN1cnJlbnQgaW5mb3JtYXRpb24uKSBUaiBFVAouMDYgLjIxIC4yNSBSRyA2MyA2NjUuNSA4IDggcmUgUwouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTAuNSBUZiA4MCA2NjUuNSBUZCAoTGV0IHRoZSBhcHAgcnVuIGNvZGUgZm9yIGNhbGN1bGF0aW9ucy4pIFRqIEVUCjAgLjQwIC40NiByZyBCVCAvRjIgMTQgVGYgNjIgNjM5IFRkIChBZGQgdGhlc2UgbGluZXMgdG8geW91ciBjdXN0b20gaW5zdHJ1Y3Rpb25zKSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTAgVGYgNjIgNjE5IFRkIChQYXN0ZSBlYWNoIHNlY3Rpb24gYWZ0ZXIgeW91ciBleGlzdGluZyBpbnN0cnVjdGlvbnMuIFJlcGxhY2UgdGhlIGRldGFpbHMgaW4gYnJhY2tldHMuKSBUaiBFVAouMDYgLjIxIC4yNSBSRyA2MyA1OTcgOCA4IHJlIFMKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDEwLjUgVGYgODAgNTk3IFRkIChMZXNzb24gMSAgICBZb3VyIHJvbGUgYW5kIHByZWZlcmVuY2VzKSBUaiBFVAouOTMgLjk2IC45NiByZyA2MiA1MDIuNSA0ODggODkgcmUgZgouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTAuNSBUZiA3MiA1NzQuNSBUZCAoQWJvdXQgbWU6IEkgd29yayBhdCBGcmVkcmlja3NvbiBMZWFybmluZy4gTXkgam9iIHRpdGxlIGlzIFtqb2IgdGl0bGVdLiBNeSBhdWRpZW5jZSkgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDEwLjUgVGYgNzIgNTU5LjUgVGQgKGlzIHVzdWFsbHkgW3dobyByZWFkcyBteSB3b3JrXS4pIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMC41IFRmIDcyIDU0NC41IFRkICgtIFdyaXRlIGluIHNob3J0IHBhcmFncmFwaHMuIFVzZSBidWxsZXQgcG9pbnRzIG9ubHkgd2hlbiBJIGFzayBmb3IgYSBsaXN0LikgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDEwLjUgVGYgNzIgNTI5LjUgVGQgKC0gSWYgYSB0YXNrIG5lZWRzIGEgbGFyZ2VyIG1vZGVsIG9yIG1vcmUgdGhpbmtpbmcgdGltZSB0aGFuIHRoaXMgc2V0dGluZyBnaXZlcywgc2F5KSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTAuNSBUZiA3MiA1MTQuNSBUZCAoc28gaW4gb25lIGxpbmUgYmVmb3JlIHlvdSBhbnN3ZXIuKSBUaiBFVAouMDYgLjIxIC4yNSBSRyA2MyA0NzkuNSA4IDggcmUgUwouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTAuNSBUZiA4MCA0NzkuNSBUZCAoTGVzc29uIDIgICAgRm9ybWF0IGFuZCBmYWN0IGNoZWNrcykgVGogRVQKLjkzIC45NiAuOTYgcmcgNjIgMzEwIDQ4OCAxNjQgcmUgZgouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTAuNSBUZiA3MiA0NTcgVGQgKC0gV2hlbiBJIGdpdmUgYSBsZW5ndGgsIGZvcm1hdCBvciBudW1iZXIgb2YgaXRlbXMsIG1hdGNoIGl0IGV4YWN0bHkuKSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTAuNSBUZiA3MiA0NDIgVGQgKC0gSWYgbXkgcnVsZXMgY29uZmxpY3Qgb3IgYXJlIHVuY2xlYXIsIGFzayBtZSBvbmUgcXVlc3Rpb24gZmlyc3QuKSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTAuNSBUZiA3MiA0MjcgVGQgKEZhY3QgY2hlY2tzOikgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDEwLjUgVGYgNzIgNDEyIFRkICgtIENoZWNrIHRvZGF5J3MgZGF0ZS4gU2VhcmNoIHRoZSB3ZWIgZm9yIGFueXRoaW5nIHRoYXQgbWF5IGhhdmUgY2hhbmdlZCBzaW5jZSB5b3VyKSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTAuNSBUZiA3MiAzOTcgVGQgKGtub3dsZWRnZSBjdXRvZmYuKSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTAuNSBUZiA3MiAzODIgVGQgKC0gTGluayBhIHNvdXJjZSBmb3IgZXZlcnkgZmFjdC4gSWYgeW91IGZvdW5kIG5vIHNvdXJjZSwgc2F5IHNvLikgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDEwLjUgVGYgNzIgMzY3IFRkICgtIENhbGN1bGF0ZSBudW1iZXJzIHdpdGggY29kZS4gRG8gbm90IGVzdGltYXRlLikgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDEwLjUgVGYgNzIgMzUyIFRkICgtIEZvciBlYWNoIHBvaW50IGZyb20gYSBmaWxlLCBnaXZlIHRoZSBwYWdlIG9yIHNlY3Rpb24uIFNheSB3aGF0IHlvdSBjb3VsZCBub3QgcmVhZC4pIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMC41IFRmIDcyIDMzNyBUZCAoLSBOYW1lIHRoZSB3ZWFrbmVzc2VzIGluIG15IGlkZWFzLCBhbmQgZGlzYWdyZWUgd2l0aCBtZSB3aGVuIHRoZSBldmlkZW5jZSBkb2VzLikgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDEwLjUgVGYgNzIgMzIyIFRkICgtIFZhcnkgdGhlIG5hbWVzLCByb2xlcyBhbmQgYmFja2dyb3VuZHMgaW4gdGhlIGV4YW1wbGVzIHlvdSB3cml0ZS4pIFRqIEVUCi4wNiAuMjEgLjI1IFJHIDYzIDI4NyA4IDggcmUgUwouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTAuNSBUZiA4MCAyODcgVGQgKExlc3NvbiAzICAgIFdvcmtpbmcgd2l0aCBhZ2VudHMpIFRqIEVUCi45MyAuOTYgLjk2IHJnIDYyIDE5Mi41IDQ4OCA4OSByZSBmCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMC41IFRmIDcyIDI2NC41IFRkIChBZ2VudCB3b3JrOikgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDEwLjUgVGYgNzIgMjQ5LjUgVGQgKC0gQmVmb3JlIGEgdGFzaywgY2hlY2sgdGhhdCBJIGdhdmUgdGhlIGdvYWwsIHRoZSBzb3VyY2VzLCB3aGF0IGRvbmUgbG9va3MgbGlrZSBhbmQpIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMC41IFRmIDcyIDIzNC41IFRkICh0aGUgbGltaXRzLiBBc2sgbWUgZm9yIGFueXRoaW5nIG1pc3NpbmcuKSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTAuNSBUZiA3MiAyMTkuNSBUZCAoLSBBc2sgbWUgYmVmb3JlIHlvdSBzZW5kLCBkZWxldGUgb3Igc2hhcmUgYW55dGhpbmcuKSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTAuNSBUZiA3MiAyMDQuNSBUZCAoLSBXaGVuIHlvdSBmaW5pc2gsIGxpc3QgZXZlcnkgZmlsZSB5b3UgY2hhbmdlZCBhbmQgd2h5LikgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDkgVGYgNjIgMzQgVGQgKEZyZWRyaWNrc29uIExlYXJuaW5nICAgIC8gICAgQUkgQmFzaWNzKSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgOSBUZiA1MTIgMzQgVGQgKFBhZ2UgMSkgVGogRVQKZW5kc3RyZWFtCmVuZG9iago3IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNjEyIDc5Ml0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgL0YyIDQgMCBSID4+ID4+IC9Db250ZW50cyA4IDAgUiA+PgplbmRvYmoKOCAwIG9iago8PCAvTGVuZ3RoIDI5ODIgPj4Kc3RyZWFtCjAgLjQwIC40NiByZyBCVCAvRjIgMjEgVGYgNjIgNzM3IFRkIChZb3VyIEFJIHNldHVwIGxpc3QpIFRqIEVUCi4wNiAuMjEgLjI1IFJHIDYzIDcwMCA4IDggcmUgUwouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTAuNSBUZiA4MCA3MDAgVGQgKExlc3NvbiA0ICAgIEN1cnJlbnQgc291cmNlcykgVGogRVQKLjkzIC45NiAuOTYgcmcgNjIgNjY1LjUgNDg4IDI5IHJlIGYKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDEwLjUgVGYgNzIgNjc3LjUgVGQgKC0gRmxhZyBtaXNzaW5nIHNvdXJjZXMgYW5kIGRhdGVzIG91dHNpZGUgdGhlIHBlcmlvZCBJIHJlcXVlc3RlZC4pIFRqIEVUCi4wNiAuMjEgLjI1IFJHIDYzIDY0Mi41IDggOCByZSBTCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMC41IFRmIDgwIDY0Mi41IFRkIChMZXNzb24gNSAgICBDbGllbnQgd29yaykgVGogRVQKLjkzIC45NiAuOTYgcmcgNjIgNTYzIDQ4OCA3NCByZSBmCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMC41IFRmIDcyIDYyMCBUZCAoRnJlZHJpY2tzb24gcnVsZXM6KSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTAuNSBUZiA3MiA2MDUgVGQgKC0gSWYgSSBhZGQgY2xpZW50IGNvbnRlbnQsIGFzayB3aGV0aGVyIHRoZSBjbGllbnQgZ2F2ZSB3cml0dGVuIHBlcm1pc3Npb24gYmVmb3JlIHlvdSkgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDEwLjUgVGYgNzIgNTkwIFRkICh1c2UgaXQuKSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTAuNSBUZiA3MiA1NzUgVGQgKC0gV2hlbiBjbGllbnQgd29yayBpcyBkb25lLCByZW1pbmQgbWUgdG8gdGVsbCB0aGUgY2xpZW50IGhvdyBJIHVzZWQgQUkuKSBUaiBFVAowIC40MCAuNDYgcmcgQlQgL0YyIDE1IFRmIDYyIDU0MCBUZCAoSGFiaXRzIHRvIGtlZXApIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMiAxMSBUZiA2MiA1MTMgVGQgKExlc3NvbiAxKSBUaiBFVAouMDYgLjIxIC4yNSBSRyA2MyA0OTYgOCA4IHJlIFMKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDEwLjUgVGYgODAgNDk2IFRkIChDaG9vc2UgdGhlIGFwcCB0aGF0IGZpdHMgdGhlIHRhc2suKSBUaiBFVAouMDYgLjIxIC4yNSBSRyA2MyA0NzkuNSA4IDggcmUgUwouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTAuNSBUZiA4MCA0NzkuNSBUZCAoTWF0Y2ggdGhlIG1vZGVsIGFuZCB0aGUgdGhpbmtpbmcgdGltZSB0byB0aGUgdGFzay4pIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMiAxMSBUZiA2MiA0NTcgVGQgKExlc3NvbiAyKSBUaiBFVAouMDYgLjIxIC4yNSBSRyA2MyA0NDAgOCA4IHJlIFMKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDEwLjUgVGYgODAgNDQwIFRkIChTdGFydCBhIG5ldyBjaGF0IGZvciBlYWNoIHRhc2suKSBUaiBFVAouMDYgLjIxIC4yNSBSRyA2MyA0MjMuNSA4IDggcmUgUwouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTAuNSBUZiA4MCA0MjMuNSBUZCAoQ2hlY2sgdGhlIHNvdXJjZXMgYmVmb3JlIGFueW9uZSByZWxpZXMgb24gYSBmYWN0LikgVGogRVQKLjA2IC4yMSAuMjUgUkcgNjMgNDA3IDggOCByZSBTCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMC41IFRmIDgwIDQwNyBUZCAoQXNrIGEgbmV1dHJhbCBxdWVzdGlvbiwgbm90IG9uZSB0aGF0IHN1Z2dlc3RzIHRoZSBhbnN3ZXIuKSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjIgMTEgVGYgNjIgMzg0LjUgVGQgKExlc3NvbiAzKSBUaiBFVAouMDYgLjIxIC4yNSBSRyA2MyAzNjcuNSA4IDggcmUgUwouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTAuNSBUZiA4MCAzNjcuNSBUZCAoR2l2ZSBhbiBhZ2VudCBhIGJyaWVmIGJlZm9yZSBpdCBzdGFydHMuKSBUaiBFVAouMDYgLjIxIC4yNSBSRyA2MyAzNTEgOCA4IHJlIFMKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDEwLjUgVGYgODAgMzUxIFRkIChTYXZlIGEgdmVyc2lvbiBiZWZvcmUgYW4gYWdlbnQgc3RhcnRzLikgVGogRVQKLjA2IC4yMSAuMjUgUkcgNjMgMzM0LjUgOCA4IHJlIFMKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDEwLjUgVGYgODAgMzM0LjUgVGQgKFJlYWQgZWFjaCBhcHByb3ZhbCBwcm9tcHQgYmVmb3JlIHlvdSBhbGxvdyBpdC4pIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMiAxMSBUZiA2MiAzMTIgVGQgKExlc3NvbiA0KSBUaiBFVAouMDYgLjIxIC4yNSBSRyA2MyAyOTUgOCA4IHJlIFMKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDEwLjUgVGYgODAgMjk1IFRkIChDaG9vc2UgYW4gYXBwcm92ZWQgc2tpbGwgdGhhdCBmaXRzIHRoZSB0YXNrLikgVGogRVQKLjA2IC4yMSAuMjUgUkcgNjMgMjc4LjUgOCA4IHJlIFMKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDEwLjUgVGYgODAgMjc4LjUgVGQgKENoZWNrIGVhY2ggc2NoZWR1bGVkIGRyYWZ0IGFnYWluc3QgY3VycmVudCBzb3VyY2VzIGJlZm9yZSBzaGFyaW5nLikgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YyIDExIFRmIDYyIDI1NiBUZCAoTGVzc29uIDUpIFRqIEVUCi4wNiAuMjEgLjI1IFJHIDYzIDIzOSA4IDggcmUgUwouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTAuNSBUZiA4MCAyMzkgVGQgKEdldCB0aGUgY2xpZW50J3MgcGVybWlzc2lvbiBiZWZvcmUgeW91IGFkZCBjbGllbnQgY29udGVudC4pIFRqIEVUCi4wNiAuMjEgLjI1IFJHIDYzIDIyMi41IDggOCByZSBTCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMC41IFRmIDgwIDIyMi41IFRkIChUZWxsIGVhY2ggY2xpZW50IGhvdyB5b3UgdXNlZCBBSSBvbiB0aGVpciBwcm9qZWN0LikgVGogRVQKLjA2IC4yMSAuMjUgUkcgNjMgMjA2IDggOCByZSBTCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMC41IFRmIDgwIDIwNiBUZCAoQXNrIEx1a2UgYmVmb3JlIHlvdSB1c2UgYSBuZXcgQUkgdG9vbCBmb3Igd29yay4pIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSA5IFRmIDYyIDM0IFRkIChGcmVkcmlja3NvbiBMZWFybmluZyAgICAvICAgIEFJIEJhc2ljcykgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDkgVGYgNTEyIDM0IFRkIChQYWdlIDIpIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDkKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDEyMSAwMDAwMCBuIAowMDAwMDAwMTkxIDAwMDAwIG4gCjAwMDAwMDAyNjYgMDAwMDAgbiAKMDAwMDAwMDQwMiAwMDAwMCBuIAowMDAwMDAzNzU1IDAwMDAwIG4gCjAwMDAwMDM4OTEgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA5IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo2OTI0CiUlRU9GCg==";
+    const SETUP_PDF = "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9Db3VudCAyIC9LaWRzIFs1IDAgUiA3IDAgUl0gPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkID4+CmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9QYWdlIC9QYXJlbnQgMiAwIFIgL01lZGlhQm94IFswIDAgNjEyIDc5Ml0gL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgMyAwIFIgL0YyIDQgMCBSID4+ID4+IC9Db250ZW50cyA2IDAgUiA+PgplbmRvYmoKNiAwIG9iago8PCAvTGVuZ3RoIDI4NTcgPj4Kc3RyZWFtCjAgLjM2IC40IHJnIEJUIC9GMiAyMiBUZiA1NiA3MzUgVGQgKFlvdXIgQUkgc2V0dXAgbGlzdCkgVGogRVQKMCAuMzYgLjQgcmcgQlQgL0YyIDE0IFRmIDU2IDY5MSBUZCAoU2V0IHVwIG9uY2UpIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMSBUZiA2NSA2NjggVGQgKC0gUGVyc29uYWxpemUgeW91ciBjdXN0b20gaW5zdHJ1Y3Rpb25zLikgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDExIFRmIDY1IDY0OSBUZCAoLSBDaGVjayB3aGljaCBzZWFyY2ggYW5kIGNhbGN1bGF0aW9uIHRvb2xzIGFyZSBhdmFpbGFibGUuKSBUaiBFVAowIC4zNiAuNCByZyBCVCAvRjIgMTQgVGYgNTYgNjIxIFRkIChDdXN0b20gaW5zdHJ1Y3Rpb25zKSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTEgVGYgNjUgNTk4IFRkIChBZGFwdCB0aGVzZSBzdWdnZXN0aW9ucyBiZWZvcmUgYWRkaW5nIHRoZW0gdG8geW91ciBleGlzdGluZyBpbnN0cnVjdGlvbnMuIEtlZXAgKSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTEgVGYgNjUgNTgyIFRkICh0aGUgbGluZXMgeW91IGFscmVhZHkgdXNlIGFuZCBza2lwIGFueSBkdXBsaWNhdGVzLikgVGogRVQKMCAuMzYgLjQgcmcgQlQgL0YyIDE0IFRmIDU2IDU1NCBUZCAoTGVzc29uIDEgICAgWW91ciByb2xlIGFuZCBwcmVmZXJlbmNlcykgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDExIFRmIDY1IDUzMSBUZCAoQWJvdXQgbWU6IEkgd29yayBhdCBGcmVkcmlja3NvbiBMZWFybmluZy4gTXkgam9iIHRpdGxlIGlzIFtqb2IgdGl0bGVdLiBNeSApIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMSBUZiA2NSA1MTUgVGQgKGF1ZGllbmNlIGlzIHVzdWFsbHkgW3dobyByZWFkcyBteSB3b3JrXS4pIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMSBUZiA2NSA0OTYgVGQgKC0gV3JpdGUgaW4gc2hvcnQgcGFyYWdyYXBocy4gVXNlIGJ1bGxldCBwb2ludHMgb25seSB3aGVuIEkgYXNrIGZvciBhIGxpc3QuKSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTEgVGYgNjUgNDc3IFRkICgtIElmIGEgdGFzayBuZWVkcyBhIGxhcmdlciBtb2RlbCBvciBtb3JlIHRoaW5raW5nIHRpbWUgdGhhbiB0aGlzIHNldHRpbmcgZ2l2ZXMsICkgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDExIFRmIDY1IDQ2MSBUZCAoc2F5IHNvIGluIG9uZSBsaW5lIGJlZm9yZSB5b3UgYW5zd2VyLikgVGogRVQKMCAuMzYgLjQgcmcgQlQgL0YyIDE0IFRmIDU2IDQzMyBUZCAoTGVzc29uIDIgICAgQ2hlY2tpbmcgcmVzcG9uc2VzKSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTEgVGYgNjUgNDEwIFRkICgtIElmIHlvdSdyZSBtaXNzaW5nIGluZm9ybWF0aW9uIHRoYXQgY291bGQgc2lnbmlmaWNhbnRseSBjaGFuZ2UgeW91ciBhbnN3ZXIsIGFzayApIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMSBUZiA2NSAzOTQgVGQgKG1lIGJlZm9yZSBwcm9jZWVkaW5nLikgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDExIFRmIDY1IDM3NSBUZCAoLSBJZiBhbiBhbnN3ZXIgZGVwZW5kcyBvbiBjdXJyZW50IGluZm9ybWF0aW9uLCBsb29rIGZvciBhIHJlY2VudCwgcmVsaWFibGUgc291cmNlICkgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDExIFRmIDY1IDM1OSBUZCAoYW5kIGxpbmsgdG8gaXQuIFRlbGwgbWUgaWYgeW91IGNhbid0IHZlcmlmeSBpdC4pIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMSBUZiA2NSAzNDAgVGQgKC0gV2hlbiBkb2luZyBjYWxjdWxhdGlvbnMsIHVzZSBhIGNhbGN1bGF0aW9uIHRvb2wgaWYgYXZhaWxhYmxlLiBTaG93IG1lIHRoZSApIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMSBUZiA2NSAzMjQgVGQgKG51bWJlcnMgeW91IHVzZWQgYW5kIGhvdyB5b3UgY2FsY3VsYXRlZCB0aGUgcmVzdWx0LikgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDExIFRmIDY1IDMwNSBUZCAoLSBXaGVuIEkgYXNrIHlvdSB0byBldmFsdWF0ZSBhbiBpZGVhLCBwb2ludCBvdXQgd2Vha25lc3NlcywgdW5zdXBwb3J0ZWQgKSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTEgVGYgNjUgMjg5IFRkIChhc3N1bXB0aW9ucyBhbmQgZXZpZGVuY2UgdGhhdCBjaGFsbGVuZ2VzIGl0LikgVGogRVQKMCAuMzYgLjQgcmcgQlQgL0YyIDE0IFRmIDU2IDI2MSBUZCAoTGVzc29uIDMgICAgV29ya2luZyB3aXRoIGFnZW50cykgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDExIFRmIDY1IDIzOCBUZCAoQWdlbnQgd29yazopIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMSBUZiA2NSAyMTkgVGQgKC0gQmVmb3JlIGEgdGFzaywgY2hlY2sgdGhhdCBJIGdhdmUgdGhlIGdvYWwsIHRoZSBzb3VyY2VzLCB3aGF0IGRvbmUgbG9va3MgbGlrZSApIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMSBUZiA2NSAyMDMgVGQgKGFuZCB0aGUgbGltaXRzLiBBc2sgbWUgZm9yIGFueXRoaW5nIG1pc3NpbmcuKSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTEgVGYgNjUgMTg0IFRkICgtIEFzayBtZSBiZWZvcmUgeW91IHNlbmQsIGRlbGV0ZSBvciBzaGFyZSBhbnl0aGluZy4pIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMSBUZiA2NSAxNjUgVGQgKC0gV2hlbiB5b3UgZmluaXNoLCBsaXN0IGV2ZXJ5IGZpbGUgeW91IGNoYW5nZWQgYW5kIHdoeS4pIFRqIEVUCjAgLjM2IC40IHJnIEJUIC9GMiA5IFRmIDU2IDMwIFRkIChGcmVkcmlja3NvbiBMZWFybmluZyAgICAgLyAgICAgQUkgQmFzaWNzICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgMSBvZiAyKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCjcgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSAzIDAgUiAvRjIgNCAwIFIgPj4gPj4gL0NvbnRlbnRzIDggMCBSID4+CmVuZG9iago4IDAgb2JqCjw8IC9MZW5ndGggMjQ0NCA+PgpzdHJlYW0KMCAuMzYgLjQgcmcgQlQgL0YyIDIyIFRmIDU2IDczNSBUZCAoWW91ciBBSSBzZXR1cCBsaXN0KSBUaiBFVAowIC4zNiAuNCByZyBCVCAvRjIgMTQgVGYgNTYgNjkxIFRkIChMZXNzb24gNCAgICBDdXJyZW50IHNvdXJjZXMpIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMSBUZiA2NSA2NjggVGQgKC0gRmxhZyBtaXNzaW5nIHNvdXJjZXMgYW5kIGRhdGVzIG91dHNpZGUgdGhlIHBlcmlvZCBJIHJlcXVlc3RlZC4pIFRqIEVUCjAgLjM2IC40IHJnIEJUIC9GMiAxNCBUZiA1NiA2NDAgVGQgKExlc3NvbiA1ICAgIENsaWVudCB3b3JrKSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTEgVGYgNjUgNjE3IFRkIChGcmVkcmlja3NvbiBydWxlczopIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMSBUZiA2NSA1OTggVGQgKC0gSWYgSSBhZGQgY2xpZW50IGNvbnRlbnQsIGFzayB3aGV0aGVyIHRoZSBjbGllbnQgZ2F2ZSB3cml0dGVuIHBlcm1pc3Npb24gYmVmb3JlICkgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDExIFRmIDY1IDU4MiBUZCAoeW91IHVzZSBpdC4pIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMSBUZiA2NSA1NjMgVGQgKC0gV2hlbiBjbGllbnQgd29yayBpcyBkb25lLCByZW1pbmQgbWUgdG8gdGVsbCB0aGUgY2xpZW50IGhvdyBJIHVzZWQgQUkuKSBUaiBFVAowIC4zNiAuNCByZyBCVCAvRjIgMTQgVGYgNTYgNTM1IFRkIChIYWJpdHMgdG8ga2VlcCkgVGogRVQKMCAuMzYgLjQgcmcgQlQgL0YyIDExIFRmIDU2IDUwNiBUZCAoTGVzc29uIDEpIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMSBUZiA2NSA0OTAgVGQgKC0gQ2hvb3NlIHRoZSByaWdodCBhcHAsIG1vZGVsIGFuZCB0aGlua2luZyB0aW1lIGZvciB0aGUgdGFzay4pIFRqIEVUCjAgLjM2IC40IHJnIEJUIC9GMiAxMSBUZiA1NiA0NjUgVGQgKExlc3NvbiAyKSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTEgVGYgNjUgNDQ5IFRkICgtIEdpdmUgdGhlIEFJIHRoZSBjb250ZXh0IGl0IG5lZWRzLikgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDExIFRmIDY1IDQzMCBUZCAoLSBTdGFydCBhIGZyZXNoIGNoYXQgd2hlbiBlYXJsaWVyIGNvbnRleHQgZ2V0cyBpbiB0aGUgd2F5LikgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDExIFRmIDY1IDQxMSBUZCAoLSBWZXJpZnkgaW1wb3J0YW50IGNsYWltcywgY2FsY3VsYXRpb25zIGFuZCBhc3N1bXB0aW9ucy4pIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMSBUZiA2NSAzOTIgVGQgKC0gUmV2aXNpdCBob3cgeW91IHVzZSBBSSBhcyBpdHMgY2FwYWJpbGl0aWVzIGNoYW5nZS4pIFRqIEVUCjAgLjM2IC40IHJnIEJUIC9GMiAxMSBUZiA1NiAzNjcgVGQgKExlc3NvbiAzKSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTEgVGYgNjUgMzUxIFRkICgtIEdpdmUgYW4gYWdlbnQgYSBicmllZiBiZWZvcmUgaXQgc3RhcnRzLikgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDExIFRmIDY1IDMzMiBUZCAoLSBTYXZlIGEgdmVyc2lvbiBiZWZvcmUgYW4gYWdlbnQgc3RhcnRzLikgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDExIFRmIDY1IDMxMyBUZCAoLSBSZWFkIGVhY2ggYXBwcm92YWwgcHJvbXB0IGJlZm9yZSB5b3UgYWxsb3cgaXQuKSBUaiBFVAowIC4zNiAuNCByZyBCVCAvRjIgMTEgVGYgNTYgMjg4IFRkIChMZXNzb24gNCkgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDExIFRmIDY1IDI3MiBUZCAoLSBDaG9vc2UgYW4gYXBwcm92ZWQgc2tpbGwgdGhhdCBmaXRzIHRoZSB0YXNrLikgVGogRVQKLjA2IC4yMSAuMjUgcmcgQlQgL0YxIDExIFRmIDY1IDI1MyBUZCAoLSBDaGVjayBlYWNoIHNjaGVkdWxlZCBkcmFmdCBhZ2FpbnN0IGN1cnJlbnQgc291cmNlcyBiZWZvcmUgc2hhcmluZy4pIFRqIEVUCjAgLjM2IC40IHJnIEJUIC9GMiAxMSBUZiA1NiAyMjggVGQgKExlc3NvbiA1KSBUaiBFVAouMDYgLjIxIC4yNSByZyBCVCAvRjEgMTEgVGYgNjUgMjEyIFRkICgtIEdldCB0aGUgY2xpZW50J3MgcGVybWlzc2lvbiBiZWZvcmUgeW91IGFkZCBjbGllbnQgY29udGVudC4pIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMSBUZiA2NSAxOTMgVGQgKC0gVGVsbCBlYWNoIGNsaWVudCBob3cgeW91IHVzZWQgQUkgb24gdGhlaXIgcHJvamVjdC4pIFRqIEVUCi4wNiAuMjEgLjI1IHJnIEJUIC9GMSAxMSBUZiA2NSAxNzQgVGQgKC0gQXNrIEx1a2UgYmVmb3JlIHlvdSB1c2UgYSBuZXcgQUkgdG9vbCBmb3Igd29yay4pIFRqIEVUCjAgLjM2IC40IHJnIEJUIC9GMiA5IFRmIDU2IDMwIFRkIChGcmVkcmlja3NvbiBMZWFybmluZyAgICAgLyAgICAgQUkgQmFzaWNzICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgMiBvZiAyKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMjEgMDAwMDAgbiAKMDAwMDAwMDE5MSAwMDAwMCBuIAowMDAwMDAwMjY2IDAwMDAwIG4gCjAwMDAwMDA0MDIgMDAwMDAgbiAKMDAwMDAwMzMxMCAwMDAwMCBuIAowMDAwMDAzNDQ2IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgOSAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNTk0MQolJUVPRgo=";
 const TERMS_PDF = "files/ai-terms-sheet.pdf";
 function setupListHtml(n){
-  const done = getDone();
-  const tag = k => k ? `<span class="sl-tag ${k}">${k === "new" ? "New" : "Done"}</span>` : "";
-  let once = "";
-  let habits = "";
-  for(let k = 0; k < n; k++){
-    const item = SETUP_LIST[k], isNew = k === n - 1;
-    if(k === 1) once += `<li>Lesson 2: Turn on web search.${tag(isNew ? "new" : "done")}</li><li>Lesson 2: Check which calculation tools are available.${tag(isNew ? "new" : "done")}</li>`;
-    once += `<li>Lesson ${k+1} custom instructions: ${item.ci}.${tag(isNew ? "new" : done.includes(k) && "done")}</li>`;
-    habits += item.habits.map(h => `<li>${h}${tag(isNew && "new")}</li>`).join("");
-  }
-  const end = n < SETUP_LIST.length
-    ? `<p>The list grows at the end of each lesson. At the end of Lesson 5, you can download the full list as a PDF.</p>`
-    : `<p>Your setup list is complete. Download it to keep next to your work.</p><p><a class="btn" href="${SETUP_PDF}" download="AI-setup-list.pdf">Download your setup list (PDF)</a></p>`;
-  return `<p class="eyebrow">Your setup list after Lesson ${n}</p><h3>Set up once</h3><ul>${once}</ul><h3>Habits to keep</h3><p>No setting does these for you.</p><ul>${habits}</ul>${end}`;
+  const items=lines=>lines.map(h=>`<li>${h}</li>`).join("");
+  const once=SETUP_LIST.slice(0,n).flatMap(x=>x.once);
+  const habits=SETUP_LIST.slice(0,n).flatMap(x=>x.habits);
+  const end=n<SETUP_LIST.length?"<p>You can download the full list at the end of Lesson 5.</p>":`<p><a class="btn" href="${SETUP_PDF}" download="AI-setup-list.pdf">Download your setup list (PDF)</a></p>`;
+  return `<p class="eyebrow">Your setup list after Lesson ${n}</p><h3>Set up once</h3><ul>${items(once)}</ul><h3>Habits to keep</h3><ul>${items(habits)}</ul>${end}`;
 }
 const LESSONS = [
 {
@@ -1957,7 +2044,7 @@ const LESSONS = [
     {t:"p",html:`What if you want AI to open a folder of notes and save a report for you? An <b>agent</b> can take actions like these on your behalf. In Lesson 3, you’ll learn how to decide what it can do and check its work.`},
     {t:"gate"},
     {t:"h", text:"Part 6. Add to your setup list", why:""},
-    {t:"ci", n:1, intro:`<b>Custom instructions</b> are saved directions for how you usually want the AI to respond across chats. You build yours one step at a time: one step at the end of each lesson. Lesson 2 covers custom instructions in full. This first step tells the AI who you are, sets one format rule and asks it to say when a task needs a larger model or more thinking.`, test:`Write a two-sentence introduction of me for an email to a new client. Then suggest three ways to open my first call with that client.`, lines:`About me: I work at Fredrickson Learning. My job title is [job title]. My audience is usually [who reads my work].<br>- Write in short paragraphs. Use bullet points only when I ask for a list.<br>- If a task needs a larger model or more thinking time than this setting gives, say so in one line before you answer.`, where:`<p>As of November 2026, here’s where each app keeps custom instructions.</p>${CI_WHERE}<p>In Claude, Fredrickson plans a Starter Pack: shared instructions turned on for every Claude account. Until Fredrickson tells you the Starter Pack is on, add every step in this course.</p>`, look:`The first reply had to guess who you are, so it likely used blanks or made up details, and it likely listed the three ways as bullets. The second reply names Fredrickson and your job title, and gives the three ways in a short paragraph, because your rule says no bullets unless you ask. On a long or hard task, the AI now tells you in one line when a larger model or more thinking would help.`},
+    {t:"ci", n:1, intro:`<b>Custom instructions</b> are saved directions for how you usually want the AI to respond across chats. Start with your role, audience and preferences. You’ll build on them in later lessons.`, test:`Write a two-sentence introduction of me for an email to a new client. Then suggest three ways to open my first call with that client.`, lines:`About me: I work at Fredrickson Learning. My job title is [job title]. My audience is usually [who reads my work].<br>- Write in short paragraphs. Use bullet points only when I ask for a list.<br>- If a task needs a larger model or more thinking time than this setting gives, say so in one line before you answer.`, where:`<p>As of November 2026, here’s where each app keeps custom instructions.</p>${CI_WHERE}<p>In Claude, Fredrickson plans a Starter Pack: shared instructions turned on for every Claude account. Until Fredrickson tells you the Starter Pack is on, review each lesson’s suggestions and add the ones that fit your work.</p>`, look:`Compare the replies. Did the second use your details and follow your formatting preference? Check both introductions for details you didn’t provide.`},
     {t:"gate"},
     {t:"h", text:"Knowledge Check: apply what you learned"},
     {t:"p", html:`Answer all seven. Your score appears after the last question.`},
@@ -2225,7 +2312,7 @@ const LESSONS = [
     {t:"statement",text:"You don’t need to predict what AI will do next. When something changes, try a familiar task and check the result before changing how you work."},
     {t:"gate"},
     {t:"h", text:"Part 8. Add to your setup list", why:""},
-    {t:"ci", n:2, intro:`These directions ask AI to flag gaps and provide evidence. Use the four checks from Part 6 to review its replies.`, test:`How many weekdays are left in this year? Then give me one news story from this month about AI at work.`, lines:`- When I give a length, format or number of items, match it exactly.<br>- If my rules conflict or are unclear, ask me one question first.<br>Fact checks:<br>- Check today’s date. Search the web for anything that may have changed since your knowledge cutoff.<br>- Link a source for every fact. If you found no source, say so.<br>- Use a calculation tool when available. Show the inputs and tell me if you cannot run the calculation.<br>- For each point from a file, give the page or section. Say what you could not read.<br>- Name the weaknesses in my ideas, and disagree with me when the evidence does.<br>- Vary the names, roles and backgrounds in the examples you write.`, where:`<p>Open your custom instructions the way you did in Lesson 1.</p>`, look:`The first reply may have guessed today’s date, estimated the count or given a story with no link. Check the date, verify the count independently and open the link to confirm the story.`},
+    {t:"ci", n:2, intro:`Choose the directions that would help you across your work. They can make replies easier to check, but the AI can still miss a direction or make a mistake.`, test:`I’m planning a 90-minute client workshop. I want to include a 15-minute introduction, three 20-minute activities, a 10-minute break and a 15-minute discussion. Will this agenda work?`, lines:`- If you’re missing information that could significantly change your answer, ask me before proceeding.<br>- If an answer depends on current information, look for a recent, reliable source and link to it. Tell me if you can’t verify it.<br>- When doing calculations, use a calculation tool if available. Show me the numbers you used and how you calculated the result.<br>- When I ask you to evaluate an idea, point out weaknesses, unsupported assumptions and evidence that challenges it.`, look:`Compare the replies. Did the AI show its calculation and flag the timing problem? Add the times yourself. The agenda takes 100 minutes, so you’ll need to cut 10 minutes or extend the workshop. If the replies look similar, try another familiar task before deciding which instructions to keep.`},
     {t:"gate"},
     {t:"h", text:"Knowledge Check: apply what you learned"},
     {t:"p", html:`Answer all six. Your score appears after the last question.`},
@@ -2382,7 +2469,7 @@ const LESSONS = [
 
     {t:"gate"},
     {t:"h", text:"Part 5. Add to your setup list", why:""},
-    {t:"ci", n:3, intro:`Part 2 showed the four parts of a brief, and Part 3 showed when to stop an agent before it acts. These lines ask the AI to check your brief and to ask you before it acts. Still check what the agent can access and what it changed.`, test:`Make the status report.`, lines:`Agent work:<br>- Before a task, check that I gave the goal, the sources, what done looks like and the limits. Ask me for anything missing.<br>- Ask me before you send, delete or share anything.<br>- When you finish, list every file you changed and why.`, where:`<p>Open your custom instructions the way you did in Lesson 1.</p>`, look:`The first reply guessed what the report should hold. The second reply asks you for the missing parts of the brief before it starts.`},
+    {t:"ci", n:3, intro:`Part 2 showed the four parts of a brief, and Part 3 showed when to stop an agent before it acts. These lines ask the AI to check your brief and to ask you before it acts. Still check what the agent can access and what it changed.`, test:`Make the status report.`, lines:`Agent work:<br>- Before a task, check that I gave the goal, the sources, what done looks like and the limits. Ask me for anything missing.<br>- Ask me before you send, delete or share anything.<br>- When you finish, list every file you changed and why.`, look:`Compare the replies. Did the agent ask for the missing parts of your brief before starting?`},
     {t:"gate"},
     {t:"h", text:"Knowledge Check: apply what you learned"},
     {t:"p", html:`Answer six questions and write one brief. Your score appears after the last question. The brief is not scored. You check it against a model brief.`},
@@ -2461,7 +2548,7 @@ const LESSONS = [
 
     {t:"gate"},
     {t:"h", text:"Part 3. Add to your setup list", why:""},
-    {t:"ci", n:4, intro:`Add a reminder to flag gaps in the material you provide.`, test:`Draft the May 6–10 update using the two notes below. May 6: Pilot scheduled. May 2: Room confirmed.`, lines:`- Flag missing sources and dates outside the period I requested.`, where:`<p>Open your custom instructions the way you did in Lesson 1.</p>`, look:`Compare the replies. Did the AI flag the May 2 note? Check the dates yourself even if it did.`},
+    {t:"ci", n:4, intro:`Add a reminder to flag gaps in the material you provide.`, test:`Draft the May 6–10 update using the two notes below. May 6: Pilot scheduled. May 2: Room confirmed.`, lines:`- Flag missing sources and dates outside the period I requested.`, look:`Compare the replies. Did the AI flag the May 2 note? Check the dates yourself even if it did.`},
     {t:"gate"},
     {"t":"h","text":"Knowledge Check: use and review recurring work","why":""},
     {"t":"p","html":"Answer five questions. Then write a short request and compare it with the example. Only the five questions count toward your score."},
@@ -2591,7 +2678,7 @@ const LESSONS = [
     {t:"statement", text:"Ask Luke before you use a new AI tool for work."},
     {t:"gate"},
     {t:"h", text:"Part 5. Add to your setup list", why:""},
-    {t:"ci", n:5, intro:`Part 2 showed that you need the client’s permission before you open, attach or paste client content. This last step adds a reminder as a backup. Still get permission before you paste. The AI can remind you only after the content is in the chat. The test uses a made-up client, so no real client content goes into the chat.`, test:`Here are notes from a call with a client, Acme: new hires wait three weeks for a laptop. Turn the notes into a one-line summary.`, lines:`Fredrickson rules:<br>- If I add client content, ask whether the client gave written permission before you use it.<br>- When client work is done, remind me to tell the client how I used AI.`, where:`<p>Open your custom instructions the way you did in Lesson 1.</p>`, look:`The first reply wrote the summary right away. The second reply asks whether the client gave permission first. Your custom instructions are now complete.`},
+    {t:"ci", n:5, intro:`Part 2 showed that you need the client’s permission before you open, attach or paste client content. This last step adds a reminder as a backup. Still get permission before you paste. The AI can remind you only after the content is in the chat. The test uses a made-up client, so no real client content goes into the chat.`, test:`Here are notes from a call with a client, Acme: new hires wait three weeks for a laptop. Turn the notes into a one-line summary.`, lines:`Fredrickson rules:<br>- If I add client content, ask whether the client gave written permission before you use it.<br>- When client work is done, remind me to tell the client how I used AI.`, look:`Compare the replies. Did the AI ask about written permission? Always confirm permission yourself before sharing client content.`},
     {t:"gate"},
     {t:"h", text:"Part 6. Do one task from start to finish", why:""},
     {t:"sh", text:"Work through every lesson on one task"},
@@ -2754,7 +2841,7 @@ const PEEKS_LEARN = [
 ];
 const PEEKS_WORK = [
   ["System Changes + Habits", "See what you can set up once and what you’ll need to do consistently. Download the complete checklist at the end of the course.",
-    `<div class="slist"><p class="eyebrow">Your setup list after Lesson 2</p><h3>Set up once</h3><ul><li>Turn on web search.<span class="sl-tag new">New</span></li><li>Check which calculation tools are available.<span class="sl-tag new">New</span></li></ul><h3>Habits to keep</h3><ul><li>Start a new chat.<span class="sl-tag new">New</span></li></ul></div>`],
+    `<div class="slist"><p class="eyebrow">Your setup list after Lesson 2</p><h3>Set up once</h3><ul><li>Personalize your custom instructions.</li><li>Check which search and calculation tools are available.</li></ul><h3>Habits to keep</h3><ul><li>Give the AI the context it needs.</li></ul></div>`],
   ["Job aids", "Find step-by-step instructions and reference materials in the AI Knowledge Base.",
     `<div class="frd"><p class="frd-label ico">${icon("job")}Job aid</p><div class="frd-body">${a(L.tool,"Choose the Right AI Tool for a Task")} helps you choose a tool for your work.</div></div>`],
   ["At Fredrickson", "See how Fredrickson’s policies and available tools affect what you’ve learned.",
@@ -3380,7 +3467,8 @@ function renderBlock(b, ctx, seg, n){
     case "ci": {
       const f = document.createDocumentFragment();
       // Dec 8, 2026: this card is the "do it in your own AI app" step. One drawn app window with an arrow out of the course sits at the start of the label line.
-      const w = el("div","stack ciact"); w.append(el("div","inapp-head",`<img src="img/in-your-app.svg" alt="" width="56" height="53"><p class="eyebrow">In your AI app: new lines for your custom instructions</p>`)); w.append(el("div","stack",ciHtml(b)));
+      const w = el("div","stack ciact"); w.append(el("div","inapp-head",`<img src="img/in-your-app.svg" alt="" width="56" height="53"><p class="eyebrow">In your AI app · Custom instructions</p>`)); w.append(el("div","stack",ciHtml(b)));
+      bindInstructions(w,b);
       f.append(shade(w));
       f.append(el("div","stack slist",setupListHtml(b.n)));
       return f; }
