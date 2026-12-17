@@ -595,25 +595,10 @@ details.acc.flow-pin[open] .fp-hide{display:inline}
 .score .big{font-size:26px;font-weight:800;color:var(--brand-ink)}
 .finish{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
-/* Term match: terms and definitions stay face up. The learner selects a term, then its definition, in either order.
-   Teal = a card to click, filled teal = the selected card. Green with a check = a matched pair. Marigold = not a match. */
-.om{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:start}
-.om-col{display:flex;flex-direction:column;gap:10px}
-.om-head{margin:0 0 2px;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-.omcard{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px 14px;font-size:15px;line-height:1.45;color:var(--ink);text-align:left;box-shadow:0 1px 2px rgba(32,56,62,.06);transition:border-color .15s,box-shadow .15s,background .15s}
-.omcard:hover:not(.found){border-color:var(--link);box-shadow:0 3px 10px rgba(19,105,119,.14)}
-.omcard.term{font-weight:700;color:var(--link)}
-.omcard[aria-pressed="true"]{background:var(--link);border-color:var(--link);color:var(--bg)}
-.omcard.found{border-color:var(--good);background:var(--good-soft);color:var(--ink);cursor:default;box-shadow:none}
-.omcard.found.term::before{content:"✓ ";color:var(--good)}
-.omcard .om-tag{display:block;font-weight:700}
-.omcard.miss{border-color:var(--bad);background:var(--bad-soft);color:var(--ink)}
-.omcard:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+details.acc.term-game .game-description{display:block;margin-top:6px;font-weight:400;color:var(--ink)}
+details.acc.term-game>.ft{border:0;border-radius:0 0 24px 24px;margin:0}
 .omstat{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--muted);margin:0 0 4px}
-.ombar{flex:1;max-width:220px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.ombar i{display:block;height:100%;background:var(--good);border-radius:3px;transition:width .3s}
 .omfb:empty{display:none}
-@media (max-width:560px){.om{grid-template-columns:1fr}.om-terms{flex-direction:row;flex-wrap:wrap}.om-terms .om-head{flex-basis:100%}.omcard{font-size:14.5px}}
 /* Bonus game (falling terms): a definition falls toward the ground line, and the learner types its term.
    Tangerine top edge = your turn. Green = caught. Marigold = landed. */
 .ft h3{margin:0;font-size:19px}
@@ -2783,7 +2768,7 @@ const ICON_RULES = [
   [".eyebrow", /^Practice/, "practice"],
   [".eyebrow", /^Try it$/, "try"],
   ["h2", /^Knowledge Check/, "check"],
-  ["h2", /^Match each term/, "terms"]
+  ["h2", /^Optional practice/, "terms"]
 ];
 function addIcons(root){
   ICON_RULES.forEach(([sel, re, k]) => root.querySelectorAll(sel).forEach(e => {
@@ -4032,7 +4017,7 @@ function processBlock(b){
 }
 
 // Bonus game: one definition at a time falls toward the ground, and the learner types its term.
-// Typing the term from memory is harder than matching, so it makes terms stick. Small typos and short forms such as "MCP" count.
+// Small typos and short forms such as MCP count.
 // The game uses every term from this lesson and the lessons before it. It ends when the learner has caught every term.
 // A landed definition comes back later, so no term is skipped. The fall speeds up after each catch and slows after each landing.
 // The score is how many definitions landed. The lowest score per lesson stays in this browser only.
@@ -4049,16 +4034,11 @@ function fallBlock(terms, upTo){
   const getBest = () => { try { const v = localStorage.getItem("ai-basics-preview:" + BEST_KEY); return v === null ? null : +v; } catch(e){ return null; } };
   const setBest = v => { try { localStorage.setItem("ai-basics-preview:" + BEST_KEY, String(v)); } catch(e){} };
   const box = el("div","kc ft");
-  box.append(el("p","eyebrow","Bonus game"));
-  box.append(el("h3",null,"Type each term before its definition lands"));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  box.append(el("p",null, still
-    ? `A definition appears at the top. Type its term and press Enter on your keyboard. A short form counts, such as MCP. This game uses all ${num(terms.length)} terms from ${span}. After three wrong tries, the game shows the term and brings it back later.`
-    : `A definition falls from the top. Type its term and press Enter on your keyboard. A short form counts, such as MCP. This game uses all ${num(terms.length)} terms from ${span}. A definition that lands comes back later. Catch every term with as few landings as you can.`));
   const lastLesson = upTo === LESSONS.length - 1;
-  box.append(el("p",null, lastLesson
-    ? "This is the final round. It holds every term from the course."
-    : "You'll see this game again in every lesson. Each time it adds that lesson's terms, so it gets harder as you go."));
+  box.append(el("p",null, still
+    ? `Type the term for each definition and press Enter. After three incorrect tries, you’ll see the answer and get another chance later. This round covers ${num(terms.length)} terms from ${span}.`
+    : `Type the term and press Enter before its definition lands. Any definition that lands comes back later. This round covers ${num(terms.length)} terms from ${span}.`));
   const ctl = el("div","ft-ctl");
   // Start sits on the game screen, where the eye already is. Restart stays below while a game runs.
   const startBtn = el("button","btn","Start"); startBtn.type = "button";
@@ -4114,7 +4094,7 @@ function fallBlock(terms, upTo){
   function loop(ts){
     if(!playing) return;
     const dt = Math.min(100, ts - last); last = ts;
-    if(cur && timed() && onScreen && !document.hidden){
+    if(cur && timed() && onScreen && box.parentElement?.open && !document.hidden){
       cur.y += dt * cur.v;
       if(cur.y >= cur.ground){ cur.y = cur.ground; landed(); }
       if(cur) cur.el.style.transform = `translateY(${cur.y}px)`;
@@ -4177,71 +4157,15 @@ function termsThrough(upTo){
   LESSONS.slice(0, upTo + 1).forEach(L => L.blocks.forEach(x => { if(x.t === "cards") x.cards.forEach(c => { if(!seen.has(c[0])){ seen.add(c[0]); out.push(c); } }); }));
   return out;
 }
-// Term review as open matching: every term and definition stays face up. The learner selects a term, then its definition, in either order.
-// A matched pair turns green and locks, and the definition shows its term. A miss shows what the selected term means.
-// One round for all terms. No timer and no score. A full list stays below.
 function cardsBlock(b){
-  const terms = b.cards;
-  const shuffle = a => { const c = a.slice(); for(let i=c.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [c[i],c[j]]=[c[j],c[i]]; } return c; };
-  const words = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
-  const num = n => words[n] || n;
-  const w = el("div","stack");
-  w.append(el("h2",null,"Match each term to its definition"));
-  w.append(el("p",null,`Select a term, then select its definition. Match all ${num(terms.length)} terms from this lesson.`));
-  const card = el("div","kc"); w.append(card);
-  const entry = (t, d) => `<dl class="termdef"><dt>${t}</dt><dd>${d}</dd></dl>`;
-  function start(){
-    let sel = null, miss = null, found = 0;
-    card.replaceChildren();
-    const stat = el("p","omstat"); card.append(stat);
-    const showStat = () => { stat.innerHTML = `<span>Matched: ${found} of ${terms.length}</span><span class="ombar" aria-hidden="true"><i style="width:${Math.round(100*found/terms.length)}%"></i></span>`; };
-    const board = el("div","om"); card.append(board);
-    const tcol = el("div","om-col om-terms"), dcol = el("div","om-col om-defs");
-    tcol.append(el("p","om-head","Terms")); dcol.append(el("p","om-head","Definitions"));
-    board.append(tcol, dcol);
-    const fb = el("div","fb omfb"); fb.setAttribute("aria-live","polite"); card.append(fb);
-    const say = (cls, html) => { fb.className = "fb omfb " + cls; fb.innerHTML = html; };
-    const mk = (kind, ti) => {
-      const o = {kind, ti, el: el("button","omcard "+kind)};
-      o.el.type = "button"; o.el.setAttribute("aria-pressed","false");
-      o.el.innerHTML = kind === "term" ? terms[ti][0] : terms[ti][1];
-      o.el.addEventListener("click", () => pick(o));
-      return o;
-    };
-    terms.forEach((_,i) => tcol.append(mk("term",i).el));
-    shuffle(terms.map((_,i)=>i)).forEach(i => dcol.append(mk("def",i).el));
-    const select = o => { if(sel) sel.el.setAttribute("aria-pressed","false"); sel = o; if(o) o.el.setAttribute("aria-pressed","true"); };
-    function pick(o){
-      if(o.found) return;
-      if(miss){ miss.forEach(m => m.el.classList.remove("miss")); miss = null; }
-      if(sel === o){ select(null); return; }
-      if(!sel || sel.kind === o.kind){ select(o); return; }
-      const a = sel, z = o; select(null);
-      const t = a.kind === "term" ? a : z, d = a.kind === "term" ? z : a;
-      if(t.ti === d.ti){
-        [t,d].forEach(m => { m.found = true; m.el.classList.add("found"); m.el.removeAttribute("aria-pressed"); m.el.setAttribute("aria-disabled","true"); });
-        d.el.innerHTML = `<span class="om-tag">${terms[t.ti][0]}</span>${terms[t.ti][1]}`;
-        found++;
-        say("ok", `<p><b>Match.</b> That is the definition of ${terms[t.ti][0]}.</p>`);
-      } else {
-        [t,d].forEach(m => m.el.classList.add("miss")); miss = [t,d];
-        say("no", `<p><b>Not a match.</b> Here is what ${terms[t.ti][0]} means:</p>` + entry(terms[t.ti][0], terms[t.ti][1]));
-      }
-      showStat();
-      if(found === terms.length) done();
-    }
-    function done(){
-      say("ok", `<p><b>You matched all ${num(terms.length)} terms.</b></p>`);
-      const btn = el("button","btn ghost","Play again"); btn.type = "button";
-      btn.addEventListener("click", () => { start(); card.querySelector(".omcard").focus(); });
-      card.append(btn); btn.focus({preventScroll:true});
-    }
-    showStat();
-  }
   const upTo = LESSONS.findIndex(L => L.blocks.includes(b));
-  if(upTo >= 0) w.append(fallBlock(termsThrough(upTo), upTo));
-  start();
-  // Both activities sit in one mint band (your turn); the print link goes back on white.
+  const w = el("div","stack");
+  w.append(el("h2",null,"Optional practice"));
+  const game = el("details","acc term-game");
+  const summary = el("summary");
+  summary.innerHTML = "<span>Play the AI terminology game <span class='game-description'>Practice recalling the AI terms you’ve learned so far. Each lesson adds new terms to the game.</span></span>";
+  game.append(summary, fallBlock(termsThrough(upTo), upTo));
+  w.append(game);
   const out = document.createDocumentFragment();
   out.append(shade(w));
   out.append(el("p",null,`Print the <a href="${TERMS_PDF}" download>AI terms sheet (PDF)</a> to keep by your computer.`));
@@ -4650,7 +4574,7 @@ route();
 if(!new URLSearchParams(location.search).has("review")) return;
 const SEND_TO = "Emily";
 const SHARED = "review-comments.json";
-const SEL = "h1,h2,h3,h4,p,li,th,td,dt,dd,summary,figcaption,img,.note,.opt,.omcard,.reach-cell,.reach-name,.copytext";
+const SEL = "h1,h2,h3,h4,p,li,th,td,dt,dd,summary,figcaption,img,.note,.opt,.reach-cell,.reach-name,.copytext";
 const ICON = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 2.5h12v8.5H6.5L3 14v-3H2z" fill="currentColor"/></svg>`;
 const app = document.getElementById("app");
 
