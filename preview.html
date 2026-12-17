@@ -1454,9 +1454,6 @@ header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:
 .ck-feedback:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .ck-card .opt:has(input:disabled){cursor:default}
 .ck-card .opt:has(input:disabled:not(:checked)){background:transparent}
-.ck-shortcut{display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:6px 0;line-height:1.55}
-.ck-shortcut input{width:20px;height:20px;flex:none;margin:3px 0 0;accent-color:var(--brand)}
-.ck-shortcut input:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 .kb-nav{margin:14px 22px 0;padding-top:10px;border-top:1px solid var(--line)}
 .kb-nav a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700}
 .kb-map{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:18px 32px}
@@ -2882,7 +2879,7 @@ function renderHome(){
   next.append(el("p",null, back
     ? "The side menu lists every lesson and shows what you’ve finished."
     : "Take the optional AI Skill Check to see which lessons deserve more of your time."));
-  if(!back) next.append(el("p",null,"Allow about 4–6 minutes for 6–9 questions. You can open every lesson."));
+  if(!back) next.append(el("p",null,"Allow about 4–6 minutes for 7–10 questions. You can open every lesson."));
   if(!back){
     const nrow = el("div","ck-actions ck-begin");
     const nb = el("a","btn","Take the AI Skill Check"); nb.href = "#check";
@@ -2928,7 +2925,7 @@ function renderLessons(){
   crow.append(el("span","num",ckSaved?"✓":"?"));
   crow.append(el("div","txt", ckSaved
     ? '<span class="t">Your AI Skill Check results</span><span class="b">See your recommendation beside each lesson.</span><span class="pm">Saved in this browser.</span>'
-    : '<span class="t">Find your path through the course</span><span class="b">Take the optional AI Skill Check.</span><span class="pm">6–9 questions · About 4–6 minutes</span>'));
+    : '<span class="t">Find your path through the course</span><span class="b">Take the optional AI Skill Check.</span><span class="pm">7–10 questions · About 4–6 minutes</span>'));
 
   const cgo = el("div","go"); const cb = el("a","btn ghost", ckSaved?"See my results":"Take the check"); cb.href = "#check";
   cb.addEventListener("click", () => { ck = ckSaved ? ckLoad(ckSaved.answers) : null; });
@@ -3094,7 +3091,8 @@ const CK_Q = [
 const CK_STEPS = CK_Q.map(q => ({ ...q, opts: [...q.choices, CK_UNSURE] }));
 
 let ck = null; // answers while the check is open: step -1 is the intro, CK_STEPS.length is the results
-function ckReset(){ ck = { v: CK_VERSION, step: -1, skipAgents: false, picks: CK_STEPS.map(() => -1) }; }
+const CK_ACTIONS = CK_Q.findIndex(q => q.part.startsWith("3-"));
+function ckReset(){ ck = { v: CK_VERSION, step: -1, skipAgents: null, picks: CK_STEPS.map(() => -1) }; }
 // Answers to earlier versions refer to different questions.
 function getCheck(){
   try {
@@ -3159,22 +3157,15 @@ function ckIntro(root){
   const hero = el("div","stack hero");
   hero.append(el("p","eyebrow","Optional"), el("h1",null,"Find your path through the course"),
     el("p","lede","See where to focus and which lessons you can skim."),
-    el("p",null,"Choose what you’d do at work or select “I’m not sure yet.” Once you submit, you’ll see feedback and can’t change that answer. This check is ungraded."),
-    el("div","ck-facts",'<span class="chip" id="ck-total"></span><span class="chip">About 4–6 minutes</span><span class="chip">Saved in this browser</span>'));
+    el("p",null,"Your answers determine which questions you’ll see. For each scenario, choose what you’d do or select “I’m not sure yet.” Once you submit, you’ll see feedback and can’t change that answer. This check is ungraded."),
+    el("div","ck-facts",'<span class="chip">7–10 questions</span><span class="chip">About 4–6 minutes</span><span class="chip">Saved in this browser</span>'));
   root.append(hero);
-  const shortcut=el("label","ck-shortcut");
-  const box=document.createElement("input"); box.type="checkbox"; box.checked=ck.skipAgents;
-  const total=hero.querySelector("#ck-total"); total.setAttribute("aria-live","polite");
-  const syncCount=()=>{ total.textContent=ckRoute(ck).length+" questions"; };
-  box.addEventListener("change",()=>{ck.skipAgents=box.checked;syncCount();});
-  shortcut.append(box,el("span",null,"<b>I haven’t used AI to take actions for me, like organizing files or sending emails.</b><br>Skip those three questions and recommend Lesson 3 for me."));
-  root.append(shortcut); syncCount();
 
   const acts = el("div","ck-actions ck-begin");
   const home = el("a","textlink", saved ? "Go to the home page" : "Skip to Lesson 1"); home.href = saved ? "#home" : "#lesson-1";
   if(!saved) home.addEventListener("click", setCkSkipped);
   const start = el("button","btn", saved ? "Start a new check" : "Start"); start.type = "button";
-  start.addEventListener("click", () => ckGo(0));
+  start.addEventListener("click", () => { ckReset(); ckGo(0); });
   acts.append(start, home); root.append(acts);
   if(saved && ckLoad(saved.answers)){
     const see = el("button","btn ghost","See my last results"); see.type = "button";
@@ -3205,18 +3196,22 @@ function ckPrompt(q){
 function ckStep(root){
   const st = CK_STEPS[ck.step];
   const act = ckRoute(ck), pos = act.indexOf(ck.step);
+  const asking = ck.step === CK_ACTIONS && ck.skipAgents === null;
+  const current = pos + 1 + Number(ck.skipAgents !== null);
+  const total = act.length + 1;
+  const count = ck.skipAgents === null ? `Question ${current}` : `Question ${current} of ${total}`;
   const head = el("div","stack hero ck-band");
-  const grew = ckPrevPos >= 0 && pos > ckPrevPos; ckPrevPos = pos;
-  head.append(el("p","ck-count",`Question ${pos+1} of ${act.length}`));
+  const grew = ckPrevPos >= 0 && current > ckPrevPos; ckPrevPos = current;
+  head.append(el("p","ck-count",count));
   const prog = el("div","ck-prog");
   prog.setAttribute("role","progressbar");
   prog.setAttribute("aria-label","Question progress");
-  prog.setAttribute("aria-valuemax",act.length);
-  prog.setAttribute("aria-valuenow",pos+1);
-  prog.setAttribute("aria-valuetext",`Question ${pos+1} of ${act.length}`);
+  prog.setAttribute("aria-valuemax",total);
+  prog.setAttribute("aria-valuenow",current);
+  prog.setAttribute("aria-valuetext",count);
   const fill = el("span",grew ? "now" : "");
-  fill.style.width = ((pos+1)/act.length*100)+"%";
-  fill.style.setProperty("--from",pos/(pos+1));
+  fill.style.width = ((current)/total*100)+"%";
+  fill.style.setProperty("--from",(current-1)/current);
   prog.append(fill); head.append(prog);
   const flight = el("span","ck-flight",`<svg viewBox="0 0 136 56" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <path d="M2 28 C19 29 24 44 44 41 C64 38 58 17 46 22 C32 28 53 60 89 32" stroke="#136977" stroke-width="1.65" stroke-dasharray="3 5"/>
@@ -3230,6 +3225,28 @@ function ckStep(root){
   head.append(flight);
   root.append(head);
   const card = el("div","kc ck-card");
+  if(asking){
+    const question = el("h1","ck-q","Have you used AI to take an action for you, like sending an email or organizing files?");
+    question.id = "ck-h";
+    const hint = el("p","ck-ctx","If AI drafted an email and you sent it yourself, that doesn’t count.");
+    hint.id = "ck-scenario";
+    const next = el("button","btn","Next");
+    next.type = "button"; next.disabled = true;
+    let answer;
+    const options = ckRadios("ck-experience",["Yes","No"],-1,i=>{ answer=i; next.disabled=false; });
+    options.setAttribute("aria-labelledby","ck-h");
+    options.setAttribute("aria-describedby","ck-scenario");
+    card.append(question,hint,options);
+    const turn=el("div","ck-turn"), actions=el("div","ck-actions");
+    actions.append(next); turn.append(card,actions); root.append(turn);
+    next.addEventListener("click",()=>{
+      if(answer===undefined || ck.skipAgents!==null) return;
+      ck.skipAgents = answer===1;
+      ckShownStep = null;
+      ckGo(ckRoute(ck)[pos]);
+    });
+    return;
+  }
   const index=ck.step;
   let pick=ck.picks[index];
   const submitted=pick>=0;
