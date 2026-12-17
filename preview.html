@@ -2051,9 +2051,10 @@ const LESSONS = [
     {t:"kc", check:true, others:["Copilot reads your meetings only with a Copilot license. Your work sign-in alone is not enough.", null, "The model answers you, but the app decides what the AI can read. A different model cannot see the meeting either.", "Your Teams meeting is not on the web, so a web search cannot find it."], q:"You open Copilot Chat, with no Copilot license, and ask it to summarize yesterday’s Teams meeting. What happens?",
       choices:["It reads the meeting through your work sign-in.", "It cannot read the meeting until you add the transcript.", "It reads the meeting if you choose a more capable model.", "It finds the meeting with a web search."], correct:1,
       right:"Correct. Without the license, Copilot Chat reads only the web and the files you add.", wrong:"Not quite. Copilot reads your meetings only with a Copilot license. Without one, add the transcript."},
-    {t:"kc", check:true, others:["The model may miss the cause. A short answer can still need long work, such as comparing three years of data.", "The model may miss the cause. The default suits a summary of one file, not a cause found in three years of data.", "The smaller model may miss the cause. Reading the numbers is easy, but working out a cause across three years needs more thinking, not less.", null], q:"You need to explain a drop in enrollment from three years of spreadsheet data. Which setting do you choose?",
-      choices:["Less thinking, because the answer is one paragraph", "The app’s default, because the data is in one file", "A smaller model, because the AI only has to read numbers", "More thinking, because the model has to work through long data"], correct:3,
-      right:"Correct. Long data and a cause to work out are where thinking time helps.", wrong:"Not quite. The answer may be short, but the work is not. Long data and a cause to work out need more thinking time."},
+    {t:"kc", check:true, q:"You’re using AI to build a workshop agenda. It includes all the activities you requested, but several overlap and the breaks are too short. You’ve already provided the correct timing requirements. What would you try first?",
+      choices:["Switch to a larger model to improve the writing.","Give the current model more thinking time to work through the schedule.","Switch to a smaller model and schedule each activity separately."], correct:1,
+      others:["The wording is clear. The problem is how the activities and breaks fit together.",null,"Scheduling activities separately makes it harder to catch overlaps between them."],
+      right:"Correct. More thinking time can help the model work through several timing rules together. Check the revised agenda for overlaps and short breaks.", wrong:"Try giving the current model more thinking time, then check the schedule against your timing rules."},
     {t:"kc", check:true, others:[null, "A longer prompt cannot add facts the model never learned.", "More thinking helps the model reason. It does not teach the model about models released after it was trained.", "Apps do not prefer their oldest model. The model learned nothing about newer models after it was trained."], q:"You ask a model which model you should use, and it recommends one that has since been replaced. Why?",
       choices:["A model knows little about models released after it was trained.", "Your prompt was too short.", "The model was set to less thinking.", "The app always recommends its oldest model."], correct:0,
       right:"Correct. Ask the model about the task instead: does it need careful reasoning or a quick answer?", wrong:"Not quite. A model knows little about models released after it was trained. Ask it about the task instead."},
@@ -3000,6 +3001,7 @@ function renderLesson(n){
   const segs = [[]];
   ls.blocks.forEach(b => { if(b.t === "gate") segs.push([]); else segs[segs.length-1].push(b); });
   const heads = []; // every part and the check, for the outline
+  ctx.checkTotal = ls.blocks.filter(b => b.t === "kc" && b.check).length;
   ctx.lesson = n; ctx.heads = heads; ctx.root = root;
   const segEls = segs.map((blocks, si) => {
     const s = el("section","seg lesson-spacing"); if(si > 0) s.hidden = true;
@@ -4254,7 +4256,7 @@ function kcBlock(b, ctx, seg){
   const state = { seg, done:false }; ctx.interactives.push(state);
   if(b.check) ctx.checks.push(state);
   const w = el("div","kc");
-  w.append(el("p","eyebrow", b.warm ? "Before you read" : "Question"));
+  w.append(el("p","eyebrow", b.check ? `Question ${ctx.checks.length} of ${ctx.checkTotal}` : b.warm ? "Before you read" : "Question"));
   const q = el("p","q",b.q); q.id = name+"-q"; w.append(q);
   const fs = el("div","opts"); fs.setAttribute("role","radiogroup"); fs.setAttribute("aria-labelledby", q.id);
   const labels = b.choices.map((c,i)=>{
