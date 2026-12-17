@@ -502,6 +502,19 @@ details.acc.flow-pin[open] .fp-hide{display:inline}
 .proc .stepart{display:block;width:100%;height:auto;margin-top:4px}
 .proc .stepname{font-size:20px;font-weight:800;color:var(--brand-ink)}
 .proc .nav{display:flex;justify-content:space-between;gap:10px}
+.agent-scene{position:relative;aspect-ratio:960/472}
+.agent-scene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;color:#10635e}
+.agent-scene .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .34s ease}
+.agent-scene .appear{opacity:0;transition:opacity .22s ease,transform .35s ease;transform-box:fill-box;transform-origin:center}
+.agent-scene .paper{transform:translateY(9px)}
+.agent-scene .lens{transform:translate(22px,10px) scale(.84)}
+.agent-scene .pie{transform:scale(.65)}
+.agent-scene .draw.on{stroke-dashoffset:0}
+.agent-scene .appear.on{opacity:1;transform:none}
+.agent-scene .on{transition-delay:var(--lag,0s)}
+.agent-copy{align-self:start}
+.agent-tabs .ptab,.agent-tabs .pnum{transition:background-color .22s,color .22s}
+@media(prefers-reduced-motion:reduce){.agent-tabs *{transition:none!important}}
 .pfit{display:grid}
 .pfit>*{grid-area:1/1}
 .pghost{visibility:hidden}
@@ -2334,9 +2347,9 @@ const LESSONS = [
     {t:"sh", text:"See how an agent works through a task"},
     {t:"process", tabs:true, tabsLabel:"How an agent works", intro:"An agent works through a task in four steps. Select each step to see it.", steps:[
       ["Plan","The agent reads your brief: the goal, the files to use, what done looks like and what it must not do. Then it breaks the task into smaller steps, like a checklist. Nothing is done yet. Part 2 shows how to write a brief.", `<img class="stepart" src="img/agent-plan.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`],
-      ["Act","The agent takes one step, such as searching the web, reading the files in a folder or drafting one part of a report. It opens only the folders, apps and websites you give it. Before it deletes, sends or overwrites something, most agents ask for your approval.", `<img class="stepart" src="img/agent-act.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`],
-      ["Check","The agent checks the result against your brief. If something is wrong or missing, the agent goes back and fixes it. The agent can still miss a mistake, so you check the final result too.", `<img class="stepart" src="img/agent-check.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`],
-      ["Repeat","The agent takes the next step and checks it, until every step on the list is done. Then it gives you the finished work, such as a report saved in a folder.", `<img class="stepart" src="img/agent-repeat.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`]]},
+      ["Act","The agent takes one step, such as searching the web, reading the files in a folder or drafting one part of a report. It opens only the folders, apps and websites you give it. Before it deletes, sends or overwrites something, most agents ask for your approval."],
+      ["Check","The agent checks the result against your brief. If something is wrong or missing, the agent goes back and fixes it. The agent can still miss a mistake, so you check the final result too."],
+      ["Repeat","The agent takes the next step and checks it, until every step on the list is done. Then it gives you the finished work, such as a report saved in a folder."]]},
     {t:"note", html:`<b>What a run can look like.</b> Each app words its progress messages differently. This made-up run builds the status report from Part 2.<ul class="list"><li><b>Plan:</b> “I will read the five notes in the Week 46 folder, write the report, and check it against last week’s report.”</li><li><b>Act:</b> “Reading note 1 of 5. Reading note 2 of 5. Reading note 5 of 5. Writing the draft in Word.”</li><li><b>Check:</b> “The draft leaves out the delayed survey. Adding it.”</li><li><b>Done:</b> “Saved Status report Week 46 in the Week 46 folder. Files changed: 1.”</li></ul>`},
     {t:"sh", text:"Tell a chat, a workflow and an agent apart"},
     {t:"p", html:`People call many AI apps agents. To tell them apart, ask who decides the steps. From top to bottom, the AI decides more of them.`},
@@ -3967,6 +3980,27 @@ function qrows(rows, sm){
 }
 
 // Steps as tabs, from Emily's mock (Nov 24, 2026). Any step can be opened, and Back and Next move one step.
+function agentIllustration(base){
+  const art=el("div","agent-scene",base);
+  art.setAttribute("aria-hidden","true");
+  art.insertAdjacentHTML("beforeend",`<svg viewBox="0 0 960 472" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <g class="appear paper" data-at="123">
+    <path d="M638 226H791L828 263V422Q828 439 811 439H632Q615 439 615 422V243Q615 226 638 226Z" fill="#fcf5eb" stroke="#345f59" stroke-width="4"/>
+    <path d="M791 227V253Q791 263 801 263H827" stroke-width="4"/>
+    <g fill="#80b3a7" stroke="none"><rect x="640" y="319" width="21" height="27" rx="3"/><rect x="667" y="302" width="21" height="44" rx="3"/><rect x="694" y="282" width="21" height="64" rx="3"/></g>
+    <path stroke="#a4bdb0" d="M641 368H803M641 387H728"/>
+    <g class="appear pie" data-at="3" style="--lag:.12s"><circle cx="766" cy="312" r="34" fill="#ffbc29" stroke="none"/><path d="M766 278V312H800" stroke="#fff7e8" stroke-width="4"/><path stroke="#a4bdb0" d="M730 387H803M641 406H803"/></g>
+  </g>
+  <path class="draw" data-at="12" pathLength="1" d="M566 134Q580 97 615 103L602 91M615 103L602 113"/>
+  <path class="draw" data-at="13" pathLength="1" d="M697 202Q688 232 705 257L687 248M705 257L708 239"/>
+  <path class="draw" data-at="23" pathLength="1" d="M605 390Q468 458 384 351L385 373M384 351L405 360"/>
+  <path class="draw" data-at="3" pathLength="1" d="M442 76Q541 11 607 83L586 79M607 83L602 63"/>
+  <g class="appear lens" data-at="2" style="--lag:.07s"><path d="M746 352L823 420" stroke-width="21"/><circle cx="700" cy="313" r="59" stroke-width="10" fill="#fff" fill-opacity=".18"/></g>
+  <path class="appear" data-at="3" style="--lag:.27s" stroke="#f5a808" stroke-width="9" d="M848 301L861 276M858 318L887 300M860 337L889 338"/>
+  ${[190,246,304].map((y,k)=>`<path class="draw" data-at="${'123'.slice(k)}" style="--lag:${.08+k*.08}s" pathLength="1" stroke-width="6" d="M341 ${y}l7 7 13 -16"/>`).join("")}
+  </svg>`);
+  return art;
+}
 function processTabs(b){
   const frame = el("div","stack");
   if(b.intro) frame.append(el("p",null,b.intro));
@@ -3980,16 +4014,23 @@ function processTabs(b){
     t.addEventListener("keydown",e=>{ const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if(!d) return; e.preventDefault(); i = (i + d + b.steps.length) % b.steps.length; draw(); tabs[i].focus(); });
     strip.append(t); return t;
   });
-  const view = k => `<div><h3>${b.steps[k][0]}</h3><p>${b.steps[k][1]}</p></div><div>${b.steps[k][2] || ""}</div>`;
-  // Hidden copies of every step share one grid cell, so the tallest step sets the height and the buttons never jump.
-  const fit = el("div","pfit");
-  b.steps.forEach((_,k) => { const g = el("div","ptabs-body pghost", view(k)); g.setAttribute("aria-hidden","true"); fit.append(g); });
-  const body = el("div","ptabs-body"); body.id = `${id}-p`; body.setAttribute("role","tabpanel"); fit.append(body);
+  w.classList.add("agent-tabs");
+  const fit=el("div","pfit");
+  const body=el("div","ptabs-body");
+  body.id=id+"-p"; body.setAttribute("role","tabpanel"); fit.append(body);
+  const copy=el("div","pfit agent-copy"), current=el("div");
+  const label=k=>`<h3>${b.steps[k][0]}</h3><p>${b.steps[k][1]}</p>`;
+  // Reserve the tallest text height without recreating the scene on each change.
+  b.steps.forEach((_,k)=>{const ghost=el("div","pghost",label(k));ghost.setAttribute("aria-hidden","true");copy.append(ghost);});
+  copy.append(current);
+  const scene=agentIllustration(b.steps[0][2]);
+  body.append(copy,scene);
   const nav = el("div","nav"); const back = el("button","btn ghost","‹ Back"); const next = el("button","btn","Next ›");
   back.type = next.type = "button"; nav.append(back,next);
   function draw(){
     tabs.forEach((t,k)=>{ const on = k === i; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
-    body.setAttribute("aria-labelledby", tabs[i].id); body.innerHTML = view(i);
+    body.setAttribute("aria-labelledby", tabs[i].id); current.innerHTML = label(i);
+    scene.querySelectorAll("[data-at]").forEach(part=>part.classList.toggle("on",part.dataset.at.includes(String(i))));
     back.disabled = i === 0; next.disabled = i === b.steps.length - 1;
   }
   back.addEventListener("click",()=>{ i--; draw(); }); next.addEventListener("click",()=>{ i++; draw(); });
