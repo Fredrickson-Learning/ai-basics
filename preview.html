@@ -982,6 +982,26 @@ html.motion-paused .hero::after,html.motion-paused .doodle{animation:none}
 @media (prefers-reduced-motion:reduce){.hero::after,.doodle{animation:none}}
 @media (max-width:700px){.hero h1{font-size:32px}.hero{padding-bottom:84px}.doodle.spark.s2{display:none}}
 /* Skill Check: a title band with no picture keeps its sparkles at the right edge; question screens use a shorter band. */
+
+/* Let the animated wave mask the desk edge on all six illustrated bands. */
+.hero.has-art{padding-bottom:6px;isolation:isolate}
+.hero.has-art::after{z-index:2}
+.hero.has-art .hero-art{display:block;width:min(44vw,480px);align-self:end;justify-self:start;pointer-events:none}
+.hero.has-art .doodle.spark.s2{display:none}
+.hero.has-art .doodle.spark.s3{top:35px;right:24px}
+@media(min-width:701px){
+  .hero.has-art{grid-template-columns:1fr 46%;column-gap:clamp(24px,4vw,54px)}
+  .hero.has-art .hero-text{padding-bottom:90px}
+  .hero.has-art .hero-art{margin-top:54px}
+  .hero.has-art .doodle.spark{right:2%}
+  .hero.has-art .doodle.spark.s3{right:6%}
+}
+@media(max-width:700px){
+  .hero.has-art{gap:24px}
+  .hero.has-art .hero-art{align-self:center;width:min(90%,350px)}
+  .hero.has-art .doodle.spark{top:0;right:0;width:20px;height:20px}
+  .hero.has-art .doodle.spark.s3{top:17px;right:26px;width:10px;height:10px}
+}
 .hero.no-art .doodle.spark{top:18px;right:8px}
 .hero.no-art .doodle.spark.s3{top:58px;right:40px}
 .hero.ck-band{padding:20px 0 72px}
