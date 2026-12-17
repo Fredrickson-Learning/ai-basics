@@ -1608,15 +1608,6 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 .file-group svg{width:32px}
 .file-detail dl div{grid-template-columns:1fr;gap:2px}
 }
-.evidence-source,.evidence-item{padding:18px 20px;border-radius:16px;margin:16px 0}
-.evidence-source{background:#fff}
-.evidence-item{background:#e3f4fc;scroll-margin-top:90px}
-.evidence .evidence-item p,.evidence .evidence-source p{margin:0}
-.evidence .eyebrow+p{padding-top:8px}
-.evidence-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
-.evidence-options .opt{margin:0;text-align:center;justify-content:center;padding:12px 6px}
-.evidence .btn[hidden]{display:none}
-.evidence .btn{margin-top:14px}
 </style>
 
 <header class="top"><div class="top-in">
@@ -2219,12 +2210,6 @@ const LESSONS = [
     {t:"p",html:`Dana is checking a draft of Acme’s expense approval course. An older interview mentions a $1,000 limit. She opens the current policy linked in the draft and finds this line.`},
     {t:"html",html:`<figure class="pnotes"><figcaption class="pnotes-t">Acme expense policy · Section 2 · Sample</figcaption><dl><dt>Policy</dt><dd>Managers may approve individual expenses up to and including $500.</dd><dt>AI draft</dt><dd>Managers may approve individual expenses up to $1,000.</dd></dl></figure>`},
     {t:"p",html:`The policy contradicts the draft. Dana corrects the limit to <b>$500</b>, marks the old figure as outdated in her project notes and checks every example and quiz answer that uses the limit.`},
-    {t:"verify",source:"Send expenses over $500 to Finance. Attach a receipt for every taxi ride. Submit each expense within 30 days of the purchase.",items:[
-      ["A $650 expense goes to Finance.",0,"The amount exceeds $500, so the policy tells you to send it to Finance. Keep this sentence."],
-      ["Managers review expense reports every Monday.",2,"The policy gives a submission deadline but no review schedule. Remove the Monday claim or confirm it with Acme."],
-      ["Taxi rides under $25 don’t need a receipt.",1,"The policy requires a receipt for every taxi ride. Remove the $25 exception."],
-      ["Submit an expense within 30 days of the purchase.",0,"Both the deadline and the event that starts the clock match the policy. Keep this sentence."]
-    ]},
     {t:"statement",text:"Check each important claim against a current source. Correct what the source contradicts. Remove or confirm what the source doesn’t establish."},
     {t:"gate"},
     {t:"h", text:"Part 7. Build habits that last", why:""},
@@ -3579,7 +3564,6 @@ function renderBlock(b, ctx, seg, n){
       prev.onclick=()=>{if(step>0)step--;draw();if(!step)next.focus({preventScroll:true})};
       live.append(title,body,note);actions.append(prev,next);w.append(live,actions);draw();return w;
     }
-    case "verify": return shade(verifyBlock(b, ctx, seg));
     case "sort": return shade(sortBlock(b, ctx, seg));
     case "branch": return shade(branchBlock(b, ctx, seg));
     case "split": return shade(splitBlock(b, ctx, seg));
@@ -4238,38 +4222,6 @@ function updateScore(ctx){
       ? (ctx.last ? "Well done. You have finished the last Knowledge Check in the course." : "Well done. You are ready for the next lesson.")
       : `The goal is ${pass} of ${total}. For each question you missed, reread the part it came from. Then go on.`}</p>`;
   });
-}
-
-function verifyBlock(b,ctx,seg){
-  const state={seg,done:false};ctx.interactives.push(state);
-  const w=el("div","kc evidence"), labels=["Supported","Contradicted","Unsupported"];
-  w.append(el("p","eyebrow","Practice"),el("h3",null,"Check Dana’s draft"),el("p",null,"Compare each sentence with the excerpt. Choose Supported if the policy backs it up, Contradicted if the policy says otherwise, or Unsupported if the policy doesn’t tell you."));
-  const box=el("div","evidence-source");
-  box.append(el("p","eyebrow","Acme expense policy · Section 3 · Sample"),el("p",null,b.source));
-  const item=el("div","evidence-item"), choices=el("div","evidence-options"), feedback=el("div"), next=el("button","btn");
-  item.tabIndex=-1;feedback.setAttribute("role","status");next.type="button";
-  choices.setAttribute("role","group");choices.setAttribute("aria-label","How does this sentence compare with the policy?");
-  let i=0;
-  function draw(){
-    const [claim,key,why]=b.items[i];
-    item.replaceChildren(el("p","eyebrow","AI draft · "+(i+1)+" of "+b.items.length),el("p","q",claim));
-    feedback.replaceChildren();feedback.className="";next.hidden=true;choices.replaceChildren();
-    labels.forEach((label,k)=>{
-      const btn=el("button","opt",label);btn.type="button";
-      btn.onclick=()=>{
-        for(const option of choices.children)option.disabled=true;
-        btn.setAttribute("aria-pressed","true");
-        feedback.className="fb "+(key===k?"ok":"no");
-        feedback.append(el("p",null,"<b>"+(key===k?"Correct. ":"")+labels[key]+".</b> "+why));
-        const last=i===b.items.length-1;
-        if(last){state.done=true;ctx.update()}
-        next.textContent=last?"Practice again":"Next sentence";next.hidden=false;
-      };
-      choices.append(btn);
-    });
-  }
-  next.onclick=()=>{i=(i+1)%b.items.length;draw();item.focus()};
-  w.append(box,item,choices,feedback,next);draw();return w;
 }
 
 function sortBlock(b, ctx, seg){
