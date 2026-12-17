@@ -652,7 +652,7 @@ body.in-lesson .where{opacity:1;pointer-events:auto}
   body.in-lesson:not(.outline-closed) .top-in{display:none}
   /* Menu open: its button is at the top of the menu. Menu closed: the button sits at the page's top left. */
   body.in-lesson:not(.outline-closed) .where .burger{display:none}
-  body.in-lesson.outline-closed .where .burger{position:fixed;top:12px;left:16px;margin:0;background:var(--bg)}
+
 }
 /* Side menu, modeled on Rise: course title and progress on top, then a flat list of lessons with a status ring on the right. */
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -1400,7 +1400,7 @@ section.seg .gate{border-top:0;padding-top:0}
 @media (max-width:600px){section.seg,section.seg:first-of-type{border-radius:28px;padding-top:64px;padding-bottom:36px;margin-top:56px}section.seg:first-of-type{margin-top:40px}}
 /* Wavy top edge on title bands, to match the mint bands */
 header.top{border-bottom-color:transparent}
-header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:100%;height:20px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,20 200,20 400,10 S600,0 800,10 V0 H0Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x 0 0/800px 20px}
+body.in-lesson .where:not(.on)::after{content:"";position:absolute;left:-100vmax;right:-100vmax;top:100%;height:20px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,20 200,20 400,10 S600,0 800,10 V0 H0Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x 0 0/800px 20px}
 /* Callout layout B (Dec 8, 2026, Emily: "I think I like B"). Icon circle and label share one tight line, text right below. Note, Tip and Common question use it; Job aid, At Fredrickson and Key point follow next. */
 .note.std,.note.faq,.note.tip{position:relative;padding:56px 30px 22px}
 .note.std::before,.note.faq::before,.note.tip::before{content:"i";position:absolute;left:30px;top:20px;width:30px;height:30px;box-sizing:border-box;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--link);font:800 16px/1 var(--font-head);display:flex;align-items:center;justify-content:center}
@@ -1648,11 +1648,37 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 .nf summary{cursor:pointer;padding:.38em 0;font-weight:600}
 .nf details{border-top:1px solid var(--line)}
 @media print{.nf .nf-body section{display:block}.nf label{display:none}}
+/* One persistent navigation row, with the outline trigger outside the lesson art. */
+body.in-lesson .wrap{padding-top:0}
+body.in-lesson .where{margin:0;min-height:60px;padding:6px 0;box-sizing:border-box;gap:14px;clip-path:none;box-shadow:none;background:var(--bg);border:0;isolation:isolate}
+body.in-lesson .where::before{content:"";position:absolute;inset:0 -100vmax;background:var(--bg);z-index:-1;pointer-events:none}
+body.in-lesson .where.on::before{border-bottom:1px solid var(--line)}
+.where:not(.on) .wlabel,.where.on:not(:has(.wlabel:empty)) .wordmark{display:none}
+.where .wlabel{line-height:1.3}
+.where .wordmark{line-height:1.2;color:var(--brand-ink)}
+.where .burger{width:auto;gap:8px;margin:0 0 0 auto;padding:0 15px;border:0;border-radius:24px;background:var(--accent-soft);font:700 15px/1 var(--font-head);color:var(--link)}
+.where .burger svg{width:19px;height:19px}
+.where .burger:hover,.where .burger:active{background:var(--brand);color:white}
+.oside-top,.drawer-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 0 24px}
+.oside-top .otitle,.drawer-top .otitle{margin:0;color:white;font-weight:800}
+.oside-top .burger,.drawer-top .burger{margin:0;border-radius:50%}
+.oside-top :focus-visible,.drawer-top :focus-visible{outline:3px solid white;outline-offset:1px}
+.ohead .oprog{margin-top:0}
+dialog.drawer{overscroll-behavior:contain}
+html:has(dialog.drawer[open]){overflow:hidden}
+@media(min-width:1100px){
+ body.in-lesson:not(.outline-closed) .where:not(.on) .wordmark{display:none}
+ body.in-lesson:not(.outline-closed) .where:not(.on)::before{background:var(--band-bg)}
+ body.in-lesson:not(.outline-closed) .where:not(.on)::after{top:0}
+ body.in-lesson:not(.outline-closed) .where:not(.on){background:var(--band-bg)}
+}
+@media(max-width:540px){
+ .where .burger{padding:0 11px;gap:6px;font-size:14px}
+ .where .wordmark{font-size:17px}
+ .where .wlabel{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
 </style>
 
-<header class="top"><div class="top-in">
-  <a class="wordmark" href="#home">AI Basics Course</a>
-</div></header>
 <div class="shell">
   <aside class="outline" id="outline" aria-label="Course outline"></aside>
   <main class="wrap" id="app"></main>
@@ -2769,7 +2795,8 @@ let nextPointed = false;
 const OUTLINE_KEY = "wwai-outline-closed";
 const wideMQ = matchMedia("(min-width:1100px)");
 try { if(localStorage.getItem("ai-basics-preview:" + OUTLINE_KEY) === "1") document.body.classList.add("outline-closed"); } catch(e){}
-const BURGER_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>`;
+const OUTLINE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5h12M9 12h12M9 19h12"/><path stroke-width="3" d="M3 5h.1M3 12h.1M3 19h.1"/></svg>';
+const CLOSE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 const CHECK_SVG = `<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
 // Six icons, one per kind of block. Each sits beside its label and never stands alone. Emily drew them (Nov 22, 2026).
 const ICONS = {
@@ -2821,7 +2848,7 @@ function setMotion(on){
   document.querySelectorAll(".motionbtn").forEach(b => { b.textContent = on ? "Pause motion" : "Play motion"; b.setAttribute("aria-pressed", String(!on)); });
 }
 document.documentElement.classList.toggle("motion-paused", !motionOn);
-function burgerButton(label){ const b = el("button","burger",BURGER_SVG); b.type = "button"; b.setAttribute("aria-label",label); return b; }
+function burgerButton(label){ const b = el("button","burger",label==="Course outline" ? OUTLINE_ICON+"Outline" : CLOSE_ICON); b.type = "button"; b.setAttribute("aria-label",label); return b; }
 function syncBurger(){
   const b = document.querySelector(".where .burger"); if(!b) return;
   if(wideMQ.matches){
@@ -3081,7 +3108,7 @@ function renderLesson(n){
     document.querySelectorAll(".oparts button").forEach(b => {
       if(b.dataset.h === curK) b.setAttribute("aria-current","location"); else b.removeAttribute("aria-current");
     });
-    // Until the title scrolls away, the title already names the lesson, so the bar shows only the burger button.
+    // Show the current location after the lesson heading scrolls away.
     if(!cur){ const past = h1.getBoundingClientRect().bottom < 60; wlabel.textContent = past ? lessonLabel : ""; where.classList.toggle("on", past); return; }
     const m = cur.textContent.match(/^Part (\d+)\. (.*)$/);
     wlabel.textContent = m ? `${lessonLabel}, Part ${m[1]} of ${nParts}: ${m[2]}` : `${lessonLabel}: ${cur.textContent}`;
@@ -3393,14 +3420,18 @@ function mountOutline(n, heads, jump){
     const b = document.querySelector(".where .burger"); if(b) b.focus();
   });
   const stop = el("div","oside-top"); stop.append(sideClose);
-  outlineEl.replaceChildren(stop, buildOutline(n, heads, jump));
+  const sideNav = buildOutline(n, heads, jump);
+  stop.prepend(sideNav.querySelector(".otitle"));
+  outlineEl.replaceChildren(stop, sideNav);
   const close = burgerButton("Close course outline");
   close.addEventListener("click", () => drawer.close());
   const dtop = el("div","drawer-top"); dtop.append(close);
-  drawer.replaceChildren(dtop, buildOutline(n, heads, jump));
+  const drawerNav = buildOutline(n, heads, jump);
+  dtop.prepend(drawerNav.querySelector(".otitle"));
+  drawer.replaceChildren(dtop, drawerNav);
   if(drawer.open) drawer.close();
   document.body.classList.add("in-lesson");
-  const where = el("div","where");
+  const where = el("header","where");
   // Shares this bar's height as --where-h. Nothing uses it now that the practice flowchart is not pinned.
   if(window.ResizeObserver) new ResizeObserver(() => { if(where.isConnected && where.offsetHeight) document.documentElement.style.setProperty("--where-h", where.offsetHeight+"px"); }).observe(where);
   const wlabel = el("span","wlabel"); wlabel.setAttribute("aria-hidden","true");
@@ -3410,11 +3441,12 @@ function mountOutline(n, heads, jump){
       document.body.classList.remove("outline-closed");
       try { localStorage.setItem("ai-basics-preview:" + OUTLINE_KEY, "0"); } catch(e){}
       outlineEl.querySelector(".burger").focus();
-    } else { drawer.showModal(); const c = drawer.querySelector("[aria-current]"); if(c) c.focus(); }
+    } else { drawer.showModal(); close.focus({preventScroll:true}); }
     syncBurger();
   });
   // No Pause motion button in the header (Emily, Dec 4, 2026).
-  where.append(burger, wlabel);
+  const brand = el("a","wordmark","AI Basics Course"); brand.href = "#home";
+  where.append(brand, wlabel, burger);
   return {where, wlabel};
 }
 function buildOutline(n, heads, jump){
