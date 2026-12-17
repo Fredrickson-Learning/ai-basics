@@ -2150,7 +2150,23 @@ const LESSONS = [
     {t:"gate"},
     {t:"h", text:"Part 5. When the AI stops following your directions", why:""},
     {t:"p",html:`Yesterday, the AI used the three headings you asked for. Today, it gives you one long paragraph. You haven’t changed your directions. What happened?`},
-    {t:"p",html:`Start by asking where you gave the direction. That can help you decide what to try first.`},
+    {t:"sh",text:"Why does AI seem to forget?"},
+    {t:"cw",html:`<div><p><b>You can still scroll back and see a message even if the AI no longer sees it.</b></p><p>Each time you send a message, the app gathers information for that reply. Remember the context window from Part 1? It limits how much the model can work with at once. As the window fills, the app may summarize earlier messages or leave out details.</p></div><figure><svg viewBox="0 0 228 210" role="img" aria-label="Six chat bubbles gradually fill the available space in the context window.">
+<defs><clipPath id="cwInsidePart5"><rect x="5" y="5" width="218" height="200" rx="16"/></clipPath></defs>
+<g clip-path="url(#cwInsidePart5)"><g transform="translate(215 12) scale(-1 1)"><path class="b0" fill="#a3dbf5" d="M14 0 H92 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
+<g transform="translate(13 44) scale(1 1)"><path class="b1" fill="#a8e0d2" d="M14 0 H128 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
+<g transform="translate(215 76) scale(-1 1)"><path class="b2" fill="#a3dbf5" d="M14 0 H112 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
+<g transform="translate(13 108) scale(1 1)"><path class="b3" fill="#a8e0d2" d="M14 0 H152 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
+<g transform="translate(215 140) scale(-1 1)"><path class="b4" fill="#a3dbf5" d="M14 0 H144 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
+<g transform="translate(13 172) scale(1 1)"><path class="b5" fill="#a8e0d2" d="M14 0 H180 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g></g>
+<rect x="2" y="2" width="224" height="206" rx="19" fill="none" stroke="#0e4b50" stroke-width="3"/>
+</svg><button type="button" aria-label="Pause animation"></button></figure>`},
+    {t:"p",html:`Even when the AI receives your direction, it can still miss it. Here are three ways you could end up with that single paragraph.`},
+    {t:"table",plain:true,head:["What may have happened","Why the headings disappeared"],rows:[
+      ["The direction was missing.","The app summarized your earlier messages. The summary kept the topic of the update but left out the three headings."],
+      ["The AI overlooked it.","The model received the direction along with several pages of notes. It picked up the facts for the update but missed the formatting request."],
+      ["Two directions conflicted.","You asked for three headings but also said to match an example written as one paragraph. The AI followed the example’s format."]]},
+    {t:"p",html:`The reply alone can’t tell you which happened. Start by checking where you gave the direction.`},
     {t:"sh",text:"What’s going wrong?"},
     {t:"accs",hint:"Choose the situation that sounds most like yours.",items:[
       ["It followed my directions earlier in this chat.",`<p>In a long chat, the AI can overlook a detail. As the context window fills up, the app may also shorten or leave out earlier messages.</p><p><b>Try this first.</b> Repeat the exact direction at the end of your request. “Rewrite the update using three headings: Goal, Steps and Check.”</p><p>If the problem keeps coming back, start a fresh chat with a handoff note. This is a short summary of the work so far. Check it for missing directions before you paste it in.</p>`],
