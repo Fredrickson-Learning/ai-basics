@@ -1613,6 +1613,21 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 .file-group svg{width:32px}
 .file-detail dl div{grid-template-columns:1fr;gap:2px}
 }
+.nf{min-width:0;margin:0;border:1px solid var(--line);border-radius:16px;padding:1em;background:var(--surface);color:var(--ink);font:inherit}
+.nf legend{font-weight:700;padding:0 .45em}
+.nf input{position:absolute;opacity:0;width:1px;height:1px}
+.nf label{display:inline-block;width:33.333%;text-align:center;font-size:clamp(.78rem,3.4vw,1rem);padding:.7em 0;background:var(--bg);cursor:pointer;font-weight:700;border-radius:8px}
+.nf input:checked+label{background:#094f55;color:white}
+.nf input:focus-visible+label{outline:3px solid var(--ink);outline-offset:2px}
+.nf-body section{display:none;padding-top:1em;overflow-wrap:anywhere}
+#nf0:checked~.nf-body section:nth-child(1),#nf1:checked~.nf-body section:nth-child(2),#nf2:checked~.nf-body section:nth-child(3){display:block}
+.nf-body p,.nf-body blockquote{margin:.55em 0}
+.nf-body blockquote{padding:1em;background:var(--accent-soft);border-radius:12px}
+.nf .nf-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));padding:0;gap:5px;list-style:none;margin:.65em 0}
+.nf .nf-list li{margin:0;padding:.35em .65em;background:var(--bg);border-radius:6px;font-size:.9em;line-height:1.4}
+.nf summary{cursor:pointer;padding:.38em 0;font-weight:600}
+.nf details{border-top:1px solid var(--line)}
+@media print{.nf .nf-body section{display:block}.nf label{display:none}}
 </style>
 
 <header class="top"><div class="top-in">
@@ -2337,19 +2352,23 @@ const LESSONS = [
   terms: "",
   builds: "Give AI a goal, let it carry out multiple steps and check what it changed.",
   fits: "",
-    intro: "You’ve asked AI for help in a chat. What happens when you give it a task and let it decide how to get the work done?",
+    intro: "You’ve probably asked AI how to do something. What if you could hand over the task and let AI figure out how to get it done?",
   blocks: [
     {t:"h", text:"Part 1. Learn how an agent works", why:""},
     {t:"sh",text:"See an AI agent in action"},
-    {t:"p",html:`You need to catch up on a week of meetings. Watch how Claude uses a folder of transcripts to find out what happened and who needs to do what next.`},
-    {t:"html",html:`<figure style="margin:0"><a href="https://www.youtube.com/watch?v=UAmKyyZ-b9E" target="_blank" rel="noopener noreferrer" style="display:block"><img src="https://i.ytimg.com/vi/UAmKyyZ-b9E/maxresdefault.jpg" alt="" style="display:block;width:100%;border-radius:14px;margin-bottom:.6rem" onerror="this.hidden=true;this.style.display='none'">Watch Anthropic’s demo on YouTube (1 min 8 sec, opens in a new tab)</a></figure>`},
-    {t:"p",html:`This video shows an earlier version of Claude with separate Chat and Cowork tabs. If your workspace combines them, you can ask Claude to do the work in the same conversation.`},
-    {t:"acc",title:"Read the example",html:`<p>The user asks Claude for a recap of the week’s meetings and a list of action items, then selects a folder of meeting transcripts.</p><p>Claude’s progress list shows how it breaks down the task. It reads the transcripts, pulls out key points and looks for action items. Its plan also includes checking Google Calendar and preparing slides for a team meeting.</p>`},
+    {t:"p",html:`You’re taking over a project from another designer. The project folder contains dozens of files, and it’s difficult to tell what belongs where.`},
+    {t:"p",html:`Follow this walkthrough of a real Claude Desktop session using fictional project files. Compare the folder before and after the request. Which decisions did Claude make?`},
+    {t:"html",html:`<fieldset class="nf"><legend>Northline Bikes · Project handoff</legend><input type="radio" name="nf-step" id="nf0" checked><label for="nf0">1. Before</label><input type="radio" name="nf-step" id="nf1" ><label for="nf1">2. Request</label><input type="radio" name="nf-step" id="nf2" ><label for="nf2">3. After</label>
+<div class="nf-body" aria-live="polite"><section><b>24 files in one folder</b><p>Two storyboards have “final” in their names. Which one should the next designer use?</p><ul class="nf-list"><li>Handoff.txt</li><li>Pilot results.csv</li><li>Review recap.txt</li><li>Service desk storyboard FINAL.rtf</li><li>Service desk storyboard final - revised.rtf</li><li>Service desk storyboard v1.rtf</li><li>Service desk storyboard v2.rtf</li><li>Shift lead interview.txt</li></ul><details><summary>Show the other 16 files</summary><ul class="nf-list"><li>Alt text.txt</li><li>Asset tracker.csv</li><li>Brake wheel.svg</li><li>Counter card draft.rtf</li><li>Kickoff brief.rtf</li><li>Kickoff notes.txt</li><li>Mechanic interview.txt</li><li>Phone.svg</li><li>Pilot observations.txt</li><li>Pilot plan.rtf</li><li>Review comments.csv</li><li>SME notes.txt</li><li>Sample tickets.csv</li><li>Schedule.csv</li><li>Ticket.svg</li><li>VO take 2.txt</li></ul></details></section>
+<section><b>In a Claude Desktop conversation</b><p>We selected a working copy of the folder, allowed Claude to change files there and sent this request.</p><blockquote>Organize this project folder so a designer taking over the project can easily find what they need. Create folders and move files as appropriate. Don’t delete anything or change the contents of any files. If you’re unsure where something belongs, leave it for me to review. Work only in Northline - Working Copy.</blockquote><p>We left the folder names and the decision about where each file belonged up to Claude.</p></section>
+<section><b>7 new folders · 21 files moved</b><p>Open a folder to see what Claude put inside.</p><details><summary>01 Project plan</summary><ul class="nf-list"><li>Kickoff brief.rtf</li><li>Kickoff notes.txt</li><li>Schedule.csv</li></ul></details><details><summary>02 Research</summary><ul class="nf-list"><li>Mechanic interview.txt</li><li>Sample tickets.csv</li><li>Shift lead interview.txt</li><li>SME notes.txt</li></ul></details><details><summary>03 Storyboards</summary><ul class="nf-list"><li>Earlier versions / Service desk storyboard v1.rtf</li><li>Earlier versions / Service desk storyboard v2.rtf</li></ul></details><details><summary>04 Counter card</summary><ul class="nf-list"><li>Counter card draft.rtf</li></ul></details><details><summary>05 Media</summary><ul class="nf-list"><li>Asset tracker.csv</li><li>Audio / VO take 2.txt</li><li>Graphics / Alt text.txt</li><li>Graphics / Brake wheel.svg</li><li>Graphics / Phone.svg</li><li>Graphics / Ticket.svg</li></ul></details><details><summary>06 Reviews</summary><ul class="nf-list"><li>Review comments.csv</li><li>Review recap.txt</li></ul></details><details><summary>07 Pilot</summary><ul class="nf-list"><li>Pilot observations.txt</li><li>Pilot plan.rtf</li><li>Pilot results.csv</li></ul></details><p><b>Still at the top level</b></p><ul class="nf-list"><li>Handoff.txt</li><li>Service desk storyboard final - revised.rtf</li><li>Service desk storyboard FINAL.rtf</li></ul><p>Claude kept the handoff note easy to find. It also checked the review notes and found no agreement on whether to offer customers a text or let them choose a call or text. It left both storyboards for the designer to review.</p></section></div></fieldset>`},
+    {t:"acc",title:"Read the example",html:`<p>We gave Claude permission to change a working copy of a folder containing 24 files. We asked it to organize the project for another designer, preserve every file and leave anything uncertain for review.</p><p>Claude created seven folders for the project plan, research, storyboards, counter card, media, reviews and pilot. It moved 21 files and left the handoff note at the top level with two storyboards marked “final.” The storyboards disagreed about how to contact customers, and the review notes showed neither version had been approved. We checked that all 24 files were still there with their contents unchanged.</p>`},
     {t:"sh",text:"What is an agent?"},
-    {t:"p",html:`The person in the demo gave Claude a goal. Claude chose steps to reach it. That’s what makes this an example of an <b>AI agent</b>. An agent can use tools to take action and decide what to do next based on what it finds.`},
-    {t:"p",html:`Think about a messy project folder. You could ask for advice on organizing it and move the files yourself. Or you could give an agent access to a working copy and ask it to organize the files for you. It can create folders, move drafts and leave two storyboards marked “final” for you to review.`},
+    {t:"p",html:`You gave Claude a goal and access to a folder. Claude examined the files, decided how to group them, created folders and moved the files.`},
+    {t:"p",html:`An <b>AI agent</b> is an AI system that can work toward a goal by choosing and carrying out steps on your behalf. It can use tools to take actions and adjust what it does based on what it finds.`},
+    {t:"p",html:`You might already be using an agent without realizing it. In some AI apps, you can ask a question and delegate an entire task in the same conversation.`},
     {t:"acc",title:"What’s the difference between an agent and agentic AI?",html:`<p>An <b>agent</b> is an AI system that can work toward a goal and take actions on your behalf.</p><p><b>Agentic AI</b> is a broader term for AI that can decide which steps to take and carry them out with some independence.</p><p>You may hear both terms used at work. When someone describes a tool as agentic, ask what it can do without your involvement.</p>`},
-    {t:"frd",kind:"job",html:`${a(L.tool,"Choose the Right AI Tool for a Task")} helps you decide when a chat is enough and when to use an agent to work with files.`},
+    {t:"frd",kind:"job",html:`${a(L.tool,"Choose the Right AI Tool for a Task")} helps you decide which AI capabilities you need for the work you want to accomplish.`},
     {t:"sh",text:"How does an agent decide what to do?"},
     {t:"p", html:`An agent takes each action with a <b>tool</b>: one action the app lets the AI take, such as searching the web, reading a file or sending an email. The model chooses which tool to use next, and the app does the action. An agent can do only what its tools allow.`},
     {t:"acc",title:"What do different apps call agents and connectors?",html:`<p>Some apps use <b>agent</b> for an assistant that answers questions. Others let an agent change files or send messages. Check which actions it can take before giving it access.</p><p>A <b>connector</b> links your AI app to another service, such as Outlook. Look for settings labeled <b>Apps</b> or <b>Connected apps</b> and check what the connection allows the AI to read or change.</p>`},
