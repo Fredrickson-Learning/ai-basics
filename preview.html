@@ -4285,9 +4285,9 @@ function processTabs(b){
   const body=el("div","ptabs-body");
   body.tabIndex=0; body.id=id+"-p"; body.setAttribute("role","tabpanel"); fit.append(body);
   const scene=agentIllustration(b.steps[0][2]);
-  const copy=el("div","agent-copy");
+  const copy=el("div","pfit agent-copy");
   copy.setAttribute("aria-live","polite"); copy.setAttribute("aria-atomic","true");
-  // Keep the animated scene mounted and let only the active text set the height.
+  // Overlap the text panels so the tallest step sets the height at each screen width.
   const panels=b.steps.map((step,k)=>{
     const panel=el("div","agent-pair");
     const update=el("div","agent-update");
@@ -4312,7 +4312,7 @@ function processTabs(b){
   function draw(){
     tabs.forEach((t,k)=>{ const on = k === i; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
     body.setAttribute("aria-labelledby", tabs[i].id); panels.forEach((panel,k)=>{
-      panel.hidden = k!==i;
+      panel.classList.toggle("pghost",k!==i);
       panel.setAttribute("aria-hidden",String(k!==i));
     });
     scene.querySelectorAll("[data-at]").forEach(part=>part.classList.toggle("on",part.dataset.at.includes(String(i))));
