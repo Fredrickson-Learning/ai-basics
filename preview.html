@@ -4499,7 +4499,16 @@ function buildBlock(b, ctx, seg){
   const count = el("p","simsys");
   const line = el("p","bcard");
   const btns = el("div","bbtns");
-  b.piles.forEach((p, pi) => { const x = el("button", pi ? "btn ghost" : "btn", p); x.type = "button"; x.addEventListener("click", () => place(pi)); btns.append(x); });
+  b.piles.forEach((p, pi) => {
+    const x = el("button", pi ? "btn ghost" : "btn", p);
+    x.type = "button";
+    x.addEventListener("click", event => {
+      // The next line reuses this button. Ignore extra clicks in the same sequence.
+      if(event.detail > 1) return;
+      place(pi);
+    });
+    btns.append(x);
+  });
   const status = el("p","simnote"); status.hidden = true;
   ask.append(count, el("p","bq",`<b>${b.ask}</b>`), line, btns, status);
   thread.append(ask);
