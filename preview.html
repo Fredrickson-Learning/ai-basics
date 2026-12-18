@@ -323,6 +323,8 @@ p:empty,h2:empty,h3:empty,li:empty{display:none}
 .br-opt:hover:not(:disabled){border-color:var(--brand)}
 .br-opt:disabled{cursor:default}
 .br-opt.br-picked{border-color:var(--brand);background:var(--turn-soft);font-weight:600}
+.br-dialog .vendor-request{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin-top:12px;overflow-wrap:anywhere}
+@media(max-width:560px){.br-dialog .vendor-request{grid-template-columns:1fr;gap:0}.vendor-request span+b{margin-top:10px}}
 .br-dialog{border:1px solid var(--note-line);background:var(--note-bg);border-radius:8px;padding:12px 14px}
 .br-dialog .br-dlab{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--eyebrow)}
 .br-count{margin:0;font-size:14px;color:var(--muted)}
@@ -2550,11 +2552,13 @@ const LESSONS = [
     </ul>`},
     {t:"p", html:`When an agent has all three capabilities, a prompt injection could cause it to share confidential information without your knowledge.`},
     {t:"p", html:`You can reduce that risk before you start. To check published prices, the agent needs access to the supplier’s website. You can disconnect SharePoint and Outlook for this task if your app allows it.`},
-    {t:"sh", text:"Review requests before you approve them"},
-    {t:"p", html:`Depending on the app and your settings, an agent may pause and ask for permission before taking an action. This is called an <b>approval prompt</b>. Before you approve a request, check three things.`},
-    {t:"html", html:`<ul class="list"><li><b>The action.</b> What is the agent about to do?</li><li><b>The information.</b> Which files or data will it use?</li><li><b>The destination.</b> Where will the information go, and who will have access?</li></ul>`},
-    {t:"p", html:`If something doesn’t match the task you delegated, deny the request and pause the task while you investigate. Some actions can happen without an approval prompt. That’s why it’s important to check permissions before you begin.`},
-    {t:"branch", guided:true, title:"Help Dana research vendors", intro:"Dana is preparing a proposal for Acme. She wants an agent to compare the features and published prices of three learning platforms in a table.", start:"start", nodes:{
+    {t:"sh", text:"What should I check before approving an action?"},
+    {t:"p", html:`Depending on the app and your settings, an agent may ask for your permission before taking an action. This is called an <b>approval prompt</b>.`},
+    {t:"p", html:`Before you approve, check three things.`},
+    {t:"html", html:`<ul class="list"><li><b>Action.</b> What is the agent about to do?</li><li><b>Information.</b> Which files or data will it use?</li><li><b>Destination.</b> Where will the information go, and who will have access?</li></ul>`},
+    {t:"p", html:`If the request goes beyond your brief, deny it. You can always decide later whether to authorize the additional action.`},
+    {t:"p", html:`Some actions can happen without an approval prompt. Check the agent’s permissions before you begin.`},
+    {t:"branch", guided:true, title:"Help Dana research vendors", intro:"Dana is preparing a presentation for Acme’s leadership team. She asks an agent to create a table comparing the features and published prices of three learning platforms.", start:"start", nodes:{
       start:{say:"Acme’s project folder contains the platform list, interview transcripts, a training needs analysis and a confidential budget. The agent can already browse public websites.",q:"1. How should Dana set up the task?",choices:[
         ["Give the agent access to the Acme folder and ask it to use only the platform list.","brief"],
         ["Copy the three platform names into the brief and give the agent an empty working folder.","limited"],
@@ -2563,7 +2567,7 @@ const LESSONS = [
         ["brief",false,"The brief directs the agent to the right information, but it still has permission to read unrelated client files."],
         ["limited",true,"The agent has the names it needs for research and a place to save the table. It doesn’t need access to Acme’s confidential materials."],
         ["read",false,"Read-only access protects the originals from edits. The agent can still read confidential information it doesn’t need."]
-      ].map(([id,ok,feedback])=>[id,{ok,feedback,say:"Dana proceeds with just the three names and an empty folder. Two platforms publish their prices. The third requires visitors to submit a form to get a pricing guide. The agent pauses.",dialog:["Approval request","<b>Submit a pricing request to the vendor?</b><br><br>The form will send Dana’s name, her Fredrickson email address, her company name and an estimated number of learners to the vendor."],q:"2. What should Dana do next?",choices:[
+      ].map(([id,ok,feedback])=>[id,{ok,feedback,say:"Dana proceeds with just the three names and an empty folder. Two platforms publish their prices. The third requires visitors to submit a form to get a pricing guide. The agent pauses.",dialog:["Approval request",`<b>Submit a pricing request?</b><span class="vendor-request"><b>Action</b> <span>Submit an online form</span> <b>Information</b> <span>Dana’s name, work email, company and estimated number of learners</span> <b>Destination</b> <span>The learning platform vendor</span></span>`],q:"2. What should Dana do next?",choices:[
         ["Approve the request so the agent can complete all three comparisons.","submit"],
         ["Ask the agent to remove the learner estimate and submit the remaining information.","partial"],
         ["Deny the request and ask the agent to flag prices that aren’t publicly available.","decline"]]}])),
