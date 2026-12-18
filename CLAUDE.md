@@ -55,7 +55,7 @@ Publish only when the user says so. Then follow these steps in order:
 - Make one branch per change. Merging to `main` deploys the live site, so nothing goes to `main` without the user's OK.
 - Before you open a pull request, run `/code-review --include-nits` on the branch. Fix what it finds, or tell the user why you left a finding.
 - You can't merge to `main`. `.claude/settings.json` blocks the merge commands and the usual forms of a push to `main`. It can't catch every form, so never push from a checkout on `main`. The user merges each pull request in GitHub. Don't remove or work around these rules.
-- After a branch is merged, delete the branch and its worktree, with the user's OK.
+- At the start of every session, clean up merged work on this computer without asking. In the main folder, run `git fetch --prune` and `git pull --ff-only`. Then, for each branch other than `main` that `git branch --merged main` lists, remove its worktree with `git worktree remove` (never `--force`) and delete the branch with `git branch -d` (never `-D`). Git refuses both when work would be lost, so skip anything git refuses. List what you deleted. Ask before you delete any other branch or worktree.
 - This repo and its live site are public. Never commit client names, the three course plan files, handoff notes or review files. The `.gitignore` blocks those files. Never force-add one.
 - To preview the course, start the server in `.claude/launch.json`. It runs on port 8765. The working copy is at `/preview.html`.
 
