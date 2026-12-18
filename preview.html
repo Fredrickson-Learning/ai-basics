@@ -3009,8 +3009,6 @@ function renderHome(){
   const wrap = el("div","home");
   wrap.append(el("div","stack hero",`<p class="eyebrow ico">${icon("clock")}About 2 hours</p>
     <h1>Welcome to the AI Basics Course</h1>
-    <p class="lede">You may already use AI to draft emails, summarize documents or brainstorm ideas. But how do you know when to trust its answers? Or whether there’s a better way to get the work done?</p>
-    <p class="lede">In this course, you’ll practice the skills of an AI Practitioner at Fredrickson.</p>
     <p><b>Last updated ${UPDATED}.</b></p>`));
   // The hero has one text link: new learners see all lessons; anyone who took the Skill Check sees their results.
   const back = !!(getCheck() || ckSkipped() || setupDone() || done.length);
@@ -3022,6 +3020,9 @@ function renderHome(){
     hl.addEventListener("click", () => { ck = ckLoad(saved0.answers); });
     hgo.append(hl); wrap.lastChild.append(hgo);
   }
+  wrap.append(el("div","stack",`
+    <p>You may already use AI to draft emails, summarize documents or brainstorm ideas. But how do you know when to trust its answers? Or whether there’s a better way to get the work done?</p>
+    <p>In this course, you’ll practice the skills of an AI Practitioner at Fredrickson.</p>`));
   wrap.append(el("section","stack",`<h2>What does it mean to be an AI Practitioner?</h2>
     <p>At Fredrickson, an <b>AI Practitioner</b> uses AI effectively, responsibly and independently in everyday work.</p>
     <ul class="list">
