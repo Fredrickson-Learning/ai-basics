@@ -1749,6 +1749,7 @@ html:has(dialog.drawer[open]){overflow:hidden}
 .start-overview li{padding:10px 0 10px .5em;border-top:1px solid var(--line)}
 .start-overview li::marker{color:var(--brand-ink);font-weight:700}
 .start-overview li b{display:inline-block;width:9em;color:var(--brand-ink)}
+@media(min-width:741px){.context-overview li > span{display:grid;grid-template-columns:10em 1fr}.context-overview li b{width:auto}}
 @media(max-width:740px){.start-overview li b{display:block;width:auto}}
 </style>
 
@@ -2214,11 +2215,10 @@ const LESSONS = [
   terms: "",
   builds: "Choose what to share, decide where instructions belong and write a prompt for the task.",
   fits: "",
-  intro: "The same prompt can produce very different replies. Learn how to choose what to share with AI, what to leave out and where to put it.",
+  intro: "The same prompt can produce very different replies. What makes the difference?",
   blocks: [
-    {t:"h", text:"Part 1. See what the AI reads", why:""},
-    {t:"p", html:`You send a colleague a storyboard and ask, “Can you review this and suggest improvements?”`},
-    {t:"p", html:`Would they know who the learners are or which parts of the draft you’re allowed to change? AI needs those details, too.`},
+    {t:"h", text:"Part 1. What information can AI see?", why:""},
+    {t:"p", html:`Suppose you described the learners in a different chat. Will the app include that detail when you ask for feedback here?`},
     {t:"sh", text:"What is context?"},
     {t:"p", html:`Each time you send a message, the app puts together information for the model to use in its reply. That information is called <b>context</b>. Your prompt is one part of it.`},
     {t:"html",html:`<figure class="context-merge" aria-label="How the app puts context together for one reply">
@@ -2258,8 +2258,8 @@ const LESSONS = [
         ["Acme’s expert feedback on the first draft.",0,"Claude can check whether the new draft addresses each comment."]]},
     {t:"statement",text:"Give the AI what it needs for this task. Leave out anything that could distract it or lead it in the wrong direction."},
     {t:"gate"},
-    {t:"h",text:"Part 2. Decide where your instructions belong",why:""},
-    {t:"p",html:`You ask AI to write in plain language. It does. The next day, you start a new chat and find yourself typing the same direction again. Which instructions are worth saving?`},
+    {t:"h",text:"Part 2. Where should I put my instructions?",why:""},
+    {t:"p",html:`Instructions are part of the context for a reply. If you want plain language in every draft, where can you save that direction so you don’t have to repeat it in each chat?`},
     {t:"sh",text:"Where should this direction apply?"},
     {t:"p",html:`Think about Dana’s storyboard review. Some directions belong to this one review. Others apply to the whole Acme project or to Dana’s work across clients.`},
     {t:"scopeRows",rows:[
@@ -2268,7 +2268,7 @@ const LESSONS = [
       ["Across my work","Custom instructions","Use plain language and explain recommendations with examples."]]},
     {t:"p",html:`Use custom instructions for your usual preferences. In ChatGPT, project instructions take priority over your general custom instructions inside that project.`},
     {t:"acc",title:"What about memory?",html:`<p>With memory enabled, the app may bring details from earlier chats into a new one. It might remember that you’re an instructional designer or that you prefer tables.</p><p>For an important rule, write it where it belongs and check that the AI followed it.</p>`},
-    {t:"sh",text:"See what happens when you save a direction"},
+    {t:"sh",text:"What changes when I save a direction?"},
     {t:"sim",prompt:"Try the same direction in a prompt and in custom instructions. Watch what happens in the second chat.",unit:"Rule",label:"Put the rule in",newChat:"New chat, different task",
       settings:[["Prompt"],["Custom instructions"]], start:0, ruleIn:1, quickDemo:true,
       bestLabel:"Best place for this rule",
@@ -2303,7 +2303,7 @@ const LESSONS = [
     {t:"frd", kind:"job", html:`${a(L.directions,"Get AI to Follow Your Directions")} shows how to set up custom instructions in Claude, ChatGPT and Copilot.`},
     {t:"statement",text:"Save what stays the same. Put what changes in your prompt."},
     {t:"gate"},
-    {t:"h",text:"Part 3. Write an effective prompt",why:""},
+    {t:"h",text:"Part 3. How do I explain what I need?",why:""},
     {t:"p",html:`Dana has saved Acme’s standing instructions. Now she needs feedback on one storyboard. What does she still need to tell the AI?`},
     {t:"sh",text:"Build a prompt for the storyboard review"},
     {t:"p",html:`Use these five questions to decide what to include in a prompt. You can skip any that don’t apply or that your conversation or project already answers.`},
@@ -2318,8 +2318,8 @@ const LESSONS = [
     {t:"write",eyebrow:"Practice",unit:"prompt",rows:6,q:"An HR lead needs to approve a 90-minute workshop where new managers practice giving feedback. You’ve attached last year’s agenda. Write a prompt for a new agenda that keeps the role-play and shows the timing and materials for each activity.",model:"Draft a 90-minute feedback workshop agenda for new managers to practice giving feedback. The HR lead will review it for approval. Use last year’s attached agenda as a starting point and keep the role-play. Give me a table with each activity, its duration and the materials needed. Check that the times add up to 90 minutes.",checks:["Did you say what the managers should practice and who will approve the agenda?","Did you name the attached agenda and specify what to keep?","Did you include the time limit and ask for timing and materials for each activity?"]},
     {t:"statement",text:"Give the AI enough detail to do the task and enough direction to produce something you can use."},
     {t:"gate"},
-    {t:"h", text:"Part 4. Put files where the AI can read them", why:""},
-    {t:"p",html:`Dana needs AI to read a file. Should she attach a copy, save it for several chats or connect to the place where the file is kept?`},
+    {t:"h", text:"Part 4. How do I give AI access to my files?", why:""},
+    {t:"p",html:`Dana’s prompt explains how to review the storyboard. The app also needs access to the storyboard itself. Should she attach a copy, save it for several chats or connect to the place where the file is kept?`},
     {t:"sh",text:"Which option fits your task?"},
     {t:"filemap",label:"Choose a situation to see which file the AI can read and what to check.",groups:[
       {kind:"copy",title:"I need it once",items:[
@@ -2345,9 +2345,9 @@ const LESSONS = [
       ["Can AI change the original?","No","No","Only with edit permissions"],
       ["When to use it","One task","Several related chats","Information that changes often"]]},
     {t:"acc",title:"What do different apps call a project?",html:`<p>In Claude and ChatGPT, look for <b>Projects</b>. In Copilot, you may see <b>Projects</b>, <b>Workspaces</b> or <b>Notebooks</b>. In Gemini, look for <b>Notebooks</b>. Check how your app handles files and updates before relying on a saved copy.</p>`},
-    {t:"sh", text:"Learn how connectors work"},
+    {t:"sh", text:"How do connectors work?"},
     {t:"p", html:`A connector can help you find a file without downloading and uploading it. Ask for the source link and open it to confirm the AI used the right file. If you can’t verify the source, provide an approved copy instead.`},
-    {t:"sh", text:"Turn on web search"},
+    {t:"sh", text:"When should I use web search?"},
     {t:"p", html:`Files and connectors give the AI facts you already have. Web search gives it facts it doesn’t have, such as news from this week. Turning it on lets your AI app include facts newer than what the model learned, with links to the sources so you can check them.`},
     {t:"p", html:`<b>Is it safe to turn on?</b> Yes. Web search is a setting in your own account. Turning it on installs nothing on your computer. The app sends a few search words to a search service. In Copilot, that service is Bing, and it follows its own data rules, which are separate from your work chats. Keep client names and details out of your searches. You don’t need to ask IT first. Fredrickson’s admins control which settings you see.`},
     {t:"html", html:`<p>As of November 2026, here’s where each app keeps the setting.</p><ul class="list"><li><b>Copilot:</b> In the Copilot app, select the gear next to your name in the lower left. Select <b>Personalization</b> &gt; <b>Advanced</b>, then turn on <b>Web search</b>. In a browser, select <b>... Settings and more</b> &gt; <b>Chat settings</b> &gt; <b>Personalization</b> &gt; <b>Advanced</b>. If the setting is missing, Fredrickson has turned it off.<img class="shot" style="margin-top:10px" src="img/copilot-web-search.png" width="550" height="115" alt="Copilot Settings, Advanced section, with the Web search switch outlined" loading="lazy"><!-- screenshot checked Nov 23, 2026 --></li><li><b>ChatGPT:</b> ChatGPT has no setting that keeps search on, and it may search on its own. To make it search, type <b>/</b> in the message box and choose <b>Search</b>. Or type “Search the web and cite current sources” in the prompt.</li><li><b>Claude:</b> In the newer Claude app, including the desktop app, you won’t find a web search switch. Claude searches the web on its own when a question needs it. In an older version, select <b>+</b> in the message box, then select <b>Web search</b>. A check mark shows that web search is on.</li></ul>`},
@@ -2355,8 +2355,8 @@ const LESSONS = [
     {t:"p",html:`Some AI tools can also organize and edit files on your computer. Lesson 3 shows how to use those capabilities safely.`},
     {t:"frd", kind:"job", html:`${a(L.directions,"Get AI to Follow Your Directions")} shows how to set up projects in Claude, ChatGPT and Copilot.`},
     {t:"gate"},
-    {t:"h", text:"Part 5. When the AI stops following your directions", why:""},
-    {t:"p",html:`Yesterday, the AI used the three headings you asked for. Today, it gives you one long paragraph. You haven’t changed your directions. What happened?`},
+    {t:"h", text:"Part 5. What if AI stops following my directions?", why:""},
+    {t:"p",html:`You’ve shared the right files and asked for feedback under three headings. The first review follows that format. Several messages later, you get one long paragraph. What changed?`},
     {t:"sh",text:"Why does AI seem to forget?"},
     {t:"cw",html:`<div><p><b>You can still scroll back and see a message even if the AI no longer sees it.</b></p><p>Each time you send a message, the app gathers information for that reply. Remember the context window from Part 1? It limits how much the model can work with at once. As the window fills, the app may summarize earlier messages or leave out details.</p></div><figure><svg viewBox="0 0 228 210" role="img" aria-label="Six chat bubbles gradually fill the available space in the context window.">
 <defs><clipPath id="cwInsidePart5"><rect x="5" y="5" width="218" height="200" rx="16"/></clipPath></defs>
@@ -2381,7 +2381,7 @@ const LESSONS = [
       ["It’s following the wrong directions.",`<p>You asked for a short update but shared a long report as an example. The AI may have copied its length along with its tone.</p><p><b>Try this first.</b> Say which parts to copy. “Match the tone of the example. Keep the update under 100 words.” If the problem continues, look for conflicting directions in the project, custom instructions or saved memories.</p>`],
       ["It’s ignoring information in my file.",`<p>The draft uses an old client term. The AI may have used an outdated guide or missed the relevant passage, especially if the page is a scan.</p><p><b>Try this first.</b> Check the file version. Ask the AI to quote the naming rule and identify the page. Compare both with the original. If the passage is missing or wrong, paste the approved wording into your prompt and check the revised draft.</p>`]
     ]},
-    {t:"sh",text:"Make directions easier to follow"},
+    {t:"sh",text:"How can I make my directions clearer?"},
     {t:"p",html:`<b>1. Make directions specific.</b> Describe what you want to see in the reply so you can check it.`},
     {t:"table",plain:true,head:["Vague direction","Direction you can check"],rows:[
       ["Keep it professional.","Use the client’s full name and spell out each acronym."],
@@ -2409,7 +2409,7 @@ const LESSONS = [
     {t:"frd",kind:"job",html:`${a(L.directions,"Get AI to Follow Your Directions")} shows what to check when AI misses a direction and how to revise your request.`},
     {t:"statement",text:"When the AI misses a direction, check where you gave it, whether the AI can still access it and whether anything conflicts with it. Then check the revised result yourself."},
     {t:"gate"},
-    {t:"h", text:"Part 6. Check whether an AI response is accurate", why:""},
+    {t:"h", text:"Part 6. How do I check an AI response for accuracy?", why:""},
     {t:"p",html:`You can give AI a clear prompt, attach the right files and get exactly the format you requested. The answer can still be wrong.`},
     {t:"sh",text:"Why can a wrong answer sound so convincing?"},
     {t:"p",html:`The model builds a reply by predicting what comes next. When a detail is missing, it may fill the gap with something that sounds plausible. An invented fact, quotation or source presented as real is called a <b>hallucination</b>.`},
@@ -2428,13 +2428,13 @@ const LESSONS = [
     {t:"p",html:`The policy contradicts the draft. Dana corrects the limit to <b>$500</b>, marks the old figure as outdated in her project notes and checks every example and quiz answer that uses the limit.`},
     {t:"statement",text:"Check each important claim against a current source. Correct what the source contradicts. Remove or confirm what the source doesn’t establish."},
     {t:"gate"},
-    {t:"h",text:"Part 7. Revisit how you use AI",why:""},
-    {t:"p",html:`A few months ago, Dana asked AI to review a storyboard. It skipped the notes under each slide, so she started copying them into a separate document. She still does that for every review.`},
+    {t:"h",text:"Part 7. When should I revisit how I use AI?",why:""},
+    {t:"p",html:`What if you checked a response months ago and found a problem? The app may have changed since then. A few months ago, Dana asked AI to review a storyboard. It skipped the notes under each slide, so she started copying them into a separate document. She still does that for every review.`},
     {t:"p",html:`Then a colleague mentions that their approved app can now read speaker notes. Can Dana skip the copying step?`},
     {t:"sh",text:"Give an old task another try"},
     {t:"p",html:`AI apps change. A task you ruled out may be worth another try, and a process you rely on may start giving you different results. You don’t need to follow every release. Pay attention when a change affects work you do.`},
     {t:"p",html:`Dana tests a short sample deck she knows well. She asks the app to list the notes for each slide, then compares the reply with the original. It gets the first two right but misses a reminder on slide three. For now, she keeps copying the notes.`},
-    {t:"sh",text:"Decide what’s worth changing"},
+    {t:"sh",text:"What’s worth changing?"},
     {t:"p",html:`When you hear about a relevant update or notice a change in results, consider these questions.`},
     {t:"html",html:`<ul class="list"><li>What did I stop asking AI to do because it didn’t work?</li><li>Which manual step could I try skipping?</li><li>What would I need to check before I relied on the new approach?</li></ul>`},
     {t:"frd",kind:"kb",html:`The ${kbLink("AI Knowledge Base")} has job aids for approved tools and examples of how Fredrickson colleagues use AI in their work.`},
@@ -3141,6 +3141,25 @@ function renderLesson(n){
       </ol>
       <p>These decisions build on one another. Your task helps you choose an app. The app determines which models you can use, and the model determines which thinking settings you can adjust.</p>
       <p>By the end of the lesson, you’ll be able to choose a setup for a task of your own and decide what to save for next time.</p>
+    `));
+  }
+
+  if(n === 1){
+    root.append(el("div","start-overview context-overview",`
+      <h2>What will I learn in this lesson?</h2>
+      <p>In Lesson 1, you decided where and how to start a task with AI. Now you’ll learn how to give AI the information it needs to complete that task.</p>
+      <p>Imagine you’re asking a colleague to review a storyboard. You’d probably explain who the learners are, what the course should accomplish and which parts of the storyboard they can change. AI needs those details, too.</p>
+      <p>In this lesson, you’ll explore six questions.</p>
+      <ol>
+        <li><span><b>Context</b> What information can AI actually see?</span></li>
+        <li><span><b>Instructions</b> Where should I put directions I want AI to follow?</span></li>
+        <li><span><b>Prompts</b> How do I explain what I need?</span></li>
+        <li><span><b>Files</b> How do I make sure AI can access my materials?</span></li>
+        <li><span><b>Troubleshooting</b> What if AI stops following my directions?</span></li>
+        <li><span><b>Verification</b> How do I know whether the response is accurate?</span></li>
+      </ol>
+      <p>The instructions you write, the files you share and the messages you send can all contribute to the context AI uses to generate a response. Understanding how context works will help you figure out why you didn’t get the response you expected.</p>
+      <p>By the end of this lesson, you’ll be able to prepare a request, troubleshoot a poor response and check the results before using them.</p>
     `));
   }
 
