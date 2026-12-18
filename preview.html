@@ -1428,7 +1428,7 @@ body.in-lesson .where:not(.on)::after{content:"";position:absolute;left:-100vmax
 .note.std::after,.note.faq::after,.note.tip::after{position:absolute;left:70px;top:20px;height:30px;display:flex;align-items:center;margin:0;font:800 12px/1.3 var(--font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--brand-ink)}
 .note.std::after{content:"Note"}
 .note.faq::after{content:"Common question"}
-.note.tip::after{content:"Note"}
+.note.tip::after{content:"Notes"}
 @media (max-width:600px){
   .note.std,.note.faq,.note.tip{padding-left:20px;padding-right:20px}
   .note.std::before,.note.faq::before,.note.tip::before{left:20px}
@@ -1859,8 +1859,7 @@ const LESSONS = [
       ["Making a first draft of slides or a document","Well, when you give it your material and an example to follow, and tell it who will read the draft.","Every fact against your material, and whether the draft makes the points you would make. Be cautious - research has shown people trust polished drafts more than they should."],
       ["A fact nobody wrote down","Poorly. It fills the gap with a guess that sounds sure.","The fact itself. Ask the person who knows."],
       ["Sources that disagree","Poorly. It may pick one answer, often the most common one, and leave out the other.","Every number and name the sources give, side by side. Ask the AI to show each answer with its quote."]]},
-    {t:"note", html:`<b>Check early steps most carefully.</b> Every later step builds on an early step, so the AI repeats an early mistake in each step that follows.`},
-    {t:"p", html:`If you’re still learning a kind of work, write the first draft yourself. When the AI writes the draft, you don’t get that practice. If a part of the work depends on your own judgment and no file can check it, do that part yourself.`},
+    {t:"note", html:`<b>Check early steps most carefully.</b> Every later step builds on an early step, so the AI repeats an early mistake in each step that follows.<br><br><b>If you’re still learning a kind of work, write the first draft yourself.</b> When the AI writes the draft, you don’t get that practice. If a part of the work depends on your own judgment and no file can check it, do that part yourself.`},
     {t:"split", title:"Help Dana decide when to use AI", intro:"Dana has one week to outline a course on expense approvals for Acme’s new managers. Acme gave Fredrickson written permission to use AI. Dana shared three expert interview transcripts with an approved AI tool in her work account. She has written learning objectives for many courses. Acme sent her a list of the topics it wants covered.", prompt:"For each step, decide how AI could help and where it might go wrong.",
       aria:"how well AI fits the task", soft:{0:1,1:1,4:1}, okHead:"That’s right.", noHead:"Not quite.",
       choices:["AI has everything it needs in the files","Dana should write first and ask AI to review","Dana can do this in seconds herself"],
