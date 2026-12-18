@@ -728,6 +728,16 @@ html.motion-paused body.in-lesson .shell,html.motion-paused body.in-lesson .outl
 .oparts button[aria-current],.oparts a[aria-current]{color:var(--brand-ink);font-weight:700}
 dialog.drawer{margin:0;inset:0 auto 0 0;height:100%;max-height:none;width:min(340px,88vw);max-width:none;padding:0;border:0;background:var(--surface);color:var(--ink);overflow-y:auto}
 dialog.drawer::backdrop{background:rgba(11,61,69,.5)}
+/* xAPI email box: shown only when xAPI is switched on (see XAPI in the script). */
+dialog.xapi-box{width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 32px);box-sizing:border-box;overflow-y:auto;padding:28px;border:0;border-radius:16px;background:var(--bg);color:var(--ink);box-shadow:0 12px 40px rgba(11,61,69,.3)}
+dialog.xapi-box::backdrop{background:rgba(11,61,69,.5)}
+dialog.xapi-box h2{margin:0 0 14px}
+dialog.xapi-box p{margin:0 0 12px}
+dialog.xapi-box label{display:block;font-weight:700;margin-top:4px}
+dialog.xapi-box input{display:block;width:100%;box-sizing:border-box;padding:11px 14px;margin-top:6px;border:1.5px solid var(--field-line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+dialog.xapi-box input:focus{outline:3px solid var(--brand-ink);outline-offset:2px}
+dialog.xapi-box .xapi-err{margin:8px 0 0;padding:8px 12px;border-left:4px solid var(--bad);background:var(--bad-soft)}
+dialog.xapi-box .xapi-acts{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 12px}
 .drawer-top{position:sticky;top:0;z-index:1;display:flex;justify-content:flex-start;padding:10px 14px 10px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
 .drawer .onav{padding-top:12px}
 section.seg h2{scroll-margin-top:64px}
@@ -2938,11 +2948,207 @@ const PART_KEY = "wwai-part";
 // Part checks: one question at the top of a part. Saves the learner's pick, whether it was the best answer, and whether they skipped the part.
 // Saved by lesson and part, such as "1-2", so the end of the course can add them up into a result later.
 function getParts(){ try { return JSON.parse(localStorage.getItem("ai-basics-preview:" + PART_KEY) || "{}"); } catch(e){ return {}; } }
-function setPart(n, k){ try { const p = getParts(); if(!(p[n] >= k)){ p[n] = k; localStorage.setItem("ai-basics-preview:" + PART_KEY, JSON.stringify(p)); } } catch(e){} }
+function setPart(n, k){ try { const p = getParts(); if(!(p[n] >= k)){ p[n] = k; localStorage.setItem("ai-basics-preview:" + PART_KEY, JSON.stringify(p)); xapiPartReached(n, k); } } catch(e){} }
 const SETUP_KEY = "wwai-setup";
 function setupDone(){ try { return localStorage.getItem("ai-basics-preview:" + SETUP_KEY) === "1"; } catch(e){ return false; } }
 function setSetupDone(){ try { localStorage.setItem("ai-basics-preview:" + SETUP_KEY, "1"); } catch(e){} }
 function setDone(i){ try { const d = getDone(); if(!d.includes(i)){ d.push(i); localStorage.setItem("ai-basics-preview:" + KEY, JSON.stringify(d)); } } catch(e){} }
+
+/* ---------- xAPI: learner records sent to a learning record store (LRS) ----------
+   The switch: while XAPI.endpoint is empty, the course shows no email box, saves no records and makes no network calls.
+   Emily pastes the LRS address, key and secret herself. Claude never types keys.
+   preview.html points at the test LRS. The publish step in CLAUDE.md swaps in the live LRS for index.html.
+   A learner is named only by mbox_sha1sum: a SHA-1 hash of "mailto:" plus their lowercased work email. The email itself is never saved or sent.
+   Records: lesson opened, part reached, Knowledge Check answer, Knowledge Check score, lesson finished, Skill Check answer, Skill Check finished.
+   Never recorded: anything typed in a text box, practice items (pq, sort and other unscored activities) and anything in review mode (?review).
+   Activity IDs are built at runtime from the lesson number, the part and a short hash of the question text, so content edits never need an ID list. */
+const XAPI = {
+  endpoint: "", // the LRS's xAPI endpoint, as Veracity shows it. Empty means switched off.
+  key: "",      // the send-only key's username ("Write xAPI Permission" on, "Read xAPI Permission" off)
+  secret: "",   // the send-only key's password
+  version: "preview", // the course version in every record. The publish step sets it to the publish date, such as "2026-12-21".
+  domain: "fredricksonlearning.com" // the email box accepts only emails at this domain. Empty accepts any email.
+};
+const XAPI_ON = !!XAPI.endpoint && !new URLSearchParams(location.search).has("review") && !!(window.crypto && crypto.subtle && window.TextEncoder);
+const XAPI_BASE = "https://fredrickson-learning.github.io/ai-basics/xapi/";
+const XAPI_LEARNER_KEY = "wwai-xapi-learner"; // the hash, never the email
+const XAPI_SKIP_KEY = "wwai-xapi-skip";       // "1" when the learner chose not to be recorded
+const XAPI_QUEUE_KEY = "wwai-xapi-queue";     // records not yet accepted by the LRS
+const XAPI_QUEUE_MAX = 500;
+function xapiLearner(){ try { return localStorage.getItem("ai-basics-preview:" + XAPI_LEARNER_KEY) || ""; } catch(e){ return ""; } }
+function xapiSkipped(){ try { return localStorage.getItem("ai-basics-preview:" + XAPI_SKIP_KEY) === "1"; } catch(e){ return false; } }
+function xapiQueue(){ try { const q = JSON.parse(localStorage.getItem("ai-basics-preview:" + XAPI_QUEUE_KEY) || "[]"); return Array.isArray(q) ? q : []; } catch(e){ return []; } }
+function xapiSaveQueue(q){ try { localStorage.setItem("ai-basics-preview:" + XAPI_QUEUE_KEY, JSON.stringify(q.slice(-XAPI_QUEUE_MAX))); } catch(e){} }
+// Plain text from course HTML. DOMParser builds an inert document, so nothing in the HTML loads or runs.
+function xapiText(html){ return new DOMParser().parseFromString(String(html), "text/html").body.textContent.replace(/\s+/g, " ").trim(); }
+// A short, stable hash for activity IDs (FNV-1a, 8 hex digits). Not for privacy: the learner hash uses SHA-1 below.
+function xapiHash(s){ let h = 0x811c9dc5; for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, "0"); }
+function xapiUUID(){
+  if(crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+  const h = [...b].map(x => x.toString(16).padStart(2, "0")).join("");
+  return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
+}
+const XAPI_TYPE = t => "http://adlnet.gov/expapi/activities/" + t;
+function xapiActivity(path, type, name, more){ return { objectType: "Activity", id: XAPI_BASE + path, definition: { type: XAPI_TYPE(type), name: { "en-US": name }, ...more } }; }
+const xapiCourse = () => xapiActivity("course", "course", "AI Basics");
+const xapiLesson = n => xapiActivity(`lesson-${n+1}`, "lesson", `Lesson ${n+1}. ${xapiText(LESSONS[n].title)}`);
+const xapiSkillCheck = () => xapiActivity("skill-check", "assessment", "AI Skill Check");
+// The part a heading starts: "Part 2. ..." is part-2, and the Knowledge Check heading is knowledge-check.
+function xapiPartPath(text){ const m = /^Part (\d+)\./.exec(text); return m ? `part-${m[1]}` : /^Knowledge Check/.test(text) ? "knowledge-check" : "section-" + xapiHash(text); }
+const XAPI_LETTERS = "abcdefghijklmnopqrstuvwxyz";
+// A multiple-choice question as an xAPI interaction. Choice ids are letters, so "b" is the second choice.
+function xapiQuestion(path, q, choices, correct){
+  const text = xapiText(q);
+  return xapiActivity(`${path}/question-${xapiHash(text)}`, "cmi.interaction", text, {
+    interactionType: "choice",
+    choices: choices.map((c, i) => ({ id: XAPI_LETTERS[i], description: { "en-US": xapiText(c) } })),
+    ...(correct == null ? {} : { correctResponsesPattern: [XAPI_LETTERS[correct]] })
+  });
+}
+// Adds one record to the queue, then tries to send the queue. The actor is added at send time, so records made
+// before the learner types their email wait in this browser, and a learner who skips has them deleted.
+function xapiRecord(verb, object, parent, result){
+  try {
+    if(!XAPI_ON || xapiSkipped()) return;
+    const ctxActs = { grouping: [xapiCourse()] };
+    if(parent) ctxActs.parent = [parent];
+    const st = {
+      id: xapiUUID(), timestamp: new Date().toISOString(),
+      verb: { id: "http://adlnet.gov/expapi/verbs/" + verb, display: { "en-US": verb } },
+      object,
+      context: { platform: "AI Basics course", language: "en-US", contextActivities: ctxActs,
+        extensions: { [XAPI_BASE + "ext/course-version"]: XAPI.version } }
+    };
+    if(result) st.result = result;
+    const q = xapiQueue(); q.push(st); xapiSaveQueue(q);
+    xapiFlush();
+  } catch(e){}
+}
+// Sends up to 50 queued records in one request. What happens to them depends on the LRS's answer:
+// 2xx: saved, so they leave the queue. 409: the LRS already has them (an earlier send got through), so they leave the queue.
+// 400: the LRS will never accept them, so they leave the queue with a console warning instead of blocking every later record.
+// Anything else (no network, a wrong key, an LRS outage): they stay and go again on the next record, page load or reconnect.
+let xapiSending = false;
+async function xapiFlush(){
+  const who = xapiLearner();
+  if(!XAPI_ON || !who || xapiSkipped() || xapiSending) return;
+  const batch = xapiQueue().slice(0, 50);
+  if(!batch.length) return;
+  xapiSending = true;
+  let again = false;
+  try {
+    const r = await fetch(XAPI.endpoint.replace(/\/*$/, "/") + "statements", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Basic " + btoa(XAPI.key + ":" + XAPI.secret), "X-Experience-API-Version": "1.0.3" },
+      body: JSON.stringify(batch.map(s => ({ ...s, actor: { objectType: "Agent", mbox_sha1sum: who } })))
+    });
+    if(r.ok || r.status === 409 || r.status === 400){
+      if(r.status === 400) console.warn("xAPI: the LRS refused " + batch.length + " records as invalid and they were dropped.");
+      const sent = new Set(batch.map(s => s.id));
+      const left = xapiQueue().filter(s => !sent.has(s.id));
+      xapiSaveQueue(left);
+      again = left.length > 0;
+    }
+  } catch(e){}
+  finally { xapiSending = false; }
+  if(again) xapiFlush();
+}
+if(XAPI_ON){ addEventListener("online", xapiFlush); xapiFlush(); }
+
+// The seven records. Each hook is called from the course code named in its comment.
+// renderLesson: the learner opened a lesson.
+function xapiLessonOpened(n){ if(XAPI_ON) xapiRecord("initialized", xapiLesson(n), xapiCourse()); }
+// setPart: the learner reached a part further than any part they had reached in this lesson before. k counts the lesson's headings from 0.
+function xapiPartReached(n, k){
+  if(!XAPI_ON) return;
+  const h = LESSONS[n].blocks.filter(b => b.t === "h")[k]; if(!h) return;
+  xapiRecord("progressed", xapiActivity(`lesson-${n+1}/${xapiPartPath(h.text)}`, "module", `Lesson ${n+1}. ${xapiText(h.text)}`), xapiLesson(n));
+}
+// kcBlock: the learner submitted a scored Knowledge Check question. Only blocks with b.check reach this hook.
+function xapiAnswered(n, partText, b, pick, ok){
+  if(!XAPI_ON) return;
+  xapiRecord("answered", xapiQuestion(`lesson-${n+1}/${xapiPartPath(partText)}`, b.q, b.choices, b.correct), xapiLesson(n),
+    { response: XAPI_LETTERS[pick], success: ok });
+}
+// updateScore: the learner answered the last scored question in a lesson.
+function xapiScored(n, right, total, pass){
+  if(!XAPI_ON || pass == null) return;
+  const ok = right >= pass;
+  xapiRecord(ok ? "passed" : "failed", xapiActivity(`lesson-${n+1}/knowledge-check`, "assessment", `Lesson ${n+1}. Knowledge Check`), xapiLesson(n),
+    { score: { raw: right, min: 0, max: total, scaled: total ? right / total : 0 }, success: ok, completion: true,
+      extensions: { [XAPI_BASE + "ext/pass-mark"]: pass } });
+}
+// endBlock: the learner selected the button at the end of a lesson.
+function xapiLessonDone(n){ if(XAPI_ON) xapiRecord("completed", xapiLesson(n), xapiCourse(), { completion: true }); }
+// ckStep: the learner submitted a Skill Check answer. A multi question's pick is a bitmask of the boxes, and 0 is "None yet".
+function xapiCheckAnswered(index){
+  if(!XAPI_ON) return;
+  const st = CK_STEPS[index], pick = ck.picks[index];
+  const last = st.opts.length - 1; // "I’m not sure yet" or "None yet"
+  const picked = st.multi ? (pick ? ckPicked(st, pick) : [last]) : [pick];
+  const result = { response: picked.map(i => XAPI_LETTERS[i]).join("[,]") };
+  if(!st.multi) result.success = pick === st.correct;
+  xapiRecord("answered", xapiQuestion("skill-check", st.q, st.opts, st.multi ? null : st.correct), xapiSkillCheck(),
+    { ...result, extensions: { [XAPI_BASE + "ext/lesson-part"]: st.part } });
+}
+// ckSave: the learner finished the Skill Check. The result names the advice for each lesson, such as "Skim" or "Focus here".
+function xapiCheckDone(answers){
+  if(!XAPI_ON) return;
+  const plan = ckPlan(answers), advice = {};
+  plan.forEach((tag, i) => { advice[`Lesson ${i+1}`] = tag; });
+  xapiRecord("completed", xapiSkillCheck(), xapiCourse(), { completion: true, extensions: { [XAPI_BASE + "ext/recommendations"]: advice } });
+}
+
+// The email box: shown once per page load, the first time a learner opens a lesson or the Skill Check, until they save an email or skip.
+let xapiAsked = false;
+function xapiAsk(){
+  if(!XAPI_ON || xapiAsked || xapiLearner() || xapiSkipped()) return;
+  xapiAsked = true;
+  const at = XAPI.domain ? "@" + XAPI.domain : "";
+  const d = el("dialog","xapi-box");
+  d.setAttribute("aria-labelledby","xapi-h");
+  d.innerHTML = `<form novalidate>
+    <h2 id="xapi-h">Record your progress in this course</h2>
+    <p>Fredrickson uses these records to see how staff do on each question. To start, type your ${XAPI.domain ? "Fredrickson" : "work"} email. You’ll do this once in each browser you use.</p>
+    <p>The course records the lessons and parts you open, your answers to the Knowledge Check and Skill Check questions, and the lessons you finish. It never records what you type in a text box.</p>
+    <p>Your records don’t show your email. The course turns your email into a code and sends only the code.</p>
+    <label for="xapi-email">Your ${XAPI.domain ? "Fredrickson" : "work"} email</label>
+    <input id="xapi-email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="xapi-err">
+    <p class="xapi-err" id="xapi-err" role="alert" hidden></p>
+    <div class="xapi-acts"><button class="btn" type="submit">Start recording</button><button class="btn ghost" type="button">Skip</button></div>
+    <p>If you select Skip, the course records nothing and doesn’t ask again.</p>
+  </form>`;
+  const form = d.querySelector("form"), inp = d.querySelector("input"), err = d.querySelector(".xapi-err");
+  const done = () => { d.close(); };
+  d.addEventListener("close", () => {
+    d.remove();
+    const h1 = app.querySelector("h1"); if(h1){ h1.tabIndex = -1; h1.focus({preventScroll:true}); }
+  });
+  d.querySelector(".btn.ghost").addEventListener("click", () => {
+    try { localStorage.setItem("ai-basics-preview:" + XAPI_SKIP_KEY, "1"); localStorage.removeItem("ai-basics-preview:" + XAPI_QUEUE_KEY); } catch(e){}
+    done();
+  });
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = inp.value.trim().toLowerCase();
+    const bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? `Type your full email address, such as name${at || "@example.com"}.`
+      : at && !email.endsWith(at) ? `Your email must end in ${at}. Check it and type it again.` : "";
+    err.textContent = bad; err.hidden = !bad; inp.setAttribute("aria-invalid", bad ? "true" : "false");
+    if(bad){ inp.focus(); return; }
+    try {
+      const buf = await crypto.subtle.digest("SHA-1", new TextEncoder().encode("mailto:" + email));
+      const hash = [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, "0")).join("");
+      localStorage.setItem("ai-basics-preview:" + XAPI_LEARNER_KEY, hash);
+    } catch(e2){}
+    inp.value = "";
+    done();
+    xapiFlush();
+  });
+  document.body.append(d);
+  d.showModal();
+  inp.focus();
+}
 
 const app = document.getElementById("app");
 const outlineEl = document.getElementById("outline");
@@ -3356,6 +3562,7 @@ function renderLesson(n){
   // Nothing is locked: Continue always works, so people can skim a lesson as a reference or skip what they know.
   ctx.update = () => {};
   window.scrollTo(0,0);
+  xapiLessonOpened(n); xapiAsk();
 }
 
 /* ---------- AI Skill Check ----------
@@ -3463,6 +3670,7 @@ function ckSave(){
   const answers={...ck,step:CK_Q.length,picks:ck.picks.map((p,i)=>ckRoute(ck).includes(i)?p:-1)};
   if(!ckLoad(answers)) return;
   try { localStorage.setItem("ai-basics-preview:" + CHECK_KEY, JSON.stringify({v:CK_VERSION,when:new Date().toISOString(),answers})); } catch(e){}
+  xapiCheckDone(answers);
 }
 
 function renderCheck(){
@@ -3485,6 +3693,7 @@ function renderCheck(){
   app.replaceChildren(where, root);
   if(ck.step<0 || ck.step>=CK_STEPS.length || ck.picks[ck.step]<0) window.scrollTo(0,0);
   autoWhere(where, root.querySelector(".hero"));
+  xapiAsk();
 }
 function ckGo(step){ ck.step = step; renderCheck(); const h = app.querySelector("h1"); if(h){ h.tabIndex = -1; h.focus({preventScroll:true}); } }
 
@@ -3647,6 +3856,7 @@ function ckStep(root){
     if(!submitted){
       if(ck.picks[index]>=0) return;
       ck.picks[index]=pick;
+      xapiCheckAnswered(index);
       if(pos===act.length-1) ckSave();
       renderCheck();
       const feedback=app.querySelector(".ck-feedback");
@@ -4901,6 +5111,8 @@ function kcBlock(b, ctx, seg){
   const name = "kc"+(++uid);
   const state = { seg, done:false }; ctx.interactives.push(state);
   if(b.check) ctx.checks.push(state);
+  // The heading this question sits under, for its xAPI record.
+  const partText = ctx.heads?.length ? ctx.heads[ctx.heads.length - 1].text : "";
   const w = el("div","kc");
   w.append(el("p","eyebrow", b.check ? `Question ${ctx.checks.length} of ${ctx.checkTotal}` : b.warm ? "Before you read" : "Question"));
   const q = el("p","q",b.q); q.id = name+"-q"; w.append(q);
@@ -4919,7 +5131,9 @@ function kcBlock(b, ctx, seg){
     labels.forEach((x,i)=>{ x.inp.disabled = true; if(i===b.correct) x.lab.classList.add("right"); else if(i===pick) x.lab.classList.add("wrong"); });
     fb.hidden = false; fb.className = "fb "+(ok?"ok":"no"); fb.replaceChildren(...feedbackLead(b, pick));
     appendOthers(fb, b, pick);
-    submit.remove(); state.done = true; state.ok = ok; ctx.update(); updateScore(ctx);
+    submit.remove(); state.done = true; state.ok = ok;
+    if(b.check && ctx.lesson != null) xapiAnswered(ctx.lesson, partText, b, pick, ok);
+    ctx.update(); updateScore(ctx);
   });
   w.append(fs, submit, fb); return w;
 }
@@ -4946,6 +5160,7 @@ function writeBlock(b, ctx, seg){
 function updateScore(ctx){
   if(!ctx.checks.length || ctx.checks.some(c=>!c.done)) return;
   const right = ctx.checks.filter(c=>c.ok).length, total = ctx.checks.length;
+  if(!ctx.xapiScored && ctx.lesson != null){ ctx.xapiScored = true; xapiScored(ctx.lesson, right, total, ctx.scoreEls[0]?.pass); }
   ctx.scoreEls.forEach(({s, pass})=>{
     s.hidden = false;
     s.innerHTML = `<p class="eyebrow">Your score</p><p class="big">${right} of ${total} right</p><p>${right>=pass
@@ -5397,7 +5612,7 @@ function endBlock(b, n){
   const nextOpen = LESSONS[n+1] && !LESSONS[n+1].soon;
   const last = n === LESSONS.length - 1;
   const btn = el("button","btn", nextOpen ? `Finish and start Lesson ${n+2}` : last ? "Finish and view the course wrap-up" : "Finish this lesson"); btn.type="button";
-  btn.addEventListener("click",()=>{ setDone(n); location.hash = nextOpen ? "#lesson-"+(n+2) : last ? "#wrap-up" : "#home"; });
+  btn.addEventListener("click",()=>{ setDone(n); xapiLessonDone(n); location.hash = nextOpen ? "#lesson-"+(n+2) : last ? "#wrap-up" : "#home"; });
   f.append(btn);
   w.append(f); return w;
 }
