@@ -1848,8 +1848,9 @@ const LESSONS = [
   blocks: [
     {t:"h", text:"Part 1. Choose which tasks to give the AI", why:""},
     {t:"sh", text:"Which steps in making a slide deck can AI help with?"},
-    {t:"p", html:`You have ten minutes with a client on Friday. You need six slides. Before you ask AI to draft them, decide what you want the client to do after the meeting. A deck that asks for a decision needs different slides than a weekly update.`},
-    {t:"p", html:`Use AI for steps you can check against your files. If you can do a step faster than you can explain it, do it yourself.`},
+    {t:"p", html:`You can use AI to create an entire slide deck. Some steps still need more of your expertise than others.`},
+    {t:"p", html:`Think about all the work that goes into creating a presentation. You decide what your audience needs to know, choose what to include, organize your ideas, write the content and design the slides.`},
+    {t:"p", html:`<b>Explore the steps below to see where AI can help and what you still need to check.</b>`},
     {t:"table", plain:true, explore:["good","good","good","good","bad","bad"],
       examples:["A six-slide deck that asks a client to approve a training plan.","One slide on what three experts say about expense approvals.","A weekly update in your team’s slide template.","A check of every date and amount in the slides against the project notes.","A launch date the team discussed but never recorded.","Two experts give different approval limits, $500 and $1,000."],
       head:["Step","How well AI handles it","What to check"], rows:[
@@ -1859,7 +1860,7 @@ const LESSONS = [
       ["Checking a draft against your files","Well, when you name the files and list what to check.","Compare the numbers yourself before you present. AI can miss an error."],
       ["Adding a fact nobody wrote down","Poorly. The draft may include a date that sounds reasonable even if no one agreed to it.","Ask the project lead to confirm the date before you add it."],
       ["Sources that disagree","Poorly. It may pick one answer, often the most common one, and leave out the other.","Ask AI to show each answer with its quote. Check every number and name against the sources."]]},
-    {t:"note", html:`<b>Check early work before you reuse it.</b> If a summary gives the wrong number, the same error can appear in every slide that uses it.<br><br><b>If you’re still learning a skill, try it first.</b> For example, write your own slide titles. Then ask AI which titles leave the main point unclear.`},
+    {t:"note", html:`<b>Consider how long the step takes.</b> If you can do a step faster than you can explain it, do it yourself.<br><br><b>Check early work before you reuse it.</b> If a summary gives the wrong number, the same error can appear in every slide that uses it.<br><br><b>If you’re still learning a skill, try it first.</b> For example, write your own slide titles. Then ask AI which titles leave the main point unclear.`},
     {t:"sh", text:"Which decisions should Dana make?"},
     {t:"split", title:"Prepare for Friday’s client meeting", intro:"Dana has ten minutes to ask Acme’s leaders to approve training for new managers. Her team recommends that managers practice deciding which expenses they can approve. Dana has the team’s design document, three expert interviews and a slide template. Acme gave written permission to use AI. Dana uses an approved tool in her work account.", prompt:"Choose how Dana should handle each step as she makes the deck.",
       aria:"who should handle this step", okHead:"That’s right.", noHead:"Not quite.",
