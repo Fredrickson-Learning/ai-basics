@@ -326,6 +326,8 @@ p:empty,h2:empty,h3:empty,li:empty{display:none}
 .br-dialog{border:1px solid var(--note-line);background:var(--note-bg);border-radius:8px;padding:12px 14px}
 .br-dialog .br-dlab{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--eyebrow)}
 .br-count{margin:0;font-size:14px;color:var(--muted)}
+.kc .fb .brief-verdict{margin-top:6px;font-size:16px}
+.brief-response{white-space:pre-wrap;overflow-wrap:anywhere}
 textarea.write{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--field-line);border-radius:8px;padding:10px 12px;width:100%;box-sizing:border-box;resize:vertical}
 
 /* Sorting */
@@ -2500,11 +2502,11 @@ const LESSONS = [
       intro:"Dana needs six slides for Acme’s leaders to decide whether to approve the training approach. She wants to review the deck in the Drafts folder before anyone else sees it. The main project folder holds an approved design document, three interview transcripts, a slide template, an internal budget and private team notes.",
       prompt:"Select the four lines Dana should revise before she gives this brief to the agent.",
       lines:[
-        {text:"Prepare a presentation for Acme’s leaders to give them an update on the training project.", why:"An update could cover progress without asking for a decision. Dana needs the leaders to approve the training approach.", revision:"Prepare a presentation that asks Acme’s leaders to approve the training approach in the design document."},
-        {text:"Use the approved design document and all supporting notes in the project folder.", why:"“All supporting notes” could include private team notes. Name the three transcripts and leave out the internal files. Dana should also check the agent’s access.", revision:"Use only the approved design document, the three interview transcripts and Fredrickson’s slide template."},
+        {text:"Prepare a presentation for Acme’s leaders to give them an update on the training project.", why:"Dana needs a decision on the training approach. A project update might leave out the request for approval.", revision:"Prepare a presentation that asks Acme’s leaders to approve the training approach in the design document."},
+        {text:"Use the approved design document and all supporting notes in the project folder.", why:"“All supporting notes” could include private team notes. Specify the three transcripts instead.", revision:"Use only the approved design document, the three interview transcripts and Fredrickson’s slide template."},
         {text:"Use Fredrickson’s slide template to create six PowerPoint slides.", why:"This gives the agent a template, a file format and a slide count."},
-        {text:"Save Acme Training Review.pptx alongside the approved design document.", why:"The filename is useful, but Dana wants the draft in a specific folder. The design document may be somewhere else.", revision:"Save Acme Training Review.pptx in the Drafts folder."},
-        {text:"Leave the source files unchanged. Ask me before replacing an existing deck.", why:"This tells the agent what to leave alone and when to ask for approval. Dana still needs to check its permissions."},
+        {text:"Save Acme Training Review.pptx alongside the approved design document.", why:"Dana wants the deck in Drafts. The design document is in the main folder.", revision:"Save Acme Training Review.pptx in the Drafts folder."},
+        {text:"Leave the source files unchanged. Ask me before replacing an existing deck.", why:"This tells the agent which files to leave unchanged and when to ask for approval."},
         {text:"When the deck is ready, send a view-only link to Acme’s training director.", why:"A view-only link still shares the draft. Dana needs to review it first.", revision:"Stop after saving the draft. Ask me before sharing it with anyone."}
       ]},
     {"t":"sh","text":"Give the agent only what it needs"},
@@ -3957,32 +3959,69 @@ function reviewBriefBlock(b, ctx, seg){
     check.disabled = n !== required;
   }
   update();
-  const result = el("div","stack");
+  function showHeading(heading){
+    heading.tabIndex = -1;
+    heading.style.scrollMarginTop = "80px";
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:"start"});
+  }
   check.addEventListener("click",()=>{
-    if(state.done || check.disabled) return;
+    if(check.disabled) return;
+    check.disabled = true;
     const matches = b.lines.map((line,i)=>inputs[i].checked === Boolean(line.revision));
-    const all = matches.every(Boolean);
-    const summary = el("h3",null,all ? "You found all four lines to revise." : "Review your choices");
-    summary.tabIndex = -1;
-    result.append(summary);
-    b.lines.forEach((line,i)=>{
-      inputs[i].disabled = true;
-      const verdict = line.revision ? (matches[i] ? "Correctly selected" : "Also revise") : (matches[i] ? "Correctly kept" : "Keep this line");
-      const feedback = el("div","fb "+(matches[i] ? "ok" : "no"));
-      feedback.append(el("p",null,"<b>Line "+(i+1)+". "+verdict+".</b> "+line.why));
-      result.append(feedback);
+    const summary = el("h3",null,matches.every(Boolean) ? "You found all four lines to revise." : "Review your choices");
+    const cards = b.lines.map((line,i)=>{
+      const card = el("div","fb "+(matches[i] ? "ok" : "no"));
+      const choice = inputs[i].checked ? "You chose to revise" : "You chose to keep";
+      const verdict = matches[i] ? "Correct" : line.revision ? "Revise this line" : "Keep this line";
+      card.append(el("p",null,"<b>"+(i+1)+".</b> "+line.text),
+        el("p","brief-verdict",choice+". <b>"+verdict+".</b> "+line.why));
+      return card;
     });
-    result.append(renderBlock({t:"brief",title:"Dana’s revised brief",rows:[
-      ["Goal",b.lines[0].revision],["Sources",b.lines[1].revision],
-      ["Output",b.lines[2].text+" "+b.lines[3].revision],
-      ["Limits",b.lines[4].text+" "+b.lines[5].revision]
-    ]},ctx,seg));
-    check.hidden = count.hidden = true;
-    state.done = true;
-    ctx.update();
-    summary.focus();
+    group.replaceChildren(...cards);
+    prompt.replaceWith(summary);
+    summary.id = prompt.id;
+    check.remove();
+    count.remove();
+
+    const rewrite = el("div","stack");
+    const task = el("p",null,"Dana wants to review the presentation before anyone else sees it. Rewrite the following instruction to make that clear.");
+    const original = el("p",null,"<em>"+b.lines[5].text+"</em>");
+    task.id = prompt.id+"-task";
+    original.id = prompt.id+"-original";
+    const label = el("label","q","Your instruction");
+    const answer = el("textarea","write");
+    answer.id = prompt.id+"-answer";
+    answer.rows = 3;
+    answer.setAttribute("aria-describedby",task.id+" "+original.id);
+    label.htmlFor = answer.id;
+    const compare = el("button","btn","Compare my response");
+    compare.type = "button";
+    compare.disabled = true;
+    answer.addEventListener("input",()=>{ compare.disabled = !answer.value.trim(); });
+    compare.addEventListener("click",()=>{
+      if(state.done || !answer.value.trim()) return;
+      const heading = el("h3",null,"Compare your instruction");
+      const response = el("p","brief-response");
+      response.textContent = answer.value;
+      const sample = el("div","fb");
+      sample.append(el("b",null,"Sample instruction"),el("p",null,b.lines[5].revision));
+      rewrite.replaceChildren(heading,el("b",null,"Your instruction"),response,sample,
+        el("p",null,"Does your instruction tell the agent when to stop and whose approval it needs before sharing the deck?"),
+        renderBlock({t:"brief",title:"Dana’s revised brief",rows:[
+          ["Goal",b.lines[0].revision],["Sources",b.lines[1].revision],
+          ["Output",b.lines[2].text+" "+b.lines[3].revision],
+          ["Limits",b.lines[4].text+" "+b.lines[5].revision]
+        ]},ctx,seg));
+      state.done = true;
+      ctx.update();
+      showHeading(heading);
+    });
+    rewrite.append(el("h3",null,"Try rewriting one instruction"),task,original,label,answer,compare);
+    w.append(rewrite);
+    showHeading(summary);
   });
-  w.append(el("p","eyebrow","Practice"),el("h3",null,b.title),el("p",null,b.intro),prompt,group,count,check,result);
+  w.append(el("p","eyebrow","Practice"),el("h3",null,b.title),el("p",null,b.intro),prompt,group,count,check);
   return w;
 }
 
