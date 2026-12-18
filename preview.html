@@ -2492,10 +2492,10 @@ const LESSONS = [
     {"t":"p","html":"In Lesson 2, you learned how to give AI the information it needs to complete a task. Those same skills apply when you work with an agent."},
     {"t":"p","html":"An agent can take several actions without waiting for you to review each one. You’ll need to tell it which actions it can take on its own and when it should stop and ask you first."},
     {"t":"p","html":"The instructions you give an agent are sometimes called a <b>brief</b>."},
-    {"t":"sh","text":"Four questions to answer"},
-    {"t":"p","html":"<ol class=\"list\"><li><b>Goal</b> — What do I want the agent to accomplish, and why?</li><li><b>Sources</b> — What information should it use?</li><li><b>Done</b> — What should the finished work include, and where should it go?</li><li><b>Limits</b> — What should it avoid, and when should it ask me first?</li></ol>"},
+    {"t":"sh","text":"What should I include in a brief?"},
+    {"t":"p","html":"<ol class=\"list\"><li><b>Goal</b> — What do I want the agent to accomplish, and why?</li><li><b>Sources</b> — What information should it use?</li><li><b>Output</b> — What should the finished work include, and where should it go?</li><li><b>Limits</b> — What should it avoid, and when should it ask me first?</li></ol>"},
+    {"t":"brief","title":"Sample brief","rows":[["Goal","Prepare this week’s status report for Acme’s training director so she can see what the team accomplished and where the project may be falling behind."],["Sources","Use the five sets of meeting notes in the Acme &gt; Week 46 folder. Use last week’s report in that folder as a template."],["Output","Create a one-page Word document organized by project milestone. Include completed work, delays and next steps. Save it in the same folder as <em>Status Report Week 46.docx</em>."],["Limits","Leave the original files unchanged. Flag conflicting information for my review. Ask me before overwriting an existing report or sharing the draft."]]},
     {"t":"p","html":"Type your brief in the message box where you start the task. You can also attach the files the agent needs."},
-    {"t":"brief","title":"A sample brief, with each part labeled","rows":[["Goal","Prepare this week’s status report for Acme’s training director so she can see what the team accomplished and where the project may be falling behind."],["Sources","Use the five sets of meeting notes in the Acme &gt; Week 46 folder. Use last week’s report in that folder as a template."],["Done","Create a one-page Word document organized by project milestone. Include completed work, delays and next steps. Save it in the same folder as <em>Status Report Week 46.docx</em>."],["Limits","Leave the original files unchanged. Flag conflicting information for my review. Ask me before overwriting an existing report or sharing the draft."]]},
     {t:"reviewBrief", title:"Improve Dana’s brief",
       intro:"Dana needs six slides for Acme’s leaders to decide whether to approve the training approach. She wants to review the deck in the Drafts folder before anyone else sees it. The main project folder holds an approved design document, three interview transcripts, a slide template, an internal budget and private team notes.",
       prompt:"Select the four lines Dana should revise before she gives this brief to the agent.",
@@ -2585,7 +2585,7 @@ const LESSONS = [
     {t:"write", eyebrow:"Write a brief", rows:6, unit:"brief",
       q:"Claude Cowork will build one findings report from eight sets of interview notes. The notes are in the Acme > Interviews folder, and the client’s training director will read the report. Write the brief you would give Cowork.",
       model:"“Read the eight interview notes in the Acme > Interviews folder, and use only those files. Build a findings report in Word for the client’s training director, with the main findings first. Keep it to three pages or fewer. Save it in the same folder as Interview findings. Do not change, move or delete any other file.”",
-      checks:["Goal: your brief says who will read the report.","Sources: your brief names the folder and says to use only those notes.","Done: your brief gives the file type, the length and where to save the report.","Limits: your brief says what the agent must not change, or must ask you about first."]},
+      checks:["Goal: your brief says who will read the report.","Sources: your brief names the folder and says to use only those notes.","Output: your brief gives the file type, the length and where to save the report.","Limits: your brief says what the agent must not change, or must ask you about first."]},
     {t:"kc", check:true, others:["In an approval prompt, the agent stops and asks you first. Here, the agent tried to act on an address you never gave it.", "A hallucination is a false statement given as fact. Here, the agent tried to take an action you never asked for.", "A connector lets the agent read your email. The instruction to forward the contract came from something the agent read.", null], q:"An agent summarizing your email suddenly tries to forward a contract to an address you do not know. What is happening?",
       choices:["An approval prompt", "A hallucination", "A connector", "A prompt injection"], correct:3,
       right:"Correct. You never gave that address, so the instruction most likely came from something the agent read. Stop the action. If the cause is a plain AI mistake instead, stopping it is still right.", wrong:"Not quite. You never gave that address, so the instruction most likely came from an email the agent read. That is a prompt injection."},
@@ -3977,7 +3977,7 @@ function reviewBriefBlock(b, ctx, seg){
     });
     result.append(renderBlock({t:"brief",title:"Dana’s revised brief",rows:[
       ["Goal",b.lines[0].revision],["Sources",b.lines[1].revision],
-      ["Done",b.lines[2].text+" "+b.lines[3].revision],
+      ["Output",b.lines[2].text+" "+b.lines[3].revision],
       ["Limits",b.lines[4].text+" "+b.lines[5].revision]
     ]},ctx,seg));
     check.hidden = count.hidden = true;
