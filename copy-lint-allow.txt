@@ -2,3 +2,5 @@
 # The clear-copy checker reads this file from the folder it runs in.
 # One phrase per line, with the reason after a "#". An unrecorded exception is not an accepted one.
 working memory  # Lesson 2 Part 1 compares the context window to working memory on purpose, as Anthropic's context-windows page does. The part defines the comparison once and links that page. Emily deleted the section that said where the comparison stops (Dec 14, 2026).
+the app as a house  # Lesson 1 Part 3 explains the app and its models with a house analogy on purpose. The learner review wanted it replaced, and Emily kept it (Dec 10, 2026).
+scratch paper  # Lesson 1 Part 4 compares the thinking level to scratch paper on purpose, in the text and in a picture. The comparison came from PR 50 and went into the course on Dec 9, 2026.
