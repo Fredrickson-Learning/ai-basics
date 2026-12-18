@@ -38,7 +38,7 @@ The repo root holds two copies of the course. Never make a third copy or a draft
 
 Run `git fetch` before you start, and start each branch from `origin/main`, because ChatGPT may have pushed new changes.
 
-The course editor (`new-look/editor/edit_copy.py`) still saves to `index.html`, the live copy. Don't use the editor to change the course until it saves to `preview.html`. The style guide builder (`new-look/make_style_guide.py`) also still reads `index.html`.
+The course editor (`new-look/editor/edit_copy.py`) saves to `preview.html`, and the style guide builder (`new-look/make_style_guide.py`) reads it.
 
 ### Publish the working copy
 
