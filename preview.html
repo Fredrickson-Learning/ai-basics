@@ -3003,7 +3003,7 @@ function renderHome(){
   wrap.append(el("div","stack hero",`<p class="eyebrow ico">${icon("clock")}About 2 hours</p>
     <h1>Welcome to the AI Basics Course</h1>
     <p class="lede">You may already use AI to draft emails, summarize documents or brainstorm ideas. But how do you know when to trust its answers? Or whether there’s a better way to get the work done?</p>
-    <p class="lede">In this course, you’ll learn how to choose the right AI tools, get better results, check the work and use team skills for recurring tasks while following Fredrickson’s AI rules.</p>
+    <p class="lede">In this course, you’ll practice the skills of an AI Practitioner at Fredrickson.</p>
     <p><b>Last updated ${UPDATED}.</b></p>`));
   // The hero has one text link: new learners see all lessons; anyone who took the Skill Check sees their results.
   const back = !!(getCheck() || ckSkipped() || setupDone() || done.length);
@@ -3015,9 +3015,18 @@ function renderHome(){
     hl.addEventListener("click", () => { ck = ckLoad(saved0.answers); });
     hgo.append(hl); wrap.lastChild.append(hgo);
   }
+  wrap.append(el("section","stack",`<h2>What does it mean to be an AI Practitioner?</h2>
+    <p>At Fredrickson, an <b>AI Practitioner</b> uses AI effectively, responsibly and independently in everyday work.</p>
+    <ul class="list">
+      <li>Decide which parts of a task AI can help with and which decisions call for your expertise.</li>
+      <li>Give AI the information and directions it needs for the task.</li>
+      <li>Check the results for accuracy and decide whether they meet your needs.</li>
+      <li>Protect the information you handle for Fredrickson and its clients.</li>
+    </ul>
+    <p>Whether you’re trying AI for the first time or already use it every day, you’ll practice these skills in situations you might face at work.</p>`));
   // One description per lesson: the same text shows here, on All lessons and on the Skill Check results.
-  const lessonsBox = el("div","stack",`<h2>What the lessons cover</h2>
-    <p>You don’t need any experience with AI to take this course.</p><ul class="list">${LESSONS.map((ls, i) => `<li><b>Lesson ${i + 1}: ${ls.title}.</b> ${ls.builds}</li>`).join("")}</ul>`);
+  const lessonsBox = el("div","stack",`<h2>What will I learn in each lesson?</h2>
+    <ul class="list">${LESSONS.map((ls, i) => `<li><b>Lesson ${i + 1}: ${ls.title}.</b> ${ls.builds}</li>`).join("")}</ul>`);
   // Keep the printable sheet with the Knowledge Base guide.
   const termsNode = renderBlock(SETUP.blocks[0], { interactives: [], checks: [], scoreEls: [] }, 0, -2);
 
