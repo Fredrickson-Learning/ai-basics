@@ -655,28 +655,39 @@ details.acc.term-game>.ft{border:0;border-radius:0 0 24px 24px;margin:0}
 
 @media (prefers-reduced-motion:reduce){.card.shake{animation:none}}
 
-/* Course outline: a fixed left column on wide screens, a drawer from the Contents button on phones. */
+/* Course menu: a left column on wide screens, a drawer from the menu button on phones. */
 .outline{display:none}
 .where{display:flex;align-items:center;justify-content:flex-start;gap:8px}
 .where .wlabel{min-width:0}
 body.in-lesson .where{opacity:1;pointer-events:auto}
-.burger{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-6px 0 -6px -10px;padding:0;border:0;border-radius:8px;background:none;color:var(--brand-ink);cursor:pointer}
-.burger:hover{background:var(--accent-soft)}
-.burger svg{width:24px;height:24px}
+/* The menu button is one plain three-line icon at the page's top left. It never moves, whether the menu is open or closed. */
+.menubtn{position:fixed;z-index:40;top:8px;left:10px;display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;color:var(--link);cursor:pointer}
+body.in-lesson .menubtn{display:inline-flex}
+.menubtn:hover{background:var(--accent-soft)}
+.menubtn svg,.menu-close svg{width:24px;height:24px}
+/* The X inside the phone drawer. */
+.menu-close{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer}
 @media (min-width:1100px){
-  body.in-lesson:not(.outline-closed) .shell{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}
-  body.in-lesson:not(.outline-closed) .outline{display:block;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:30;background:var(--surface);border-right:1px solid var(--line)}
+  /* The side menu is a left column. It slides out of view when closed, and the lesson slides left to take its place. */
+  body.in-lesson .shell{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start;transition:grid-template-columns .26s ease}
+  body.in-lesson.outline-closed .shell{grid-template-columns:0px minmax(0,1fr)}
+  body.in-lesson .outline{display:block;position:sticky;top:0;width:300px;height:100vh;overflow-y:auto;z-index:30;background:var(--surface);border-right:1px solid var(--line);transition:transform .26s ease}
+  /* A closed menu leaves the tab order after it has slid out. */
+  body.in-lesson.outline-closed .outline{transform:translateX(-100%);visibility:hidden;transition:transform .26s ease,visibility 0s linear .26s}
   body.in-lesson .wrap{width:100%}
   /* The side menu already shows the course title, so the top band shrinks to its color stripe. */
   body.in-lesson:not(.outline-closed) .top-in{display:none}
-  /* Menu open: its button is at the top of the menu. Menu closed: the button sits at the page's top left. */
-  body.in-lesson:not(.outline-closed) .where .burger{display:none}
-
+  /* Menu open: the button sits on the menu's teal top. */
+  body.in-lesson:not(.outline-closed) .menubtn{color:#fff}
+  body.in-lesson:not(.outline-closed) .menubtn:hover{background:rgba(255,255,255,.14)}
+  body.in-lesson:not(.outline-closed) .menubtn:focus-visible{outline:3px solid #fff;outline-offset:1px}
 }
+/* No slide when the computer asks for reduced motion, or when the learner paused motion. */
+@media (prefers-reduced-motion:reduce){body.in-lesson .shell,body.in-lesson .outline,body.in-lesson.outline-closed .outline{transition:none}}
+html.motion-paused body.in-lesson .shell,html.motion-paused body.in-lesson .outline,html.motion-paused body.in-lesson.outline-closed .outline{transition:none}
 /* Side menu, modeled on Rise: course title and progress on top, then a flat list of lessons with a status ring on the right. */
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .oside-top{padding:12px 14px 0}
-.oside-top .burger{margin:0}
 .onav{padding:28px 0 40px;display:flex;flex-direction:column}
 .oside-top + .onav{padding-top:8px}
 .otitle{display:block;margin:0 24px;font-family:var(--font-head);font-size:20px;font-weight:700;line-height:1.25;color:var(--ink);text-decoration:none}
@@ -720,7 +731,7 @@ section.seg h2:focus{outline:none}
 :root[data-theme="dark"]{--link:#8ECFDC;--on-good:#0F2427;--turn:#FFBE57;--turn-ink:#FFBE57;--brand-ink:#EEF4F4;--eyebrow:#ADD8DF;--bad:#FEDF5D;--bad-soft:#3A3108;--note-line:#34525A;--note-bg:#17353A;
   --c-chat-soft:#2A3214;--c-proj-soft:#3A2504;--c-agent-soft:#33300F}
 /* 1. Teal means "you can click this." Headings and labels go Deep Ink; only controls keep teal. */
-a,.otitle:hover,.howto>summary,details.acc>summary,.btn.ghost,.copybtn,.burger,.tab[aria-selected="true"],.oparts button[aria-current],.oparts a[aria-current],.olesson.cur .num,.pile .pn{color:var(--link)}
+a,.otitle:hover,.howto>summary,details.acc>summary,.btn.ghost,.copybtn,.tab[aria-selected="true"],.oparts button[aria-current],.oparts a[aria-current],.olesson.cur .num,.pile .pn{color:var(--link)}
 .tab[aria-selected="true"]{border-bottom-color:var(--link)}
 .scenario,.goal{border-left-color:var(--note-line)}
 /* Callouts (Nov 23, 2026): a quiet neutral panel with a Deep Ink edge, so a note reads as a side note. No hue, because no color has this job. */
@@ -1121,8 +1132,7 @@ details.acc{border-radius:16px}
 /* Side menu: white, with a deep teal top that holds the course title and progress. */
 .outline,body.in-lesson:not(.outline-closed) .outline,dialog.drawer{background:var(--bg)}
 .oside-top,.drawer-top{background:var(--brand);border-bottom:0;padding:10px 14px 0}
-.oside-top .burger,.drawer-top .burger{color:#fff}
-.oside-top .burger:hover,.drawer-top .burger:hover{background:rgba(255,255,255,.14)}
+.drawer-top .menu-close:hover{background:rgba(255,255,255,.14)}
 .onav,.oside-top + .onav,.drawer .onav{padding-top:0}
 .ohead{position:relative;background:var(--brand);padding:8px 24px 44px;margin-bottom:10px;overflow:hidden}
 .ohead .otitle,.ohead .otitle:hover{margin:0;color:#fff;font-weight:800}
@@ -1334,8 +1344,6 @@ h3.sub{font-size:22px}
 }
 /* Audit round 2 (Dec 8, 2026) */
 .seg > h3.sub{font-size:22px}
-.where .burger{border:1.5px solid var(--line);background:var(--bg)}
-.where .burger:hover{background:var(--accent-soft)}
 .ck-path .chip.ok{border-color:var(--brand-ink);color:var(--brand-ink);background:var(--accent-soft)}
 .tbl:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 .flow .fbl{font-size:15px}
@@ -1655,18 +1663,17 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 .agent-video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:#E3F4FC}
 /* One persistent navigation row, with the outline trigger outside the lesson art. */
 body.in-lesson .wrap{padding-top:0}
-body.in-lesson .where{margin:0;min-height:60px;padding:6px 0;box-sizing:border-box;gap:14px;clip-path:none;box-shadow:none;background:var(--bg);border:0;isolation:isolate}
+/* The left padding keeps the top bar's text 8px clear of the menu button (which ends 54px from the left) on narrow pages. The bar starts 16px in, or farther when the page is centered. The 863px is the page's 848px column plus 15px for a scrollbar. It is 0 once the page is wide enough. */
+body.in-lesson .where{margin:0;min-height:60px;padding:6px 0 6px max(0px,calc(62px - max(16px,(100vw - 863px)/2)));box-sizing:border-box;gap:14px;clip-path:none;box-shadow:none;background:var(--bg);border:0;isolation:isolate}
 body.in-lesson .where::before{content:"";position:absolute;inset:0 -100vmax;background:var(--bg);z-index:-1;pointer-events:none}
 body.in-lesson .where.on::before{border-bottom:1px solid var(--line)}
 .where:not(.on) .wlabel,.where.on:not(:has(.wlabel:empty)) .wordmark{display:none}
 .where .wlabel{line-height:1.3}
 .where .wordmark{line-height:1.2;color:var(--brand-ink)}
-.where .burger{width:auto;gap:8px;margin:0 0 0 auto;padding:0 15px;border:0;border-radius:24px;background:var(--accent-soft);font:700 15px/1 var(--font-head);color:var(--link)}
-.where .burger svg{width:19px;height:19px}
-.where .burger:hover,.where .burger:active{background:var(--brand);color:white}
 .oside-top,.drawer-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 0 24px}
 .oside-top .otitle,.drawer-top .otitle{margin:0;color:white;font-weight:800}
-.oside-top .burger,.drawer-top .burger{margin:0;border-radius:50%}
+/* The side menu's title sits to the right of the menu button, centered on it. */
+.oside-top{min-height:60px;box-sizing:border-box;padding:0 12px 0 62px}
 .oside-top :focus-visible,.drawer-top :focus-visible{outline:3px solid white;outline-offset:1px}
 .ohead .oprog{margin-top:0}
 dialog.drawer{overscroll-behavior:contain}
@@ -1678,17 +1685,16 @@ html:has(dialog.drawer[open]){overflow:hidden}
  body.in-lesson:not(.outline-closed) .where:not(.on){background:var(--band-bg)}
 }
 @media(max-width:540px){
- .where .burger{padding:0 11px;gap:6px;font-size:14px}
  .where .wordmark{font-size:17px}
  .where .wlabel{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 }
 </style>
 
 <div class="shell">
-  <aside class="outline" id="outline" aria-label="Course outline"></aside>
+  <aside class="outline" id="outline" aria-label="Course menu"></aside>
   <main class="wrap" id="app"></main>
 </div>
-<dialog class="drawer" id="drawer" aria-label="Course outline"></dialog>
+<dialog class="drawer" id="drawer" aria-label="Course menu"></dialog>
 
 <script>
 // Change this date whenever the course content changes.
@@ -2798,11 +2804,11 @@ const el = (tag, cls, html) => { const e = document.createElement(tag); if(cls) 
 let uid = 0;
 // The practice app points out its Next task button once in the whole course: the first time a learner finishes comparing on a task that has another task after it.
 let nextPointed = false;
-// The burger button opens and closes the course outline. Wide screens: the left column, open unless the learner closed it. Phones: a drawer.
+// The menu button opens and closes the course menu. Wide screens: the left column, open unless the learner closed it. Phones: a drawer.
 const OUTLINE_KEY = "wwai-outline-closed";
 const wideMQ = matchMedia("(min-width:1100px)");
 try { if(localStorage.getItem("ai-basics-preview:" + OUTLINE_KEY) === "1") document.body.classList.add("outline-closed"); } catch(e){}
-const OUTLINE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5h12M9 12h12M9 19h12"/><path stroke-width="3" d="M3 5h.1M3 12h.1M3 19h.1"/></svg>';
+const MENU_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
 const CLOSE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 const CHECK_SVG = `<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
 // Six icons, one per kind of block. Each sits beside its label and never stands alone. Emily drew them (Nov 22, 2026).
@@ -2855,20 +2861,34 @@ function setMotion(on){
   document.querySelectorAll(".motionbtn").forEach(b => { b.textContent = on ? "Pause motion" : "Play motion"; b.setAttribute("aria-pressed", String(!on)); });
 }
 document.documentElement.classList.toggle("motion-paused", !motionOn);
-function burgerButton(label){ const b = el("button","burger",label==="Course outline" ? OUTLINE_ICON+"Outline" : CLOSE_ICON); b.type = "button"; b.setAttribute("aria-label",label); return b; }
-function syncBurger(){
-  const b = document.querySelector(".where .burger"); if(!b) return;
+// One three-line button for the whole course. It is made once, outside the page content, so it stays at the top left on every page and while the menu opens and closes.
+const menuBtn = el("button","menubtn",MENU_ICON);
+menuBtn.type = "button";
+document.body.prepend(menuBtn);
+function syncMenuButton(){
+  let label = "Show course menu";
   if(wideMQ.matches){
-    b.removeAttribute("aria-haspopup");
-    b.setAttribute("aria-expanded", String(!document.body.classList.contains("outline-closed")));
-    b.setAttribute("aria-controls", "outline");
-  } else { // phones: the burger opens the outline as a dialog
-    b.removeAttribute("aria-expanded");
-    b.setAttribute("aria-haspopup", "dialog");
-    b.setAttribute("aria-controls", "drawer");
+    const open = !document.body.classList.contains("outline-closed");
+    if(open) label = "Hide course menu";
+    menuBtn.removeAttribute("aria-haspopup");
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-controls", "outline");
+  } else { // phones: the button opens the menu as a dialog
+    menuBtn.removeAttribute("aria-expanded");
+    menuBtn.setAttribute("aria-haspopup", "dialog");
+    menuBtn.setAttribute("aria-controls", "drawer");
   }
+  menuBtn.setAttribute("aria-label", label); menuBtn.title = label;
 }
-wideMQ.addEventListener("change", () => { if(wideMQ.matches && drawer.open) drawer.close(); syncBurger(); });
+menuBtn.addEventListener("click", () => {
+  if(wideMQ.matches){
+    const closed = document.body.classList.toggle("outline-closed");
+    try { localStorage.setItem("ai-basics-preview:" + OUTLINE_KEY, closed ? "1" : "0"); } catch(e){}
+    syncMenuButton();
+  } else { drawer.showModal(); const x = drawer.querySelector(".menu-close"); if(x) x.focus({preventScroll:true}); }
+});
+syncMenuButton();
+wideMQ.addEventListener("change", () => { if(wideMQ.matches && drawer.open) drawer.close(); syncMenuButton(); });
 
 /* ---------- home ---------- */
 // Small, non-working samples of each kind of block, shown on the home page. They use the course's own classes, so they always match.
@@ -2939,7 +2959,7 @@ function renderHome(){
   const next = el("div","stack home-next");
   next.append(el("h2",null, back ? "Pick up where you left off" : "Find your path through the course"));
   next.append(el("p",null, back
-    ? "The side menu lists every lesson and shows what you’ve finished."
+    ? "The course menu lists every lesson and shows what you’ve finished."
     : "Take the optional AI Skill Check to see which lessons deserve more of your time."));
   if(!back) next.append(el("p",null,"Allow about 4–6 minutes for 13 questions. You can open every lesson."));
   if(!back){
@@ -2952,7 +2972,6 @@ function renderHome(){
   }
   wrap.append(next);
   app.replaceChildren(where, wrap);
-  syncBurger();
   // Once the title band scrolls away, the top bar turns white to match the page.
   const hero = wrap.querySelector(".hero");
   heroArt(hero, "home");
@@ -3014,7 +3033,6 @@ function renderLessons(){
   if(LESSONS.every((_,i)=>done.includes(i))) wrap.append(el("p","note","<b>You finished all five lessons.</b> Select Review on any lesson to go through it again."));
   wrap.append(el("p","cap",`Print the <a href="${TERMS_PDF}" download>AI terms sheet (PDF)</a> to keep by your computer. Only this browser saves your progress.`));
   app.replaceChildren(where, wrap);
-  syncBurger();
   window.scrollTo(0,0);
   autoWhere(where, wrap.querySelector(".hero"));
 }
@@ -3124,7 +3142,6 @@ function renderLesson(n){
   addIcons(root);
   root.prepend(where);
   app.replaceChildren(root);
-  syncBurger();
   showWhere();
   window.onscroll = () => requestAnimationFrame(showWhere);
   // Nothing is locked: Continue always works, so people can skim a lesson as a reference or skip what they know.
@@ -3257,7 +3274,6 @@ function renderCheck(){
   if(ck.step !== ckShownStep) root.classList.add("enter");
   ckShownStep = ck.step;
   app.replaceChildren(where, root);
-  syncBurger();
   if(ck.step<0 || ck.step>=CK_STEPS.length || ck.picks[ck.step]<0) window.scrollTo(0,0);
   autoWhere(where, root.querySelector(".hero"));
 }
@@ -3477,23 +3493,17 @@ function autoWhere(where, band){
   window.onscroll = () => requestAnimationFrame(show);
   show();
 }
-// Builds the side menu and the phone drawer, and returns the "you are here" bar that holds the burger button.
+// Builds the side menu and the phone drawer, and returns the "you are here" bar.
 // The course home uses it too (n = -1), so the menu shows on every page.
 function mountOutline(n, heads, jump){
-  // Wide screens: the button that closes the side menu sits at the top of the menu, as in Rise.
-  const sideClose = burgerButton("Close course outline");
-  sideClose.setAttribute("aria-expanded","true"); sideClose.setAttribute("aria-controls","outline");
-  sideClose.addEventListener("click", () => {
-    document.body.classList.add("outline-closed");
-    try { localStorage.setItem("ai-basics-preview:" + OUTLINE_KEY, "1"); } catch(e){}
-    syncBurger();
-    const b = document.querySelector(".where .burger"); if(b) b.focus();
-  });
-  const stop = el("div","oside-top"); stop.append(sideClose);
+  // Wide screens: the menu button (menuBtn) sits over the left of the menu's title bar, so the title bar has no button of its own.
+  const stop = el("div","oside-top");
   const sideNav = buildOutline(n, heads, jump);
-  stop.prepend(sideNav.querySelector(".otitle"));
+  stop.append(sideNav.querySelector(".otitle"));
   outlineEl.replaceChildren(stop, sideNav);
-  const close = burgerButton("Close course outline");
+  // Phones: the drawer has its own X, because the drawer covers the menu button.
+  const close = el("button","menu-close",CLOSE_ICON);
+  close.type = "button"; close.setAttribute("aria-label","Hide course menu");
   close.addEventListener("click", () => drawer.close());
   const dtop = el("div","drawer-top"); dtop.append(close);
   const drawerNav = buildOutline(n, heads, jump);
@@ -3505,23 +3515,14 @@ function mountOutline(n, heads, jump){
   // Shares this bar's height as --where-h. Nothing uses it now that the practice flowchart is not pinned.
   if(window.ResizeObserver) new ResizeObserver(() => { if(where.isConnected && where.offsetHeight) document.documentElement.style.setProperty("--where-h", where.offsetHeight+"px"); }).observe(where);
   const wlabel = el("span","wlabel"); wlabel.setAttribute("aria-hidden","true");
-  const burger = burgerButton("Course outline");
-  burger.addEventListener("click", () => {
-    if(wideMQ.matches){ // on wide screens this button shows only while the menu is closed, so it opens it
-      document.body.classList.remove("outline-closed");
-      try { localStorage.setItem("ai-basics-preview:" + OUTLINE_KEY, "0"); } catch(e){}
-      outlineEl.querySelector(".burger").focus();
-    } else { drawer.showModal(); close.focus({preventScroll:true}); }
-    syncBurger();
-  });
   // No Pause motion button in the header (Emily, Dec 4, 2026).
   const brand = el("a","wordmark","AI Basics Course"); brand.href = "#home";
-  where.append(brand, wlabel, burger);
+  where.append(brand, wlabel);
   return {where, wlabel};
 }
 function buildOutline(n, heads, jump){
   const done = getDone();
-  const nav = el("nav","onav"); nav.setAttribute("aria-label","Course outline");
+  const nav = el("nav","onav"); nav.setAttribute("aria-label","Course menu");
   // The course title is the link to the course home, as in Rise.
   const home = el("a","otitle","AI Basics Course");
   home.href = "#home"; home.setAttribute("aria-label","AI Basics Course home");
