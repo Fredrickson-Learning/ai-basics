@@ -3112,20 +3112,26 @@ function renderLesson(n){
 
 
 const CHECK_KEY = "wwai-check";
-const CK_VERSION = 24;
+const CK_VERSION = 25;
 const CK_UNSURE = "I’m not sure yet";
+// Questions marked multi ask what the learner has used. They take every box that applies and end with "None yet" in place of "I’m not sure yet".
+const CK_NONE = "None yet";
 const CK_Q = [
   {"part":"1-1","q":"You are using AI to help you write a report based on 12 interview transcripts. Which task needs the most careful checking before you use the result?","choices":["Find comments about the same idea, even when interviewees used different words.","Sort 300 interview comments into a small number of themes.","Give you exact quotes from the transcripts to use in your report.","Rewrite your summary of the findings in plain language for frontline staff."],"correct":2,"feedback":["This task needs less checking. AI is good at finding comments about the same idea, even when people describe it in different words. This takes a person a long time, but it is one of AI's strengths. A quick review is enough.","This task needs less checking. AI is good at sorting a large number of comments into groups. Check a sample of comments in each theme. Also make sure the total number of comments matches what you started with, because AI sometimes leaves comments out without telling you.","This task needs the most checking. It seems like the easiest task, but AI sometimes changes a quote slightly, combines words from two people, or writes a quote that no one said. These errors are hard to notice because the quotes sound real. Find each quote in the original transcript before you use it.","This task needs less checking. AI is good at rewriting text for a different audience. Read the result once. Make sure it did not drop words like \"some\" or \"might,\" which can make a finding sound stronger than it is."]},
-  {"part":"1-2","q":"You have a paid Microsoft 365 Copilot license. No other AI app is connected to Outlook. Which app can summarize an email thread without you copying it?","choices":["ChatGPT","Claude","Copilot","Gemini"],"correct":2,"why":"Copilot can read the thread in Outlook. Choose an app that already has access to the material you need."},
-  {"part":"2-1","q":"You gave AI a year of meeting notes and asked it to list the decisions made at Tuesday’s meeting. It included decisions from earlier meetings. Which notes would you share in a new chat?","choices":["All the notes, with Tuesday’s first","Only Tuesday’s meeting notes","This month’s meeting notes","All the notes on the same topic"],"correct":1,"why":"The information AI uses to answer is called <b>context</b>. Sharing only Tuesday’s notes keeps earlier decisions out of the summary."},
-  {"part":"2-6b","q":"An AI draft claims a study found an 80% increase in retention. You can’t find the study. What should you do before sharing?","choices":["Ask AI how confident it is.","Check whether another chatbot agrees.","Round the figure to an estimate.","Verify the claim in a reliable source or remove it."],"correct":3,"why":"Check that the source exists and supports the figure. Agreement between chatbots doesn’t verify a claim."},
-  {"part":"3-2","q":"Your AI tool can write and send emails for you. You want to review a client update before it goes out. What would you tell the AI?","choices":["Save the draft and wait for my approval to send it.","Send it after checking the facts.","Show me the draft and send it in an hour.","Send it and copy me on the email."],"correct":0,"why":"AI that takes actions on your behalf is called an <b>agent</b>. Ask it to save a draft and wait for your approval so you can decide whether to send it."},
+  {"part":"1-2","multi":true,"min":2,"q":"Which apps have you worked in?","hint":"Select every app you’ve worked in.","choices":["Copilot","ChatGPT","Claude","Gemini"],"met":["You’ve worked in more than one app.","Lesson 1 Part 2 compares what each app can read with no setup, what each one does well and how each company handles your chats. Use it to check which app fits each task."],"miss":["Review Lesson 1 to see how the apps differ.","Copilot, ChatGPT, Claude and Gemini differ in what each app can read with no setup, what each one does well and how each company handles your chats. Lesson 1 Part 2 compares them, so you can choose the app that fits each task."]},
+  {"part":"2-4","multi":true,"min":2,"q":"How have you given AI access to files you want it to analyze or reference?","hint":"Select every way you’ve used.","choices":["Copied the text into a chat","Uploaded a file to a chat","Saved a file in a project","Used a connector to a service such as SharePoint","Gave an agent access to a folder"],"met":["You’ve used more than one way.","Lesson 2 Part 4 compares an upload, a project and a connector. Use it to check which way fits each task."],"miss":["Review Lesson 2 to compare the ways to add files.","An upload works in one chat. A project keeps one copy for every chat in that project. A connector looks up the file where it’s kept, so it can read the latest version. Lesson 2 Part 4 shows which way fits each task."]},
+  {"part":"2-6","q":"A hallucination is an invented fact, quote or source presented as real. Why does AI hallucinate?","choices":["It looks up each answer in a database, and some entries are wrong.","It predicts likely next words, so it can write a guess where a detail is missing.","Its training ended on a set date, so some of its facts are out of date."],"correct":1,"feedback":["AI doesn’t look up each answer in a database. It predicts likely next words, so it can write a detail that no source contains.","AI predicts likely next words. Where a detail is missing, it can write a guess that sounds right. Check each important claim against its source.","That describes an out-of-date answer, which was true once. A hallucination was never true, because AI wrote a detail that no source contains."]},
+  {"part":"3-1","q":"What is the difference between an agent and a skill?","choices":["They’re the same thing, but each AI app gives it a different name.","An agent runs on a schedule. A skill runs each time you ask for it.","An agent works toward a goal one step at a time. A skill is a reusable set of instructions.","An agent takes actions for you. A skill is any task the AI can do well."],"correct":2,"feedback":["Agents and skills do different jobs. An agent works toward a goal one step at a time. A skill gives the AI a reusable set of instructions for one kind of task.","A scheduled task starts at a time you set. An agent works toward a goal one step at a time. A skill gives the AI a reusable set of instructions for one kind of task.","An <b>agent</b> works toward a goal one step at a time, such as reading notes and saving a report. A <b>skill</b> gives the AI a reusable set of instructions for one kind of task, such as a weekly report.","In AI apps, a skill is something specific: a reusable set of instructions for one kind of task. An agent works toward a goal one step at a time."]},
   {"part":"3-3","q":"You want AI to look up public prices on vendor websites and save a comparison table. Your client folder holds a private budget. What would you give the AI access to?","choices":["Vendor sites and an empty folder","Vendor sites and the client folder","The client folder and email","Vendor sites and your inbox"],"correct":0,"why":"The AI can read the prices on the vendor sites and save the table in an empty folder. That keeps the client’s budget private."},
   {"part":"3-4","q":"You asked AI to update a report. You notice someone also edited the budget file. What do you do first?","choices":["Share the finished report.","Restore the entire folder.","Ask AI to undo everything.","Check who edited the budget and what changed."],"correct":3,"why":"Check the file’s <b>version history</b> to see who changed what. Undoing all changes could erase a teammate’s work."},
   {"part":"4-1","q":"Your team saved AI instructions for two kinds of updates, internal and client-facing. What would you use for this week’s client update?","choices":["Internal instructions and this week’s notes","Client instructions and last week’s report","Client instructions and this week’s notes","Internal instructions and last week’s report"],"correct":2,"why":"A saved set of instructions for a recurring task is called a <b>skill</b>. The client skill fits your audience, and this week’s notes supply the facts."},
   {"part":"5-2","q":"You’re using Claude in your Fredrickson work account. You want to paste in notes from a client kickoff call. What must happen first?","choices":["You remove the client’s name.","Luke approves Claude for work.","The client gives written permission.","You rewrite the notes in your own words."],"correct":2,"why":"Kickoff notes contain client information even in your own words. Confirm that the Engagement Lead has the client’s permission in writing before adding the notes."}
 ];
-const CK_STEPS = CK_Q.map(q => ({ ...q, opts: [...q.choices, CK_UNSURE] }));
+const CK_STEPS = CK_Q.map(q => ({ ...q, opts: [...q.choices, q.multi ? CK_NONE : CK_UNSURE] }));
+// A multi answer is a bitmask of the boxes picked, so 0 means "None yet". It counts as met when the learner picked at least q.min boxes:
+// a learner who has worked in only one app, or added files only one way, is sent to review that lesson (Emily, Dec 17, 2026).
+function ckBits(p){ let n = 0; for(; p > 0; p >>= 1) n += p & 1; return n; }
+function ckMet(i, p){ const q = CK_Q[i]; return q.multi ? ckBits(p) >= q.min : p === q.correct; }
 
 let ck = null; // answers while the check is open: step -1 is the intro, CK_STEPS.length is the results
 const CK_ACTIONS = CK_Q.findIndex(q => q.part.startsWith("3-"));
@@ -3145,7 +3151,7 @@ function ckRoute(state){
 }
 function ckLoad(a){
   if(!a || a.v !== CK_VERSION || typeof a.skipAgents !== "boolean" || !Array.isArray(a.picks) || a.picks.length !== CK_Q.length || a.step !== CK_Q.length) return null;
-  return ckRoute(a).every(i => Number.isInteger(a.picks[i]) && a.picks[i]>=0 && a.picks[i]<=CK_Q[i].choices.length) ? a : null;
+  return ckRoute(a).every(i => Number.isInteger(a.picks[i]) && a.picks[i]>=0 && a.picks[i]<=(CK_Q[i].multi ? (1<<CK_Q[i].choices.length)-1 : CK_Q[i].choices.length)) ? a : null;
 }
 
 function ckLessonItems(a,n){
@@ -3155,7 +3161,7 @@ function ckPlan(a){
   return LESSONS.map((_,n)=>{
     if(n===4) return "For everyone";
     const ids=ckLessonItems(a,n);
-    const correct=ids.filter(i=>a.picks[i]===CK_Q[i].correct).length;
+    const correct=ids.filter(i=>ckMet(i,a.picks[i])).length;
     return !correct ? "Focus here" : correct===ids.length ? "Skim" : "Review";
   });
 }
@@ -3194,7 +3200,7 @@ function ckIntro(root){
   const hero = el("div","stack hero");
   hero.append(el("p","eyebrow","Optional"), el("h1",null,"Find your path through the course"),
     el("p","lede","See where to focus and which lessons you can skim."),
-    el("p",null,"Your answers determine which questions you’ll see. For each scenario, choose what you’d do or select “I’m not sure yet.” Once you submit, you’ll see feedback and can’t change that answer. This check is ungraded."),
+    el("p",null,"Your answers determine which questions you’ll see. Some questions ask what you’ve already used. For the others, choose your answer or select “I’m not sure yet.” Once you submit, you’ll see feedback and can’t change that answer. This check is ungraded."),
     el("div","ck-facts",'<span class="chip">7–10 questions</span><span class="chip">About 4–6 minutes</span><span class="chip">Saved in this browser</span>'));
   root.append(hero);
 
@@ -3220,6 +3226,38 @@ function ckRadios(name, items, picked, onPick){
     lab.append(inp, el("span",null,label)); fs.append(lab);
   });
   return fs;
+}
+
+// Pick-all-that-apply boxes for a multi question. The last box is "None yet": checking it clears the others, and checking any other box clears it.
+// onPick gets the bitmask of the boxes picked, 0 for "None yet", or -1 when no box is checked.
+function ckChecks(name, items, mask, onPick){
+  const fs = el("div","opts"); fs.setAttribute("role","group");
+  const none = items.length - 1;
+  const boxes = items.map((label, i) => {
+    const lab = el("label","opt"); const inp = document.createElement("input");
+    inp.type = "checkbox"; inp.name = name; inp.value = i;
+    inp.checked = mask >= 0 && (i === none ? mask === 0 : ((mask >> i) & 1) === 1);
+    lab.append(inp, el("span",null,label)); fs.append(lab);
+    return inp;
+  });
+  boxes.forEach((inp, i) => inp.addEventListener("change", () => {
+    if(inp.checked) (i === none ? boxes.slice(0, none) : [boxes[none]]).forEach(b => { b.checked = false; });
+    const picked = boxes.slice(0, none).reduce((m, b, k) => b.checked ? (m | (1 << k)) : m, 0);
+    onPick(picked ? picked : boxes[none].checked ? 0 : -1);
+  }));
+  return fs;
+}
+// The feedback title and text after the learner submits an answer.
+function ckFeedback(index, pick){
+  const st = CK_STEPS[index];
+  if(st.multi) return ckMet(index, pick) ? st.met : st.miss;
+  const correct=pick===st.correct, unsure=pick===st.choices.length;
+  const label=correct ? "That’s right." : unsure ? "You’ll practice this in Lesson "+parseInt(st.part,10)+"." : st.feedback ? "Not quite." : "Best choice";
+  const best="<b>"+st.choices[st.correct]+"</b>";
+  const explanation=st.feedback?.[pick] ?? st.why ?? st.feedback[st.correct];
+  return [label, st.feedback && !correct && !unsure
+    ? explanation+"<br><br><b>Best choice</b><br>"+st.choices[st.correct]
+    : (correct ? "" : best+"<br>")+explanation];
 }
 
 let ckShownStep = null, ckPrevPos = -1;
@@ -3300,12 +3338,21 @@ function ckStep(root){
   h1.id = "ck-h";
   if(context) h1.setAttribute("aria-describedby","ck-scenario");
   card.append(h1);
-  const opts = ckRadios("ck"+index,st.opts,pick,i=>{
-    if(submitted || ck.picks[index]>=0) return;
-    pick=i; next.disabled=false;
-  });
+  if(st.hint){
+    const hint = el("p","ck-ctx",st.hint);
+    hint.id = "ck-scenario"; h1.setAttribute("aria-describedby","ck-scenario"); card.append(hint);
+  }
+  const opts = st.multi
+    ? ckChecks("ck"+index,st.opts,pick,p=>{
+        if(submitted || ck.picks[index]>=0) return;
+        pick=p; next.disabled=p<0;
+      })
+    : ckRadios("ck"+index,st.opts,pick,i=>{
+        if(submitted || ck.picks[index]>=0) return;
+        pick=i; next.disabled=false;
+      });
   opts.setAttribute("aria-labelledby","ck-h");
-  if(context) opts.setAttribute("aria-describedby","ck-scenario");
+  if(context || st.hint) opts.setAttribute("aria-describedby","ck-scenario");
   card.append(opts);
   const turn = el("div","ck-turn");
   turn.append(card);
@@ -3313,19 +3360,14 @@ function ckStep(root){
   const acts = el("div","ck-actions");
   if(submitted){
     opts.querySelectorAll("input").forEach(input=>{input.disabled=true;});
-    const correct=pick===st.correct, unsure=pick===st.choices.length;
-    const label=correct ? "That’s right." : unsure ? "You’ll practice this in Lesson "+parseInt(st.part,10)+"." : st.feedback ? "Not quite." : "Best choice";
+    const [label, why]=ckFeedback(index,pick);
     const feedback=el("div","ck-miss ck-feedback");
     feedback.tabIndex=-1;
     feedback.setAttribute("role","group");
     feedback.setAttribute("aria-labelledby","ck-feedback-title");
     feedback.setAttribute("aria-describedby","ck-feedback-reason");
     const title=el("p","q",label); title.id="ck-feedback-title";
-    const best="<b>"+st.choices[st.correct]+"</b>";
-    const explanation=st.feedback?.[pick] ?? st.why ?? st.feedback[st.correct];
-    const reason=el("p",null,st.feedback && !correct && !unsure
-      ? explanation+"<br><br><b>Best choice</b><br>"+st.choices[st.correct]
-      : (correct ? "" : best+"<br>")+explanation);
+    const reason=el("p",null,why);
     reason.id="ck-feedback-reason";
     feedback.append(title,reason);turn.append(feedback);
   }
