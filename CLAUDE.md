@@ -33,10 +33,10 @@ If `COURSE-PLAN.md` is missing, say so and stop.
 
 The repo root holds two copies of the course. Never make a third copy or a draft file.
 
-- `preview.html` is the working copy. Make every course change in this file. ChatGPT edits it too, and pushes its changes straight to `main`. The file has a noindex tag, so search engines skip it. It saves learner progress under its own storage keys, which start with "ai-basics-preview:", so progress in the working copy stays apart from the live course.
+- `preview.html` is the working copy. Make every course change in this file. ChatGPT edits it too, through its own pull requests. The file has a noindex tag, so search engines skip it. It saves learner progress under its own storage keys, which start with "ai-basics-preview:", so progress in the working copy stays apart from the live course.
 - `index.html` is the live copy that staff see at the main course link. Change it only when you publish.
 
-Run `git fetch` before you start, and start each branch from `origin/main`, because ChatGPT may have pushed new changes.
+Run `git fetch` before you start, and start each branch from `origin/main`, because other sessions and ChatGPT may have merged new changes.
 
 The course editor (`new-look/editor/edit_copy.py`) saves to `preview.html`, and the style guide builder (`new-look/make_style_guide.py`) reads it.
 
@@ -54,7 +54,7 @@ Publish only when the user says so. Then follow these steps in order:
 
 - Make one branch per change. Merging to `main` deploys the live site, so nothing goes to `main` without the user's OK.
 - Before you open a pull request, run `/code-review --include-nits` on the branch. Fix what it finds, or tell the user why you left a finding.
-- You can't merge to `main`. `.claude/settings.json` blocks the merge commands and the usual forms of a push to `main`. It can't catch every form, so never push from a checkout on `main`. The user merges each pull request in GitHub. Don't remove or work around these rules.
+- You can't merge to `main`. `.claude/settings.json` blocks the merge commands, and a GitHub ruleset on `main` refuses every push that doesn't come through a pull request. The user merges each pull request in GitHub. Don't remove or work around these rules.
 - At the start of every session, clean up merged work on this computer without asking. In the main folder, run `git fetch --prune` and `git pull --ff-only`. Then, for each branch other than `main` that `git branch --merged main` lists, remove its worktree with `git worktree remove` (never `--force`) and delete the branch with `git branch -d` (never `-D`). Git refuses both when work would be lost, so skip anything git refuses. List what you deleted. Ask before you delete any other branch or worktree.
 - This repo and its live site are public. Never commit client names, the three course plan files, handoff notes or review files. The `.gitignore` blocks those files. Never force-add one.
 - To preview the course, start the server in `.claude/launch.json`. It runs on port 8765. The working copy is at `/preview.html`.
