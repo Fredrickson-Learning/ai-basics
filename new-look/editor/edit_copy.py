@@ -1,15 +1,16 @@
 """Text editor for the AI Basics Course.
 
-Reuses the course editor in GitHub/AI Job Aids/course/editor, pointed at the course file at the
-root of this repo (index.html). Since Dec 10, 2026, that is the only copy of the course. Save writes
-to the file in this checkout only. Nothing is pulled from or sent to GitHub, and Publish is switched off.
-Edit on a branch; the live course changes only when that branch is merged to main.
+Reuses the course editor in GitHub/AI Job Aids/course/editor, pointed at the working copy of the
+course at the root of this repo (preview.html). index.html is the live copy, and only a publish
+changes it, so the editor never touches it. Save writes to preview.html in this checkout only.
+Nothing is pulled from or sent to GitHub, and Publish is switched off. Edit on a branch. The working
+copy on the site changes only when that branch is merged to main.
 
 Claude starts it with the "course-editor" entry in .claude/launch.json and opens it in the preview pane.
 By hand, with Store Python, which has esprima:  python3.13 edit_copy.py  then open http://127.0.0.1:8773/
 
 Guards: the editor won't start, and won't save, on main, on no branch, or on a branch that lacks the latest
-live course. It also won't start if any of its changes to the shared editor no longer fit.
+changes from main. It also won't start if any of its changes to the shared editor no longer fit.
 """
 import json
 import subprocess
@@ -24,7 +25,7 @@ EDITOR = Path.home() / "GitHub" / "AI Job Aids" / "course" / "editor"
 sys.path.insert(0, str(EDITOR))
 import editor_server as es  # noqa: E402
 
-COPY = HERE.parent.parent / "index.html"     # the one course file, at the repo root
+COPY = HERE.parent.parent / "preview.html"   # the working copy of the course, at the repo root
 PORT = 8773
 es.SOURCE = es.LIVE = COPY
 es.MARKS = HERE / "rewrite-requests.json"   # marks for this copy stay apart from the live course's marks
@@ -46,7 +47,7 @@ def branch_problem():
     if name in ("main", "HEAD"):
         return f"This folder is on {'main' if name == 'main' else 'no branch'}. Ask Claude to open the editor on a new branch."
     if git("merge-base", "--is-ancestor", "origin/main", "HEAD").returncode != 0:
-        return f"Branch {name} doesn't have the latest live course. Ask Claude to open the editor on a new branch."
+        return f"Branch {name} doesn't have the latest changes from main. Ask Claude to open the editor on a new branch."
     return ""
 
 
@@ -58,7 +59,7 @@ def branch_name():
 JS_SWAPS = [
     ('<b class="ed-title">Course editor</b>', '<b class="ed-title">Course editor: this branch</b>'),
     ('<button type="button" class="ed-btn" data-act="publish">Publish</button>', ''),
-    ('"Saved. Publish when you are ready."', '"Saved on this branch. The live course changes only when the branch is merged."'),
+    ('"Saved. Publish when you are ready."', '"Saved on this branch. The working copy on the site changes when the branch is merged. Only a publish changes the live course."'),
     # Built text (see built_text.js): fence the built parts of a block, and give their own text its own edit boxes.
     ('  function bind(){', '/*BUILT*/  function bind(){ edWholeHeads();'),
     ('tplInfo.set(tk, m); makeEditable(node, tk); return; }',
@@ -108,7 +109,7 @@ body.ed-comment .ed-commented{box-shadow:inset 4px 0 0 #7c3aed;background:rgba(1
 """
 
 
-# The learner page, in its own tab: the saved index.html as it is, with a small script that reloads it after each Save.
+# The learner page, in its own tab: the saved preview.html as it is, with a small script that reloads it after each Save.
 # It is served at "/" (with ?learner) so the img/ and files/ links work as they do on the live site.
 LEARNER_RELOAD = """
 <script>(function(){var last=null;function tick(){fetch("/__editor/stamp",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
@@ -172,7 +173,7 @@ class Handler(es.Handler):
         if problem:   # nothing is written
             return self.send_json({"ok": False, "error": "Not saved. " + problem}, 409)
         if self.path == "/__editor/publish":
-            return self.send_json({"ok": False, "error": "Publish is off in this editor. Merge the branch to publish."}, 400)
+            return self.send_json({"ok": False, "error": "Publish is off in this editor. Ask Claude to publish the working copy."}, 400)
         if self.path == "/__editor/move":
             n = int(self.headers.get("Content-Length", 0))
             data = json.loads(self.rfile.read(n) or b"{}")
