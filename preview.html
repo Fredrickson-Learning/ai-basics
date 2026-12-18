@@ -1754,6 +1754,13 @@ html:has(dialog.drawer[open]){overflow:hidden}
 @media(min-width:741px){.context-overview li > span{display:grid;grid-template-columns:10em 1fr}.context-overview li b{width:auto}}
 @media(max-width:740px){.start-overview li b{display:block;width:auto}}
 /* Lesson 1, Part 1 */
+.l1-request{margin:0}
+.l1-request .l1-message{display:flex;flex-direction:column;align-items:flex-end;gap:8px;padding:clamp(12px,3vw,22px)}
+.l1-request .l1-author{font-size:15px;font-weight:700}
+.l1-request .simchips{justify-content:flex-end;list-style:none;padding:0}
+.l1-request .simchip{display:flex;align-items:center;gap:6px;background:var(--bg);color:var(--ink);overflow-wrap:anywhere}
+.l1-request .simchip svg{flex:none}
+.l1-request .l1-bubble{margin:0;max-width:92%;padding:12px 16px;background:var(--surface);color:var(--ink);border-radius:18px 4px 18px 18px;overflow-wrap:anywhere}
 ul.list.l1-tips{padding-left:1.25em;gap:12px}
 .l1-sequence,.l1-result dl{margin:0;padding:0}
 .l1-sequence{list-style:decimal-leading-zero;padding-left:2.2em}
@@ -1936,7 +1943,7 @@ const LESSONS = [
     {t:"h", text:"Part 1. Which tasks should I give AI?", why:""},
     {t:"sh", text:"Should I give AI the entire task?"},
     {t:"p", html:"You’ve interviewed three experts at Acme. You need to present your findings to Acme’s leaders. You upload the transcripts and type this request."},
-    {t:"case", label:"Your request", task:"Make me a slide deck based on these interviews.", html:"<p>Interview 1.docx · Interview 2.docx · Interview 3.docx</p>"},
+    {t:"l1Request", files:["Interview 1.docx","Interview 2.docx","Interview 3.docx"], text:"Make me a slide deck based on these interviews."},
     {t:"p", html:"What would AI have to decide to make the deck? It would have to pick the most important findings, decide what the leaders already know and choose what to ask them to do. The interviews may say very little about what you need from the meeting."},
     {t:"p", html:"<b>Break the task into steps.</b> Start with the work you can easily check against your files. Pause when the next step depends on a decision only you or your client can make."},
     {t:"deckSteps", title:"See the steps in creating a slide deck", steps:[
@@ -3910,6 +3917,18 @@ function renderBlock(b, ctx, seg, n){
     case "sort": return shade(sortBlock(b, ctx, seg));
     case "build": return shade(buildBlock(b, ctx, seg));
     case "branch": return shade(branchBlock(b, ctx, seg));
+    case "l1Request": {
+      const chat = el("figure","simwin l1-request");
+      chat.append(el("figcaption","simbar",'<span class="simapp">Sample AI app</span>'));
+      const message = el("div","l1-message");
+      const files = el("ul","simchips");
+      files.setAttribute("aria-label","Attached files");
+      const icon = '<svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2 1h7l5 5v11H2zM9 1v5h5M5 10h6M5 13h4"/></svg>';
+      b.files.forEach(name=>files.append(el("li","simchip",icon+name)));
+      message.append(el("span","l1-author","You"),files,el("p","l1-bubble",b.text));
+      chat.append(message);
+      return chat;
+    }
     case "deckSteps": {
       const d = el("details","acc l1-deck");
       const body = el("div","body");
