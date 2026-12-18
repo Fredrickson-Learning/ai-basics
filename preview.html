@@ -1674,26 +1674,31 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 .agent-tabs .ptab[aria-selected="true"]{background:var(--sky);color:var(--brand-ink)}
 .agent-tabs .ptab[aria-selected="true"] .pnum{background:var(--brand);color:var(--on-brand)}
 .agent-tabs .ptab:hover{background:var(--surface);color:var(--brand-ink)}
-.agent-tabs .ptabs-body{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;padding:22px 0 0}
-.agent-tabs .agent-scene{grid-column:1;grid-row:1;align-self:center;width:100%}
-.agent-tabs .agent-copy{grid-column:2;grid-row:1;min-width:0;align-self:start}
-.agent-tabs .agent-pair{align-self:start;min-width:0}
+.agent-tabs .ptabs-body{grid-template-columns:minmax(0,1fr);gap:14px;padding:16px 0 6px}
+.agent-tabs .agent-stage{
+  display:grid;align-items:center;grid-template-columns:44px minmax(0,1fr) 44px;
+  gap:8px;width:100%;max-width:624px;justify-self:center
+}
+.agent-tabs .agent-scene{width:100%;min-width:0}
+.agent-tabs .agent-step{
+  display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;
+  background:var(--surface);color:var(--brand-ink);padding:0;cursor:pointer
+}
+.agent-tabs .agent-step:enabled:hover{background:var(--sky)}
+.agent-tabs .agent-step:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.agent-tabs .agent-step:disabled{background:transparent;color:var(--muted);opacity:.45;cursor:default}
+.agent-tabs .agent-copy{min-width:0;overflow-wrap:anywhere}
 .agent-tabs .agent-update{padding:0;background:transparent;line-height:1.5}
 .agent-tabs .agent-update strong{margin:0 0 4px;color:var(--brand-ink);font-size:15px}
-.agent-tabs .agent-question{margin:12px 0 0;font-weight:600}
+.agent-tabs .agent-question{margin:8px 0 0;font-weight:600}
 .agent-tabs .agent-reminder{margin:6px 0 0;font-weight:400}
-.agent-tabs .nav{justify-content:flex-end;gap:4px;border:0;padding:8px 0 0}
-.agent-tabs .nav .btn{
-  min-height:44px;padding:6px 12px;border:0;border-radius:8px;box-shadow:none;
-  background:transparent;color:var(--brand-ink);font-size:15px
-}
-.agent-tabs .nav .btn:enabled:hover{background:var(--sky)}
-.agent-tabs .nav .btn:disabled{color:var(--muted);opacity:.65}
 @container (max-width:700px){
-  .agent-tabs .ptabs-body{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:18px}
-  .agent-tabs .agent-scene{width:min(100%,360px);justify-self:center}
-  .agent-tabs .agent-copy{grid-column:1;grid-row:2}
   .agent-tabs .ptab{font-size:15px}
+}
+@container (max-width:460px){
+  /* Keep the artwork full width on phones. The tabs provide all four actions. */
+  .agent-tabs .agent-stage{grid-template-columns:minmax(0,1fr)}
+  .agent-tabs .agent-step{display:none}
 }
 @container (max-width:420px){
   .agent-tabs .ptab .pnum{display:none}
@@ -1702,7 +1707,6 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 }
 @container (max-width:210px){
   .agent-tabs .ptabs-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .agent-tabs .nav{flex-wrap:wrap}
 }
 /* One persistent navigation row, with the outline trigger outside the lesson art. */
 body.in-lesson .wrap{padding-top:0}
@@ -4279,10 +4283,11 @@ function processTabs(b){
   w.classList.add("agent-tabs");
   const fit=el("div","pfit");
   const body=el("div","ptabs-body");
-  body.id=id+"-p"; body.setAttribute("role","tabpanel"); fit.append(body);
+  body.tabIndex=0; body.id=id+"-p"; body.setAttribute("role","tabpanel"); fit.append(body);
   const scene=agentIllustration(b.steps[0][2]);
-  const copy=el("div","pfit agent-copy");
-  // Reserve space for the tallest complete pair so the illustration stays still.
+  const copy=el("div","agent-copy");
+  copy.setAttribute("aria-live","polite"); copy.setAttribute("aria-atomic","true");
+  // Keep the animated scene mounted and let only the active text set the height.
   const panels=b.steps.map((step,k)=>{
     const panel=el("div","agent-pair");
     const update=el("div","agent-update");
@@ -4292,20 +4297,29 @@ function processTabs(b){
     copy.append(panel);
     return panel;
   });
-  body.append(copy,scene);
-  const nav = el("div","nav"); const back = el("button","btn ghost","‹ Back"); const next = el("button","btn","Next ›");
-  back.type = next.type = "button"; nav.append(back,next);
+  const stage=el("div","agent-stage");
+  function stepButton(label,path){
+    const button=el("button","agent-step",`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25"><path d="${path}"/></svg>`);
+    button.type="button";
+    button.setAttribute("aria-label",label);
+    button.title=label;
+    return button;
+  }
+  const back=stepButton("Previous step","M15 5l-7 7 7 7");
+  const next=stepButton("Next step","M9 5l7 7-7 7");
+  stage.append(back,scene,next);
+  body.append(stage,copy);
   function draw(){
     tabs.forEach((t,k)=>{ const on = k === i; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
     body.setAttribute("aria-labelledby", tabs[i].id); panels.forEach((panel,k)=>{
-      panel.classList.toggle("pghost",k!==i);
+      panel.hidden = k!==i;
       panel.setAttribute("aria-hidden",String(k!==i));
     });
     scene.querySelectorAll("[data-at]").forEach(part=>part.classList.toggle("on",part.dataset.at.includes(String(i))));
     back.disabled = i === 0; next.disabled = i === b.steps.length - 1;
   }
   back.addEventListener("click",()=>{ i--; draw(); }); next.addEventListener("click",()=>{ i++; draw(); });
-  draw(); w.append(strip, fit, nav); return frame;
+  draw(); w.append(strip, fit); return frame;
 }
 function processBlock(b){
   if(b.tabs) return processTabs(b);
