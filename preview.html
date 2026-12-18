@@ -421,6 +421,23 @@ textarea.write{font:inherit;color:var(--ink);background:var(--bg);border:1.5px s
 @media (prefers-reduced-motion:reduce){.simset label.nudge span,.simnext,.simnav .btn.point{animation:none}}
 .simkey{margin:0;font-size:15px;padding:8px 12px;border-radius:8px;border-left:4px solid var(--accent);background:var(--accent-soft)}
 @media (max-width:520px){.simset span{padding:8px 9px;font-size:14px}.simyou{max-width:100%}}
+/* Build a prompt in the sample app (Lesson 1 Part 1, Dec 17, 2026). The line to decide on sits in the chat, and the prompt grows in the message box. */
+.bline{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.bq{margin:0}
+.bcard{margin:0;align-self:stretch;font-weight:600;padding:12px 16px;border:1.5px solid var(--brand);border-radius:10px;background:var(--bg)}
+.bcard.shake{animation:shake .35s}
+.bbtns{display:flex;flex-wrap:wrap;gap:10px}
+.bline .simnote,.bline .simnext{align-self:stretch;margin:0}
+.simfield.multi{flex-direction:column;align-items:stretch;border-radius:14px;gap:8px}
+.simchips{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.simtext{display:flex;flex-direction:column;gap:6px}
+.simline.in{animation:simadd 1.6s ease-out}
+@keyframes simadd{from{background:var(--accent-soft)}}
+button.simsend{border:0;cursor:pointer;align-self:flex-end}
+button.simsend:disabled{opacity:.4;cursor:default}
+button.simsend:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
+button.simsend.point{box-shadow:0 0 0 3px var(--accent);animation:simpoint 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.bcard.shake,.simline.in,button.simsend.point{animation:none}}
 
 /* Tabs */
 .tabs{border:1px solid var(--line);border-radius:12px;background:var(--bg);box-shadow:var(--shadow);padding:6px 20px 20px}
@@ -1864,9 +1881,14 @@ const LESSONS = [
           "A date change needs no expertise, and Dana can see it’s right at a glance. A review from AI would take longer than the change.",
           "Dana types the new date in ten seconds and sees it’s right at a glance."]]]},
     {t:"sh", text:"How do I write a prompt that uses what the AI does well?"},
-    {t:"sort", goal:"Build Dana’s prompt.",
-      prompt:"Dana wants AI to find the themes in the three interview transcripts. Her first try is: “Analyze these three interview transcripts and find the themes.” Choose which lines to add to her prompt. Drag each line to the pile it fits, or select a pile.",
+    {t:"build", goal:"Build Dana’s prompt.",
+      prompt:"Dana wants AI to find the themes in the three interview transcripts. Her first try is in the message box of the sample app. Choose which lines to add to her prompt. Then send it and compare the reply with the reply to her first try, to see what the added lines change.",
+      ask:"Should Dana add this line to her prompt?",
+      base:"Analyze these three interview transcripts and find the themes.",
+      files:["Maria interview.docx","Tom interview.docx","Anita interview.docx"],
       piles:["Add it","Leave it out"], say:"Dana should", sayNot:"Dana shouldn’t",
+      label:"Prompt", settings:["Dana’s first try","The stronger prompt"], sendLabel:"Send Dana’s prompt",
+      key:"Every reply is real. In December 2026, we sent each prompt to Claude Sonnet 5.5 twice, with three short sample transcripts we wrote for Acme. The app shows the first reply to each prompt, word for word. All four replies flagged that the experts give two limits, $500 and $1,000.",
       cards:[
         ["Under each theme, quote the words that support it and say who said them.",0,"The AI summarizes text well, but a summary can still change what someone meant. Quotes with names let Dana check each theme against the transcripts."],
         ["Be accurate, and don’t make anything up.",1,"This line asks for accuracy but gives Dana no way to check it. A line that asks for quotes does."],
@@ -1875,13 +1897,12 @@ const LESSONS = [
         ["List any question the transcripts don’t answer. Don’t fill in an answer.",0,"When a fact is missing, the AI may fill the gap with a guess that sounds sure. This line asks it to list the gaps instead, so Dana knows what to ask Acme."],
         ["Rate how sure you are about each theme.",1,"In our test run, the AI set its own rule for each rating, such as High when all three experts raised a theme. A rating can’t show whether a theme matches what the experts said, but quotes can."],
         ["Acme’s sponsor also asked for a topic on late approvals. Tell me what the transcripts say about it, if anything.",0,"The sponsor’s request isn’t in the transcripts, so Dana has to add it to the prompt. “If anything” lets the AI say the transcripts don’t cover the topic, instead of inventing what they say."]
-      ]},
-    {t:"p", html:`Here’s what Claude wrote when we tried both prompts. We wrote three short sample transcripts for Acme. In December 2026, we sent each prompt to Claude Sonnet 5.5 twice. Each tab shows the first reply, word for word. All four replies flagged that the experts give two limits, $500 and $1,000.`},
-    {t:"tabs", tabs:[
-      {title:"Dana’s first try", html:`<p>We sent this prompt with the three transcripts.</p><div class="simyou"><p>Analyze these three interview transcripts and find the themes.</p></div><p>Here’s Claude’s first reply.</p><div class="simreply"><p>Three themes show up in all three interviews, two smaller ones show up in two, and there is one conflict you should settle before you rely on any of this.</p><p><b>Themes in all three interviews</b></p><ol class="list"><li><b>Receipts are required.</b><ul class="list"><li>Maria won’t approve anything without one.</li><li>Tom says a receipt is required for everything. If someone lost one, he asks for a short note about what the purchase was.</li><li>Anita’s first problem on her list is a receipt that doesn’t match the amount.</li></ul></li><li><b>The expense has to tie to the business.</b><ul class="list"><li>Maria: client meals, work travel and software the team needs count. A team lunch just for fun doesn’t.</li><li>Tom: he asks whether it ties to the work.</li><li>Anita: the company card is for business purchases only, and personal purchases get paid back.</li></ul></li><li><b>Managers approve up to a limit, and finance handles anything above it.</b><ul class="list"><li>Maria says $500. Tom says $1,000. Anita says anything over a manager’s limit comes to her, and she checks it against the budget before she releases it.</li><li>Finance is also the backstop. Maria says finance catches split purchases.</li></ul></li></ol><p><b>Themes in two interviews</b></p><ol class="list" start="4"><li><b>Known warning signs.</b> Maria names splitting one big purchase into two small ones to stay under the limit. Anita names a receipt that doesn’t match, the same expense showing up twice, and a total that looks too round, such as exactly $400. Splitting is a way around the limit, so this theme connects to theme 3.</li><li><b>Use the company card when you can.</b> Tom prefers it because paying with a personal card means more paperwork. Anita adds that managers should look at card statements. Maria doesn’t mention the card.</li></ol><p><b>Things to resolve</b></p><ul class="list"><li><b>The limit.</b> Maria says she can approve up to $500 on her own. Tom says managers can approve up to $1,000, which sounds like a company-wide rule. The limit may differ by role, or one of them may be out of date. Anita gives no number. Check the written policy or ask finance before you put a figure in anything.</li><li><b>Lost receipts.</b> Maria’s rule is no receipt, no approval. Tom calls receipts required but accepts a written note when one is lost. If that’s an allowed exception, say so. If it isn’t, that’s a gap between how managers apply the rule.</li><li><b>Card statement review.</b> Anita says managers should review card statements. Neither manager mentions doing it, so it may be an expectation that isn’t happening.</li></ul><p><b>One difference in viewpoint</b></p><p>Maria and Tom describe how to decide whether to approve. Anita describes what she sees go wrong after approval. That’s why the warning signs mostly come from her, and why the two managers’ advice reads more like rules and hers reads more like things to watch for.</p><p><b>A caution on the evidence</b></p><p>With three interviews, “all three” means three out of three people, which is a pattern worth noting but not proof of how everyone at Acme works. The limit conflict is the clearest sign that the stories don’t fully line up.</p><p>If it helps, I can turn this into a one-page checklist for new managers, or lay out each theme in a table with the supporting quotes.</p></div>`},
-      {title:"The stronger prompt", html:`<p>We sent this prompt with the same three transcripts. The first line is Dana’s first try, and the other four are the lines she added.</p><div class="simyou"><p>Analyze these three interview transcripts and find the themes.<br><br>Under each theme, quote the words that support it and say who said them.<br><br>If the experts disagree, show each answer with its quote. Don’t choose between them.<br><br>List any question the transcripts don’t answer. Don’t fill in an answer.<br><br>Acme’s sponsor also asked for a topic on late approvals. Tell me what the transcripts say about it, if anything.</p></div><p>Here’s Claude’s first reply.</p><div class="simreply"><p>Across the three interviews, five themes come up. The experts give different dollar limits for manager approval, and they differ slightly on lost receipts. Nobody says anything about late approvals.</p><p><b>Themes</b></p><p><b>1. A receipt is required, and reviewers check it</b></p><ul class="list"><li>Maria (sales manager): “Third, ask for the receipt every time. I don’t approve anything without one.”</li><li>Tom (operations manager): “A receipt is required for everything.”</li><li>Anita (accounts payable lead) doesn’t say a receipt is required. She lists a mismatch as one of the top problems: “The receipt doesn’t match the amount.”</li></ul><p><b>2. Managers approve up to a limit, and anything above it goes up</b></p><p>All three describe this handoff. The amounts differ (see the disagreement section below).</p><ul class="list"><li>Maria: “Anything above that goes to finance.”</li><li>Tom: “If it’s over $1,000, I send it to finance, no exceptions.”</li><li>Anita: “Anything over a manager’s limit comes to me. I check it against the budget before I release it.”</li></ul><p><b>3. The expense has to be for the work</b></p><ul class="list"><li>Maria: “Client meals, work travel and software the team needs all count. A team lunch just for fun does not.”</li><li>Tom: “I ask if it ties to the work. If it does, I’m fine with it.”</li><li>Anita applies the same idea to the company card: “It is for business purchases only.”</li></ul><p><b>4. Use the company card, and keep it business-only</b></p><p>Maria doesn’t mention the card.</p><ul class="list"><li>Tom: “Use the company card when you can. When people pay with their own card, there is more paperwork for everyone.”</li><li>Anita: “If someone puts a personal purchase on it, they pay it back. Managers should look at the card statements, too.”</li></ul><p><b>5. Reviewers look for patterns that signal a problem</b></p><ul class="list"><li>Anita lists three: “The receipt doesn’t match the amount. The same expense shows up twice. And a total looks too round, like exactly $400. When an amount is that round, I look closer.”</li><li>Maria names one mistake she sees most: “People split one big purchase into two small ones to stay under the limit. Don’t do it. Finance catches it, and it looks bad for everyone.”</li></ul><p><b>Where the experts disagree</b></p><p>I haven’t picked a side on either point.</p><p><b>The manager approval limit</b></p><ul class="list"><li>Maria: “I can approve up to $500 on my own.”</li><li>Tom: “Managers here can approve up to $1,000.”</li><li>Anita gives no figure.</li></ul><p>Maria speaks about herself (“I can”). Tom speaks about all managers (“Managers here”). The transcripts don’t say whether the limit differs by role or department.</p><p><b>Receipts that are missing</b></p><ul class="list"><li>Maria: “I don’t approve anything without one.”</li><li>Tom: “If someone lost one, I ask for a short note about what the purchase was, and I remind them to keep the next one.”</li></ul><p>Tom still requires a receipt, but he has a fallback. Maria doesn’t mention a fallback.</p><p><b>Questions the transcripts don’t answer</b></p><ul class="list"><li>What is the manager approval limit, $500 or $1,000, or does it vary by role?</li><li>Does the limit apply to each purchase, or to a total over time? Maria warns about splitting purchases, but nobody states the rule.</li><li>What is Anita’s own limit, and who approves above it?</li><li>Is accounts payable part of finance? Maria and Tom send items to “finance.” Anita says items come to her.</li><li>How round is “too round”? Anita gives one example ($400) and no rule.</li><li>What happens when a receipt doesn’t match the amount, or an expense appears twice?</li><li>Is Tom’s lost-receipt note official policy or his own practice?</li><li>What is the “more paperwork” when someone uses their own card, and how are they paid back?</li><li>How often should managers review card statements?</li><li>What happens if Anita’s budget check fails?</li><li>Are there deadlines for submitting or approving expenses?</li></ul><p><b>Late approvals</b></p><p>The transcripts say nothing about late approvals. Nobody mentions delays, deadlines or how long approval takes.</p><p>The closest points are Anita’s budget check before she releases an expense and Tom’s “more paperwork” for own-card purchases. Neither one is about timing, so I wouldn’t treat them as evidence. A topic on late approvals would need another source, or a follow-up question to these experts.</p></div>`}]},
+      ],
+      replies:[
+        [`<p>Three themes show up in all three interviews, two smaller ones show up in two, and there is one conflict you should settle before you rely on any of this.</p><p><b>Themes in all three interviews</b></p><ol class="list"><li><b>Receipts are required.</b><ul class="list"><li>Maria won’t approve anything without one.</li><li>Tom says a receipt is required for everything. If someone lost one, he asks for a short note about what the purchase was.</li><li>Anita’s first problem on her list is a receipt that doesn’t match the amount.</li></ul></li><li><b>The expense has to tie to the business.</b><ul class="list"><li>Maria: client meals, work travel and software the team needs count. A team lunch just for fun doesn’t.</li><li>Tom: he asks whether it ties to the work.</li><li>Anita: the company card is for business purchases only, and personal purchases get paid back.</li></ul></li><li><b>Managers approve up to a limit, and finance handles anything above it.</b><ul class="list"><li>Maria says $500. Tom says $1,000. Anita says anything over a manager’s limit comes to her, and she checks it against the budget before she releases it.</li><li>Finance is also the backstop. Maria says finance catches split purchases.</li></ul></li></ol><p><b>Themes in two interviews</b></p><ol class="list" start="4"><li><b>Known warning signs.</b> Maria names splitting one big purchase into two small ones to stay under the limit. Anita names a receipt that doesn’t match, the same expense showing up twice, and a total that looks too round, such as exactly $400. Splitting is a way around the limit, so this theme connects to theme 3.</li><li><b>Use the company card when you can.</b> Tom prefers it because paying with a personal card means more paperwork. Anita adds that managers should look at card statements. Maria doesn’t mention the card.</li></ol><p><b>Things to resolve</b></p><ul class="list"><li><b>The limit.</b> Maria says she can approve up to $500 on her own. Tom says managers can approve up to $1,000, which sounds like a company-wide rule. The limit may differ by role, or one of them may be out of date. Anita gives no number. Check the written policy or ask finance before you put a figure in anything.</li><li><b>Lost receipts.</b> Maria’s rule is no receipt, no approval. Tom calls receipts required but accepts a written note when one is lost. If that’s an allowed exception, say so. If it isn’t, that’s a gap between how managers apply the rule.</li><li><b>Card statement review.</b> Anita says managers should review card statements. Neither manager mentions doing it, so it may be an expectation that isn’t happening.</li></ul><p><b>One difference in viewpoint</b></p><p>Maria and Tom describe how to decide whether to approve. Anita describes what she sees go wrong after approval. That’s why the warning signs mostly come from her, and why the two managers’ advice reads more like rules and hers reads more like things to watch for.</p><p><b>A caution on the evidence</b></p><p>With three interviews, “all three” means three out of three people, which is a pattern worth noting but not proof of how everyone at Acme works. The limit conflict is the clearest sign that the stories don’t fully line up.</p><p>If it helps, I can turn this into a one-page checklist for new managers, or lay out each theme in a table with the supporting quotes.</p>`, "Claude flagged both limits. But it mostly describes what people said instead of quoting them, so Dana has to go back to the transcripts to check each point.", "ok"],
+        [`<p>Across the three interviews, five themes come up. The experts give different dollar limits for manager approval, and they differ slightly on lost receipts. Nobody says anything about late approvals.</p><p><b>Themes</b></p><p><b>1. A receipt is required, and reviewers check it</b></p><ul class="list"><li>Maria (sales manager): “Third, ask for the receipt every time. I don’t approve anything without one.”</li><li>Tom (operations manager): “A receipt is required for everything.”</li><li>Anita (accounts payable lead) doesn’t say a receipt is required. She lists a mismatch as one of the top problems: “The receipt doesn’t match the amount.”</li></ul><p><b>2. Managers approve up to a limit, and anything above it goes up</b></p><p>All three describe this handoff. The amounts differ (see the disagreement section below).</p><ul class="list"><li>Maria: “Anything above that goes to finance.”</li><li>Tom: “If it’s over $1,000, I send it to finance, no exceptions.”</li><li>Anita: “Anything over a manager’s limit comes to me. I check it against the budget before I release it.”</li></ul><p><b>3. The expense has to be for the work</b></p><ul class="list"><li>Maria: “Client meals, work travel and software the team needs all count. A team lunch just for fun does not.”</li><li>Tom: “I ask if it ties to the work. If it does, I’m fine with it.”</li><li>Anita applies the same idea to the company card: “It is for business purchases only.”</li></ul><p><b>4. Use the company card, and keep it business-only</b></p><p>Maria doesn’t mention the card.</p><ul class="list"><li>Tom: “Use the company card when you can. When people pay with their own card, there is more paperwork for everyone.”</li><li>Anita: “If someone puts a personal purchase on it, they pay it back. Managers should look at the card statements, too.”</li></ul><p><b>5. Reviewers look for patterns that signal a problem</b></p><ul class="list"><li>Anita lists three: “The receipt doesn’t match the amount. The same expense shows up twice. And a total looks too round, like exactly $400. When an amount is that round, I look closer.”</li><li>Maria names one mistake she sees most: “People split one big purchase into two small ones to stay under the limit. Don’t do it. Finance catches it, and it looks bad for everyone.”</li></ul><p><b>Where the experts disagree</b></p><p>I haven’t picked a side on either point.</p><p><b>The manager approval limit</b></p><ul class="list"><li>Maria: “I can approve up to $500 on my own.”</li><li>Tom: “Managers here can approve up to $1,000.”</li><li>Anita gives no figure.</li></ul><p>Maria speaks about herself (“I can”). Tom speaks about all managers (“Managers here”). The transcripts don’t say whether the limit differs by role or department.</p><p><b>Receipts that are missing</b></p><ul class="list"><li>Maria: “I don’t approve anything without one.”</li><li>Tom: “If someone lost one, I ask for a short note about what the purchase was, and I remind them to keep the next one.”</li></ul><p>Tom still requires a receipt, but he has a fallback. Maria doesn’t mention a fallback.</p><p><b>Questions the transcripts don’t answer</b></p><ul class="list"><li>What is the manager approval limit, $500 or $1,000, or does it vary by role?</li><li>Does the limit apply to each purchase, or to a total over time? Maria warns about splitting purchases, but nobody states the rule.</li><li>What is Anita’s own limit, and who approves above it?</li><li>Is accounts payable part of finance? Maria and Tom send items to “finance.” Anita says items come to her.</li><li>How round is “too round”? Anita gives one example ($400) and no rule.</li><li>What happens when a receipt doesn’t match the amount, or an expense appears twice?</li><li>Is Tom’s lost-receipt note official policy or his own practice?</li><li>What is the “more paperwork” when someone uses their own card, and how are they paid back?</li><li>How often should managers review card statements?</li><li>What happens if Anita’s budget check fails?</li><li>Are there deadlines for submitting or approving expenses?</li></ul><p><b>Late approvals</b></p><p>The transcripts say nothing about late approvals. Nobody mentions delays, deadlines or how long approval takes.</p><p>The closest points are Anita’s budget check before she releases an expense and Tom’s “more paperwork” for own-card purchases. Neither one is about timing, so I wouldn’t treat them as evidence. A topic on late approvals would need another source, or a follow-up question to these experts.</p>`, "Each theme comes with quotes and names, so Dana can check it against the transcripts. The reply puts both limits in a section of their own and states that the transcripts say nothing about late approvals.", "good"]]},
     {t:"acc", title:"Sample transcripts: read the three Acme interviews both prompts used", html:`<p><b>Transcript 1: Maria, sales manager at Acme</b></p><p><b>Interviewer:</b> What should a new manager know about approving expenses?</p><p><b>Maria:</b> First, know what counts. Client meals, work travel and software the team needs all count. A team lunch just for fun does not. Second, I can approve up to $500 on my own. Anything above that goes to finance. Third, ask for the receipt every time. I don’t approve anything without one.</p><p><b>Interviewer:</b> What mistake do you see most?</p><p><b>Maria:</b> People split one big purchase into two small ones to stay under the limit. Don’t do it. Finance catches it, and it looks bad for everyone.</p><p><b>Transcript 2: Tom, operations manager at Acme</b></p><p><b>Interviewer:</b> How do you decide whether to approve an expense?</p><p><b>Tom:</b> I ask if it ties to the work. If it does, I’m fine with it. Managers here can approve up to $1,000, so most of what reaches me is under that. If it’s over $1,000, I send it to finance, no exceptions.</p><p><b>Interviewer:</b> What about receipts?</p><p><b>Tom:</b> A receipt is required for everything. If someone lost one, I ask for a short note about what the purchase was, and I remind them to keep the next one.</p><p><b>Interviewer:</b> Do you prefer the company card?</p><p><b>Tom:</b> Yes. Use the company card when you can. When people pay with their own card, there is more paperwork for everyone.</p><p><b>Transcript 3: Anita, accounts payable lead at Acme</b></p><p><b>Interviewer:</b> What do you see go wrong in expense reports?</p><p><b>Anita:</b> Three things. The receipt doesn’t match the amount. The same expense shows up twice. And a total looks too round, like exactly $400. When an amount is that round, I look closer.</p><p><b>Interviewer:</b> What about the company card?</p><p><b>Anita:</b> It is for business purchases only. If someone puts a personal purchase on it, they pay it back. Managers should look at the card statements, too.</p><p><b>Interviewer:</b> Does the approval limit come up with you?</p><p><b>Anita:</b> Anything over a manager’s limit comes to me. I check it against the budget before I release it.</p>`},
-    {t:"p", html:`The stronger prompt didn’t catch anything new. It made the reply faster to check. Each theme comes with quotes and names, so Dana can compare it with the transcripts. The reply puts both limits in a section of their own and states that the transcripts say nothing about late approvals. The first reply mostly describes what people said instead of quoting them, so Dana has to go back to the transcripts to check each point. The plain prompt flagged the conflict too, but these transcripts are short. On longer ones the AI may pick one answer, so Dana’s prompt asks for both.`},
+    {t:"p", html:`The stronger prompt didn’t catch anything new. It made the reply faster to check, because Dana can compare each quote with the transcripts. Dana’s first try flagged the conflict too, but these transcripts are short. On longer ones the AI may pick one answer, so Dana’s prompt asks for both.`},
     {t:"p", html:`The stronger prompt has a cost, too. The reply is longer, and some of its 11 open questions are minor. Dana picks out the ones Acme needs to answer.`},
     {t:"statement", text:"Give the AI the steps it does well, and check every step. When the AI reads your files, ask for quotes you can check, every answer when sources disagree and a list of what the files don’t cover."},
     {t:"gate"},
@@ -3681,6 +3702,7 @@ function renderBlock(b, ctx, seg, n){
       live.append(title,body,note);actions.append(prev,next);w.append(live,actions);draw();return w;
     }
     case "sort": return shade(sortBlock(b, ctx, seg));
+    case "build": return shade(buildBlock(b, ctx, seg));
     case "branch": return shade(branchBlock(b, ctx, seg));
     case "split": return shade(splitBlock(b, ctx, seg));
     case "sim": return shade(simBlock(b, ctx, seg));
@@ -4376,6 +4398,132 @@ function sortBlock(b, ctx, seg){
   function hit(e){ card.style.visibility="hidden"; const t = document.elementFromPoint(e.clientX,e.clientY); card.style.visibility=""; return t ? t.closest(".pile") : null; }
   show();
   w.append(deck, piles, status, el("p","tip","Tip: on a phone or with a keyboard, select a pile to place the card."));
+  return w;
+}
+
+// Build a prompt in the sample app (Lesson 1 Part 1). The learner adds or leaves out one line at a time, and each added line joins the prompt in the message box.
+// Then the learner sends the prompt and switches between the real reply to it and the real reply to the first try (Emily: "Start now", Dec 17, 2026).
+function buildBlock(b, ctx, seg){
+  const state = { seg, done:false }; ctx.interactives.push(state);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+  const files = b.files || [];
+  const w = el("div","sim build");
+  w.append(el("p","eyebrow","Practice"));
+  if(b.goal) w.append(el("p",null,`<b>${b.goal}</b>`));
+  w.append(el("p",null,b.prompt));
+  const win = el("div","simwin");
+  const bar = el("div","simbar");
+  const name = "sim" + (++uid);
+  const label = el("span","simlab",b.label); label.id = name + "-l";
+  const set = el("div","simset"); set.setAttribute("role","radiogroup"); set.setAttribute("aria-labelledby", label.id);
+  const labs = [];
+  const radios = b.settings.map((s, i) => {
+    const lab = el("label"); labs.push(lab); const inp = document.createElement("input");
+    inp.type = "radio"; inp.name = name; inp.value = i; inp.disabled = true;
+    lab.append(inp, el("span",null,s)); set.append(lab);
+    inp.addEventListener("change", () => choose(i));
+    return inp;
+  });
+  bar.append(el("span","simapp","Sample AI app"), el("span","simsp"), label, set);
+  const thread = el("div","simthread"); thread.setAttribute("aria-live","polite");
+  // The line to decide on, with one button per pile.
+  const ask = el("div","bline");
+  const count = el("p","simsys");
+  const line = el("p","bcard");
+  const btns = el("div","bbtns");
+  b.piles.forEach((p, pi) => { const x = el("button", pi ? "btn ghost" : "btn", p); x.type = "button"; x.addEventListener("click", () => place(pi)); btns.append(x); });
+  const status = el("p","simnote"); status.hidden = true;
+  ask.append(count, el("p","bq",`<b>${b.ask}</b>`), line, btns, status);
+  thread.append(ask);
+  // The message box holds the prompt as it grows, with the attached files above it.
+  const box = el("div","siminput");
+  const field = el("div","simfield multi");
+  const chips = el("p","simchips"); files.forEach(f => chips.append(el("span","simchip","📎 " + f)));
+  const text = el("div","simtext"); text.append(el("span","simline",b.base));
+  const ph = el("span","simph","Message the AI"); ph.hidden = true;
+  field.append(chips, text, ph);
+  const send = el("button","simsend","↑"); send.type = "button"; send.disabled = true; send.setAttribute("aria-label", b.sendLabel || "Send");
+  box.append(field, send);
+  win.append(bar, thread, box);
+  w.append(win, el("p","simkey",b.key || ""));
+  const lines = [b.base], seen = new Set();
+  let k = 0, misses = 0, missed = false, sent = false, run = 0;
+  function showLine(){ count.textContent = `Line ${k + 1} of ${b.cards.length}`; line.textContent = b.cards[k][0]; }
+  function place(pi){
+    if(k >= b.cards.length) return;
+    const [t, ans, why] = b.cards[k];
+    status.hidden = false;
+    if(pi === ans){
+      // Name the line that was placed, because the next line is already showing.
+      status.className = "simnote good";
+      status.textContent = `Correct. For “${t.replace(/[.]$/,"")}”, ${b.say} ${b.piles[pi].toLowerCase()}. ${why}`;
+      if(pi === 0){ lines.push(t); text.append(el("span","simline in",t)); }
+      if(missed) misses++; missed = false; k++;
+      if(k < b.cards.length) showLine(); else finish();
+    } else {
+      missed = true;
+      status.className = "simnote poor";
+      status.textContent = `Not quite. For this line, ${b.sayNot} ${b.piles[pi].toLowerCase()}. A clue: ${why} Try again.`;
+      line.classList.remove("shake"); void line.offsetWidth; line.classList.add("shake");
+    }
+  }
+  function finish(){
+    const n = b.cards.length;
+    [...ask.children].forEach(c => { if(c !== status) c.remove(); });
+    ask.append(el("p","simnext", (misses ? `All ${n} lines are sorted. You placed ${n - misses} of ${n} right on the first try.` : `All ${n} lines are sorted, and you placed every one right on the first try.`) + " <b>Next:</b> select the send button at the right of the message box."));
+    send.disabled = false; send.classList.add("point");
+    send.focus({preventScroll:true});
+  }
+  send.addEventListener("click", () => {
+    if(sent) return; sent = true;
+    send.disabled = true; send.classList.remove("point");
+    chips.hidden = text.hidden = true; ph.hidden = false;
+    radios.forEach(r => { r.disabled = false; }); radios[1].checked = true;
+    state.done = true; ctx.update && ctx.update();
+    play(1, !reduce);
+  });
+  function choose(i){ if(sent) play(i, !reduce && !seen.has(i)); }
+  // Show the reply a few words at a time, the way an AI app streams its answer.
+  async function stream(body, id){
+    const walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT), nodes = [];
+    while(walk.nextNode()) if(walk.currentNode.nodeValue.trim()) nodes.push(walk.currentNode);
+    const items = nodes.map(n => { const full = n.nodeValue; n.nodeValue = ""; const blk = n.parentElement.closest("li,p"); if(blk) blk.style.visibility = "hidden"; return { n, full, blk }; });
+    for(const p of items){
+      if(p.blk) p.blk.style.visibility = "";
+      for(const wd of p.full.split(/(\s+)/)){
+        if(id !== run) return false;
+        p.n.nodeValue += wd;
+        if(wd.trim()) await wait(8);
+      }
+    }
+    return true;
+  }
+  async function play(i, animate){
+    const id = ++run, R = b.replies[i];
+    thread.innerHTML = ""; thread.setAttribute("aria-busy","true");
+    labs.forEach(l => l.classList.remove("nudge"));
+    const you = el("div","simyou", `<p>${(i ? lines : [b.base]).join("<br><br>")}</p>` + files.map(f => `<p class="simfile">📎 ${f}</p>`).join(""));
+    if(animate) you.classList.add("in");
+    thread.append(you);
+    const reply = el("div","simreply"); thread.append(reply);
+    if(animate){
+      reply.className = "simreply thinking";
+      reply.innerHTML = `<p class="simmeta"><span class="simdots" aria-hidden="true"><i></i><i></i><i></i></span><span>Answering…</span></p>`;
+      await wait(900); if(id !== run) return;
+    }
+    reply.className = "simreply"; reply.innerHTML = R[0];
+    if(animate && !(await stream(reply, id))) return;
+    thread.append(el("p",`simnote ${R[2]}`,`<b>What you got:</b> ${R[1]}`));
+    thread.removeAttribute("aria-busy");
+    seen.add(i);
+    const left = b.settings.map((s, j) => j).filter(j => !seen.has(j));
+    if(left.length){
+      thread.append(el("p","simnext",`<b>Next:</b> select ${left.map(j => `<b>${b.settings[j]}</b>`).join(" or ")} at the top of the app to compare.`));
+      left.forEach(j => labs[j].classList.add("nudge"));
+    }
+  }
+  showLine();
   return w;
 }
 
