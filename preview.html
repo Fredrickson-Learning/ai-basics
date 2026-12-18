@@ -432,6 +432,8 @@ textarea.write{font:inherit;color:var(--ink);background:var(--bg);border:1.5px s
 .simchips{display:flex;flex-wrap:wrap;gap:6px;margin:0}
 .simtext{display:flex;flex-direction:column;gap:6px}
 .simline.in{animation:simadd 1.6s ease-out}
+.simset.off{opacity:.55}
+.simset.off label,.simset.off input{cursor:default}
 @keyframes simadd{from{background:var(--accent-soft)}}
 button.simsend{border:0;cursor:pointer;align-self:flex-end}
 button.simsend:disabled{opacity:.4;cursor:default}
@@ -1895,7 +1897,7 @@ const LESSONS = [
         ["When the experts disagree, use the answer most of them gave.",1,"This line tells the AI to pick one answer and drop the other. That’s the mistake the AI may make on its own when sources disagree. Dana needs both answers, so she can ask Acme which one is right."],
         ["If the experts disagree, show each answer with its quote. Don’t choose between them.",0,"The AI does poorly with sources that disagree, because it may pick one answer. With both answers and their quotes, Dana sees the conflict and can ask Acme which one is right."],
         ["List any question the transcripts don’t answer. Don’t fill in an answer.",0,"When a fact is missing, the AI may fill the gap with a guess that sounds sure. This line asks it to list the gaps instead, so Dana knows what to ask Acme."],
-        ["Rate how sure you are about each theme.",1,"In our test run, the AI set its own rule for each rating, such as High when all three experts raised a theme. A rating can’t show whether a theme matches what the experts said, but quotes can."],
+        ["Rate how sure you are about each theme.",1,"In our test run, the AI set its own rule for each rating, such as High when all three experts raised a theme and none of them disagreed. A rating can’t show whether a theme matches what the experts said, but quotes can."],
         ["Acme’s sponsor also asked for a topic on late approvals. Tell me what the transcripts say about it, if anything.",0,"The sponsor’s request isn’t in the transcripts, so Dana has to add it to the prompt. “If anything” lets the AI say the transcripts don’t cover the topic, instead of inventing what they say."]
       ],
       replies:[
@@ -4416,7 +4418,7 @@ function buildBlock(b, ctx, seg){
   const bar = el("div","simbar");
   const name = "sim" + (++uid);
   const label = el("span","simlab",b.label); label.id = name + "-l";
-  const set = el("div","simset"); set.setAttribute("role","radiogroup"); set.setAttribute("aria-labelledby", label.id);
+  const set = el("div","simset off"); set.setAttribute("role","radiogroup"); set.setAttribute("aria-labelledby", label.id);
   const labs = [];
   const radios = b.settings.map((s, i) => {
     const lab = el("label"); labs.push(lab); const inp = document.createElement("input");
@@ -4471,7 +4473,7 @@ function buildBlock(b, ctx, seg){
   function finish(){
     const n = b.cards.length;
     [...ask.children].forEach(c => { if(c !== status) c.remove(); });
-    ask.append(el("p","simnext", (misses ? `All ${n} lines are sorted. You placed ${n - misses} of ${n} right on the first try.` : `All ${n} lines are sorted, and you placed every one right on the first try.`) + " <b>Next:</b> select the send button at the right of the message box."));
+    ask.append(el("p","simnext", (misses ? `You placed all ${n} lines. ${n - misses} of ${n} were right on the first try.` : `You placed all ${n} lines, and every one was right on the first try.`) + " <b>Next:</b> select the send button at the right of the message box."));
     send.disabled = false; send.classList.add("point");
     send.focus({preventScroll:true});
   }
@@ -4479,7 +4481,9 @@ function buildBlock(b, ctx, seg){
     if(sent) return; sent = true;
     send.disabled = true; send.classList.remove("point");
     chips.hidden = text.hidden = true; ph.hidden = false;
-    radios.forEach(r => { r.disabled = false; }); radios[1].checked = true;
+    radios.forEach(r => { r.disabled = false; }); radios[1].checked = true; set.classList.remove("off");
+    // Disabling Send drops keyboard focus to the page, so move it to the switch the next note points to.
+    radios[1].focus({preventScroll:true});
     state.done = true; ctx.update && ctx.update();
     play(1, !reduce);
   });
