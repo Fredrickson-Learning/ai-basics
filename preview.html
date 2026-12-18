@@ -2451,6 +2451,17 @@ const LESSONS = [
     {"t":"p","html":"<ol class=\"list\"><li><b>Goal</b> — What do I want the agent to accomplish, and why?</li><li><b>Sources</b> — What information should it use?</li><li><b>Done</b> — What should the finished work include, and where should it go?</li><li><b>Limits</b> — What should it avoid, and when should it ask me first?</li></ol>"},
     {"t":"p","html":"Type your brief in the message box where you start the task. You can also attach the files the agent needs."},
     {"t":"brief","title":"A sample brief, with each part labeled","rows":[["Goal","Prepare this week’s status report for Acme’s training director so she can see what the team accomplished and where the project may be falling behind."],["Sources","Use the five sets of meeting notes in the Acme &gt; Week 46 folder. Use last week’s report in that folder as a template."],["Done","Create a one-page Word document organized by project milestone. Include completed work, delays and next steps. Save it in the same folder as <em>Status Report Week 46.docx</em>."],["Limits","Leave the original files unchanged. Flag conflicting information for my review. Ask me before overwriting an existing report or sharing the draft."]]},
+    {t:"reviewBrief", title:"Improve Dana’s brief",
+      intro:"Dana needs six slides for Acme’s leaders to decide whether to approve the training approach. She wants to review the deck in the Drafts folder before anyone else sees it. The main project folder holds an approved design document, three interview transcripts, a slide template, an internal budget and private team notes.",
+      prompt:"Select the four lines Dana should revise before she gives this brief to the agent.",
+      lines:[
+        {text:"Prepare a presentation for Acme’s leaders to give them an update on the training project.", why:"An update could cover progress without asking for a decision. Dana needs the leaders to approve the training approach.", revision:"Prepare a presentation that asks Acme’s leaders to approve the training approach in the design document."},
+        {text:"Use the approved design document and all supporting notes in the project folder.", why:"“All supporting notes” could include private team notes. Name the three transcripts and leave out the internal files. Dana should also check the agent’s access.", revision:"Use only the approved design document, the three interview transcripts and Fredrickson’s slide template."},
+        {text:"Use Fredrickson’s slide template to create six PowerPoint slides.", why:"This gives the agent a template, a file format and a slide count."},
+        {text:"Save Acme Training Review.pptx alongside the approved design document.", why:"The filename is useful, but Dana wants the draft in a specific folder. The design document may be somewhere else.", revision:"Save Acme Training Review.pptx in the Drafts folder."},
+        {text:"Leave the source files unchanged. Ask me before replacing an existing deck.", why:"This tells the agent what to leave alone and when to ask for approval. Dana still needs to check its permissions."},
+        {text:"When the deck is ready, send a view-only link to Acme’s training director.", why:"A view-only link still shares the draft. Dana needs to review it first.", revision:"Stop after saving the draft. Ask me before sharing it with anyone."}
+      ]},
     {"t":"sh","text":"Give the agent only what it needs"},
     {"t":"p","html":"Your brief tells the agent what it <b>should</b> do. The permissions you give it determine what it <b>can</b> do."},
     {"t":"p","html":"For example, telling an agent to use only the Week 46 folder doesn’t prevent it from opening other folders it already has permission to access."},
@@ -3808,6 +3819,7 @@ function renderBlock(b, ctx, seg, n){
     case "html": return el("div","stack",b.html);
     case "hub": return hubBlock(b);
     // A sample brief: one message, as the learner would send it. Each part sits on its own line, with its label in a column on the left.
+    case "reviewBrief": return shade(reviewBriefBlock(b, ctx, seg));
     case "brief": {
       const w = el("div","brief");
       w.innerHTML = `<p class="brief-t">${b.title}</p><dl class="brief-msg">${b.rows.map(r => `<div class="brief-row"><dt class="brief-tag">${r[0]}</dt><dd class="brief-text">${r[1]}</dd></div>`).join("")}</dl>`;
@@ -3859,6 +3871,60 @@ function appendOthers(fb, b, pick){
 }
 
 // A set of practice questions that do not count toward the score. Each item uses practiceQ.
+function reviewBriefBlock(b, ctx, seg){
+  const state = {seg, done:false};
+  ctx.interactives.push(state);
+  const w = el("div","kc"), group = el("div","opts"), prompt = el("p","q",b.prompt);
+  prompt.id = "review-brief-" + (++uid);
+  group.setAttribute("role","group");
+  group.setAttribute("aria-labelledby",prompt.id);
+  const required = b.lines.filter(line => line.revision).length;
+  const count = el("p","simsys"), check = el("button","btn","Check my choices");
+  count.setAttribute("role","status");
+  check.type = "button";
+  const inputs = b.lines.map((line,i)=>{
+    const label = el("label","opt"), input = el("input");
+    input.type = "checkbox";
+    label.append(input,el("span",null,(i+1)+". "+line.text));
+    group.append(label);
+    input.addEventListener("change",update);
+    return input;
+  });
+  function update(){
+    const n = inputs.filter(input=>input.checked).length;
+    count.textContent = n+" selected. "+(n>required ? "Clear "+(n-required)+" to continue." : n<required ? "Select "+(required-n)+" more." : "Ready to check.");
+    check.disabled = n !== required;
+  }
+  update();
+  const result = el("div","stack");
+  check.addEventListener("click",()=>{
+    if(state.done || check.disabled) return;
+    const matches = b.lines.map((line,i)=>inputs[i].checked === Boolean(line.revision));
+    const all = matches.every(Boolean);
+    const summary = el("h3",null,all ? "You found all four lines to revise." : "Review your choices");
+    summary.tabIndex = -1;
+    result.append(summary);
+    b.lines.forEach((line,i)=>{
+      inputs[i].disabled = true;
+      const verdict = line.revision ? (matches[i] ? "Correctly selected" : "Also revise") : (matches[i] ? "Correctly kept" : "Keep this line");
+      const feedback = el("div","fb "+(matches[i] ? "ok" : "no"));
+      feedback.append(el("p",null,"<b>Line "+(i+1)+". "+verdict+".</b> "+line.why));
+      result.append(feedback);
+    });
+    result.append(renderBlock({t:"brief",title:"Dana’s revised brief",rows:[
+      ["Goal",b.lines[0].revision],["Sources",b.lines[1].revision],
+      ["Done",b.lines[2].text+" "+b.lines[3].revision],
+      ["Limits",b.lines[4].text+" "+b.lines[5].revision]
+    ]},ctx,seg));
+    check.hidden = count.hidden = true;
+    state.done = true;
+    ctx.update();
+    summary.focus();
+  });
+  w.append(el("p","eyebrow","Practice"),el("h3",null,b.title),el("p",null,b.intro),prompt,group,count,check,result);
+  return w;
+}
+
 function pqBlock(b, ctx, seg){
   const state = { seg, done:false }; ctx.interactives.push(state);
   const w = el("div","stack");
