@@ -536,27 +536,6 @@ details.acc.flow-pin[open] .fp-hide{display:inline}
 .agent-update strong{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--brand-ink);margin-bottom:5px}
 .agent-update svg{flex:none}
 .agent-update .pfit{min-width:0}
-/* Lesson 3 progress tabs: keep the update and its review question together. */
-.agent-tabs .ptab{flex-direction:row;justify-content:center;min-width:0;min-height:44px;padding:6px 4px;gap:6px;font-size:16px}
-.agent-tabs .ptab .pnum{width:24px;height:24px;font-size:14px}
-.agent-tabs .ptabs-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.agent-tabs .agent-copy{align-self:center;min-width:0}
-.agent-tabs .agent-pair{align-self:center;min-width:0}
-.agent-tabs .agent-question{margin:10px 0 0;font-weight:600}
-.agent-tabs .agent-update{padding:12px 14px}
-@container (max-width:640px){
-  .agent-tabs .ptabs-body{grid-template-columns:1fr;gap:12px;padding:12px 0}
-  .agent-tabs .agent-scene{grid-row:1;width:min(100%,400px);justify-self:center}
-  .agent-tabs .ptab{font-size:15px}
-}
-@container (max-width:420px){
-  .agent-tabs .ptab .pnum{display:none}
-  .agent-tabs .ptabs-strip{gap:2px}
-  .agent-tabs .ptab{font-size:14px;padding-inline:1px}
-}
-@container (max-width:210px){
-  .agent-tabs .ptabs-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
 .agent-tabs .ptab,.agent-tabs .pnum{transition:background-color .22s,color .22s}
 @media(prefers-reduced-motion:reduce){.agent-tabs *{transition:none!important}}
 .pfit{display:grid}
@@ -1683,6 +1662,48 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 }
 .agent-video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:#E3F4FC}
 .agent-video::cue{font-size:clamp(18px,2vw,24px);color:white;background:rgba(10,35,39,.96)}
+/* Lesson 3: align the progress tabs, illustration and step text within one frame. */
+.ptabs-frame.agent-frame{padding:0;background:var(--bg);border:1px solid var(--line);border-radius:20px}
+.agent-frame .agent-tabs{background:transparent;padding:12px clamp(12px,3vw,28px) 14px}
+.agent-tabs .ptabs-strip{gap:4px;margin:0}
+.agent-tabs .ptab{
+  flex-direction:row;justify-content:center;gap:7px;min-width:0;min-height:44px;
+  padding:6px 2px;border-radius:8px;font-size:16px;color:var(--muted)
+}
+.agent-tabs .ptab .pnum{width:22px;height:22px;font-size:13px;border:0;background:var(--surface);color:inherit}
+.agent-tabs .ptab[aria-selected="true"]{background:var(--sky);color:var(--brand-ink)}
+.agent-tabs .ptab[aria-selected="true"] .pnum{background:var(--brand);color:var(--on-brand)}
+.agent-tabs .ptab:hover{background:var(--surface);color:var(--brand-ink)}
+.agent-tabs .ptabs-body{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;padding:22px 0 0}
+.agent-tabs .agent-scene{grid-column:1;grid-row:1;align-self:center;width:100%}
+.agent-tabs .agent-copy{grid-column:2;grid-row:1;min-width:0;align-self:start}
+.agent-tabs .agent-pair{align-self:start;min-width:0}
+.agent-tabs .agent-update{padding:0;background:transparent;line-height:1.5}
+.agent-tabs .agent-update strong{margin:0 0 4px;color:var(--brand-ink);font-size:15px}
+.agent-tabs .agent-question{margin:12px 0 0;font-weight:600}
+.agent-tabs .agent-reminder{margin:6px 0 0;font-weight:400}
+.agent-tabs .nav{justify-content:flex-end;gap:4px;border:0;padding:8px 0 0}
+.agent-tabs .nav .btn{
+  min-height:44px;padding:6px 12px;border:0;border-radius:8px;box-shadow:none;
+  background:transparent;color:var(--brand-ink);font-size:15px
+}
+.agent-tabs .nav .btn:enabled:hover{background:var(--sky)}
+.agent-tabs .nav .btn:disabled{color:var(--muted);opacity:.65}
+@container (max-width:700px){
+  .agent-tabs .ptabs-body{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:18px}
+  .agent-tabs .agent-scene{width:min(100%,360px);justify-self:center}
+  .agent-tabs .agent-copy{grid-column:1;grid-row:2}
+  .agent-tabs .ptab{font-size:15px}
+}
+@container (max-width:420px){
+  .agent-tabs .ptab .pnum{display:none}
+  .agent-tabs .ptabs-strip{gap:2px}
+  .agent-tabs .ptab{font-size:14px;padding-inline:1px}
+}
+@container (max-width:210px){
+  .agent-tabs .ptabs-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .agent-tabs .nav{flex-wrap:wrap}
+}
 /* One persistent navigation row, with the outline trigger outside the lesson art. */
 body.in-lesson .wrap{padding-top:0}
 /* The left padding keeps the top bar's text 8px clear of the menu button (which ends 54px from the left) on narrow pages. The bar starts 16px in, or farther when the page is centered. The 863px is the page's 848px column plus 15px for a scrollbar. It is 0 once the page is wide enough. */
@@ -2456,7 +2477,9 @@ const LESSONS = [
       ["Plan","Is the agent using the right files?", `<img class="stepart" src="img/agent-plan.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`],
       ["Act","Is the agent doing what you asked?"],
       ["Check","Has the agent checked its work against the original sources?"],
-      ["Repeat","Did the agent correct the problem and save the file where you expected? Before you share the report, compare it with the meeting notes and check that it meets your instructions."]],
+      ["Repeat","Did the agent correct the problem and save the file where you expected?"],
+      ],
+      reminder:"Before you share the report, compare it with the meeting notes and check that it meets your instructions.",
       updates:["I’ll read the five sets of meeting notes and use last week’s report as a template.","I’ve read all five sets of notes. I’m drafting the status report in Word.","The meeting notes mention a delay in the employee survey. I missed that in the first draft.","I’ve added the survey delay, checked the revised report against the notes and saved it in the Week 46 folder as Status Report Week 46.docx."]},
     {t:"statement", text:"When you delegate a task to an agent, you’re also letting it decide how to complete parts of the work. Give it a clear goal, set boundaries and describe the result you expect."},
     {t:"frd",kind:"kb",html:`${a("https://sable-gateway-51d.notion.site/Newsletter-System-416417ee1e9b81ddb0daec7943b72902?pvs=25","Newsletter System")} shows how Claude drafts a newsletter for a person to review before it goes to Teams.`},
@@ -4243,7 +4266,7 @@ function agentIllustration(base){
 function processTabs(b){
   const frame = el("div","stack");
   if(b.intro) frame.append(el("p",null,b.intro));
-  const outer = el("div","ptabs-frame"), w = el("div","ptabs"); outer.append(w); frame.append(outer);
+  const outer = el("div","ptabs-frame agent-frame"), w = el("div","ptabs"); outer.append(w); frame.append(outer);
   const id = "pt" + (++uid); let i = 0;
   const strip = el("div","ptabs-strip"); strip.setAttribute("role","tablist"); strip.setAttribute("aria-label", b.tabsLabel || "Steps"); strip.style.setProperty("--n", b.steps.length);
   const tabs = b.steps.map((s,k) => {
@@ -4265,6 +4288,7 @@ function processTabs(b){
     const update=el("div","agent-update");
     update.append(el("strong",null,"Example agent update"),el("p",null,b.updates[k]));
     panel.append(update,el("p","agent-question",step[1]));
+    if(k===b.steps.length-1 && b.reminder) panel.append(el("p","agent-reminder",b.reminder));
     copy.append(panel);
     return panel;
   });
