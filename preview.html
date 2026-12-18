@@ -1850,29 +1850,30 @@ const LESSONS = [
     {t:"sh", text:"Should I give this task to the AI?"},
     {t:"p", html:`Using AI doesn’t always save you time. A task is a good fit for AI when you do it often, you can check the result quickly, and the AI can get the facts it needs. If you can do a task faster than you can explain it, do it yourself.`},
     {t:"p", html:`Real work rarely arrives as one task. A project is a chain of steps, and the AI does some steps well and others poorly. The table below shows which steps the AI does well and which it does poorly:`},
-    {t:"table", plain:true, explore:["good","good","good","bad","bad","plain"],
-      examples:["Pulling the themes from three expert interview transcripts.","Turning your meeting notes into the client’s status report template.","Checking a draft job aid against the client’s style guide.","The project budget, when no file you gave it holds the number.","Two interview notes that give different approval limits, $500 and $1,000.","Learning objectives for a new course."],
+    {t:"table", plain:true, explore:["good","good","good","good","bad","bad"],
+      examples:["Pulling the themes from three expert interview transcripts.","Turning your meeting notes into the client’s status report template.","Checking a draft job aid against the client’s style guide.","A slide deck for a client review, built from the project plan.","The project budget, when no file you gave it holds the number.","Two interview notes that give different approval limits, $500 and $1,000."],
       head:["When the step needs","The AI does","Your check looks for"], rows:[
       ["Reading, summarizing or sorting text you give it","Well. It takes minutes.","Each point against its source, such as a theme against its quotes."],
       ["Filling in a template or changing a format","Well. The facts should stay the same, but the AI can still drop an entry or change a number.","Any gap between the result and the original."],
       ["Checking your work against rules you give it","Well. It catches what your own read misses.","Which flags are right. You decide what to fix."],
+      ["Making a first draft of a deck or a document","Well, when you give it your material, the audience and an example to follow. Its drafts look finished, so a wrong fact or a weak point is easy to miss.","Every fact against your material, and whether the draft says what you would say."],
       ["A fact nobody wrote down","Poorly. It fills the gap with a guess that sounds sure.","The fact itself. Ask the person who knows."],
-      ["Sources that disagree","Poorly. It may pick one answer, often the most common one, and leave out the other.","Every number and name the sources give, side by side. Ask the AI to show each answer with its quote."],
-      ["Work that shows your expertise","Poorly at a first draft. Its drafts look finished, so flaws are hard to spot.","Flaws that a finished-looking draft hides. Write the work yourself first, then ask the AI to check it against your rules."]]},
+      ["Sources that disagree","Poorly. It may pick one answer, often the most common one, and leave out the other.","Every number and name the sources give, side by side. Ask the AI to show each answer with its quote."]]},
     {t:"note", html:`<b>Check early steps most carefully.</b> Every later step builds on an early step, so the AI repeats an early mistake in each step that follows.`},
+    {t:"p", html:`If you’re still learning a kind of work, write the first draft yourself. Writing it builds the skill, and a draft from the AI skips that practice.`},
     {t:"split", title:"Help Dana decide when to use AI", intro:"Dana has one week to outline a course on expense approvals for Acme’s new managers. Acme gave Fredrickson written permission to use AI. Dana shared three expert interview transcripts with an approved AI tool in her work account.", prompt:"For each step, decide how AI could help and where it might go wrong.",
-      aria:"how well AI fits the task", soft:{0:1}, okHead:"That’s right.", noHead:"Not quite.",
+      aria:"how well AI fits the task", soft:{0:1,1:1,4:1}, okHead:"That’s right.", noHead:"Not quite.",
       choices:["AI has everything it needs in the files","Dana should write first and ask AI to review","Dana can do this in seconds herself"],
-      endOk:["Dana sends the design document on Friday","AI summarized the interviews and filled in the template. Dana wrote the objectives herself and had AI check them. She typed the new delivery date herself and checked each result."],
+      endOk:["Dana sends the design document and the slides on Friday","AI summarized the interviews, drafted the objectives, filled in the template and built the slides. Dana checked each result against her files and her rules. She typed the new delivery date herself."],
       endMixed:["Some of your choices cost Dana time or add rework.","Look at each step that doesn’t say “That’s right” to see what goes wrong. Change any choice to see how the week goes."],
       steps:[
         ["Summarize the three interview transcripts into themes.",0,[
           "AI lists the themes, with the quotes behind each one. Dana checks each theme against its quotes in 15 minutes. She has the summary before lunch on Monday.",
           "Dana could write the summary and ask AI to check it, and the summary would be good. It would also take her all of Monday. The facts are all in the transcripts, so AI drafts the summary in minutes, and Dana checks it in 15.",
           "Reading three hours of transcripts takes Dana all of Monday, so every later step starts a day late. AI reads them in a minute, because every fact is in the files. Dana checks each theme against its quotes in 15 minutes."]],
-        ["Write learning objectives for the course. Together, they need to cover every topic Acme requested.",1,[
-          "AI writes objectives that read well. Two test what a manager remembers instead of what a manager does. That flaw is hard to spot in a draft that looks finished, and Dana’s check misses it. Acme’s reviewer sends the document back.",
-          "Dana writes the objectives. She asks AI to check whether they cover the topics Acme requested and describe actions a manager can demonstrate. AI flags two vague objectives, and Dana rewrites them.",
+        ["Write learning objectives for the course. Together, they need to cover every topic Acme requested, and each one must describe an action a manager can demonstrate.",0,[
+          "Dana gives AI Acme’s topic list and her rules for objectives. AI drafts the objectives in a minute. The draft looks finished, so Dana checks each objective against her rules. Two test what a manager remembers instead of what a manager does, and she rewrites them.",
+          "Dana writes the objectives. She asks AI to check whether they cover the topics Acme requested and describe actions a manager can demonstrate. AI flags two vague objectives, and Dana rewrites them. The result is good, but it takes two hours. Writing first fits someone who is still learning to write objectives. Dana has written many, so AI can draft them while she checks them against her rules.",
           "Dana writes good objectives in two hours, but nobody reviews them. One can’t be measured, and Acme’s reviewer sends the document back. AI checks work against rules like these well, and a review would have caught the problem in minutes."]],
         ["Put the finished themes and objectives into Fredrickson’s design document template.",0,[
           "AI fills in the template, and Dana compares the document to her themes and objectives in five minutes. This step repeats on every project, so Dana saves the prompt to use again.",
@@ -1881,7 +1882,11 @@ const LESSONS = [
         ["Change the delivery date on the cover page from March 3 to March 10.",2,[
           "AI would get the date right, and Dana would check it. But uploading the document and explaining the change takes five minutes, and typing the date takes ten seconds.",
           "A date change needs no expertise, and Dana can see it’s right at a glance. A review from AI would take longer than the change.",
-          "Dana types the new date in ten seconds and sees it’s right at a glance."]]]},
+          "Dana types the new date in ten seconds and sees it’s right at a glance."]],
+        ["Build the slides for Acme’s review meeting from the finished design document, in Fredrickson’s slide template.",0,[
+          "AI builds the slides in minutes, and Dana checks each one against the design document. One slide shows only the $1,000 limit, but the document lists $500 and $1,000 as open until Acme answers. Dana fixes that slide and rewrites one headline that doesn’t say what she means.",
+          "Dana builds the slides herself and asks AI to review them. The slides are good, but they take most of Thursday. Every fact is already in the design document, so AI can build the slides while Dana checks them.",
+          "Building slides takes Dana most of Thursday, not seconds. AI builds them from the design document in minutes, and Dana checks them against the document in about 20 minutes."]]]},
     {t:"sh", text:"How do I write a prompt that uses what the AI does well?"},
     {t:"build", goal:"Build Dana’s prompt.",
       prompt:"Dana wants AI to find the themes in the three interview transcripts. Her first try is in the message box of the sample app. Choose which lines to add to her prompt. Then send it and compare what you get back with what Dana got from her first try, to see what the added lines change.",
