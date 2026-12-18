@@ -536,6 +536,27 @@ details.acc.flow-pin[open] .fp-hide{display:inline}
 .agent-update strong{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--brand-ink);margin-bottom:5px}
 .agent-update svg{flex:none}
 .agent-update .pfit{min-width:0}
+/* Lesson 3 progress tabs: keep the update and its review question together. */
+.agent-tabs .ptab{flex-direction:row;justify-content:center;min-width:0;min-height:44px;padding:6px 4px;gap:6px;font-size:16px}
+.agent-tabs .ptab .pnum{width:24px;height:24px;font-size:14px}
+.agent-tabs .ptabs-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.agent-tabs .agent-copy{align-self:center;min-width:0}
+.agent-tabs .agent-pair{align-self:center;min-width:0}
+.agent-tabs .agent-question{margin:10px 0 0;font-weight:600}
+.agent-tabs .agent-update{padding:12px 14px}
+@container (max-width:640px){
+  .agent-tabs .ptabs-body{grid-template-columns:1fr;gap:12px;padding:12px 0}
+  .agent-tabs .agent-scene{grid-row:1;width:min(100%,400px);justify-self:center}
+  .agent-tabs .ptab{font-size:15px}
+}
+@container (max-width:420px){
+  .agent-tabs .ptab .pnum{display:none}
+  .agent-tabs .ptabs-strip{gap:2px}
+  .agent-tabs .ptab{font-size:14px;padding-inline:1px}
+}
+@container (max-width:210px){
+  .agent-tabs .ptabs-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .agent-tabs .ptab,.agent-tabs .pnum{transition:background-color .22s,color .22s}
 @media(prefers-reduced-motion:reduce){.agent-tabs *{transition:none!important}}
 .pfit{display:grid}
@@ -4220,22 +4241,26 @@ function processTabs(b){
   const fit=el("div","pfit");
   const body=el("div","ptabs-body");
   body.id=id+"-p"; body.setAttribute("role","tabpanel"); fit.append(body);
-  const copy=el("div","pfit agent-copy"), current=el("div");
-  const label=k=>`<h3>${b.steps[k][0]}</h3><p>${b.steps[k][1]}</p>`;
-  // Reserve the tallest text height without recreating the scene on each change.
-  b.steps.forEach((_,k)=>{const ghost=el("div","pghost",label(k));ghost.setAttribute("aria-hidden","true");copy.append(ghost);});
-  copy.append(current);
   const scene=agentIllustration(b.steps[0][2]);
-  const update=el("div","agent-update",'<strong><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="4"/><path d="M12 7V3M9 3h6M8 12v2m8-2v2M10 17h4"/></svg>Example agent update</strong>');
-  const updates=el("div","pfit"), message=el("p");
-  b.updates.forEach(text=>{const ghost=el("p","pghost",text);ghost.setAttribute("aria-hidden","true");updates.append(ghost);});
-  updates.append(message);update.append(updates);
-  body.append(copy,scene,update);
+  const copy=el("div","pfit agent-copy");
+  // Reserve space for the tallest complete pair so the illustration stays still.
+  const panels=b.steps.map((step,k)=>{
+    const panel=el("div","agent-pair");
+    const update=el("div","agent-update");
+    update.append(el("strong",null,"Example agent update"),el("p",null,b.updates[k]));
+    panel.append(update,el("p","agent-question",step[1]));
+    copy.append(panel);
+    return panel;
+  });
+  body.append(copy,scene);
   const nav = el("div","nav"); const back = el("button","btn ghost","‹ Back"); const next = el("button","btn","Next ›");
   back.type = next.type = "button"; nav.append(back,next);
   function draw(){
     tabs.forEach((t,k)=>{ const on = k === i; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
-    body.setAttribute("aria-labelledby", tabs[i].id); current.innerHTML = label(i); message.textContent=b.updates[i];
+    body.setAttribute("aria-labelledby", tabs[i].id); panels.forEach((panel,k)=>{
+      panel.classList.toggle("pghost",k!==i);
+      panel.setAttribute("aria-hidden",String(k!==i));
+    });
     scene.querySelectorAll("[data-at]").forEach(part=>part.classList.toggle("on",part.dataset.at.includes(String(i))));
     back.disabled = i === 0; next.disabled = i === b.steps.length - 1;
   }
