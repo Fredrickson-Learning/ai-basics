@@ -4,11 +4,14 @@
       "Bash(gh pr merge *)",
       "Bash(gh api *pulls/*/merge*)",
       "Bash(gh api *auto_merge*)",
+      "Bash(gh api *ergePullRequest*)",
+      "Bash(gh api *AutoMerge*)",
       "mcp__*__merge_pull_request",
       "Bash(git push * main)",
       "Bash(git push * main *)",
       "Bash(git push *:main)",
-      "Bash(git push *:main *)"
+      "Bash(git push *:main *)",
+      "Edit(./.claude/settings.json)"
     ]
   }
 }

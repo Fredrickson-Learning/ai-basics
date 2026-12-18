@@ -59,7 +59,7 @@ def branch_name():
 JS_SWAPS = [
     ('<b class="ed-title">Course editor</b>', '<b class="ed-title">Course editor: this branch</b>'),
     ('<button type="button" class="ed-btn" data-act="publish">Publish</button>', ''),
-    ('"Saved. Publish when you are ready."', '"Saved on this branch. The live course changes only when the branch is merged."'),
+    ('"Saved. Publish when you are ready."', '"Saved on this branch. The working copy on the site changes when the branch is merged. Only a publish changes the live course."'),
     # Built text (see built_text.js): fence the built parts of a block, and give their own text its own edit boxes.
     ('  function bind(){', '/*BUILT*/  function bind(){ edWholeHeads();'),
     ('tplInfo.set(tk, m); makeEditable(node, tk); return; }',
@@ -173,7 +173,7 @@ class Handler(es.Handler):
         if problem:   # nothing is written
             return self.send_json({"ok": False, "error": "Not saved. " + problem}, 409)
         if self.path == "/__editor/publish":
-            return self.send_json({"ok": False, "error": "Publish is off in this editor. Merge the branch to publish."}, 400)
+            return self.send_json({"ok": False, "error": "Publish is off in this editor. Ask Claude to publish the working copy."}, 400)
         if self.path == "/__editor/move":
             n = int(self.headers.get("Content-Length", 0))
             data = json.loads(self.rfile.read(n) or b"{}")

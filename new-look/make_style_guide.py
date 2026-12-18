@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 src = (HERE.parent / "preview.html").read_text(encoding="utf-8")   # the working copy of the course, at the repo root
+src = src.replace('<meta name="robots" content="noindex,nofollow">', "")   # the working copy's noindex tag stays out of the public style guide
 src = (src.replace('src="img/', 'src="../img/').replace("src='img/", "src='../img/")
           .replace('href="files/', 'href="../files/').replace("url(img/", "url(../img/")
           .replace("i.src = `img/", "i.src = `../img/"))
