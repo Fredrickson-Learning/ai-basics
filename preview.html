@@ -1737,6 +1737,13 @@ html:has(dialog.drawer[open]){overflow:hidden}
  .where .wordmark{font-size:17px}
  .where .wlabel{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 }
+.start-overview{display:grid;gap:16px;padding-top:36px}
+.start-overview :is(h2,p,ol){margin:0}
+.start-overview ol{list-style:decimal-leading-zero;padding-left:2em}
+.start-overview li{padding:10px 0 10px .5em;border-top:1px solid var(--line)}
+.start-overview li::marker{color:var(--brand-ink);font-weight:700}
+.start-overview li b{display:inline-block;width:9em;color:var(--brand-ink)}
+@media(max-width:740px){.start-overview li b{display:block;width:auto}}
 </style>
 
 <div class="shell">
@@ -1899,9 +1906,9 @@ const LESSONS = [
   terms: "",
   builds: "Decide which tasks to give AI and choose the right app, model and settings for the work.",
   fits: "",
-  intro: "Many weak replies start before you type anything, because you chose the wrong app or the wrong model for the task. This lesson shows you how to choose where to work with the AI.",
+  intro: "Before you write a prompt, you can make a few choices that shape the results you get.",
   blocks: [
-    {t:"h", text:"Part 1. Choose which tasks to give the AI", why:""},
+    {t:"h", text:"Part 1. Which tasks should I give AI?", why:""},
     {t:"sh", text:"Which steps in making a slide deck can AI help with?"},
     {t:"p", html:`You can use AI to create an entire slide deck. Some steps still need more of your expertise than others.`},
     {t:"p", html:`Think about all the work that goes into creating a presentation. You decide what your audience needs to know, choose what to include, organize your ideas, write the content and design the slides.`},
@@ -1965,7 +1972,8 @@ const LESSONS = [
         [`<p><b>Sample deck · A decision for Acme’s leaders</b></p><ol class="list"><li><b>Approve practice for new managers</b><br>We recommend that managers practice deciding when to send expenses for review.</li><li><b>Managers face a $750 decision</b><br>A team member submits a $750 travel expense. Can the manager approve it?</li><li><b>Two experts gave different limits</b><br>Maria said, “I can approve up to $500.” Tom said, “My limit is $1,000.”</li><li><b>The limit changes the action</b><br>At $500, the manager sends the expense for review. At $1,000, the manager can approve it.</li><li><b>Managers will practice both actions</b><br>For each expense, managers choose an action and check it against Acme’s policy.</li><li><b>We need your approval today</b><br>Please approve the practice plan and name someone to confirm the policy before we write the answers.</li></ol>`, "Slide 4 shows why the two limits matter. The last slide asks for a decision. Dana still needs to check both quotes against the interviews and confirm the policy with Acme.", "good"]]},
     {t:"statement", text:"Decide what your audience needs to do. Give AI the material to draft from. Check the facts and the request before you share the deck."},
     {t:"gate"},
-    {t:"h", text:"Part 2. Choose the right app for your task", why:""},
+    {t:"h", text:"Part 2. Which app is right for my task?", why:""},
+    {t:"p", html:`Now that you’ve picked a task, consider where the files you need are stored and which apps can access them.`},
     {t:"p", html:`Copilot, ChatGPT, Claude and Gemini are each an <b>app</b>: the window you sign in to, type in and upload files to. All four can write, summarize and answer questions, so most tasks can start in any of them. They differ in three ways: what each app can read with no setup, what each one does well and how each company handles your chats.`},
     {t:"frd", html:`<ul class="list"><li><b>Fredrickson pays for Copilot, ChatGPT and Claude.</b> Lesson 5 covers the rules for these three apps.</li><li><b>Fredrickson does not pay for Gemini.</b><span> Keep Fredrickson and client information out of Gemini. This course still covers Gemini, so you can compare the four apps.</span></li></ul>`},
     {t:"acc", title:"Check whether you have the paid Copilot license", html:`<p class="">Not everyone has a paid license for every app, and Copilot is the easiest to mix up. Every Fredrickson Microsoft 365 account includes Copilot Chat. Only some people also have a paid Microsoft 365 Copilot license.</p><p class=""><br></p><p class="">To check, ask Copilot, “Summarize my three most recent emails.”</p><ul><li draggable="false" class="">If Copilot can read your email, you have the paid license.</li><li draggable="false" class="">If Copilot says it can’t, you have Copilot Chat. Copilot Chat follows the same security rules when you sign in with your Fredrickson account. But Copilot Chat can’t look through your email, meetings and files on its own.</li></ul><p>If you aren’t sure which apps you have, ask Luke.</p>`},
@@ -1983,8 +1991,9 @@ const LESSONS = [
         right:"Correct. If your Word has Copilot, it edits the file you have open. It keeps the document’s format and structure, and you don’t copy text back and forth. Claude or ChatGPT can still help when the task needs a larger model, such as a rewrite against a long style guide. Then you paste the result back into Word.", wrong:"Not quite. If your Word has Copilot, it edits the file you have open. It keeps the document’s format and structure, and you don’t copy text back and forth."}]},
     {t:"statement", text:"Choose the app by what it can read, what it does well and how it handles your chats. Keep client information in Copilot, ChatGPT or Claude, the apps Fredrickson pays for."},
     {t:"gate"},
-    {t:"h", text:"Part 3. Choose the model", why:""},
-    {t:"sh", text:"Learn what a model is"},
+    {t:"h", text:"Part 3. Which model should I use?", why:""},
+    {t:"p", html:`Once you’ve chosen an app, you may still have a choice about which model to use. What difference does that make?`},
+    {t:"sh", text:"What is a model?"},
     {t:"p", html:`The app is the window you type in. The <b>model</b> is the AI behind the app that reads your request and answers it. One app offers a family of models. Think of the app as a house and the models as the family that lives in it. For example, ChatGPT is the app, and Sol and Astra are two of the models in its family.`},
     {t:"acc", title:"How is a model made, and why are there so many?", html:`<p><b>How a model is made</b></p><ul class="list"><li>A model is a very large computer program <b>trained on text</b>, such as books, websites and code.</li><li>Over weeks or months, computers adjust billions of numbers inside the model until it can <b>guess the next word</b> in a sentence well.</li><li>Human reviewers, and sometimes other AI models, then train it further, so it <b>follows instructions</b> and declines harmful requests.</li><li>Training takes thousands of specialized computers running for months, so <b>only a few companies</b> make the largest models.</li></ul><p><b>Why one menu shows several models</b></p><ul class="list"><li><b>Sizes:</b> Each company makes models in several sizes. A larger model often does better on hard work, but it’s slower and costlier to run.</li><li><b>Versions:</b> Each company releases new models every few months, so newer and older models sit side by side for a while.</li></ul><p><b>Expect the menu to change</b></p><ul class="list"><li>Companies keep adding new models and retiring old ones.</li><li>More apps offer <b>Auto</b>, which chooses the model for you. This is called <b>model routing</b>.</li><li>The choice stays the same: a <b>smaller model for quick work</b>, a <b>larger model for hard work</b>.</li></ul>`},
     {t:"sh", text:"Match the model size to the task"},
@@ -2055,7 +2064,7 @@ const LESSONS = [
     {"t":"p","html":"Lesson 4 shows how to use a skill your team already has for a task like this."},
     {t:"statement", text:"To make the most of your usage limit, start with a smaller model when you're unsure which one to use. If the results don't meet your needs, try a larger model."},
     {t:"gate"},
-    {t:"h", text:"Part 4. Choose how long the model thinks", why:""},
+    {t:"h", text:"Part 4. How much thinking time does my task need?", why:""},
     {t:"scratch", html:`<p>With some models, you can adjust the thinking level without switching models. Adjusting the thinking level is like giving AI more or less scratch paper. More scratch paper gives it room to work through a problem, check its work and try another approach before answering.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 370" role="img" aria-labelledby="scratch-title scratch-desc"><title id="scratch-title">Less thinking and more thinking</title><desc id="scratch-desc">With less thinking, two lines appear on a small slip of paper. With more thinking, the sheet grows. A line is crossed out, a new idea is added and the work is checked before answering.</desc><g transform="translate(200 0)">
 <text y="52" font-size="44" font-weight="700">Less thinking</text>
 <g class="appear" style="--t:0.00s"><g transform="rotate(-2 0 150)">
@@ -2140,7 +2149,7 @@ const LESSONS = [
         right:"Correct. The reply skipped rules and lost detail from long documents, so try a larger model first. Then compare the reply with each of your five rules.", wrong:"Not quite. The reply skipped rules and lost detail from long documents, so try a larger model first."}]},
     {t:"statement", text:"A larger model often handles harder work better, such as many rules at once or a long document. More thinking gives the same model time to work a problem through, step by step."},
     {t:"gate"},
-    {t:"h", text:"Part 5. Choose a chat or a project", why:""},
+    {t:"h", text:"Part 5. Should I use a chat or a project?", why:""},
     {t:"p", html:`You’ve chosen an app, a model and a thinking level. Now ask yourself, “Will I need these files or instructions again in another chat?”`},
     {t:"sh", text:"What is a project?"},
     {t:"p", html:`A <b>project</b> is a workspace where you keep related chats, files and instructions together. You still chat with the AI. When you start a new chat inside the project, the files and instructions are already there. ChatGPT and Claude call this a project. Copilot may call it Projects, Workspaces or Notebooks, and Gemini calls it Notebooks. Each app’s version works a little differently.`},
@@ -3108,6 +3117,23 @@ function renderLesson(n){
   if(ls.fits){ const frame = el("div","frame"); frame.append(el("p","fits",ls.fits)); head.append(frame); }
   if(ls.scenario) head.append(el("p","scenario",`<b>The example.</b> ${ls.scenario}`));
   root.append(head);
+
+  if(n === 0){
+    root.append(el("div","start-overview",`
+      <h2>What will I learn in this lesson?</h2>
+      <p>Imagine you’re preparing for a meeting with Acme. You need to review interview notes, summarize the findings and recommend a next step. Where could AI help?</p>
+      <p>You’ll work through five decisions as you plan your approach.</p>
+      <ol>
+        <li><b>Task</b> Which parts of the work should I give AI?</li>
+        <li><b>App</b> Which app has the features and access I need?</li>
+        <li><b>Model</b> Which model best fits the work?</li>
+        <li><b>Thinking time</b> How much reasoning does the task require?</li>
+        <li><b>Chat or project</b> Will I use these files or instructions again?</li>
+      </ol>
+      <p>These decisions build on one another. Your task helps you choose an app. The app determines which models you can use, and the model determines which thinking settings you can adjust.</p>
+      <p>By the end of the lesson, you’ll be able to choose a setup for a task of your own and decide what to save for next time.</p>
+    `));
+  }
 
   // split into segments at gates (page breaks, not locks)
   const segs = [[]];
