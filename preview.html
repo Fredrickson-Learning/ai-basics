@@ -3133,14 +3133,15 @@ const CK_STEPS = CK_Q.map(q => ({ ...q, opts: [...q.choices, q.multi ? CK_NONE :
 function ckBits(p){ let n = 0; for(; p > 0; p >>= 1) n += p & 1; return n; }
 function ckMet(i, p){ const q = CK_Q[i]; return q.multi ? ckBits(p) >= q.min : p === q.correct; }
 // Feedback for the multi questions names the boxes the learner picked, so each answer gets its own feedback (Emily, Dec 17, 2026).
+// Each entry is keyed by the question's part and reads its boxes by position: keep these lists in the same order as the choices in CK_Q.
 function ckList(a){ return a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
 const CK_WORDS = ["no", "one", "two", "three"];
 const CK_MULTI_FEEDBACK = {
-  // Which apps have you worked in?
+  // Which apps have you worked in? Box 3 is Gemini.
   "1-2": (picked, q) => {
     const apps = picked.map(i => q.choices[i]), rest = q.choices.filter((_, i) => !picked.includes(i));
     const diff = "what each app can read with no setup, what each one does well and how each company handles your chats";
-    const gemini = apps.includes("Gemini") ? " Fredrickson doesn’t pay for Gemini, so keep Fredrickson and client information out of it." : "";
+    const gemini = picked.includes(3) ? " Fredrickson doesn’t pay for Gemini, so keep Fredrickson and client information out of it." : "";
     if(!apps.length) return ["Review Lesson 1 to see how the apps differ.",
       `Copilot, ChatGPT, Claude and Gemini differ in ${diff}. Fredrickson pays for Copilot, ChatGPT and Claude, so start with one of those. Lesson 1 Part 2 compares all four.`];
     if(apps.length === 1) return ["Review Lesson 1 to see how the apps differ.",
@@ -3286,7 +3287,8 @@ function ckChecks(name, items, mask, onPick){
 // The feedback title and text after the learner submits an answer.
 function ckFeedback(index, pick){
   const st = CK_STEPS[index];
-  if(st.multi) return CK_MULTI_FEEDBACK[st.part](ckPicked(st, pick), st);
+  // A multi question with no entry in CK_MULTI_FEEDBACK still gets a title, so the learner can go on.
+  if(st.multi) return CK_MULTI_FEEDBACK[st.part]?.(ckPicked(st, pick), st) ?? ["You’ll practice this in Lesson "+parseInt(st.part,10)+".", ""];
   const correct=pick===st.correct, unsure=pick===st.choices.length;
   const label=correct ? "That’s right." : unsure ? "You’ll practice this in Lesson "+parseInt(st.part,10)+"." : st.feedback ? "Not quite." : "Best choice";
   const best="<b>"+st.choices[st.correct]+"</b>";
