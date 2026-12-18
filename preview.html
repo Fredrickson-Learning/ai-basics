@@ -3117,9 +3117,9 @@ const CK_UNSURE = "I’m not sure yet";
 // Questions marked multi ask what the learner has used. They take every box that applies and end with "None yet" in place of "I’m not sure yet".
 const CK_NONE = "None yet";
 const CK_Q = [
-  {"part":"1-2","multi":true,"min":2,"q":"Which apps have you worked in?","hint":"Select every app you’ve worked in.","choices":["Copilot","ChatGPT","Claude","Gemini"],"met":["You’ve worked in more than one app.","Lesson 1 Part 2 compares what each app can read with no setup, what each one does well and how each company handles your chats. Use it to check which app fits each task."],"miss":["Review Lesson 1 to see how the apps differ.","Copilot, ChatGPT, Claude and Gemini differ in what each app can read with no setup, what each one does well and how each company handles your chats. Lesson 1 Part 2 compares them, so you can choose the app that fits each task."]},
+  {"part":"1-2","multi":true,"min":2,"q":"Which apps have you worked in?","hint":"Select every app you’ve worked in.","choices":["Copilot","ChatGPT","Claude","Gemini"]},
   {"part":"1-1","q":"You are using AI to help you write a report based on 12 interview transcripts. Which task needs the most careful checking before you use the result?","choices":["Find comments about the same idea, even when interviewees used different words.","Sort 300 interview comments into a small number of themes.","Give you exact quotes from the transcripts to use in your report.","Rewrite your summary of the findings in plain language for frontline staff."],"correct":2,"feedback":["This task needs less checking. AI is good at finding comments about the same idea, even when people describe it in different words. This takes a person a long time, but it is one of AI's strengths. A quick review is enough.","This task needs less checking. AI is good at sorting a large number of comments into groups. Check a sample of comments in each theme. Also make sure the total number of comments matches what you started with, because AI sometimes leaves comments out without telling you.","This task needs the most checking. It seems like the easiest task, but AI sometimes changes a quote slightly, combines words from two people, or writes a quote that no one said. These errors are hard to notice because the quotes sound real. Find each quote in the original transcript before you use it.","This task needs less checking. AI is good at rewriting text for a different audience. Read the result once. Make sure it did not drop words like \"some\" or \"might,\" which can make a finding sound stronger than it is."]},
-  {"part":"2-4","multi":true,"min":2,"q":"How have you given AI access to files you want it to analyze or reference?","hint":"Select every way you’ve used.","choices":["Copied the text into a chat","Uploaded a file to a chat","Saved a file in a project","Used a connector to an online service such as SharePoint","Gave an agent access to a folder on your computer"],"met":["You’ve used more than one way.","Lesson 2 Part 4 compares an upload, a project and a connector. Use it to check which way fits each task."],"miss":["Review Lesson 2 to compare the ways to add files.","An upload works in one chat. A project keeps one copy for every chat in that project. A connector looks up the file where it’s kept, so it can read the latest version. Lesson 2 Part 4 shows which way fits each task."]},
+  {"part":"2-4","multi":true,"min":2,"q":"How have you given AI access to files you want it to analyze or reference?","hint":"Select every way you’ve used.","choices":["Copied the text into a chat","Uploaded a file to a chat","Saved a file in a project","Used a connector to an online service such as SharePoint","Gave an agent access to a folder on your computer"]},
   {"part":"2-6","q":"A hallucination is an invented fact, quote or source presented as real. Why does AI hallucinate?","choices":["It looks up each answer in a database, and some entries are wrong.","It predicts likely next words, so it can write a guess where a detail is missing.","Its training ended on a set date, so some of its facts are out of date."],"correct":1,"feedback":["AI doesn’t look up each answer in a database. It predicts likely next words, so it can write a detail that no source contains.","AI predicts likely next words. Where a detail is missing, it can write a guess that sounds right. Check each important claim against its source.","That describes an out-of-date answer, which was true once. A hallucination was never true, because AI wrote a detail that no source contains."]},
   {"part":"3-1","q":"What is the difference between an agent and a skill?","choices":["They’re the same thing, but each AI app gives it a different name.","An agent runs on a schedule. A skill runs each time you ask for it.","An agent takes actions for you. A skill is a reusable set of instructions.","An agent is a larger model. A skill is any task the AI can do well."],"correct":2,"feedback":["Agents and skills do different jobs. An agent takes actions to finish a task for you. A skill gives the AI a reusable set of instructions for one kind of task.","A scheduled task starts at a time you set. An agent takes actions to finish a task for you. A skill gives the AI a reusable set of instructions for one kind of task.","An <b>agent</b> takes actions to finish a task for you, such as reading notes and saving a report. A <b>skill</b> gives the AI a reusable set of instructions for one kind of task, such as a weekly report.","An agent isn’t a model. It’s an AI system that takes actions to finish a task for you. A skill is a reusable set of instructions for one kind of task."]},
   {"part":"3-3","q":"You want AI to look up public prices on vendor websites and save a comparison table. Your client folder holds a private budget. What would you give the AI access to?","choices":["Vendor sites and an empty folder","Vendor sites and the client folder","The client folder and email","Vendor sites and your inbox"],"correct":0,"why":"The AI can read the prices on the vendor sites and save the table in an empty folder. That keeps the client’s budget private."},
@@ -3132,6 +3132,42 @@ const CK_STEPS = CK_Q.map(q => ({ ...q, opts: [...q.choices, q.multi ? CK_NONE :
 // a learner who has worked in only one app, or added files only one way, is sent to review that lesson (Emily, Dec 17, 2026).
 function ckBits(p){ let n = 0; for(; p > 0; p >>= 1) n += p & 1; return n; }
 function ckMet(i, p){ const q = CK_Q[i]; return q.multi ? ckBits(p) >= q.min : p === q.correct; }
+// Feedback for the multi questions names the boxes the learner picked, so each answer gets its own feedback (Emily, Dec 17, 2026).
+function ckList(a){ return a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+const CK_WORDS = ["no", "one", "two", "three"];
+const CK_MULTI_FEEDBACK = {
+  // Which apps have you worked in?
+  "1-2": (picked, q) => {
+    const apps = picked.map(i => q.choices[i]), rest = q.choices.filter((_, i) => !picked.includes(i));
+    const diff = "what each app can read with no setup, what each one does well and how each company handles your chats";
+    const gemini = apps.includes("Gemini") ? " Fredrickson doesn’t pay for Gemini, so keep Fredrickson and client information out of it." : "";
+    if(!apps.length) return ["Review Lesson 1 to see how the apps differ.",
+      `Copilot, ChatGPT, Claude and Gemini differ in ${diff}. Fredrickson pays for Copilot, ChatGPT and Claude, so start with one of those. Lesson 1 Part 2 compares all four.`];
+    if(apps.length === 1) return ["Review Lesson 1 to see how the apps differ.",
+      `You’ve worked in ${apps[0]}. ${ckList(rest)} differ from it in ${diff}. Lesson 1 Part 2 compares all four, so you can choose the app that fits each task.${gemini}`];
+    if(rest.length) return ["You’ve worked in more than one app.",
+      `You’ve worked in ${ckList(apps)}. Lesson 1 Part 2 also covers ${ckList(rest)}, and it compares ${diff}. Use it to choose the app that fits each task.${gemini}`];
+    return ["You’ve worked in all four apps.",
+      `Lesson 1 Part 2 compares ${diff}. Use it to check that you choose the app that fits each task.${gemini}`];
+  },
+  // How have you given AI access to files? Lesson 2 Part 4 compares the upload, the project and the connector.
+  "2-4": (picked, q) => {
+    const names = ["pasted text", "a chat upload", "a project", "a connector", "an agent with folder access"];
+    const fits = {1: "An upload works in one chat, so it fits a one-time task.",
+      2: "A project keeps one copy for every chat in that project, so it fits several related chats.",
+      3: "A connector looks up the file where it’s kept, so it fits information that changes often."};
+    const missing = [1, 2, 3].filter(i => !picked.includes(i)).map(i => fits[i]);
+    const agent = picked.includes(4) ? " Lesson 3 shows how to give an agent only the access it needs for the task." : "";
+    const title = picked.length < q.min ? "Review Lesson 2 to compare the ways to add files."
+      : picked.length === q.choices.length ? "You’ve used every way on the list." : "You’ve used more than one way.";
+    if(!picked.length) return [title, "Lesson 2 Part 4 shows three ways to give AI a file. " + missing.join(" ")];
+    const more = missing.length
+      ? ` Lesson 2 Part 4 covers ${CK_WORDS[missing.length]} ${missing.length === 1 ? "way" : "ways"} you haven’t used yet. ${missing.join(" ")}`
+      : " Lesson 2 Part 4 compares uploads, projects and connectors, so use it to check which one fits each task.";
+    return [title, `You’ve used ${ckList(picked.map(i => names[i]))}.${more}${agent}`];
+  }
+};
+function ckPicked(q, mask){ return q.choices.map((_, i) => i).filter(i => (mask >> i) & 1); }
 
 let ck = null; // answers while the check is open: step -1 is the intro, CK_STEPS.length is the results
 const CK_ACTIONS = CK_Q.findIndex(q => q.part.startsWith("3-"));
@@ -3250,7 +3286,7 @@ function ckChecks(name, items, mask, onPick){
 // The feedback title and text after the learner submits an answer.
 function ckFeedback(index, pick){
   const st = CK_STEPS[index];
-  if(st.multi) return ckMet(index, pick) ? st.met : st.miss;
+  if(st.multi) return CK_MULTI_FEEDBACK[st.part](ckPicked(st, pick), st);
   const correct=pick===st.correct, unsure=pick===st.choices.length;
   const label=correct ? "That’s right." : unsure ? "You’ll practice this in Lesson "+parseInt(st.part,10)+"." : st.feedback ? "Not quite." : "Best choice";
   const best="<b>"+st.choices[st.correct]+"</b>";
