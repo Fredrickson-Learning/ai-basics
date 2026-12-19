@@ -1776,6 +1776,25 @@ ul.list.l1-tips{padding-left:1.25em;gap:12px}
   details[open].l1-deck li{animation:l1Reveal .26s ease-out both;animation-delay:calc(var(--step) * 65ms)}
   @keyframes l1Reveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
 }
+
+/* Course wrap-up */
+.ai-path{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;border-radius:22px;overflow:hidden}
+.ai-path>div{display:flex;align-items:center;gap:14px;padding:24px 18px;background:#def3fb;color:#0a4149}
+.ai-path .leader{background:#dcf4e8}
+.ai-path .practitioner{grid-column:1/-1;grid-row:2;background:#105862;color:white}
+.ai-path svg{flex:0 0 72px;width:72px;height:72px;color:inherit}
+.ai-path h3{color:inherit;font:700 21px/1.2 var(--font-head);margin:0 0 6px}
+.ai-path h3 span{color:#ffca43}
+.ai-path p{font-size:16px;line-height:1.4;color:inherit;margin:0}
+.build-examples details{border-bottom:1px solid var(--line);padding:12px 0}
+.build-examples summary{color:var(--brand-ink);font-weight:700;cursor:pointer;padding:6px 0}
+.build-examples details p{margin:6px 0 10px}
+@media(max-width:720px){
+  .ai-path{grid-template-columns:1fr}
+  .ai-path .practitioner{grid-row:1}
+  .ai-path>div{padding:18px 14px}
+  .ai-path svg{flex-basis:54px;width:54px;height:54px}
+}
 </style>
 
 <div class="shell">
@@ -3719,6 +3738,11 @@ function buildOutline(n, heads, jump){
     }
     list.append(li);
   });
+  const closing = el("li","olesson" + (n === -5 ? " cur" : ""));
+  const ending = el("a", null, '<span aria-hidden="true"></span><span>Course wrap-up</span>');
+  ending.href = "#wrap-up";
+  if(n === -5) ending.setAttribute("aria-current","page");
+  closing.append(ending); list.append(closing);
   nav.append(sbox, list, el("div","kb-nav",kbLink("AI Knowledge Base")));
   return nav;
 }
@@ -5183,14 +5207,65 @@ function endBlock(b, n){
   const f = el("div","finish");
   const nextOpen = LESSONS[n+1] && !LESSONS[n+1].soon;
   const last = n === LESSONS.length - 1;
-  const btn = el("button","btn", nextOpen ? `Finish and start Lesson ${n+2}` : last ? "Finish the course" : "Finish this lesson"); btn.type="button";
-  btn.addEventListener("click",()=>{ setDone(n); location.hash = nextOpen ? "#lesson-"+(n+2) : "#home"; });
+  const btn = el("button","btn", nextOpen ? `Finish and start Lesson ${n+2}` : last ? "Finish and view the course wrap-up" : "Finish this lesson"); btn.type="button";
+  btn.addEventListener("click",()=>{ setDone(n); location.hash = nextOpen ? "#lesson-"+(n+2) : last ? "#wrap-up" : "#home"; });
   f.append(btn);
   w.append(f); return w;
 }
 
 /* ---------- routing ---------- */
+function renderWrapUp(){
+  const {where} = mountOutline(-5, [], () => {});
+  document.title = "Course wrap-up | AI Basics";
+  const done = getDone();
+  const complete = LESSONS.every((_, i) => done.includes(i));
+  const wrap = el("div","home");
+  const hero = el("div","stack hero",`<p class="eyebrow">Course wrap-up</p>
+    <h1>Put your AI skills to work</h1>
+    <p class="lede">${complete ? "You’ve completed AI Basics. " : ""}How would you use what you’ve learned on your next project?</p>`);
+  heroArt(hero,"home");
+  wrap.append(hero);
+  wrap.append(el("section","stack",`<h2>What can I do now?</h2>
+    <p>Remember the presentation for Acme? You have three interviews and ten minutes to make a recommendation to the client. How would you approach it today?</p>
+    <ul class="list">
+      <li><b>Divide the work.</b> Decide what you want Acme to approve. Choose an app and model to help summarize the interviews.</li>
+      <li><b>Give AI context.</b> Explain who will see the slides and ask for quotes that support each finding.</li>
+      <li><b>Set limits for an agent.</b> Let it create a draft in a new file. Keep the original files intact and review what changed.</li>
+      <li><b>Reuse a skill.</b> Apply your team’s review process to the slides and check the draft against the latest sources.</li>
+      <li><b>Follow Fredrickson’s rules throughout.</b> Confirm client permission before sharing materials with an approved app. Explain to Acme how you used AI.</li>
+    </ul>`));
+  const art = drawing => `<svg aria-hidden="true" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${drawing}</svg>`;
+  const laptop = art('<rect x="10" y="13" width="60" height="48" rx="6"/><path d="M3 61h74q-1 8-10 8H13Q4 69 3 61Z"/><path d="M36 26h22M36 38h19M36 50h23"/><path stroke="#ffca43" d="m19 25 4 4 7-9"/><rect x="20" y="35" width="6" height="6" rx="1"/><rect x="20" y="47" width="6" height="6" rx="1"/>');
+  const blocks = art('<path fill="#ffca43" d="m57 53 17-9v19l-17 9Z"/><path d="m40 7 17 9v19l17 9v19L57 72l-17-9-17 9-17-9V44l17-9V16Zm-17 9 17 9 17-9M40 25v19L23 35m17 9 17-9M6 44l17 9 17-9 17 9m-34 0v19m17-28v19"/>');
+  const team = art('<path d="M27 28Q17 25 17 16C17-2 63-2 63 16q0 15-25 14l-12 7Z"/><path stroke="none" fill="#ffbb21" d="m40 6 3 7 8 1-6 5 2 7-7-4-7 4 2-7-6-5 8-1Z"/><circle cx="40" cy="51" r="9"/><circle cx="14" cy="44" r="8"/><circle cx="66" cy="44" r="8"/><path d="M23 75c2-18 32-18 34 0M2 67q3-17 22-10m32 0q19-7 22 10"/>');
+  wrap.append(el("section","stack",`<h2>Where do my AI skills fit?</h2>
+    <p>Everyone at Fredrickson can keep growing as an AI Practitioner. Your interests and responsibilities may also lead you to build tools or guide a team.</p>
+    <div class="ai-path">
+      <div class="practitioner">${laptop}<div><h3>AI Practitioner${complete ? ' <span aria-hidden="true">✓</span><span class="vh"> (You are here)</span>' : ""}</h3><p>Choose when to use AI, give clear instructions and check the results.</p></div></div>
+      <div>${blocks}<div><h3>AI Builder</h3><p>Create tools your team can reuse.</p></div></div>
+      <div class="leader">${team}<div><h3>AI Leader</h3><p>Guide how your team uses AI.</p></div></div>
+    </div>`));
+  wrap.append(el("section","stack",`<h2>What could I build with AI?</h2>
+    <p>Lesson 4 covered how to use an existing skill. In the optional Builders course, you’ll learn to create your own. Imagine setting up a storyboard review process you can reuse every week.</p>
+    <div class="build-examples">
+      <details><summary>How could a skill help me review a storyboard?</summary><p>Write a set of instructions once. Each time you use the skill, it checks a draft against your design standards and groups feedback by slide.</p></details>
+      <details><summary>How could I share it with a plugin?</summary><p>Package the review skill with related tools so teammates can use the same checks on their projects.</p></details>
+      <details><summary>What could I automate with a hook?</summary><p>Set a formatting check to run each time an agent edits a storyboard file. Review the issues it flags before you share the draft.</p></details>
+    </div>`));
+  wrap.append(el("section","stack",`<h2>What will I try next?</h2>
+    <p>Choose a task on your calendar. Which step could AI help with? What would you need to check before using the result?</p>
+    <p><a href="${SETUP_PDF}" download="AI-setup-list.pdf">Download your setup list (PDF)</a></p>
+    <p>${kbLink()}</p>
+    <p><a class="btn" href="#home">Return to the course home page</a></p>`));
+  app.replaceChildren(where,wrap);
+  const showWhere = () => where.classList.toggle("on", hero.getBoundingClientRect().bottom < where.offsetHeight);
+  window.onscroll = () => requestAnimationFrame(showWhere);
+  window.scrollTo(0,0);
+  showWhere();
+}
+
 function route(){
+  if(location.hash === "#wrap-up"){ renderWrapUp(); return; }
   const m = /^#lesson-(\d+)$/.exec(location.hash);
   const i = m ? +m[1]-1 : -1;
   if(location.hash === "#setup"){ history.replaceState(null, "", "#home"); renderHome(); return; } // the old Before you start page now lives on the home page
@@ -5238,8 +5313,8 @@ const saveMine = () => store.set("rv-mine", mine);
 
 const norm = s => (s || "").replace(/\s+/g, " ").trim();
 const textOf = e => norm(e.tagName === "IMG" ? e.alt : e.textContent);
-const pageKey = () => /^#(lesson-\d+|setup|lessons|check)$/.test(location.hash) ? location.hash : "#home";
-const pageName = k => k === "#setup" ? "Before you start (old page)" : k === "#lessons" ? "All lessons" : k === "#check" ? "AI Skill Check" : /^#lesson-\d+$/.test(k) ? "Lesson " + k.slice(8) : "Home page";
+const pageKey = () => /^#(lesson-\d+|setup|lessons|check|wrap-up)$/.test(location.hash) ? location.hash : "#home";
+const pageName = k => k === "#wrap-up" ? "Course wrap-up" : k === "#setup" ? "Before you start (old page)" : k === "#lessons" ? "All lessons" : k === "#check" ? "AI Skill Check" : /^#lesson-\d+$/.test(k) ? "Lesson " + k.slice(8) : "Home page";
 const uid = () => "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const all = () => { const ids = new Set(shared.map(c => c.id)); return shared.concat(mine.filter(c => !ids.has(c.id))); };
 const repliesTo = id => all().filter(c => c.parent === id);
@@ -5459,7 +5534,7 @@ function openList(){
   const tops = all().filter(c => !c.parent);
   const nodes = [];
   if(!tops.length) nodes.push(mk("p", null, "No comments yet. Select Add a comment to leave the first one."));
-  const order = ["#home", "#check", "#lessons", "#setup", ...[...new Set(tops.map(c => c.page))].filter(k => /^#lesson-/.test(k)).sort((a, b) => +a.slice(8) - +b.slice(8))];
+  const order = ["#home", "#check", "#lessons", "#setup", ...[...new Set(tops.map(c => c.page))].filter(k => /^#lesson-/.test(k)).sort((a, b) => +a.slice(8) - +b.slice(8)), "#wrap-up"];
   order.forEach(k => {
     const list = tops.filter(c => c.page === k); if(!list.length) return;
     const g = mk("section", "rv-group"); g.append(mk("h3", null, pageName(k)));
