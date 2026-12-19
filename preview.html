@@ -1490,7 +1490,10 @@ body.in-lesson .where:not(.on)::after{content:"";position:absolute;left:-100vmax
 /* Dec 9, 2026, Emily: the closing home block shrank to its text and centered, so it sat indented. Full width keeps it on the same left edge as the sections above. */
 .home>.stack{width:100%}
 /* Dec 9, 2026, Emily: all sample boxes the same size. */
-.peek-card>.peek{flex:1 0 auto;min-height:236px}
+.peek-card>.peek{min-height:236px}
+/* Dec 18, 2026, Emily: the sample boxes were still different sizes, because each box grew to fill the space its description left. Each card now shares the grid's rows (title, box, description). Every box row is 1fr, so every box is as tall as the tallest one, and titles and descriptions line up across each row. */
+.peeks{grid-auto-rows:auto 1fr auto}
+.peek-card{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:4px}
 .peek .frd{padding:30px 18px 16px}
 .peek .frd .frd-label{margin:0 0 8px}
 .peek .frd-body{line-height:1.4}
