@@ -1,10 +1,24 @@
 """Builds new-look/style-guide.html: the course page plus a script that shows one real example of every block type.
 Run after the course changes:  python make_style_guide.py   Commit the script and the page together."""
 import json
+import re
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 src = (HERE.parent / "preview.html").read_text(encoding="utf-8")   # the working copy of the course, at the repo root
 src = src.replace('<meta name="robots" content="noindex,nofollow">', "")   # the working copy's noindex tag stays out of the public style guide
+
+# The style guide is a public page, and preview.html will hold the test LRS endpoint, key and secret.
+# Empty them in the guide so it never sends a record and never carries the key. If the block or a field isn't found, stop.
+m = re.search(r"const XAPI = \{.*?\n\};", src, re.S)
+if not m:
+    raise SystemExit("make_style_guide.py: 'const XAPI = {' not found in preview.html, so the LRS values can't be emptied. Nothing was written.")
+xapi = m.group(0)
+for field in ("endpoint", "key", "secret"):
+    xapi, n = re.subn(r'(\n\s*' + field + r':\s*)"(?:[^"\\]|\\.)*"', r'\1""', xapi)
+    if n != 1:
+        raise SystemExit(f"make_style_guide.py: XAPI field '{field}' not found as a double-quoted value in preview.html, so it can't be emptied. Nothing was written.")
+src = src[:m.start()] + xapi + src[m.end():]
+
 src = (src.replace('src="img/', 'src="../img/').replace("src='img/", "src='../img/")
           .replace('href="files/', 'href="../files/').replace("url(img/", "url(../img/")
           .replace("i.src = `img/", "i.src = `../img/"))
