@@ -47,7 +47,7 @@ Publish only when the user says so. Then follow these steps in order:
 1. Check every fact about models, plans and products in `preview.html` against the vendor's own pages.
 2. Copy `preview.html` into `index.html`.
 3. In `index.html`, delete the noindex tag (`<meta name="robots" content="noindex,nofollow">`) and remove "ai-basics-preview:" from the start of every storage key. Leave `preview.html` as it is.
-4. Set up xAPI in `index.html`. In `const XAPI`, set `endpoint`, `key` and `secret` to the live LRS values, and set `version` to the publish date, such as "2026-12-21". The user pastes the keys. Claude never types them. Ask the user to confirm that the key's "Write xAPI Permission" is on and its "Read xAPI Permission" is off, because anyone who opens the page can read the key. If the live LRS isn't ready, leave `endpoint` empty, and the course sends nothing. Leave `preview.html` as it is, pointing at the test LRS.
+4. Set up xAPI in `index.html`. In `const XAPI`, set `endpoint`, `key` and `secret` to the live LRS values, and set `version` to the publish date, such as "2026-12-21". The user pastes the keys. Claude never types them. Ask the user to confirm that the key's "Write xAPI Permission" is on and its "Read xAPI Permission" is off, because anyone who opens the page can read the key. If the live LRS isn't ready, set `endpoint`, `key` and `secret` to empty strings (`""`) in `index.html`, and the course sends nothing. `index.html` must never keep the test LRS values. Leave `preview.html` as it is, pointing at the test LRS.
 5. Commit on its own branch. Put the date you checked the facts in the commit message.
 6. Open a pull request. The user merges it in GitHub.
 
