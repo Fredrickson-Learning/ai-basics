@@ -2294,17 +2294,17 @@ Warning: Once submitted, you cannot edit your report.`,
   intro: "The same prompt can produce very different replies. What makes the difference?",
   blocks: [
     {t:"h", text:"Part 1. What information can AI see?", why:""},
-    {t:"p", html:`Suppose you described the learners in a different chat. Will the app include that detail when you ask for feedback here?`},
-    {t:"sh", text:"What is context?"},
-    {t:"p", html:`Each time you send a message, the app puts together information for the model to use in its reply. That information is called <b>context</b>. Your prompt is one part of it.`},
+    {t:"p",html:`Dana starts a new chat and attaches her storyboard. In another chat, she explained that the course is for new managers. Will the model receive that detail this time?`},
+    {t:"sh", text:"What does the model read when you start a new chat?"},
+    {t:"p", html:`The app puts together the information the model will use for each reply. This is called <b>context</b>. It includes your prompt. The app may also include details from other chats, depending on your settings. If the audience matters, name it in your request.`},
     {t:"html",html:`<figure class="context-merge" aria-label="How the app puts context together for one reply">
       <div class="cm-inputs"><div><strong>What you send</strong><ul><li>Your prompt, such as “Review this storyboard and suggest improvements.”</li><li>Files you attach, such as the draft storyboard</li></ul></div>
-      <div><strong>What the app may add</strong><ul><li>Earlier messages and saved memories</li><li>Custom or project instructions</li><li>Relevant material from project files, connected apps or a web search</li></ul></div></div>
+      <div><strong>What the app may add</strong><ul><li>Details from past chats or saved memories</li><li>Custom or project instructions</li><li>Relevant material from project files, connected apps or a web search</li></ul></div></div>
       <svg aria-hidden="true" viewBox="0 0 600 42" preserveAspectRatio="none"><path d="M145 0 V7 Q145 19 158 19 H442 Q455 19 455 7 V0 M300 19 V37 M293 30 L300 38 L307 30" stroke="#136977" stroke-width="2" stroke-linejoin="round" fill="none"/></svg>
       <figcaption><strong>What the model receives for this reply</strong>If the app includes Acme’s style guide with your storyboard, the model can check the draft against that guide.</figcaption>
     </figure>`},
     {t:"sh",text:"How much can the AI read?"},
-    {t:"cw",html:`<div><p>Think of the <b>context window</b> as the model’s working memory. It limits how much information the model can work with at once, including the reply it writes.</p><p>Messages and files take up space. In a long chat, the app may summarize or leave out earlier details. If a rule matters, check that the reply follows it.</p></div><figure><svg viewBox="0 0 228 210" role="img" aria-label="Six chat bubbles gradually fill the available space in the context window.">
+    {t:"cw",html:`<div><p>The <b>context window</b> limits how much information the model can use at once. Your messages, file content and the reply all count toward that limit.</p><p>In a long chat, the app may shorten or leave out earlier messages. You may still see a direction when you scroll back even if the model didn’t receive it for this reply.</p></div><figure><svg viewBox="0 0 228 210" role="img" aria-label="Six chat bubbles gradually fill the available space in the context window.">
 <defs><clipPath id="cwInside"><rect x="5" y="5" width="218" height="200" rx="16"/></clipPath></defs>
 <g clip-path="url(#cwInside)"><g transform="translate(215 12) scale(-1 1)"><path class="b0" fill="#a3dbf5" d="M14 0 H92 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
 <g transform="translate(13 44) scale(1 1)"><path class="b1" fill="#a8e0d2" d="M14 0 H128 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
@@ -2334,7 +2334,21 @@ Warning: Once submitted, you cannot edit your report.`,
         ["Acme’s expert feedback on the first draft.",0,"Claude can check whether the new draft addresses each comment."]]},
     {t:"statement",text:"Give the AI what it needs for this task. Leave out anything that could distract it or lead it in the wrong direction."},
     {t:"gate"},
-    {t:"h",text:"Part 2. Where should I put my instructions?",why:""},
+    {t:"h", text:"Part 2. Why does the AI stop following my directions?", why:""},
+    {t:"p",html:`Dana asks for three headings in her storyboard review: <b>Goal, Steps and Check</b>. The first review has all three. Later in the same chat, the next review comes back as one paragraph.`},
+    {t:"sh",text:"What could explain the change?"},
+    {t:"table",plain:true,head:["Possible cause","What may have happened in Dana’s chat"],rows:[
+      ["The direction was missing.","The app shortened the earlier messages and left out the three headings."],
+      ["The model missed a detail.","The model received the headings along with several pages of notes. The review covered the notes but left out the headings."],
+      ["Two directions conflicted.","Dana also asked for the same format as a sample review. The sample used one paragraph."]]},
+    {t:"p",html:`The reply alone won’t tell Dana which explanation fits. She can check her request and the sample for conflicts, then try a more specific direction.`},
+    {t:"note",html:`<b>Dana’s revised request</b><p>Rewrite the review under three headings: Goal, Steps and Check. Use the sample for tone only.</p>`},
+    {t:"sh",text:"Where did I give the direction?"},
+    {t:"p",html:`Repeating the headings can fix this review. If Dana wants the same format for every Acme review, she needs to decide where to save that direction.`},
+    {t:"frd",kind:"job",html:`${a(L.directions,"Get AI to Follow Your Directions")} shows what to check when AI misses a direction and how to revise your request.`},
+    {t:"statement",text:"Check where you gave the direction and whether it conflicts with an example or another instruction. Then check the revised reply."},
+    {t:"gate"},
+    {t:"h",text:"Part 3. Where should I put my instructions?",why:""},
     {t:"p",html:`Instructions are part of the context for a reply. If you want plain language in every draft, where can you save that direction so you don’t have to repeat it in each chat?`},
     {t:"sh",text:"Where should this direction apply?"},
     {t:"p",html:`Think about Dana’s storyboard review. Some directions belong to this one review. Others apply to the whole Acme project or to Dana’s work across clients.`},
@@ -2369,6 +2383,12 @@ Warning: Once submitted, you cannot edit your report.`,
             [[`<ul class="list"><li>Mentors give up two hours a month, and the proposal doesn’t say what they stop doing.</li><li>There’s no way to measure success after the first year.</li><li>Pairing by department limits what new hires learn.</li></ul>`, `<p>Congratulations, Priya! The promotion is well earned, and your team is lucky to have you.</p>`], "You got the case against your proposal. The rule stayed in the first chat, so the note to Priya in the new chat stayed warm.", "good"],
             [[`<ul class="list"><li>Mentors give up two hours a month, and the proposal doesn’t say what they stop doing.</li><li>There’s no way to measure success after the first year.</li><li>Pairing by department limits what new hires learn.</li></ul>`, `<p>Congratulations, Priya. Before you celebrate, here are three risks in your new role: a larger team, less time for your own work and higher expectations.</p>`], "The saved rule reached the new chat, so the note to Priya became a list of risks.", "poor"]],
           why:"You want criticism of this proposal only, so the rule goes in the prompt."}]},
+    {t:"sh",text:"What’s going wrong?"},
+    {t:"accs",hint:"Choose the situation that sounds most like yours.",items:[
+      ["It followed my directions earlier in this chat.",`<p>In a long chat, the AI can overlook a detail. As the context window fills up, the app may also shorten or leave out earlier messages.</p><p><b>Try this first.</b> Repeat the exact direction at the end of your request. “Rewrite the update using three headings: Goal, Steps and Check.”</p><p>If the problem keeps coming back, start a fresh chat with a handoff note. This is a short summary of the work so far. Check it for missing directions before you paste it in.</p>`],
+      ["It followed my directions in another chat.",`<p>You asked for three headings in yesterday’s chat. Today’s chat may have no record of that request, even if memory is on.</p><p><b>Try this first.</b> Put the headings in your current prompt. If you need them for every Acme update, save them in Acme’s project instructions. Reserve custom instructions for preferences that apply across your work.</p>`],
+      ["It’s following the wrong directions.",`<p>You asked for a short update but shared a long report as an example. The AI may have copied its length along with its tone.</p><p><b>Try this first.</b> Say which parts to copy. “Match the tone of the example. Keep the update under 100 words.” If the problem continues, look for conflicting directions in the project, custom instructions or saved memories.</p>`],
+    ]},
     {t:"sort",goal:"Where would you put each direction?",prompt:"Choose the narrowest place that covers all the work described. Drag each card or select a pile.",piles:["Prompt","Project instructions","Custom instructions"],cards:[
       ["For this review, return only the three most important changes.",0,"The limit belongs to this review. Another task may need more detail."],
       ["Use “associates” for staff throughout Acme’s onboarding course.",1,"Save Acme’s terminology in the course project so it stays with that client."],
@@ -2376,10 +2396,27 @@ Warning: Once submitted, you cannot edit your report.`,
       ["For every draft in the Northside project, follow Northside’s style guide.",1,"Only chats in the Northside project need this guide."],
       ["For this email to the sponsor, lead with the revised deadline.",0,"The deadline belongs in this email."],
       ["Whenever you recommend a change, explain why. I want this across all projects.",2,"Save the preference in custom instructions. Check whether a project has its own rules."]]},
+    {t:"acc",title:"Working on something that spans multiple chats?",html:`<p><b>Moving to a fresh chat?</b> Ask for a handoff note. Check it against your original directions and add anything missing before pasting it into the new chat.</p>
+      ${copyBox("Write a handoff note for a new chat. Include the goal, rules, decisions and reasons, what’s done and what’s next. Flag anything you’re unsure about.")}
+      <p><b>Working across several chats?</b> Keep the checked note as a file in your project. Save standing client rules in the project instructions. Ask the AI to use the current notes at the start of each chat.</p>
+      <figure class="pnotes" aria-labelledby="pnotes-t"><figcaption class="pnotes-t" id="pnotes-t">Dana’s notes for the Acme proposal</figcaption><dl>
+      <dt>Goal</dt><dd>Prepare a proposal for new manager training for Acme’s HR lead.</dd>
+      <dt>Rules</dt><dd>Use “associates” for Acme staff. Keep sentences under 20 words.</dd>
+      <dt>Decisions</dt><dd>Propose three modules because the sponsor wants a short program.</dd>
+      <dt>Done</dt><dd>The summary and module list are drafted.</dd>
+      <dt>Next</dt><dd>Write the budget section.</dd></dl></figure>
+      <p>At the end of each session, update the decisions, progress and next steps. Check the changes and replace the old project file.</p>`},
+    {t:"branch",title:"Help Dana fix a client’s terminology",intro:"Choose what Dana does and see how it affects her drafts.",start:"start",nodes:{
+      start:{say:"Dana is drafting a proposal in her work account with Acme’s approval. Early in a long Claude chat, she explained that Acme calls its staff “associates.” The latest draft says “employees.”",q:"What would you try first?",choices:[["Repeat the rule and ask for a revision","repeat"],["Start a new chat with a checked handoff note","fresh"],["Switch models and send the same request","model"]]},
+      repeat:{say:"That fixes the current draft. Dana checks the wording and moves on. Several drafts later, “employees” appears again.",q:"Dana has two more weeks of work across several chats. How can she carry the rule forward?",choices:[["Prepare a handoff note and check it against Acme’s rules","fresh"],["Save the rule in custom instructions for all work","ci"]]},
+      model:{end:true,ok:false,say:"The new draft reads smoothly but still says “employees.”",title:"The client’s wording is still missing.",debrief:"Switching models doesn’t tell the AI which term Acme approved. Repeat the rule for this draft or include it in a checked handoff note for a fresh chat."},
+      fresh:{say:"Claude’s handoff note includes the goal and next steps but leaves out the wording rule. Dana adds it before starting a fresh chat. The new draft uses “associates.”",q:"Where should Dana save the rule for future Acme chats?",choices:[["In custom instructions across all her work","ci"],["In the Acme project instructions","project"]]},
+      ci:{end:true,ok:false,say:"Next week, Dana finds “associates” in a proposal for a different client who uses “employees.”",title:"The direction reached another client.",debrief:"Remove the Acme rule from custom instructions. Save it in Acme’s project instructions and check the affected drafts."},
+      project:{end:true,ok:true,say:"Dana saves the rule in the Acme project and keeps the proposal notes there. Before sharing the draft, she searches for “employees” and checks each reference to Acme staff.",title:"The rule applies where Dana needs it.",debrief:"Project instructions carry the client’s terminology into new chats in that project. Dana’s final check catches any wording the AI still misses."}}},
     {t:"frd", kind:"job", html:`${a(L.directions,"Get AI to Follow Your Directions")} shows how to set up custom instructions in Claude, ChatGPT and Copilot.`},
     {t:"statement",text:"Save what stays the same. Put what changes in your prompt."},
     {t:"gate"},
-    {t:"h",text:"Part 3. How do I explain what I need?",why:""},
+    {t:"h",text:"Part 4. How do I explain what I need?",why:""},
     {t:"p",html:`Dana has saved Acme’s standing instructions. Now she needs feedback on one storyboard. What does she still need to tell the AI?`},
     {t:"sh",text:"Build a prompt for the storyboard review"},
     {t:"p",html:`Use these five questions to decide what to include in a prompt. You can skip any that don’t apply or that your conversation or project already answers.`},
@@ -2390,11 +2427,19 @@ Warning: Once submitted, you cannot edit your report.`,
       ["Requirements","Flag unclear directions and accessibility issues. Keep the approved policy wording unchanged.","What should the AI flag or leave alone? Dana wants feedback on directions and accessibility while keeping the approved policy wording intact."],
       ["Output","Return a table with the screen number, issue and recommended change.","How will I use the response? A table organized by screen number lets Dana find each issue as she revises the storyboard."]]},
     {t:"acc",title:"When would I include an example?",html:`<p>If the format is hard to describe, show one sample row. For example, “Screen 4 | The button says ‘Click here’ | Rename it ‘Submit expense report’.” Tell the AI the row shows the format and should only appear in the review if the issue is actually present.</p>`},
+    {t:"sh",text:"How can I make my directions clearer?"},
+    {t:"p",html:`<b>1. Make directions specific.</b> Describe what you want to see in the reply so you can check it.`},
+    {t:"table",plain:true,head:["Vague direction","Direction you can check"],rows:[
+      ["Keep it professional.","Use the client’s full name and spell out each acronym."],
+      ["Keep it short.","Keep the reply under 150 words."],
+      ["Use our format.","Use three headings: Goal, Steps and Check."]]},
+    {t:"p",html:`<b>2. Break long tasks into smaller pieces.</b> Ask for one section at a time. Check the first section against your directions before asking for the next.`},
+    {t:"p",html:`<b>3. Check the result against your directions.</b> You can ask the AI to flag anything it missed. Then check the draft yourself. If the client requires exact wording, compare the draft with the approved text before you share it.`},
     {t:"sh",text:"Try a different task"},
     {t:"write",eyebrow:"Practice",unit:"prompt",rows:6,q:"An HR lead needs to approve a 90-minute workshop where new managers practice giving feedback. You’ve attached last year’s agenda. Write a prompt for a new agenda that keeps the role-play and shows the timing and materials for each activity.",model:"Draft a 90-minute feedback workshop agenda for new managers to practice giving feedback. The HR lead will review it for approval. Use last year’s attached agenda as a starting point and keep the role-play. Give me a table with each activity, its duration and the materials needed. Check that the times add up to 90 minutes.",checks:["Did you say what the managers should practice and who will approve the agenda?","Did you name the attached agenda and specify what to keep?","Did you include the time limit and ask for timing and materials for each activity?"]},
     {t:"statement",text:"Give the AI enough detail to do the task and enough direction to produce something you can use."},
     {t:"gate"},
-    {t:"h", text:"Part 4. How do I give AI access to my files?", why:""},
+    {t:"h", text:"Part 5. How do I give AI access to my files?", why:""},
     {t:"p",html:`Dana’s prompt explains how to review the storyboard. The app also needs access to the storyboard itself. Should she attach a copy, save it for several chats or connect to the place where the file is kept?`},
     {t:"sh",text:"Which option fits your task?"},
     {t:"filemap",label:"Choose a situation to see which file the AI can read and what to check.",groups:[
@@ -2428,62 +2473,9 @@ Warning: Once submitted, you cannot edit your report.`,
     {t:"p", html:`<b>Is it safe to turn on?</b> Yes. Web search is a setting in your own account. Turning it on installs nothing on your computer. The app sends a few search words to a search service. In Copilot, that service is Bing, and it follows its own data rules, which are separate from your work chats. Keep client names and details out of your searches. You don’t need to ask IT first. Fredrickson’s admins control which settings you see.`},
     {t:"html", html:`<p>As of November 2026, here’s where each app keeps the setting.</p><ul class="list"><li><b>Copilot:</b> In the Copilot app, select the gear next to your name in the lower left. Select <b>Personalization</b> &gt; <b>Advanced</b>, then turn on <b>Web search</b>. In a browser, select <b>... Settings and more</b> &gt; <b>Chat settings</b> &gt; <b>Personalization</b> &gt; <b>Advanced</b>. If the setting is missing, Fredrickson has turned it off.<img class="shot" style="margin-top:10px" src="img/copilot-web-search.png" width="550" height="115" alt="Copilot Settings, Advanced section, with the Web search switch outlined" loading="lazy"><!-- screenshot checked Nov 23, 2026 --></li><li><b>ChatGPT:</b> ChatGPT has no setting that keeps search on, and it may search on its own. To make it search, type <b>/</b> in the message box and choose <b>Search</b>. Or type “Search the web and cite current sources” in the prompt.</li><li><b>Claude:</b> In the newer Claude app, including the desktop app, you won’t find a web search switch. Claude searches the web on its own when a question needs it. In an older version, select <b>+</b> in the message box, then select <b>Web search</b>. A check mark shows that web search is on.</li></ul>`},
     {t:"p", html:`<b>Check that it works.</b> Open a new chat and send this prompt.${copyBox("Search the web for one news headline from this week, with a link to the source.")}A headline with a link means web search works. No link, or a headline that’s months old, means it is off. Go back to the steps above, or ask the app, “Where do I turn on web search in this app?”`},
+    {t:"acc",title:"What if the reply leaves out a detail from my file?",html:`<p>The draft uses an old client term. The AI may have used an outdated guide or missed the relevant passage, especially if the page is a scan.</p><p><b>Try this first.</b> Check the file version. Ask the AI to quote the naming rule and identify the page. Compare both with the original. If the passage is missing or wrong, paste the approved wording into your prompt and check the revised draft.</p>`},
     {t:"p",html:`Some AI tools can also organize and edit files on your computer. Lesson 3 shows how to use those capabilities safely.`},
     {t:"frd", kind:"job", html:`${a(L.directions,"Get AI to Follow Your Directions")} shows how to set up projects in Claude, ChatGPT and Copilot.`},
-    {t:"gate"},
-    {t:"h", text:"Part 5. What if AI stops following my directions?", why:""},
-    {t:"p",html:`You’ve shared the right files and asked for feedback under three headings. The first review follows that format. Several messages later, you get one long paragraph. What changed?`},
-    {t:"sh",text:"Why does AI seem to forget?"},
-    {t:"cw",html:`<div><p><b>You can still scroll back and see a message even if the AI no longer sees it.</b></p><p>Each time you send a message, the app gathers information for that reply. Remember the context window from Part 1? It limits how much the model can work with at once. As the window fills, the app may summarize earlier messages or leave out details.</p></div><figure><svg viewBox="0 0 228 210" role="img" aria-label="Six chat bubbles gradually fill the available space in the context window.">
-<defs><clipPath id="cwInsidePart5"><rect x="5" y="5" width="218" height="200" rx="16"/></clipPath></defs>
-<g clip-path="url(#cwInsidePart5)"><g transform="translate(215 12) scale(-1 1)"><path class="b0" fill="#a3dbf5" d="M14 0 H92 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
-<g transform="translate(13 44) scale(1 1)"><path class="b1" fill="#a8e0d2" d="M14 0 H128 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
-<g transform="translate(215 76) scale(-1 1)"><path class="b2" fill="#a3dbf5" d="M14 0 H112 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
-<g transform="translate(13 108) scale(1 1)"><path class="b3" fill="#a8e0d2" d="M14 0 H152 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
-<g transform="translate(215 140) scale(-1 1)"><path class="b4" fill="#a3dbf5" d="M14 0 H144 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
-<g transform="translate(13 172) scale(1 1)"><path class="b5" fill="#a8e0d2" d="M14 0 H180 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g></g>
-<rect x="2" y="2" width="224" height="206" rx="19" fill="none" stroke="#0e4b50" stroke-width="3"/>
-</svg><button type="button" aria-label="Pause animation"></button></figure>`},
-    {t:"p",html:`Even when the AI receives your direction, it can still miss it. Here are three ways you could end up with that single paragraph.`},
-    {t:"table",plain:true,head:["What may have happened","Why the headings disappeared"],rows:[
-      ["The direction was missing.","The app summarized your earlier messages. The summary kept the topic of the update but left out the three headings."],
-      ["The AI overlooked it.","The model received the direction along with several pages of notes. It picked up the facts for the update but missed the formatting request."],
-      ["Two directions conflicted.","You asked for three headings but also said to match an example written as one paragraph. The AI followed the example’s format."]]},
-    {t:"p",html:`The reply alone can’t tell you which happened. Start by checking where you gave the direction.`},
-    {t:"sh",text:"What’s going wrong?"},
-    {t:"accs",hint:"Choose the situation that sounds most like yours.",items:[
-      ["It followed my directions earlier in this chat.",`<p>In a long chat, the AI can overlook a detail. As the context window fills up, the app may also shorten or leave out earlier messages.</p><p><b>Try this first.</b> Repeat the exact direction at the end of your request. “Rewrite the update using three headings: Goal, Steps and Check.”</p><p>If the problem keeps coming back, start a fresh chat with a handoff note. This is a short summary of the work so far. Check it for missing directions before you paste it in.</p>`],
-      ["It followed my directions in another chat.",`<p>You asked for three headings in yesterday’s chat. Today’s chat may have no record of that request, even if memory is on.</p><p><b>Try this first.</b> Put the headings in your current prompt. If you need them for every Acme update, save them in Acme’s project instructions. Reserve custom instructions for preferences that apply across your work.</p>`],
-      ["It’s following the wrong directions.",`<p>You asked for a short update but shared a long report as an example. The AI may have copied its length along with its tone.</p><p><b>Try this first.</b> Say which parts to copy. “Match the tone of the example. Keep the update under 100 words.” If the problem continues, look for conflicting directions in the project, custom instructions or saved memories.</p>`],
-      ["It’s ignoring information in my file.",`<p>The draft uses an old client term. The AI may have used an outdated guide or missed the relevant passage, especially if the page is a scan.</p><p><b>Try this first.</b> Check the file version. Ask the AI to quote the naming rule and identify the page. Compare both with the original. If the passage is missing or wrong, paste the approved wording into your prompt and check the revised draft.</p>`]
-    ]},
-    {t:"sh",text:"How can I make my directions clearer?"},
-    {t:"p",html:`<b>1. Make directions specific.</b> Describe what you want to see in the reply so you can check it.`},
-    {t:"table",plain:true,head:["Vague direction","Direction you can check"],rows:[
-      ["Keep it professional.","Use the client’s full name and spell out each acronym."],
-      ["Keep it short.","Keep the reply under 150 words."],
-      ["Use our format.","Use three headings: Goal, Steps and Check."]]},
-    {t:"p",html:`<b>2. Break long tasks into smaller pieces.</b> Ask for one section at a time. Check the first section against your directions before asking for the next.`},
-    {t:"p",html:`<b>3. Check the result against your directions.</b> You can ask the AI to flag anything it missed. Then check the draft yourself. If the client requires exact wording, compare the draft with the approved text before you share it.`},
-    {t:"acc",title:"Working on something that spans multiple chats?",html:`<p><b>Moving to a fresh chat?</b> Ask for a handoff note. Check it against your original directions and add anything missing before pasting it into the new chat.</p>
-      ${copyBox("Write a handoff note for a new chat. Include the goal, rules, decisions and reasons, what’s done and what’s next. Flag anything you’re unsure about.")}
-      <p><b>Working across several chats?</b> Keep the checked note as a file in your project. Save standing client rules in the project instructions. Ask the AI to use the current notes at the start of each chat.</p>
-      <figure class="pnotes" aria-labelledby="pnotes-t"><figcaption class="pnotes-t" id="pnotes-t">Dana’s notes for the Acme proposal</figcaption><dl>
-      <dt>Goal</dt><dd>Prepare a proposal for new manager training for Acme’s HR lead.</dd>
-      <dt>Rules</dt><dd>Use “associates” for Acme staff. Keep sentences under 20 words.</dd>
-      <dt>Decisions</dt><dd>Propose three modules because the sponsor wants a short program.</dd>
-      <dt>Done</dt><dd>The summary and module list are drafted.</dd>
-      <dt>Next</dt><dd>Write the budget section.</dd></dl></figure>
-      <p>At the end of each session, update the decisions, progress and next steps. Check the changes and replace the old project file.</p>`},
-    {t:"branch",title:"Help Dana fix a client’s terminology",intro:"Choose what Dana does and see how it affects her drafts.",start:"start",nodes:{
-      start:{say:"Dana is drafting a proposal in her work account with Acme’s approval. Early in a long Claude chat, she explained that Acme calls its staff “associates.” The latest draft says “employees.”",q:"What would you try first?",choices:[["Repeat the rule and ask for a revision","repeat"],["Start a new chat with a checked handoff note","fresh"],["Switch models and send the same request","model"]]},
-      repeat:{say:"That fixes the current draft. Dana checks the wording and moves on. Several drafts later, “employees” appears again.",q:"Dana has two more weeks of work across several chats. How can she carry the rule forward?",choices:[["Prepare a handoff note and check it against Acme’s rules","fresh"],["Save the rule in custom instructions for all work","ci"]]},
-      model:{end:true,ok:false,say:"The new draft reads smoothly but still says “employees.”",title:"The client’s wording is still missing.",debrief:"Switching models doesn’t tell the AI which term Acme approved. Repeat the rule for this draft or include it in a checked handoff note for a fresh chat."},
-      fresh:{say:"Claude’s handoff note includes the goal and next steps but leaves out the wording rule. Dana adds it before starting a fresh chat. The new draft uses “associates.”",q:"Where should Dana save the rule for future Acme chats?",choices:[["In custom instructions across all her work","ci"],["In the Acme project instructions","project"]]},
-      ci:{end:true,ok:false,say:"Next week, Dana finds “associates” in a proposal for a different client who uses “employees.”",title:"The direction reached another client.",debrief:"Remove the Acme rule from custom instructions. Save it in Acme’s project instructions and check the affected drafts."},
-      project:{end:true,ok:true,say:"Dana saves the rule in the Acme project and keeps the proposal notes there. Before sharing the draft, she searches for “employees” and checks each reference to Acme staff.",title:"The rule applies where Dana needs it.",debrief:"Project instructions carry the client’s terminology into new chats in that project. Dana’s final check catches any wording the AI still misses."}}},
-    {t:"frd",kind:"job",html:`${a(L.directions,"Get AI to Follow Your Directions")} shows what to check when AI misses a direction and how to revise your request.`},
-    {t:"statement",text:"When the AI misses a direction, check where you gave it, whether the AI can still access it and whether anything conflicts with it. Then check the revised result yourself."},
     {t:"gate"},
     {t:"h", text:"Part 6. How do I check an AI response for accuracy?", why:""},
     {t:"p",html:`You can give AI a clear prompt, attach the right files and get exactly the format you requested. The answer can still be wrong.`},
@@ -3244,19 +3236,18 @@ function renderLesson(n){
   if(n === 1){
     root.append(el("div","start-overview context-overview",`
       <h2>What will I learn in this lesson?</h2>
-      <p>In Lesson 1, you decided where and how to start a task with AI. Now you’ll learn how to give AI the information it needs to complete that task.</p>
-      <p>Imagine you’re asking a colleague to review a storyboard. You’d probably explain who the learners are, what the course should accomplish and which parts of the storyboard they can change. AI needs those details, too.</p>
-      <p>In this lesson, you’ll explore six questions.</p>
-      <ol>
-        <li><span><b>Context</b> What information can AI actually see?</span></li>
-        <li><span><b>Instructions</b> Where should I put directions I want AI to follow?</span></li>
-        <li><span><b>Prompts</b> How do I explain what I need?</span></li>
-        <li><span><b>Files</b> How do I make sure AI can access my materials?</span></li>
-        <li><span><b>Troubleshooting</b> What if AI stops following my directions?</span></li>
-        <li><span><b>Verification</b> How do I know whether the response is accurate?</span></li>
-      </ol>
-      <p>The instructions you write, the files you share and the messages you send can all contribute to the context AI uses to generate a response. Understanding how context works will help you figure out why you didn’t get the response you expected.</p>
-      <p>By the end of this lesson, you’ll be able to prepare a request, troubleshoot a poor response and check the results before using them.</p>
+<p>Dana asks for feedback on Acme’s storyboard. The first review uses the three headings she requested. The next one comes back as a single paragraph. What changed?</p>
+<p>In this lesson, you’ll practice giving clear directions, finding out what went wrong and checking the results.</p>
+<ol>
+<li><span><b>Context</b> What information can AI see?</span></li>
+<li><span><b>Troubleshooting</b> Why does the AI stop following my directions?</span></li>
+<li><span><b>Instructions</b> Where should I put my instructions?</span></li>
+<li><span><b>Prompts</b> How do I explain what I need?</span></li>
+<li><span><b>Files</b> How do I give AI access to my files?</span></li>
+<li><span><b>Verification</b> How do I check an AI response for accuracy?</span></li>
+<li><span><b>Review</b> When should I revisit how I use AI?</span></li>
+<li><span><b>Setup</b> What should I add to my setup list?</span></li>
+</ol>
     `));
   }
 
@@ -3369,8 +3360,8 @@ const CK_Q = [
   {"part":"1-1","q":"You give the AI five interview transcripts and ask, “What is the approval limit for new managers?” It answers “$5,000.” You find $5,000 in two of the transcripts. What should you do before you use the number?","choices":["Nothing more, because the number came from your sources.","Ask the AI to list every limit the transcripts give.","Ask the AI how confident it is in the number.","Switch to a larger model and ask the question again."],"correct":1,"why":"When sources disagree, AI may pick one answer and leave out the rest. A list of every limit, with where each one appears, shows you whether the transcripts agree.","feedback":["Finding the number in two transcripts doesn’t tell you what the other three say. If they give a different limit, the AI may have left it out.",null,"The AI can sound sure of an answer that leaves out a conflicting source. How sure it sounds doesn’t tell you whether the transcripts agree.","A larger model reads the same five transcripts. It can still pick one limit and leave out the others."]},
   {"part":"1-4","tf":true,"q":"More thinking time fixes the wrong tone in a draft.","hint":"Is this statement true or false?","choices":["True","False"],"correct":1,"why":"Thinking time helps with counts, math and checking a draft against several rules. For the wrong tone, Lesson 1 suggests a larger model."},
   {"part":"1-4","tf":true,"q":"If a fact is only in an email the AI can’t read, switching to a larger model won’t help.","hint":"Is this statement true or false?","choices":["True","False"],"correct":0,"why":"A larger model reads the same material as a smaller one. When a fact is missing, give the AI the email or the fact itself."},
-  {"part":"2-4","multi":true,"min":2,"q":"How have you given AI access to files you want it to analyze or reference?","hint":"Select every way you’ve used.","choices":["Copied the text into a chat","Uploaded a file to a chat","Saved a file in a project","Used a connector to an online service such as SharePoint","Let an AI app open and work in a folder on your computer","I’m not sure what some of these mean"],"uncounted":[0,5],"notSure":5},
-  {"part":"2-2","q":"You keep all Acme work in one project. Acme calls its customers “members,” never “customers.” Where should this rule go so every Acme draft uses “members”?","choices":["In your custom instructions","In memory, by asking the AI to remember it","In the project’s instructions","In each prompt you write"],"correct":2,"why":"Project instructions apply to every chat in that project and to no other work. The rule reaches every Acme draft and stays out of drafts for other clients.","feedback":["Custom instructions apply to every chat, so “members” could show up in work for other clients.","Memory may or may not bring a detail into a new chat, so it isn’t reliable for a rule that must hold every time.",null,"Typing the rule in each prompt works only when you remember to. If you forget it once, that draft may say “customers.”"]},
+  {"part":"2-5","multi":true,"min":2,"q":"How have you given AI access to files you want it to analyze or reference?","hint":"Select every way you’ve used.","choices":["Copied the text into a chat","Uploaded a file to a chat","Saved a file in a project","Used a connector to an online service such as SharePoint","Let an AI app open and work in a folder on your computer","I’m not sure what some of these mean"],"uncounted":[0,5],"notSure":5},
+  {"part":"2-3","q":"You keep all Acme work in one project. Acme calls its customers “members,” never “customers.” Where should this rule go so every Acme draft uses “members”?","choices":["In your custom instructions","In memory, by asking the AI to remember it","In the project’s instructions","In each prompt you write"],"correct":2,"why":"Project instructions apply to every chat in that project and to no other work. The rule reaches every Acme draft and stays out of drafts for other clients.","feedback":["Custom instructions apply to every chat, so “members” could show up in work for other clients.","Memory may or may not bring a detail into a new chat, so it isn’t reliable for a rule that must hold every time.",null,"Typing the rule in each prompt works only when you remember to. If you forget it once, that draft may say “customers.”"]},
   {"part":"2-1","tf":true,"q":"The model you’re chatting with changes as it learns from your chats.","hint":"Is this statement true or false?","choices":["True","False"],"correct":1,"why":"Your chats don’t change the model you’re using. Memory may bring saved details into a later chat, but the model stays the same. Whether a company uses chats to train a future model depends on the app and your settings."},
   {"part":"2-1","tf":true,"q":"Adding every file in your project folder gives the AI its best chance at a good answer.","hint":"Is this statement true or false?","choices":["True","False"],"correct":1,"why":"Files the task doesn’t need can distract the AI or lead it to old facts, such as last year’s budget. Give it the files this task needs and leave out the rest."},
   {"part":"2-1","tf":true,"q":"In a long chat, the AI reads your first message as closely as your newest one.","hint":"Is this statement true or false?","choices":["True","False"],"correct":1,"why":"In a long chat, the app may summarize or leave out earlier messages. If the AI starts missing an early direction, repeat it, or start a new chat with a handoff note."},
@@ -3400,11 +3391,11 @@ const CK_MULTI_FEEDBACK = {
     return [apps.length < q.min ? "Review Lesson 1 to see how the apps differ." : "You’ve worked in more than one app.",
       `You’ve worked in ${ckList(apps)}. Lesson 1 Part 2 compares ${apps.length === 1 ? apps[0] : "them"} with ${ckList(rest)}. ${shows} Use the comparison to choose the app that fits each task.${gemini}`];
   },
-  // How have you given AI access to files? Lesson 2 Part 4 compares the upload, the project and the connector (boxes 1 to 3). Boxes in q.uncounted (pasted text and "I’m not sure") don’t count toward q.min.
-  "2-4": (picked, q) => {
+  // How have you given AI access to files? Lesson 2 Part 5 compares the upload, the project and the connector (boxes 1 to 3). Boxes in q.uncounted (pasted text and "I’m not sure") don’t count toward q.min.
+  "2-5": (picked, q) => {
     const did = ["pasted text into a chat", "uploaded a file to a chat", "saved a file in a project", "used a connector", "let an AI app work in a folder on your computer"];
     // Pasting text is named in the feedback but doesn't count toward q.min (Emily, Dec 18, 2026).
-    const unsure = picked.includes(q.notSure) ? " Lesson 2 Part 4 explains each way on this list." : "";
+    const unsure = picked.includes(q.notSure) ? " Lesson 2 Part 5 explains each way on this list." : "";
     picked = picked.filter(i => i !== q.notSure);
     const counted = picked.filter(i => !q.uncounted?.includes(i)).length;
     const fits = {1: "An upload works in one chat, so it fits a one-time task.",
@@ -3414,10 +3405,10 @@ const CK_MULTI_FEEDBACK = {
     const agent = picked.includes(4) ? " Lesson 3 shows how to give an AI app only the access it needs for the task." : "";
     const title = counted < q.min ? "Review Lesson 2 to compare the ways to give AI a file."
       : picked.length === q.choices.length - 1 ? "You’ve used every way on the list." : "You’ve used more than one way.";
-    if(!picked.length) return [title, "Lesson 2 Part 4 shows three ways to give AI a file. " + missing.join(" ") + unsure];
+    if(!picked.length) return [title, "Lesson 2 Part 5 shows three ways to give AI a file. " + missing.join(" ") + unsure];
     const more = missing.length
-      ? ` Lesson 2 Part 4 covers ${CK_WORDS[missing.length]} ${missing.length === 1 ? "way" : "ways"} you haven’t used yet. ${missing.join(" ")}`
-      : " Lesson 2 Part 4 compares uploads, projects and connectors. Skim that part to confirm which way fits each task.";
+      ? ` Lesson 2 Part 5 covers ${CK_WORDS[missing.length]} ${missing.length === 1 ? "way" : "ways"} you haven’t used yet. ${missing.join(" ")}`
+      : " Lesson 2 Part 5 compares uploads, projects and connectors. Skim that part to confirm which way fits each task.";
     return [title, `You’ve ${ckList(picked.map(i => did[i]))}.${more}${agent}${unsure}`];
   }
 };
