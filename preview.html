@@ -5410,14 +5410,15 @@ function renderWrapUp(){
   heroArt(hero,"home");
   wrap.append(hero);
   wrap.append(el("section","stack",`<h2>What can I do now?</h2>
-    <p>Remember the presentation for Acme? You have three interviews and ten minutes to make a recommendation to the client. How would you approach it today?</p>
+    <p>At the start of this course, you learned what it means to be an AI Practitioner at Fredrickson. You’ve now practiced five skills you can use in your everyday work.</p>
     <ul class="list">
-      <li><b>Divide the work.</b> Decide what you want Acme to approve. Choose an app and model to help summarize the interviews.</li>
-      <li><b>Give AI context.</b> Explain who will see the slides and ask for quotes that support each finding.</li>
-      <li><b>Set limits for an agent.</b> Let it create a draft in a new file. Keep the original files intact and review what changed.</li>
-      <li><b>Reuse a skill.</b> Apply your team’s review process to the slides and check the draft against the latest sources.</li>
-      <li><b>Follow Fredrickson’s rules throughout.</b> Confirm client permission before sharing materials with an approved app. Explain to Acme how you used AI.</li>
-    </ul>`));
+      <li><b>Choose the right approach.</b> Break a task into steps, decide where AI can help and choose the tools and settings that fit the work.</li>
+      <li><b>Give AI what it needs.</b> Share relevant information, write clear instructions and troubleshoot unexpected results.</li>
+      <li><b>Delegate work to an agent.</b> Set a goal, decide which actions need your approval and check what the agent changed.</li>
+      <li><b>Make work repeatable.</b> Use existing skills and saved instructions to complete recurring tasks more consistently.</li>
+      <li><b>Use AI responsibly.</b> Protect client information, follow Fredrickson’s AI policy and check the facts before sharing your work.</li>
+    </ul>
+    <p>With practice, you’ll get better at spotting when AI can save you time, improve the quality of your work or introduce unnecessary risk.</p>`));
   const art = drawing => `<svg aria-hidden="true" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${drawing}</svg>`;
   const laptop = art('<rect x="10" y="13" width="60" height="48" rx="6"/><path d="M3 61h74q-1 8-10 8H13Q4 69 3 61Z"/><path d="M36 26h22M36 38h19M36 50h23"/><path stroke="#ffca43" d="m19 25 4 4 7-9"/><rect x="20" y="35" width="6" height="6" rx="1"/><rect x="20" y="47" width="6" height="6" rx="1"/>');
   const blocks = art('<path fill="#ffca43" d="m57 53 17-9v19l-17 9Z"/><path d="m40 7 17 9v19l17 9v19L57 72l-17-9-17 9-17-9V44l17-9V16Zm-17 9 17 9 17-9M40 25v19L23 35m17 9 17-9M6 44l17 9 17-9 17 9m-34 0v19m17-28v19"/>');
@@ -5437,7 +5438,13 @@ function renderWrapUp(){
       <details><summary>What could I automate with a hook?</summary><p>Set a formatting check to run each time an agent edits a storyboard file. Review the issues it flags before you share the draft.</p></details>
     </div>`));
   wrap.append(el("section","stack",`<h2>What will I try next?</h2>
-    <p>Choose a task on your calendar. Which step could AI help with? What would you need to check before using the result?</p>
+    <p>Think about a task you’ll need to complete in the next week. You might be preparing for a meeting, analyzing feedback, drafting a proposal or reviewing a document.</p>
+    <ul class="list">
+      <li>Which parts of the task could AI help with?</li>
+      <li>What information or instructions would you need to provide?</li>
+      <li>How would you check the results?</li>
+    </ul>
+    <p><b>Choose one step to try with AI this week.</b></p>
     <p><a href="${SETUP_PDF}" download="AI-setup-list.pdf">Download your setup list (PDF)</a></p>
     <p>${kbLink()}</p>
     <p><a class="btn" href="#home">Return to the course home page</a></p>`));
