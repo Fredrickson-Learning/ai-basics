@@ -1801,6 +1801,19 @@ ul.list.l1-tips{padding-left:1.25em;gap:12px}
   .ai-path>div{padding:18px 14px}
   .ai-path svg{flex-basis:54px;width:54px;height:54px}
 }
+/* Lesson 1, Part 3 */
+.l1-review .l1-source{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1rem}
+.l1-review .l1-copy,.l1-review .l1-options{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.l1-review fieldset{margin:0;padding:0 0 12px;border:0;border-bottom:1px solid var(--line);min-width:0}
+.l1-review legend{padding:0;font-weight:700;max-width:100%}
+.l1-review .l1-options label{display:flex;align-items:center;gap:7px;min-height:44px;cursor:pointer;font-size:16px}
+.l1-review input[type=radio]{width:18px;height:18px;margin:0;accent-color:var(--brand)}
+.l1-review :focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
+.l1-review .body ul.list{padding-left:1.2em;gap:10px}
+@media(max-width:620px){
+  .l1-review .l1-options{display:block}
+  .l1-review details.acc .body{padding:0 16px 18px}
+}
 </style>
 
 <div class="shell">
@@ -2092,27 +2105,47 @@ const LESSONS = [
         ["Gemini 4 Hydrogen","Everyday tasks, such as drafting a reply in Gmail or summarizing a Google Doc. It follows tone and format rules.","Brand new, and not built for long, deep reasoning."],
         ["Gemini 4 Neon","A question with several steps, such as comparing three vendor quotes. Google built it for deeper analysis.","Only on the AI Pro and AI Ultra plans."],
         ["Gemini 4 Carbon","The hardest, longest problems and advanced coding, such as a budget forecast with several scenarios.","Only on AI Ultra. Google calls it its strongest model, so save it for the hardest work."]])}`}]},
-    {t:"sh", text:"Test a new model on a task you know"},
-    {t:"p", html:`Apps add new models and features often. To tell whether a change helps your work, keep one <b>test task</b>: a task you’ve already done with the AI, with no client content, where you know what a good result looks like.`},
-    {t:"table", plain:true, head:["Step","What to do"], rows:[
-      ["1. Run the test task the usual way","Use your saved prompt and files, with your usual model and settings."],
-      ["2. Run the same test task the new way","Use the same prompt and files. Change only the new model or feature."],
-      ["3. Compare the two replies","Check which reply was more accurate, which needed fewer fixes and which took less time."],
-      ["4. Keep the new way only if it did better","If it did, use the new model or feature for that kind of task."]]},
+    {t:"sh", text:"How do I compare two models?"},
+    {t:"p", html:"Pick a task you know well. Use the same prompt and source material in two fresh chats. Change only the model and keep the other settings the same when you can. Compare the time it takes to get a result you can use, including any edits."},
+    {t:"modelReview",
+      scenario:"Dana has 26 job aids to check against Acme’s writing guidelines. Try two models on the first one. Which would you use for the other 25?",
+      prompt:`Review this fictional job aid against Acme’s writing guidelines. For each violation, name the step and the rule it breaks. Suggest a fix that keeps the original meaning. Two asterisks on each side of a word mean it’s bold.
+
+Acme’s writing guidelines
+• Start each numbered step with an action verb.
+• Give one action per step.
+• Bold the names of buttons and menus.
+• Use “select” instead of “click.”
+• Place each warning before the action it applies to.
+• Use fewer than 15 words per step.
+
+Submit an expense report
+1. You should begin by opening the Expenses menu.
+2. Click New Report and enter the report name.
+3. Select **Add expense**.
+4. Enter the amount, date and business purpose of the expense in the appropriate fields provided on the form.
+5. Upload your receipt.
+6. Click Submit.
+
+Warning: Once submitted, you cannot edit your report.`,
+      samples:[
+        ["Smaller model","In step 1, start with a verb and bold the menu name. Write “Open the <b>Expenses</b> menu.” Split step 2 into “Select <b>New Report</b>” and “Enter the report name.” Shorten step 4 to “Enter the amount, date and business purpose.” In step 6, replace “Click” with “Select” and bold <b>Submit</b>."],
+        ["Larger model","Start step 1 with “Open” and bold <b>Expenses</b>. In step 2, write “Select <b>New Report</b>.” Put “Enter the report name” in its own step. Change step 3 to “Select <b>Add expense</b> to continue” because it needs more detail. Shorten step 4 to “Enter the expense details.” Move the warning before step 6 and write “Select <b>Submit</b>.”"]
+      ],
+      checks:[
+        "<b>Step 1.</b> Start with “Open” and bold the menu name, <b>Expenses</b>.",
+        "<b>Step 2.</b> Replace “Click” with “Select” and bold <b>New Report</b>. Put “Enter the report name” in a separate step.",
+        "<b>Step 4.</b> The step exceeds the word limit. Keep all three details. “Enter the amount, date and business purpose” works.",
+        "<b>Step 6.</b> Move the warning before this step so people see it while they can still edit the report. Use “Select <b>Submit</b>.” That fixes both the verb and the missing bold text.",
+        "<b>Steps 3 and 5</b> already follow the guidelines. Did either model flag them anyway?"
+      ],
+      criteria:["Which model caught more violations?","Which suggested fewer unnecessary changes?","Which preserved the original meaning better?","Which review would save you more time?"]},
     {t:"note", html:`[unconfirmed, needs content: confirm with Luke that staff may test new models and features inside the three approved apps without a review.]`},
     {t:"sh", text:"Split one piece of work across models"},
     {t:"p", html:`So far, you chose one model for a task. A larger piece of work often has steps that need different strengths. You can give each step to the app or the model that does that step best.`},
     {t:"p", html:`Here are four pieces of work, each split into steps. Three use different apps. The job aid uses two models in one app.<ul class="list"><li><b>A short video:</b> The Claude app writes the script, and the ChatGPT app makes the pictures. The Gemini app turns the pictures into a video clip. Use Gemini only when the video holds no Fredrickson or client information.</li><li><b>A job aid:</b> In the Claude app, the Sonnet model drafts the steps. Then the Opus model, also in Claude, checks the draft against all 20 rules in the style guide. Three of the rules are “Start each step with a verb,” “Put one action in each step” and “Bold each button name.” Opus returns three flags: step 2 starts with “You should,” step 5 has two actions and step 7 doesn’t bold <b>Save</b>. Checking many rules at once is the hard step, so it gets the larger model. Drafting is simpler work, so the smaller model does it well.</li><li><b>A plan from a meeting:</b> The Copilot app, with a license, lists the decisions from the Teams meeting. The Claude app turns the decisions into a plan with owners and dates.</li><li><b>A market briefing:</b> The ChatGPT app, in its Work mode, searches the web for news about three competitors. The Claude app turns the findings into a two-page briefing.</li></ul>`},
     {t:"note", html:`<b>Check before you move work to another app.</b> Each move copies your work into that app. Keep Fredrickson and client information out of Gemini. Lesson 5 covers the rules for the three paid apps.`},
-    {t:"pq", title:"Practice: split work across models", intro:"Choose what to do in each case. These questions do not count toward your score.", items:[
-      {q:"Last month, one model drafted a job aid and another checked it. This month, the steps come out in a different style. You didn’t write down which model did each step. What do you do from now on?", choices:["Write the method down, with the style rules and the model for each step","Keep your current setup, and fix the style by hand each month","Use Opus for every step"], correct:0,
-        others:[null, "Next month, you fix the same style problems again, because nothing records the style or which model did each step.", "The style may still change, and you reach your usage limit sooner. Give each step to the model that does it best, and write the method down."],
-        right:"Correct. The written style rules keep the style steady, whichever model drafts. The written method also records which model does each step, so the work runs more consistently each month.", wrong:"Not quite. Write the method down. The style rules keep the style steady, and the written method records which model does each step."},
-      {q:"A client sends a video of their process, and you’re turning it into a job aid. You want one model to write a transcript of the video. Where may that step run?", choices:["In any app except Gemini","In Gemini, because only one step runs there","In Gemini, if the client gives permission"], correct:0,
-        others:[null, "The client’s video is now in Gemini. One step is enough, because each move copies your work into that app.", "The client’s video is now in Gemini. Client information stays out of Gemini, even with the client’s permission."],
-        right:"Correct. The video is client information, and client information stays out of Gemini.", wrong:"Not quite. The video is client information, and client information stays out of Gemini."}]},
-    {"t":"p","html":"Lesson 4 shows how to use a skill your team already has for a task like this."},
-    {t:"statement", text:"To make the most of your usage limit, start with a smaller model when you're unsure which one to use. If the results don't meet your needs, try a larger model."},
+    {t:"statement", text:"Choose a model for each step based on how well it handles the work. Count the time you spend checking and fixing the reply, too."},
     {t:"gate"},
     {t:"h", text:"Part 4. How much thinking time does my task need?", why:""},
     {t:"scratch", html:`<p>With some models, you can adjust the thinking level without switching models. Adjusting the thinking level is like giving AI more or less scratch paper. More scratch paper gives it room to work through a problem, check its work and try another approach before answering.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 370" role="img" aria-labelledby="scratch-title scratch-desc"><title id="scratch-title">Less thinking and more thinking</title><desc id="scratch-desc">With less thinking, two lines appear on a small slip of paper. With more thinking, the sheet grows. A line is crossed out, a new idea is added and the work is checked before answering.</desc><g transform="translate(200 0)">
@@ -3977,6 +4010,7 @@ function renderBlock(b, ctx, seg, n){
       d.append(el("summary",null,b.title),body);
       return d;
     }
+    case "modelReview": return shade(lessonOneModelReview(b));
     case "taskPlan": return shade(lessonOnePlan(b,ctx,seg));
     case "split": return shade(splitBlock(b, ctx, seg));
     case "sim": return shade(simBlock(b, ctx, seg));
@@ -4375,6 +4409,84 @@ function lessonOneSteps(rows){
     list.append(item);
   });
   return list;
+}
+
+function lessonOneModelReview(b){
+  const w = el("div","kc l1-review");
+  const id = "l1-review-"+(++uid);
+  function reveal(title,content){
+    const box = el("details","acc");
+    box.append(el("summary",null,title),content);
+    return box;
+  }
+  w.append(el("p","eyebrow","Practice · Unscored"),el("p","q",b.scenario),
+    el("p",null,"Open an approved AI app in another tab. Try the prompt in a fresh chat with a smaller model. Start another chat in the same app and repeat it with a larger model. Keep both replies open."));
+  const source = el("div","body");
+  const prompt = el("div","l1-source");
+  prompt.textContent = b.prompt;
+  prompt.tabIndex = 0;
+  source.append(prompt);
+  const promptBox = reveal("Read the prompt and job aid",source);
+  const copy = el("button","btn","Copy prompt");
+  copy.type = "button";
+  const status = el("span");
+  status.setAttribute("role","status");
+  copy.onclick = async ()=>{
+    try{
+      await navigator.clipboard.writeText(b.prompt);
+      status.textContent = "Prompt and job aid copied.";
+    }catch{
+      promptBox.open = true;
+      prompt.focus();
+      const range = document.createRange();
+      range.selectNodeContents(prompt);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = "Copy the selected text with Ctrl+C or Command+C.";
+    }
+  };
+  const actions = el("div","l1-copy");
+  actions.append(copy,status);
+  const samples = el("div","body stack");
+  samples.append(el("p",null,"Use these fictional replies for practice. Actual results will vary."));
+  b.samples.forEach(([title,body])=>samples.append(el("p",null,"<b>"+title+"</b><br>"+body)));
+  w.append(promptBox,actions,reveal("Can’t access two models? Use these sample replies",samples),
+    el("h4",null,"Compare the replies"),el("p",null,"Check both replies against the expert review. Choose one answer in each row."));
+  const guide = el("div","body");
+  const list = el("ul","list");
+  b.checks.forEach(line=>list.append(el("li",null,line)));
+  guide.append(list);
+  w.append(reveal("See the expert review",guide));
+  b.criteria.forEach((question,index)=>{
+    const group = el("fieldset");
+    const choices = el("div","l1-options");
+    group.append(el("legend",null,question),choices);
+    ["Smaller model","Larger model","About the same"].forEach((name,j)=>{
+      const label = el("label");
+      const radio = el("input");
+      radio.type = "radio";
+      radio.name = id+"-"+index;
+      radio.value = String(j);
+      label.append(radio,el("span",null,name));
+      choices.append(label);
+    });
+    w.append(group);
+  });
+  const label = el("label","q","Which model would you use for the other 25 job aids? What did you see in the replies that influenced your choice?");
+  label.htmlFor = id;
+  const field = el("textarea","write");
+  field.id = id;
+  field.rows = 3;
+  field.setAttribute("aria-describedby",id+"-hint");
+  const hint = el("p",null,"Optional. Your answer won’t be saved.");
+  hint.id = id+"-hint";
+  const feedback = el("div","body stack");
+  feedback.append(el("p",null,"Which errors would take the most time to find and fix? A missed warning could lead someone to submit a report too soon. A vague edit could leave them guessing what to enter."),
+    el("p",null,"If both models did equally well, start with the smaller one. If one caught important issues the other missed, weigh the time you saved against any extra checking it needed."),
+    el("p",null,"Try your choice on a few different job aids before using it for the rest. One good reply may be hard to repeat."));
+  w.append(label,hint,field,reveal("See what to consider",feedback));
+  return w;
 }
 
 function lessonOnePlan(b,ctx,seg){
