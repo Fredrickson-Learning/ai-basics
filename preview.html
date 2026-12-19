@@ -3148,36 +3148,62 @@ function xapiAskBox(){
     <h2 id="xapi-h">Record your progress in this course</h2>
     <p>Fredrickson uses these records to see how staff do on each question. To start, type your ${XAPI.domain ? "Fredrickson" : "work"} email. You’ll do this once in each browser you use.</p>
     <p>The course records the lessons and parts you open, your answers to the Knowledge Check and Skill Check questions, and the lessons you finish. It never records what you type in a text box.</p>
-    <p>Your records don’t show your email. The course turns your email into a code and sends only the code.</p>
-    <label for="xapi-email">Your ${XAPI.domain ? "Fredrickson" : "work"} email</label>
-    <input id="xapi-email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="xapi-err">
-    <p class="xapi-err" id="xapi-err" role="alert" hidden></p>
-    <div class="xapi-acts"><button class="btn" type="submit">Start recording</button><button class="btn ghost" type="button">Skip</button></div>
-    <p>If you select Skip, the course records nothing and doesn’t ask again.</p>
+    <p>Your records show a code, not your email. Fredrickson can match the code to you.</p>
+    <div class="xapi-entry">
+      <label for="xapi-email">Your ${XAPI.domain ? "Fredrickson" : "work"} email</label>
+      <input id="xapi-email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="xapi-err">
+      <p class="xapi-err" id="xapi-err" role="alert" hidden></p>
+      <div class="xapi-acts"><button class="btn" type="submit">Start recording</button><button class="btn ghost xapi-skip" type="button">Skip</button></div>
+      <p>If you select Skip, the course records nothing and doesn’t ask again.</p>
+    </div>
+    <div class="xapi-confirm" hidden>
+      <p class="xapi-sure" tabindex="-1"></p>
+      <div class="xapi-acts"><button class="btn xapi-yes" type="button">Yes, start recording</button><button class="btn ghost xapi-change" type="button">Change email</button></div>
+    </div>
   </form>`;
   const form = d.querySelector("form"), inp = d.querySelector("input"), err = d.querySelector(".xapi-err");
+  const entry = d.querySelector(".xapi-entry"), confirm = d.querySelector(".xapi-confirm"), sure = d.querySelector(".xapi-sure");
+  let pending = ""; // the typed email, held only until the learner confirms it. It is never saved.
   const done = () => { d.close(); };
   d.addEventListener("close", () => {
     d.remove();
     const h1 = app.querySelector("h1"); if(h1){ h1.tabIndex = -1; h1.focus({preventScroll:true}); }
   });
-  d.querySelector(".btn.ghost").addEventListener("click", () => {
+  d.querySelector(".xapi-skip").addEventListener("click", () => {
     try { localStorage.setItem("ai-basics-preview:" + XAPI_SKIP_KEY, "1"); localStorage.removeItem("ai-basics-preview:" + XAPI_QUEUE_KEY); } catch(e){}
     done();
   });
-  form.addEventListener("submit", async e => {
+  // Step 1: check the email's shape and domain, then ask the learner to confirm it.
+  form.addEventListener("submit", e => {
     e.preventDefault();
     const email = inp.value.trim().toLowerCase();
     const bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? `Type your full email address, such as name${at || "@example.com"}.`
       : at && !email.endsWith(at) ? `Your email must end in ${at}. Check it and type it again.` : "";
     err.textContent = bad; err.hidden = !bad; inp.setAttribute("aria-invalid", bad ? "true" : "false");
     if(bad){ inp.focus(); return; }
+    pending = email;
+    sure.textContent = `We’ll record as ${email}. Is that right?`;
+    entry.hidden = true; confirm.hidden = false; sure.focus();
+  });
+  d.querySelector(".xapi-change").addEventListener("click", () => {
+    pending = ""; confirm.hidden = true; entry.hidden = false; inp.focus(); inp.select();
+  });
+  // Step 2: turn the confirmed email into the code and save it. The box closes only after the code is saved.
+  d.querySelector(".xapi-yes").addEventListener("click", async () => {
+    let saved = false;
     try {
-      const buf = await crypto.subtle.digest("SHA-1", new TextEncoder().encode("mailto:" + email));
+      const buf = await crypto.subtle.digest("SHA-1", new TextEncoder().encode("mailto:" + pending));
       const hash = [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, "0")).join("");
       localStorage.setItem("ai-basics-preview:" + XAPI_LEARNER_KEY, hash);
+      saved = xapiLearner() === hash;
     } catch(e2){}
-    inp.value = "";
+    if(!saved){
+      confirm.hidden = true; entry.hidden = false;
+      err.textContent = "We couldn’t save this in your browser. Select Skip to continue without records."; err.hidden = false;
+      inp.focus();
+      return;
+    }
+    pending = ""; inp.value = "";
     done();
     xapiFlush();
   });
