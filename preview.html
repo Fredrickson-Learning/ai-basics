@@ -536,6 +536,12 @@ details.acc.flow-pin[open] .fp-hide{display:inline}
 .agent-scene .appear.on{opacity:1;transform:none}
 .agent-scene .on{transition-delay:var(--lag,0s)}
 .agent-copy{align-self:start}
+.week-evidence{display:grid;gap:10px;margin:0;overflow-wrap:anywhere}
+.week-evidence>div{background:var(--sky);color:#20383E;padding:14px 16px;border-radius:14px}
+.week-evidence dt{font-weight:700;color:#0E4B50}
+.week-evidence dd{margin:4px 0 0}
+.week-evidence ul{list-style:disc;padding-left:1.25em;margin:0}
+.week-evidence li+li{margin-top:5px}
 .agent-update{grid-column:1/-1;background:var(--sky);border-radius:14px;padding:14px 18px;line-height:1.5}
 .agent-update strong{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--brand-ink);margin-bottom:5px}
 .agent-update svg{flex:none}
@@ -2597,12 +2603,22 @@ const LESSONS = [
     {t:"gate"},
     {t:"h", text:"Part 4. Check and undo what an agent changed", why:""},
     {"t":"p","html":"When an agent finishes a task, it may give you a summary of what it did. That summary can be incomplete or inaccurate. Before you rely on the results, check both the work the agent produced and the actions it took."},
-    {"t":"sh","text":"Check the results against your brief"},
-    {"t":"p","html":"Remember the weekly status report from earlier in this lesson? Imagine the agent gives you this update."},
+    {t:"sh", text:"How do I check an agent’s work?"},
+    {t:"p", html:"Imagine a different outcome for the Week 46 report. You asked the agent to save a new report in Acme &gt; Week 46 and leave the original files unchanged."},
     {"t":"html","html":"<div class=\"agent-update\"><strong><svg width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"14\" rx=\"4\"/><path d=\"M12 7V3M9 3h6M8 12v2m8-2v2M10 17h4\"/></svg>Example agent update</strong>I’ve created the Week 46 status report using all five sets of meeting notes. I saved it in the project folder and left the original files unchanged.</div>"},
-    {"t":"p","html":"How would you know whether the agent did everything you asked?"},
-    {"t":"acc","title":"See what to check","html":"<ul class=\"list\"><li><b>Check what it produced.</b> Open the one-page report. Does it include completed work, delays and next steps for each milestone? Compare key details, like the survey delay, with the meeting notes.</li><li><b>Check where it saved the work.</b> Look in <b>Acme &gt; Week 46</b> for <em>Status Report Week 46.docx</em>. Is last week’s report still there?</li><li><b>Check what else changed.</b> Look for missing files or unexpected edits to the five sets of notes and last week’s report. If a file shows a recent edit, use version history, if available, to see what changed and who made the edit.</li></ul>"},
-    {"t":"p","html":"<b>An agent can produce an accurate report and still make an unintended change along the way.</b>"},
+    {t:"reportReview", title:"Check the Week 46 report",
+      evidence:[
+        ["Meeting notes","The employee survey will start a week later than planned. The pilot workshop is still on schedule."],
+        ["Status Report Week 46.docx","The employee survey and the pilot workshop are both on schedule."],
+        ["Acme &gt; Week 46 · Folder activity",`<ul><li>10:14 AM · Created <b>Status Report Week 46.docx</b></li><li>10:15 AM · Saved a copy of <b>Status Report Week 46.docx</b> over the existing file <b>Status Report Week 45.docx</b></li></ul>`]
+      ],
+      findings:[
+        ["The report gives the wrong status for the pilot workshop.",false,"The notes and the report both say the workshop is on schedule."],
+        ["The report misses the delay in the employee survey.",true,"The notes say the survey will start a week late. The report says it’s on schedule."],
+        ["The agent saved the new report in the wrong folder.",false,"The folder activity shows that the new report is in Acme &gt; Week 46, as requested."],
+        ["The agent overwrote last week’s report.",true,"The 10:15 AM entry shows that the Week 46 report replaced the contents of the Week 45 file. The filename stayed the same, but the contents changed."]
+      ]},
+    {t:"p", html:"<b>An agent can produce an accurate report and still make an unintended change.</b> Check the report against your brief and sources. Confirm where it was saved and look for missing or edited files. If a file changed, use version history, when available, to see what changed and who edited it."},
     {"t":"sh","text":"What if something went wrong?"},
     {"t":"p","html":"If the agent is still working, stop it before investigating. Find out what changed and what you can recover."},
     {"t":"p","html":"<b>If the agent edited the wrong file</b><br>Compare the current file with an earlier version or a backup. Suppose the agent changed a deadline and a teammate later added a project update. Look up the original date and correct it in the current file so you keep your teammate’s work."},
@@ -3985,6 +4001,7 @@ function renderBlock(b, ctx, seg, n){
     case "html": return el("div","stack",b.html);
     case "hub": return hubBlock(b);
     // A sample brief: one message, as the learner would send it. Each part sits on its own line, with its label in a column on the left.
+    case "reportReview": return shade(reportReviewBlock(b, ctx, seg));
     case "reviewBrief": return shade(reviewBriefBlock(b, ctx, seg));
     case "brief": {
       const w = el("div","brief");
@@ -4037,6 +4054,62 @@ function appendOthers(fb, b, pick){
 }
 
 // A set of practice questions that do not count toward the score. Each item uses practiceQ.
+function reportReviewBlock(b, ctx, seg){
+  const state = {seg, done:false};
+  ctx.interactives.push(state);
+  const w = el("div","kc"), evidence = el("dl","week-evidence");
+  for(const [title,body] of b.evidence){
+    const item = el("div");
+    item.append(el("dt",null,title),el("dd",null,body));
+    evidence.append(item);
+  }
+  const prompt = el("p","q","Which two problems can you confirm from the evidence?");
+  prompt.id = "week-check-" + (++uid);
+  const group = el("div","opts"), count = el("p","simsys"), submit = el("button","btn","Check my findings");
+  group.setAttribute("role","group");
+  group.setAttribute("aria-labelledby",prompt.id);
+  count.setAttribute("role","status");
+  submit.type = "button";
+  const inputs = b.findings.map(([text])=>{
+    const label = el("label","opt"), input = el("input");
+    input.type = "checkbox";
+    input.addEventListener("change",update);
+    label.append(input,el("span",null,text));
+    group.append(label);
+    return input;
+  });
+  function update(){
+    const n = inputs.filter(input=>input.checked).length;
+    submit.disabled = n !== 2;
+    count.textContent = n+" selected. "+(n===2 ? "Ready to check." : n<2 ? "Select "+(2-n)+" more." : "Clear "+(n-2)+" to continue.");
+  }
+  update();
+  submit.addEventListener("click",()=>{
+    if(state.done || submit.disabled) return;
+    const matches = b.findings.map((row,i)=>inputs[i].checked===row[1]);
+    const summary = el("h3",null,matches.every(Boolean) ? "You found both problems." : "Review your findings");
+    summary.id = prompt.id;
+    summary.tabIndex = -1;
+    summary.style.scrollMarginTop = "80px";
+    prompt.replaceWith(summary);
+    group.replaceChildren(...b.findings.map(([text,problem,why],i)=>{
+      const card = el("div","fb "+(matches[i] ? "ok" : "no"));
+      const verdict = problem ? (matches[i] ? "Correctly identified." : "You missed this problem.") : (matches[i] ? "Correctly left out." : "You selected this, but the evidence rules it out.");
+      card.append(el("p",null,text),el("p","brief-verdict","<b>"+verdict+"</b> "+why));
+      return card;
+    }));
+    count.remove();
+    submit.remove();
+    state.done = true;
+    ctx.update();
+    summary.focus({preventScroll:true});
+    summary.scrollIntoView({block:"start"});
+  });
+  w.append(el("p","eyebrow","Practice"),el("h3",null,b.title),
+    el("p",null,"Compare the meeting notes with the report. Then check the folder activity against the agent’s update."),evidence,prompt,group,count,submit);
+  return w;
+}
+
 function reviewBriefBlock(b, ctx, seg){
   const state = {seg, done:false};
   ctx.interactives.push(state);
