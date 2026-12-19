@@ -2993,6 +2993,7 @@ const XAPI_TYPE = t => "http://adlnet.gov/expapi/activities/" + t;
 function xapiActivity(path, type, name, more){ return { objectType: "Activity", id: XAPI_BASE + path, definition: { type: XAPI_TYPE(type), name: { "en-US": name }, ...more } }; }
 const xapiCourse = () => xapiActivity("course", "course", "AI Basics");
 const xapiLesson = n => xapiActivity(`lesson-${n+1}`, "lesson", `Lesson ${n+1}. ${xapiText(LESSONS[n].title)}`);
+const xapiKnowledgeCheck = n => xapiActivity(`lesson-${n+1}/knowledge-check`, "assessment", `Lesson ${n+1}. Knowledge Check`);
 const xapiSkillCheck = () => xapiActivity("skill-check", "assessment", "AI Skill Check");
 // The part a heading starts: "Part 2. ..." is part-2, and the Knowledge Check heading is knowledge-check.
 function xapiPartPath(text){ const m = /^Part (\d+)\./.exec(text); return m ? `part-${m[1]}` : /^Knowledge Check/.test(text) ? "knowledge-check" : "section-" + xapiHash(text); }
@@ -3026,14 +3027,17 @@ function xapiRecord(verb, object, parent, result){
   } catch(e){}
 }
 // Sends up to 50 queued records in one request. What happens to them depends on the LRS's answer:
-// 2xx: saved, so they leave the queue. 409: the LRS already has them (an earlier send got through), so they leave the queue.
-// 400: the LRS will never accept them, so they leave the queue with a console warning instead of blocking every later record.
+// 2xx: saved, so they leave the queue.
+// 400 or 409 for a batch: the LRS refuses the whole batch if one record is bad, so the next sends go one record at a time (xapiBatchMax is 1).
+// 400 or 409 for one record: 409 means the LRS already has it (an earlier send got through), and 400 means it will never accept it.
+//   Either way it leaves the queue (400 with a console warning), so one bad record never blocks the later ones.
 // Anything else (no network, a wrong key, an LRS outage): they stay and go again on the next record, page load or reconnect.
 let xapiSending = false;
+let xapiBatchMax = 50;
 async function xapiFlush(){
   const who = xapiLearner();
   if(!XAPI_ON || !who || xapiSkipped() || xapiSending) return;
-  const batch = xapiQueue().slice(0, 50);
+  const batch = xapiQueue().slice(0, xapiBatchMax);
   if(!batch.length) return;
   xapiSending = true;
   let again = false;
@@ -3043,11 +3047,14 @@ async function xapiFlush(){
       headers: { "Content-Type": "application/json", "Authorization": "Basic " + btoa(XAPI.key + ":" + XAPI.secret), "X-Experience-API-Version": "1.0.3" },
       body: JSON.stringify(batch.map(s => ({ ...s, actor: { objectType: "Agent", mbox_sha1sum: who } })))
     });
-    if(r.ok || r.status === 409 || r.status === 400){
-      if(r.status === 400) console.warn("xAPI: the LRS refused " + batch.length + " records as invalid and they were dropped.");
+    const refused = r.status === 400 || r.status === 409;
+    if(refused && batch.length > 1){ xapiBatchMax = 1; again = true; }
+    else if(r.ok || refused){
+      if(r.status === 400) console.warn("xAPI: the LRS refused a record as invalid and it was dropped.");
       const sent = new Set(batch.map(s => s.id));
       const left = xapiQueue().filter(s => !sent.has(s.id));
       xapiSaveQueue(left);
+      if(r.ok) xapiBatchMax = 50;
       again = left.length > 0;
     }
   } catch(e){}
@@ -3057,52 +3064,66 @@ async function xapiFlush(){
 if(XAPI_ON){ addEventListener("online", xapiFlush); xapiFlush(); }
 
 // The seven records. Each hook is called from the course code named in its comment.
+// Each hook catches its own errors, so a recording problem can never stop a lesson from working.
 // renderLesson: the learner opened a lesson.
-function xapiLessonOpened(n){ if(XAPI_ON) xapiRecord("initialized", xapiLesson(n), xapiCourse()); }
+function xapiLessonOpened(n){ try { if(XAPI_ON) xapiRecord("initialized", xapiLesson(n), xapiCourse()); } catch(e){} }
 // setPart: the learner reached a part further than any part they had reached in this lesson before. k counts the lesson's headings from 0.
+// The Knowledge Check heading uses the same activity as its score record, so each activity ID has one type and one name.
 function xapiPartReached(n, k){
   if(!XAPI_ON) return;
-  const h = LESSONS[n].blocks.filter(b => b.t === "h")[k]; if(!h) return;
-  xapiRecord("progressed", xapiActivity(`lesson-${n+1}/${xapiPartPath(h.text)}`, "module", `Lesson ${n+1}. ${xapiText(h.text)}`), xapiLesson(n));
+  try {
+    const h = LESSONS[n].blocks.filter(b => b.t === "h")[k]; if(!h) return;
+    const path = xapiPartPath(h.text);
+    xapiRecord("progressed", path === "knowledge-check" ? xapiKnowledgeCheck(n) : xapiActivity(`lesson-${n+1}/${path}`, "module", `Lesson ${n+1}. ${xapiText(h.text)}`), xapiLesson(n));
+  } catch(e){}
 }
 // kcBlock: the learner submitted a scored Knowledge Check question. Only blocks with b.check reach this hook.
 function xapiAnswered(n, partText, b, pick, ok){
   if(!XAPI_ON) return;
-  xapiRecord("answered", xapiQuestion(`lesson-${n+1}/${xapiPartPath(partText)}`, b.q, b.choices, b.correct), xapiLesson(n),
-    { response: XAPI_LETTERS[pick], success: ok });
+  try {
+    xapiRecord("answered", xapiQuestion(`lesson-${n+1}/${xapiPartPath(partText)}`, b.q, b.choices, b.correct), xapiLesson(n),
+      { response: XAPI_LETTERS[pick], success: ok });
+  } catch(e){}
 }
 // updateScore: the learner answered the last scored question in a lesson.
 function xapiScored(n, right, total, pass){
   if(!XAPI_ON || pass == null) return;
-  const ok = right >= pass;
-  xapiRecord(ok ? "passed" : "failed", xapiActivity(`lesson-${n+1}/knowledge-check`, "assessment", `Lesson ${n+1}. Knowledge Check`), xapiLesson(n),
-    { score: { raw: right, min: 0, max: total, scaled: total ? right / total : 0 }, success: ok, completion: true,
-      extensions: { [XAPI_BASE + "ext/pass-mark"]: pass } });
+  try {
+    const ok = right >= pass;
+    xapiRecord(ok ? "passed" : "failed", xapiKnowledgeCheck(n), xapiLesson(n),
+      { score: { raw: right, min: 0, max: total, scaled: total ? right / total : 0 }, success: ok, completion: true,
+        extensions: { [XAPI_BASE + "ext/pass-mark"]: pass } });
+  } catch(e){}
 }
 // endBlock: the learner selected the button at the end of a lesson.
-function xapiLessonDone(n){ if(XAPI_ON) xapiRecord("completed", xapiLesson(n), xapiCourse(), { completion: true }); }
+function xapiLessonDone(n){ try { if(XAPI_ON) xapiRecord("completed", xapiLesson(n), xapiCourse(), { completion: true }); } catch(e){} }
 // ckStep: the learner submitted a Skill Check answer. A multi question's pick is a bitmask of the boxes, and 0 is "None yet".
 function xapiCheckAnswered(index){
   if(!XAPI_ON) return;
-  const st = CK_STEPS[index], pick = ck.picks[index];
-  const last = st.opts.length - 1; // "I’m not sure yet" or "None yet"
-  const picked = st.multi ? (pick ? ckPicked(st, pick) : [last]) : [pick];
-  const result = { response: picked.map(i => XAPI_LETTERS[i]).join("[,]") };
-  if(!st.multi) result.success = pick === st.correct;
-  xapiRecord("answered", xapiQuestion("skill-check", st.q, st.opts, st.multi ? null : st.correct), xapiSkillCheck(),
-    { ...result, extensions: { [XAPI_BASE + "ext/lesson-part"]: st.part } });
+  try {
+    const st = CK_STEPS[index], pick = ck.picks[index];
+    const last = st.opts.length - 1; // "I’m not sure yet" or "None yet"
+    const picked = st.multi ? (pick ? ckPicked(st, pick) : [last]) : [pick];
+    const result = { response: picked.map(i => XAPI_LETTERS[i]).join("[,]") };
+    if(!st.multi) result.success = pick === st.correct;
+    xapiRecord("answered", xapiQuestion("skill-check", st.q, st.opts, st.multi ? null : st.correct), xapiSkillCheck(),
+      { ...result, extensions: { [XAPI_BASE + "ext/lesson-part"]: st.part } });
+  } catch(e){}
 }
 // ckSave: the learner finished the Skill Check. The result names the advice for each lesson, such as "Skim" or "Focus here".
 function xapiCheckDone(answers){
   if(!XAPI_ON) return;
-  const plan = ckPlan(answers), advice = {};
-  plan.forEach((tag, i) => { advice[`Lesson ${i+1}`] = tag; });
-  xapiRecord("completed", xapiSkillCheck(), xapiCourse(), { completion: true, extensions: { [XAPI_BASE + "ext/recommendations"]: advice } });
+  try {
+    const plan = ckPlan(answers), advice = {};
+    plan.forEach((tag, i) => { advice[`Lesson ${i+1}`] = tag; });
+    xapiRecord("completed", xapiSkillCheck(), xapiCourse(), { completion: true, extensions: { [XAPI_BASE + "ext/recommendations"]: advice } });
+  } catch(e){}
 }
 
 // The email box: shown once per page load, the first time a learner opens a lesson or the Skill Check, until they save an email or skip.
 let xapiAsked = false;
-function xapiAsk(){
+function xapiAsk(){ try { xapiAskBox(); } catch(e){} } // like the hooks above, it never stops a page from loading
+function xapiAskBox(){
   if(!XAPI_ON || xapiAsked || xapiLearner() || xapiSkipped()) return;
   xapiAsked = true;
   const at = XAPI.domain ? "@" + XAPI.domain : "";
