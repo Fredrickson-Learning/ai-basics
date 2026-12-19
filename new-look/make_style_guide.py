@@ -1,10 +1,34 @@
 """Builds new-look/style-guide.html: the course page plus a script that shows one real example of every block type.
 Run after the course changes:  python make_style_guide.py   Commit the script and the page together."""
 import json
+import re
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 src = (HERE.parent / "preview.html").read_text(encoding="utf-8")   # the working copy of the course, at the repo root
 src = src.replace('<meta name="robots" content="noindex,nofollow">', "")   # the working copy's noindex tag stays out of the public style guide
+
+# The style guide is a public page, and preview.html will hold the test LRS endpoint, key and secret.
+# Empty them in the guide so it never sends a record and never carries the key.
+# Each field must be one double-quoted value on its own line, with only a comma and a // comment after it.
+# Then stop if an old value still appears anywhere in the guide, such as in a comment. Stopping writes nothing.
+m = re.search(r"const XAPI = \{.*?\n\};", src, re.S)
+if not m:
+    raise SystemExit("make_style_guide.py: 'const XAPI = {' not found in preview.html, so the LRS values can't be emptied. Nothing was written.")
+xapi = m.group(0)
+old_values = []
+for field in ("endpoint", "key", "secret"):
+    field_re = re.compile(r'(\n[ \t]*' + field + r':[ \t]*)"((?:[^"\\]|\\.)*)"(?=[ \t]*,?[ \t]*(?://[^\n]*)?\n)')
+    found = field_re.findall(xapi)
+    if len(found) != 1:
+        raise SystemExit(f"make_style_guide.py: XAPI field '{field}' is not one double-quoted value on its own line in preview.html, so it can't be emptied. Nothing was written.")
+    if found[0][1]:
+        old_values.append((field, found[0][1]))
+    xapi = field_re.sub(r'\1""', xapi)
+src = src[:m.start()] + xapi + src[m.end():]
+for field, value in old_values:
+    if value in src:
+        raise SystemExit(f"make_style_guide.py: the XAPI {field} value is still in the guide outside the XAPI {field} line (a comment or a second copy in preview.html). Remove it there. Nothing was written.")
+
 src = (src.replace('src="img/', 'src="../img/').replace("src='img/", "src='../img/")
           .replace('href="files/', 'href="../files/').replace("url(img/", "url(../img/")
           .replace("i.src = `img/", "i.src = `../img/"))
