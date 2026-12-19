@@ -2948,7 +2948,7 @@ const PART_KEY = "wwai-part";
 // Part checks: one question at the top of a part. Saves the learner's pick, whether it was the best answer, and whether they skipped the part.
 // Saved by lesson and part, such as "1-2", so the end of the course can add them up into a result later.
 function getParts(){ try { return JSON.parse(localStorage.getItem("ai-basics-preview:" + PART_KEY) || "{}"); } catch(e){ return {}; } }
-function setPart(n, k){ try { const p = getParts(); if(!(p[n] >= k)){ p[n] = k; localStorage.setItem("ai-basics-preview:" + PART_KEY, JSON.stringify(p)); xapiPartReached(n, k); } } catch(e){} }
+function setPart(n, k){ try { const p = getParts(); if(!(p[n] >= k)){ p[n] = k; localStorage.setItem("ai-basics-preview:" + PART_KEY, JSON.stringify(p)); } } catch(e){} xapiPartShown(n, k); }
 const SETUP_KEY = "wwai-setup";
 function setupDone(){ try { return localStorage.getItem("ai-basics-preview:" + SETUP_KEY) === "1"; } catch(e){ return false; } }
 function setSetupDone(){ try { localStorage.setItem("ai-basics-preview:" + SETUP_KEY, "1"); } catch(e){} }
@@ -3067,7 +3067,22 @@ if(XAPI_ON){ addEventListener("online", xapiFlush); xapiFlush(); }
 // Each hook catches its own errors, so a recording problem can never stop a lesson from working.
 // renderLesson: the learner opened a lesson.
 function xapiLessonOpened(n){ try { if(XAPI_ON) xapiRecord("initialized", xapiLesson(n), xapiCourse()); } catch(e){} }
-// setPart: the learner reached a part further than any part they had reached in this lesson before. k counts the lesson's headings from 0.
+// setPart and renderLesson: the learner opened a part (Part 1 when the lesson opens, a later part with Continue or the side menu). k counts the lesson's headings from 0.
+// Each part is recorded once per browser, whatever progress the course saved earlier, so Part 1 and parts a learner reached before go-live still count.
+// A jump from the side menu records only the part the learner chose, not the parts it skipped.
+const XAPI_PARTS_KEY = "wwai-xapi-parts"; // the parts already recorded, by lesson number: {"0":[0,1]}
+function xapiPartShown(n, k){
+  if(!XAPI_ON) return;
+  try {
+    let seen = {};
+    try { seen = JSON.parse(localStorage.getItem("ai-basics-preview:" + XAPI_PARTS_KEY) || "{}") || {}; } catch(e){}
+    const list = Array.isArray(seen[n]) ? seen[n] : [];
+    if(list.includes(k)) return;
+    xapiPartReached(n, k);
+    list.push(k); seen[n] = list;
+    localStorage.setItem("ai-basics-preview:" + XAPI_PARTS_KEY, JSON.stringify(seen));
+  } catch(e){}
+}
 // The Knowledge Check heading uses the same activity as its score record, so each activity ID has one type and one name.
 function xapiPartReached(n, k){
   if(!XAPI_ON) return;
@@ -3583,7 +3598,9 @@ function renderLesson(n){
   // Nothing is locked: Continue always works, so people can skim a lesson as a reference or skip what they know.
   ctx.update = () => {};
   window.scrollTo(0,0);
-  xapiLessonOpened(n); xapiAsk();
+  xapiLessonOpened(n);
+  const firstPart = heads.findIndex(h => h.si === 0); if(firstPart >= 0) xapiPartShown(n, firstPart); // the first part is showing when the lesson opens
+  xapiAsk();
 }
 
 /* ---------- AI Skill Check ----------
