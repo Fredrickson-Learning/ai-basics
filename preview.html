@@ -725,7 +725,8 @@ html.motion-paused body.in-lesson .shell,html.motion-paused body.in-lesson .outl
 .oparts{list-style:none;margin:0;padding:0 0 8px;background:var(--bg)}
 .oparts button,.oparts a{display:block;text-decoration:none;width:100%;text-align:left;background:none;border:0;padding:6px 20px 6px 57px;color:var(--muted);font:inherit;font-size:14px;line-height:1.35;cursor:pointer;min-height:32px}
 .oparts button:hover,.oparts a:hover{color:var(--ink);text-decoration:underline}
-.oparts button[aria-current],.oparts a[aria-current]{color:var(--brand-ink);font-weight:700}
+/* Current part: a stroke makes the label look bold without making it wider, so it never re-wraps or moves the rows below. Bold type is wider. */
+.oparts button[aria-current],.oparts a[aria-current]{color:var(--brand-ink);-webkit-text-stroke:.5px currentColor}
 dialog.drawer{margin:0;inset:0 auto 0 0;height:100%;max-height:none;width:min(340px,88vw);max-width:none;padding:0;border:0;background:var(--surface);color:var(--ink);overflow-y:auto}
 dialog.drawer::backdrop{background:rgba(11,61,69,.5)}
 /* xAPI email box: shown only when xAPI is switched on (see XAPI in the script). */
