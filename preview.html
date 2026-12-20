@@ -1385,6 +1385,7 @@ h3.sub{font-size:22px}
 .score{background:var(--sky);border:0}
 /* Wavy mint bands (Dec 8, 2026, Emily: the full-width block the content sits in has wavy edges) */
 .ishade{background:none;box-shadow:none;clip-path:none;position:relative;isolation:isolate;--t:20px;--b:20px}
+.lesson-one .seg > h2::before,
 .ishade::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:var(--mint);
   -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,0 200,0 400,10 S600,20 800,10 V20 H0Z'/%3E%3C/svg%3E"),linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,20 200,20 400,10 S600,0 800,10 V0 H0Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,0 200,0 400,10 S600,20 800,10 V20 H0Z'/%3E%3C/svg%3E"),linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,20 200,20 400,10 S600,0 800,10 V0 H0Z'/%3E%3C/svg%3E");
   -webkit-mask-repeat:repeat-x,no-repeat,repeat-x;mask-repeat:repeat-x,no-repeat,repeat-x;
@@ -1857,6 +1858,38 @@ ul.list.l1-tips{padding-left:1.25em;gap:12px}
 .l1-mk{margin-top:2px;padding:2px 9px;border-radius:999px;background:var(--good-soft);color:var(--good);font-size:13px;font-weight:700;white-space:nowrap}
 .l1-tally{margin:0;padding:10px 14px;border-top:1px solid var(--line);font-weight:700}
 .l1-review :focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
+
+/* Lesson 1 pilot. Keep the reading column aligned with the orientation.
+   The shell clips full-width waves at the outer edge of the page. */
+body.in-lesson:has(.lesson-one){--page:#fff}
+body.in-lesson .lesson-one .hero::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0,72 C200,20 520,124 720,72 C920,20 1240,124 1440,72 L1440,120 L0,120 Z' fill='white'/%3E%3C/svg%3E")}
+.lesson-one section.seg.lesson-spacing{
+  max-width:688px;margin-inline:auto;padding:0;border-radius:0;box-shadow:none;overflow:visible;
+  --part-gap:clamp(44px,6vw,72px);--heading-gap:16px;--text-gap:20px;
+}
+.lesson-one .seg > h2{
+  position:relative;isolation:isolate;padding:44px 0;
+  font-size:clamp(24px,3vw,30px);line-height:1.25;
+}
+.lesson-one .seg > .pstab + h2{padding-top:72px}
+.lesson-one .seg > h2::before{background:var(--sky);--t:24px;--b:24px}
+.lesson-one .seg > .pstab{
+  left:0;top:40px;background:none;color:var(--brand);padding:0;line-height:1.4;
+}
+.lesson-one .seg > .pstab + .ishade:has(> h2){padding-top:72px}
+.lesson-one .seg > h2 + h3.sub{margin-top:4px}
+.lesson-one .ishade::after{display:none}
+.lesson-one .ishade > .kc.branch{padding:0;background:none;border:0;box-shadow:none}
+.lesson-one :is(.kc,.simwin,.note,.acc){box-shadow:none}
+.lesson-one .l1-request{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.lesson-one .l1-request .simbar{background:none;border:0;padding:18px 20px 0}
+.lesson-one .l1-request .simapp{color:var(--brand-ink)}
+.lesson-one .l1-request .simapp::before{display:none}
+.lesson-one .l1-request .l1-message{align-items:flex-start;padding:8px 20px 20px;gap:12px}
+.lesson-one .l1-request .simchips{justify-content:flex-start;gap:8px 20px}
+.lesson-one .l1-request .simchip,.lesson-one .l1-request .l1-bubble{background:none;border:0;padding:0;max-width:100%}
+.lesson-one .l1-request + p + p:has(> b:first-child){border-left:3px solid var(--brand);padding-left:18px;margin-top:8px}
+.lesson-one .l1-request + p + p > b{display:block;color:var(--brand);font-size:1.1em}
 </style>
 
 <div class="shell">
@@ -3533,6 +3566,7 @@ function renderLesson(n){
   document.title = "Lesson "+(n+1)+": "+ls.title;
   const ctx = { interactives: [], checks: [], scoreEls: [], last: n === LESSONS.length - 1 };
   const root = el("div");
+  if(n === 0) root.classList.add("lesson-one");
   const head = el("div","lesson-head");
   const hero = el("div","stack hero");
   hero.append(el("p","eyebrow",`Lesson ${n+1} of ${LESSONS.length}, ${ls.min} minutes`));
