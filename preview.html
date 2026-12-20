@@ -1657,7 +1657,9 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 .prompt-sheet{padding:18px;background:white;border-radius:14px}
 .prompt-sheet p,.prompt-detail{margin:0}
 .prompt-sheet p+p{margin-top:8px}
-.prompt-sheet .added{background:#d9f2da;padding:6px 10px;margin-inline:-6px;border-radius:8px}
+.prompt-sheet .added{background:#d9f2da;border-inline-start:4px solid #136977;padding:6px 10px;margin-inline:-6px;border-radius:8px}
+.prompt-lab .prompt-revision{margin-top:20px}
+.prompt-lab .prompt-revision[hidden]{display:none}
 .prompt-lab .prompt-detail{margin:16px 0}
 .prompt-buttons{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .prompt-buttons .btn{white-space:normal;max-width:100%}
@@ -2433,14 +2435,14 @@ Warning: Once submitted, you cannot edit your report.`,
     {t:"gate"},
     {t:"h",text:"Part 4. How do I explain what I need?",why:""},
     {t:"p",html:`Dana has saved Acme’s standing instructions. Now she needs feedback on one storyboard. What does she still need to tell the AI?`},
-    {t:"sh",text:"Build a prompt for the storyboard review"},
-    {t:"p",html:`Use these five questions to decide what to include in a prompt. You can skip any that don’t apply or that your conversation or project already answers.`},
+    {t:"sh",text:"How does Dana improve her prompt?"},
+    {t:"p",html:`Dana starts with a general request. See how she rewrites the first sentence, then adds details one step at a time. When you write your own prompt, you can skip details your chat or project already covers.`},
     {t:"buildPrompt",base:"Review this storyboard and suggest improvements.",steps:[
-      ["Task","Review the attached storyboard for Acme’s expense approval course.","What do I want the AI to do? Naming the course and the attached draft tells the AI which storyboard to review."],
-      ["Audience","The learners are new managers approving expenses for the first time.","Who is this for? Knowing the learners are new managers helps the AI spot missing steps an experienced manager might take for granted."],
-      ["Source material","Use Acme’s accessibility standards and the approved learning objectives in the project.","What should the AI use? Acme’s standards and objectives give the AI criteria for the review. Dana checks that both files are available in the project."],
-      ["Requirements","Flag unclear directions and accessibility issues. Keep the approved policy wording unchanged.","What should the AI flag or leave alone? Dana wants feedback on directions and accessibility while keeping the approved policy wording intact."],
-      ["Output","Return a table with the screen number, issue and recommended change.","How will I use the response? A table organized by screen number lets Dana find each issue as she revises the storyboard."]]},
+      ["Task","Review the attached storyboard for Acme’s expense approval course.","What do I want reviewed? Dana replaces her first sentence with one that names the course and points to the attached draft."],
+      ["Audience","The learners are new managers approving expenses for the first time.","Who is the course for? Dana adds the audience. New managers may need steps that experienced managers take for granted."],
+      ["Sources","Use Acme’s accessibility standards and the approved learning objectives in the project.","Which sources should guide the review? Dana names both files and checks that they’re available in the project."],
+      ["Requirements","Flag unclear directions and accessibility issues. Keep the approved policy wording unchanged.","What should the review cover? Dana lists the issues to flag and protects the approved wording."],
+      ["Output","Return a table with the screen number, issue and recommended change.","How will I use the feedback? Dana asks for a table so she can find each issue by screen number. Compare her final prompt with her first draft."]]},
     {t:"acc",title:"When would I include an example?",html:`<p>If the format is hard to describe, show one sample row. For example, “Screen 4 | The button says ‘Click here’ | Rename it ‘Submit expense report’.” Tell the AI the row shows the format and should only appear in the review if the issue is actually present.</p>`},
     {t:"sh",text:"How can I make my directions clearer?"},
     {t:"p",html:`<b>1. Make directions specific.</b> Describe what you want to see in the reply so you can check it.`},
@@ -4250,26 +4252,33 @@ function renderBlock(b, ctx, seg, n){
       return w;
     }
     case "buildPrompt": {
-      const w=el("div","prompt-lab"), title=el("p","eyebrow"), body=el("div","prompt-sheet"),
+      const w=el("div","prompt-lab"), original=el("div","prompt-sheet"),
+        revision=el("div","prompt-revision"), title=el("p","eyebrow"), body=el("div","prompt-sheet"),
         note=el("p","prompt-detail"), actions=el("div","prompt-buttons"),
-        prev=el("button","btn ghost","Back"),next=el("button","btn"),live=el("div","prompt-live");
-      prev.type=next.type="button";live.setAttribute("aria-live","polite");live.setAttribute("aria-atomic","true");
+        prev=el("button","btn ghost","Back"),next=el("button","btn"),live=el("div","vh");
+      original.append(el("p",null,b.base));
+      prev.type=next.type="button";
+      live.setAttribute("aria-live","polite");live.setAttribute("aria-atomic","true");
+      const labels=["See Dana’s first revision","Add the audience","Name the sources","Set requirements","Choose the output"];
       let step=0;
       function draw(){
-        const end=step===b.steps.length;
-        title.textContent=step ? "Step "+step+" of "+b.steps.length+" · "+b.steps[step-1][0] : "Starting prompt";
+        const end=step===b.steps.length, current=b.steps[step-1];
+        revision.hidden=!step;
+        title.textContent=step ? (end?"Final prompt":"Revised prompt")+" · Step "+step+" of "+b.steps.length+" · "+current[0] : "";
         body.replaceChildren();
-        if(!step)body.append(el("p",null,b.base));
         b.steps.slice(0,step).forEach((part,i)=>{
           const line=el("p",i===step-1?"added":"");line.textContent=part[1];body.append(line);
         });
-        note.textContent=step ? b.steps[step-1][2] : "Follow along as Dana uses the five questions to refine her prompt.";
+        note.textContent=step ? current[2] : "What’s missing? Dana hasn’t named the course or explained what kind of feedback she needs.";
         prev.disabled=!step;
-        next.textContent=end?"Start over":step?["","Add the audience","Name the sources","Set requirements","Choose the output"][step]:"Clarify the task";
+        next.textContent=end?"Start over":labels[step];
+        live.textContent=step ? title.textContent+". "+current[1]+" "+note.textContent : "Dana’s first draft. "+b.base+" "+note.textContent;
       }
       next.onclick=()=>{step=(step+1)%(b.steps.length+1);draw()};
       prev.onclick=()=>{if(step>0)step--;draw();if(!step)next.focus({preventScroll:true})};
-      live.append(title,body,note);actions.append(prev,next);w.append(live,actions);draw();return w;
+      revision.append(title,body);actions.append(prev,next);
+      w.append(el("p","eyebrow","Dana’s first draft"),original,revision,note,actions,live);
+      draw();return w;
     }
     case "sort": return shade(sortBlock(b, ctx, seg));
     case "build": return shade(buildBlock(b, ctx, seg));
