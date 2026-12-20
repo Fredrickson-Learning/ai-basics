@@ -724,7 +724,8 @@ html.motion-paused body.in-lesson .shell,html.motion-paused body.in-lesson .outl
 .oparts{list-style:none;margin:0;padding:0 0 8px;background:var(--bg)}
 .oparts button,.oparts a{display:block;text-decoration:none;width:100%;text-align:left;background:none;border:0;padding:6px 20px 6px 57px;color:var(--muted);font:inherit;font-size:14px;line-height:1.35;cursor:pointer;min-height:32px}
 .oparts button:hover,.oparts a:hover{color:var(--ink);text-decoration:underline}
-.oparts button[aria-current],.oparts a[aria-current]{color:var(--brand-ink);font-weight:700}
+/* Current part: a stroke makes the label look bold without making it wider, so it never re-wraps or moves the rows below. Bold type is wider. */
+.oparts button[aria-current],.oparts a[aria-current]{color:var(--brand-ink);-webkit-text-stroke:.5px currentColor}
 dialog.drawer{margin:0;inset:0 auto 0 0;height:100%;max-height:none;width:min(340px,88vw);max-width:none;padding:0;border:0;background:var(--surface);color:var(--ink);overflow-y:auto}
 dialog.drawer::backdrop{background:rgba(11,61,69,.5)}
 /* xAPI email box: shown only when xAPI is switched on (see XAPI in the script). */
@@ -1656,40 +1657,15 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 .prompt-sheet{padding:18px;background:white;border-radius:14px}
 .prompt-sheet p,.prompt-detail{margin:0}
 .prompt-sheet p+p{margin-top:8px}
-.prompt-sheet .added{background:#d9f2da;padding:6px 10px;margin-inline:-6px;border-radius:8px}
+.prompt-sheet .added{background:#d9f2da;border-inline-start:4px solid #136977;padding:6px 10px;margin-inline:-6px;border-radius:8px}
+.prompt-lab .prompt-revision{margin-top:20px}
+.prompt-lab .prompt-revision[hidden]{display:none}
 .prompt-lab .prompt-detail{margin:16px 0}
 .prompt-buttons{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .prompt-buttons .btn{white-space:normal;max-width:100%}
 @media(max-width:710px){.direction-scope li{grid-template-columns:minmax(76px,32%) minmax(0,1fr);gap:12px;padding:16px}.direction-scope p{grid-column:1/-1}.prompt-lab,.prompt-sheet{padding:16px}}
 @media(max-width:480px){.prompt-buttons .btn{width:100%}}
 
-.file-choice{container-type:inline-size;min-width:0}
-.file-choice>p{margin:0 0 16px}
-.file-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.file-group{padding:16px;display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:10px;background:#e3f4fc;border-radius:20px}
-.file-group.project{background:#d9f2da}.file-group.live{background:#fef5d4}
-.file-group h4,.file-detail h4{margin:0 0 4px;color:#0e4b50;font:700 18px/1.3 var(--font-head)}
-.file-group button{position:relative;flex-direction:column;justify-content:center;display:flex;align-items:center;gap:10px;color:#0e4b50;background:white;border:2px solid transparent;border-radius:12px;text-align:center;font:700 17px/1.25 var(--font);padding:8px 10px;cursor:pointer}
-.file-group svg{width:44px;flex-shrink:0}
-.file-group button:hover{border-color:#6ba6a7}
-.file-group button[aria-pressed=true]{border-color:#136977;box-shadow:inset 0 0 0 1px #136977}
-.file-group button[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:9px;color:#136977;font-weight:bold}
-.file-group button:focus-visible{outline:3px solid #0e4b50;outline-offset:2px}
-.file-detail{padding:20px 4px 0}
-.file-detail p{margin:6px 0 14px}
-.file-detail dl{margin:0}
-.file-detail dl div{display:grid;grid-template-columns:30% 1fr;gap:12px;border-top:1px solid #cadfdf;padding:10px 0}
-.file-detail dt{font-weight:700;color:#0e4b50}
-.file-detail dd{margin:0}
-.file-compare .tbl.cmp{margin:0 12px 16px;background:white;border-radius:12px;mask-image:none}
-.file-compare .cmp table{min-width:570px}
-@container(max-width:620px){
-.file-groups{grid-template-columns:1fr}
-.file-group{grid-row:auto;grid-template-rows:auto auto;padding:12px;gap:6px}
-.file-group button{flex-direction:row;justify-content:flex-start;padding:6px 30px 6px 10px}
-.file-group svg{width:32px}
-.file-detail dl div{grid-template-columns:1fr;gap:2px}
-}
 .agent-video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:#E3F4FC}
 .agent-video::cue{font-size:clamp(18px,2vw,24px);color:white;background:rgba(10,35,39,.96)}
 /* Lesson 3: align the progress tabs, illustration and step text within one frame. */
@@ -1816,18 +1792,17 @@ ul.list.l1-tips{padding-left:1.25em;gap:12px}
   .ai-path svg{flex-basis:54px;width:54px;height:54px}
 }
 /* Lesson 1, Part 3 */
-.l1-review .l1-source{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1rem}
-.l1-review .l1-copy,.l1-review .l1-options{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
-.l1-review fieldset{margin:0;padding:0 0 12px;border:0;border-bottom:1px solid var(--line);min-width:0}
-.l1-review legend{padding:0;font-weight:700;max-width:100%}
-.l1-review .l1-options label{display:flex;align-items:center;gap:7px;min-height:44px;cursor:pointer;font-size:16px}
-.l1-review input[type=radio]{width:18px;height:18px;margin:0;accent-color:var(--brand)}
+.l1-task,.l1-fixes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.l1-panel{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--bg)}
+.l1-panel h4{margin:0 0 8px;font-size:16px}
+.l1-panel ol,.l1-panel ul{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+.l1-panel .l1-warn{margin:10px 0 0;font-weight:700}
+.l1-fixes .simwin{display:flex;flex-direction:column}
+.l1-fixes ul{list-style:none;margin:0;padding:12px 14px;display:grid;gap:10px;flex:1}
+.l1-fixes li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start}
+.l1-mk{margin-top:2px;padding:2px 9px;border-radius:999px;background:var(--good-soft);color:var(--good);font-size:13px;font-weight:700;white-space:nowrap}
+.l1-tally{margin:0;padding:10px 14px;border-top:1px solid var(--line);font-weight:700}
 .l1-review :focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
-.l1-review .body ul.list{padding-left:1.2em;gap:10px}
-@media(max-width:620px){
-  .l1-review .l1-options{display:block}
-  .l1-review details.acc .body{padding:0 16px 18px}
-}
 </style>
 
 <div class="shell">
@@ -1838,7 +1813,7 @@ ul.list.l1-tips{padding-left:1.25em;gap:12px}
 
 <script>
 // Change this date whenever the course content changes.
-const UPDATED = "December 18, 2026";
+const UPDATED = "December 20, 2026";
 const L = {
   kb: "https://sable-gateway-51d.notion.site/AI-Knowledge-Base-416417ee1e9b81db890ac6524a2c85c8",
   date: "https://sable-gateway-51d.notion.site/Get-AI-to-Use-Today-s-Date-416417ee1e9b81bbbd84d2bdd72d52ec",
@@ -2102,14 +2077,14 @@ const LESSONS = [
     {t:"tabs", tabs:[
       {title:"Copilot", html:`<p>Copilot has a model menu in Chat, Word, Excel, PowerPoint and Copilot Cowork. Your admin decides which models appear, and the list can differ by license and region.<br><br></p><p>In the Copilot app, the model menu is at the top of the chat. It says <b>Auto</b> until you choose a model.</p><p><br></p><p><b>Should I leave it on Auto?</b> Yes, for most work. Choose a model yourself when an Auto reply misses on hard work, such as a long document. Choosing also tells you which model wrote the reply.</p><img class="shot" src="img/copilot-model-menu.png" width="304" height="50" alt="The top of a Copilot chat, with the model menu button, Auto, outlined" loading="lazy"><!-- screenshot checked Nov 23, 2026 -->${qrows([
         ["Auto (the default)","Everyday questions, such as “What did I miss in this email thread?” Copilot chooses a model for each message.","Copilot picks the model for you. In Cowork, a badge on the reply shows which model answered."],
-        ["Claude Opus 5.5","Complex, high-stakes work, such as comparing two versions of a document or turning a long report into a plan with dates. Microsoft recommends it for this work.","Slower than Sonnet. Anthropic runs this model for Microsoft, and your admin can turn it off."],
+        ["Claude Opus 5.5","Complex, high-stakes work, such as comparing two versions of a document or turning a long report into a plan with dates. Microsoft describes it as for complex, high-stakes work.","Slower than Sonnet. Anthropic runs this model for Microsoft, and your admin can turn it off."],
         ["Claude Sonnet 5.5","Everyday work, such as drafting a reply to an email or turning meeting notes into a to-do list. It’s fast.","Less capable than Opus on the hardest work."],
-        ["GPT Sol","Work that takes several steps. Microsoft calls it efficient for hard work. It’s there when your admin turns off the Claude models.","Like the other models you choose by name, it has a usage limit. At the limit, Copilot warns you, and you can switch to Auto."]])}<p>Copilot Cowork lists more models, such as GPT Astra and Grok 4.7. Your menu shows the version number of each model.</p>`},
-      {title:"ChatGPT", html:`<p>As of December 2026, ChatGPT has two modes, <b>Chat</b> and <b>Work</b>. In Work, you choose the model. In Chat, some versions of the app let you choose a model, and others choose one for you. Some accounts show Chat and Work as one chat.<br><br></p><p>In Work, select the model name in the message box, next to the microphone.</p><img class="shot" src="img/chatgpt-model-menu.png" width="768" height="44" alt="The ChatGPT message box, with the model name outlined next to the microphone" loading="lazy"><!-- screenshot checked Nov 23, 2026 -->${qrows([
+        ["GPT Sol","Work that takes several steps. Microsoft calls it efficient for hard work.","Like the other models you choose by name, it has a usage limit. At the limit, Copilot warns you, and you can switch to Auto."]])}<p>Copilot Cowork lists more models, such as GPT Astra and Grok 4.7. Your menu shows the version number of each model.</p>`},
+      {title:"ChatGPT", html:`<p>As of December 2026, ChatGPT is combining <b>Chat</b> and <b>Work</b> into one chat. Some accounts still show them as two tabs. Plus and Pro can choose a model, and workspace settings can change that.<br><br></p><p>Select the model name in the message box, on the right.</p><img class="shot" src="img/chatgpt-model-menu.png" width="768" height="44" alt="The ChatGPT message box, with the model name outlined on the right" loading="lazy"><!-- screenshot checked Nov 23, 2026 -->${qrows([
         ["Sol","Work that takes several steps, such as a reply to a client email that uses facts from a few files.","Less careful than Astra on hard work."],
-        ["Astra","Hard work, such as a plan with many steps or a long report that must follow many rules.","Uses more of your usage limit than Sol."],
-        ["Luna","Quick, simple work, such as fixing the grammar in one paragraph.","Less careful than Sol, so check its replies on anything a client will read."]])}<p>The menu can also show Terra, a general-purpose model for everyday work.</p><p>Each choice also names a thinking level, such as Sol Light or Astra Medium. Part 4 covers thinking levels.</p>`},
-      {title:"Claude", html:`<p><b>Tip:</b> For most work, switch between Sonnet and Opus. Start with Sonnet, and switch to Opus when the task is long or hard. Use Fable only for work that Opus does poorly.<br><br></p><p>Select the model name in the message box, next to the microphone. Older models are under <b>More models</b>.</p><img class="shot" src="img/claude-model-menu.png" width="598" height="40" alt="The Claude message box, with the model name outlined next to the microphone" loading="lazy"><!-- screenshot checked Nov 23, 2026 -->${qrows([
+        ["Astra","Hard work, such as a plan with many steps or a long report that must follow many rules.","A larger model, so it generally uses more of your usage limit."],
+        ["Luna","Quick, simple work, such as fixing the grammar in one paragraph.","Less careful than Sol, so check its replies on anything a client will read."]])}<p>The menu can also show Terra, a general-purpose model for everyday work.</p><p>The message box also has a thinking level, such as Light or Medium. Part 4 covers thinking levels.</p>`},
+      {title:"Claude", html:`<p><b>Tip:</b> For most work, switch between Sonnet and Opus. Start with Sonnet, and switch to Opus when the task is long or hard. Use Fable only for work that Opus does poorly.<br><br></p><p>Select the model name in the message box, on the right. Older models are under <b>More models</b>.</p><img class="shot" src="img/claude-model-menu.png" width="598" height="40" alt="The Claude message box, with the model name outlined on the right" loading="lazy"><!-- screenshot checked Nov 23, 2026 -->${qrows([
         ["Claude Fable 5.2","The hardest, longest jobs, such as checking a 100-page proposal against every requirement in the request.","Slower than Sonnet. It isn’t on every plan. Where it is included, it uses your usage limit faster than other models. On some plans it runs on paid usage credits instead."],
         ["Claude Opus 5.5","Long documents and complex plans, such as a one-page summary of a long report or a project plan with steps, owners and dates.","Slower than Sonnet."],
         ["Claude Sonnet 5.5","Everyday work, such as drafting an email, rewriting a paragraph in plainer words or summarizing a meeting. It’s fast.","Less capable than Opus and Fable on the hardest tasks."],
@@ -2120,40 +2095,40 @@ const LESSONS = [
         ["Gemini Neon","A question with several steps, such as comparing three vendor quotes. Google built it for deeper analysis.","Only on the AI Pro and AI Ultra plans."],
         ["Gemini Carbon","The hardest, longest problems and advanced coding, such as a budget forecast with several scenarios.","Only on AI Ultra. Google calls it its strongest model, so save it for the hardest work."]])}`}]},
     {t:"sh", text:"How do I compare two models?"},
-    {t:"p", html:"Pick a task you know well. Use the same prompt and source material in two fresh chats. Change only the model and keep the other settings the same when you can. Compare the time it takes to get a result you can use, including any edits."},
+    {t:"p", html:`When your app adds a new model, test it on a task you already know before you rely on it. Here’s one test, from Dana’s work.`},
     {t:"modelReview",
-      scenario:"Dana has 26 job aids to check against Acme’s writing guidelines. Try two models on the first one. Which would you use for the other 25?",
-      prompt:`Review this fictional job aid against Acme’s writing guidelines. For each violation, name the step and the rule it breaks. Suggest a fix that keeps the original meaning. Two asterisks on each side of a word mean it’s bold.
-
-Acme’s writing guidelines
-• Start each numbered step with an action verb.
-• Give one action per step.
-• Bold the names of buttons and menus.
-• Use “select” instead of “click.”
-• Place each warning before the action it applies to.
-• Use fewer than 15 words per step.
-
-Submit an expense report
-1. You should begin by opening the Expenses menu.
-2. Click New Report and enter the report name.
-3. Select **Add expense**.
-4. Enter the amount, date and business purpose of the expense in the appropriate fields provided on the form.
-5. Upload your receipt.
-6. Click Submit.
-
-Warning: Once submitted, you cannot edit your report.`,
-      samples:[
-        ["Smaller model","In step 1, start with a verb and bold the menu name. Write “Open the <b>Expenses</b> menu.” Split step 2 into “Select <b>New Report</b>” and “Enter the report name.” Shorten step 4 to “Enter the amount, date and business purpose.” In step 6, replace “Click” with “Select” and bold <b>Submit</b>."],
-        ["Larger model","Start step 1 with “Open” and bold <b>Expenses</b>. In step 2, write “Select <b>New Report</b>.” Put “Enter the report name” in its own step. Change step 3 to “Select <b>Add expense</b> to continue” because it needs more detail. Shorten step 4 to “Enter the expense details.” Move the warning before step 6 and write “Select <b>Submit</b>.”"]
-      ],
-      checks:[
-        "<b>Step 1.</b> Start with “Open” and bold the menu name, <b>Expenses</b>.",
-        "<b>Step 2.</b> Replace “Click” with “Select” and bold <b>New Report</b>. Put “Enter the report name” in a separate step.",
-        "<b>Step 4.</b> The step exceeds the word limit. Keep all three details. “Enter the amount, date and business purpose” works.",
-        "<b>Step 6.</b> Move the warning before this step so people see it while they can still edit the report. Use “Select <b>Submit</b>.” That fixes both the verb and the missing bold text.",
-        "<b>Steps 3 and 5</b> already follow the guidelines. Did either model flag them anyway?"
-      ],
-      criteria:["Which model caught more violations?","Which suggested fewer unnecessary changes?","Which preserved the original meaning better?","Which review would save you more time?"]},
+      title:"Dana’s test of two models",
+      intro:"Dana has 26 job aids to check against Acme’s writing rules. She gave the first job aid and the rules to a smaller model and a larger model, in two new chats. She asked each one to find each place that breaks a rule, name the rule and suggest a fix that keeps the original meaning.",
+      jobAid:{title:"Submit an expense report", steps:[
+        "You should begin by opening the Expenses menu.",
+        "Click New Report and enter the report name.",
+        "Select <b>Add expense</b>.",
+        "Enter the amount, date and business purpose of the expense in the appropriate fields provided on the form.",
+        "Upload your receipt.",
+        "Click Submit."], warning:"Warning: Once submitted, you cannot edit your report."},
+      rules:["Start each numbered step with an action verb.","Give one action per step.","Bold the names of buttons and menus.","Use “select” instead of “click.”","Place each warning before the action it applies to.","Use fewer than 15 words per step."],
+      problems:"The job aid breaks the rules in five places: steps 1, 2, 4 and 6, and the warning, which comes after step 6. Each problem a reply misses or gets wrong is time Dana spends fixing.",
+      replyIntro:"Here are the two replies, shortened to the fix each one made. They’re real replies from Claude Haiku 5.5, the smaller model, and Claude Sonnet 5.5, the larger model. We ran each model three times in December 2026, and all six replies fixed all five problems. A check mark means the fix is right.",
+      replies:[
+        {name:"Smaller model", lines:[
+          "Step 1: “Open the <b>Expenses</b> menu.”",
+          "Step 2: Split into two steps, “Select <b>New Report</b>.” and “Enter the report name.”",
+          "Step 4: “Enter the amount, date and business purpose.”",
+          "Step 6: “Select <b>Submit</b>.”",
+          "Warning: Move it above the Submit step."], tally:"Fixed all 5 problems. Left steps 3 and 5 alone."},
+        {name:"Larger model", lines:[
+          "Step 1: “Open the <b>Expenses</b> menu.”",
+          "Step 2: Split into two steps, “Select <b>New Report</b>.” and “Enter the report name.”",
+          "Step 4: “Enter the amount, date and business purpose of the expense.”",
+          "Step 6: “Select <b>Submit</b>.”",
+          "Warning: Move it to just before the Submit step. The wording stays the same."], tally:"Fixed all 5 problems. Left steps 3 and 5 alone."}],
+      q:{q:"Which model should Dana use for the other 25 job aids?",
+        choices:["The smaller model","The larger model","Neither yet. Try both on two or three more job aids first."], correct:2,
+        others:["The smaller model may turn out to be the right choice, and it uses less of Dana’s usage limit. But Dana has seen only one job aid, and the next one may go differently.",
+          "On this job aid, the larger model did no better than the smaller model, and it uses more of Dana’s usage limit. Nothing in this test shows the extra use is worth it.", null],
+        right:"Correct. Both models fixed all five problems, so this job aid can’t show which one is better. Dana should run both on two or three more job aids and time how long each reply takes to check and fix. If the times match, she should use the smaller model, because it uses less of her usage limit."}},
+    {t:"sh", text:"Test a model on your own work"},
+    {t:"html", html:`<p>Use these steps when your app adds a new model, or when you’re not sure which model to use.</p><ol class="list"><li>Pick a task you’ve already done, with no client content, where you know what a good result looks like.</li><li>Give the task to two models in two new chats. Use the same prompt and files, and change only the model. Keep the other settings the same when you can.</li><li>Time how long you spend checking and fixing each reply. Note what each one missed, got wrong or changed when it didn’t need to.</li><li>Repeat with two or three more examples. A model that does well on one task may not do well on the next.</li><li>Keep the model whose replies took you the least time to check and fix. If both took about the same time, use the smaller model, because it uses less of your usage limit.</li></ol>`},
     {t:"note", html:`[unconfirmed, needs content: confirm with Luke that staff may test new models and features inside the three approved apps without a review.]`},
     {t:"sh", text:"Split one piece of work across models"},
     {t:"p", html:`So far, you chose one model for a task. A larger piece of work often has steps that need different strengths. You can give each step to the app or the model that does that step best.`},
@@ -2182,14 +2157,11 @@ Warning: Once submitted, you cannot edit your report.`,
 </g>
 </g></g></svg>`},
     {t:"html", html:`<p>Adjusting thinking changes two things:</p><ul class="list"><li><b>Response time:</b> More thinking makes the reply take longer, from several seconds to a few minutes.</li><li><b>Accuracy:</b> More thinking often helps on difficult tasks, but it doesn’t guarantee a right answer. More thinking can’t add facts. It can only help the model break down what it already knows.</li></ul>`},
-    {t:"vis", layout:"pair", label:"Two different settings", items:[
-      ["model","Choose a model","Change which model answers the task. A larger model may handle harder work.","warm"],
-      ["thinking","Choose thinking time","Keep the same model. Give it more or less time to work through the problem."]]},
     {t:"sh", text:"Find the thinking setting in your app"},
     {t:"p", html:`Find where to set the thinking level in each app:`},
     {t:"tabs", hint:"Select an app to see where to set thinking time.", tabs:[
       {title:"Copilot", html:`<p>In Chat, choose Auto, Quick response or Think deeper.</p><p>In Copilot Cowork, <b>reasoning effort</b> offers Light, Medium, High, Extra High or Max.</p>`},
-      {title:"ChatGPT", html:`<p>In <b>Chat</b>, choose Instant, Medium or High.</p><p>In <b>Work</b>, the thinking level comes with the model you choose. Your menu may list Luna High, Sol Light, Sol Medium, Astra Light and Astra Medium.</p>`},
+      {title:"ChatGPT", html:`<p>In <b>Chat</b>, choose Instant, Medium or High.</p><p>In ChatGPT, you choose the thinking level separately from the model. Your menu may list levels such as Light and Medium.</p>`},
       {title:"Claude", html:`<p>All four models can think before they answer, and each decides how much. <b>Effort</b> steers that choice: Low, Medium, High, Extra high or Max.</p><p>Each Claude model marks one effort level as Default in the menu. Start with that one.</p>`},
       {title:"Gemini", html:`<p>When you pick a model by hand, you can choose a <b>thinking</b> level: Low, Medium or High. Low is the default. Who can pick by hand depends on your plan or license.</p><p>With Auto on, Gemini chooses the model and the thinking level for you.</p>`}]},
     {t:"table", head:["The task","What to choose"], rows:[
@@ -2220,31 +2192,38 @@ Warning: Once submitted, you cannot edit your report.`,
       ["Save a rule","Save this rule in the app’s settings, so the app adds it to every chat: “If a task needs more thinking time than this setting gives, say so before you answer.” Part 6 of this lesson shows you how."],
       ["Test once","For a task you repeat, send the same prompt with two settings. Compare the replies, and keep the better setting for that task."],
       ["Use Auto","In Copilot and Gemini, leave the setting on Auto. The app then chooses the setting for each message."]]},
-    {t:"sh", text:"Decide whether to change the model or add thinking"},
-    {t:"p", html:`When a reply has a problem, find the row below that matches what went wrong.`},
-    {t:"table", head:["What went wrong","What to change"], rows:[
-      ["The reply has the wrong tone, skips one of several rules or loses detail from a long document","Choose a larger model"],
-      ["The reply gets a count, math or a step-by-step check wrong","Add thinking time. For math, ask the app to run code if it can."],
-      ["The reply is missing a fact, or the fact is out of date","Add the file, or turn on web search if your app has that choice. More thinking won’t help."],
-      ["The reply is right, but slow, or you keep reaching your usage limit","Choose a smaller model or less thinking"]]},
-    {t:"sh", text:"Match the setting to the task"},
-    {t:"p", html:`Bigger models and more thinking give better answers on hard problems, but they’re slower and use more of your plan.`},
-    {t:"p", html:`<ul class="list"><li><b>Model size</b> sets how much the AI learned in training. A larger model handles harder reasoning and unusual problems. A smaller model is faster and cheaper.</li><li><b>Thinking level</b> sets how much scratch work the AI does before it answers. More thinking helps on problems with several steps, but it adds wait time and usage.</li><li>Neither one fixes missing information. If the AI lacks the facts, give them to it.</li></ul>`},
-    {t:"statement", text:"Match the setting to the task. Use a larger model or more thinking for hard, high-stakes work, and a smaller model or less thinking for quick, simple tasks."},
-    {t:"pq", title:"Practice: change the model or the thinking", intro:"Each reply below missed in a different way. Choose what to change first. These questions do not count toward your score.", items:[
-      {q:"You ask Sonnet to make a client email sound warmer. The reply keeps your facts, but the tone still sounds stiff.", choices:["Choose a larger model","Add thinking time","Choose a smaller model or less thinking"], correct:0,
-        others:[null, "The model thinks longer, and the email still sounds stiff. Thinking time helps with counts and math, and tone is neither.", "The next reply likely sounds even stiffer, because a smaller model usually misses by more."],
-        right:"Correct. Tone is not a count or a math problem, so thinking time helps little. A larger model is the better first try.", wrong:"Not quite. Tone is not a count or a math problem, so try a larger model first."},
-      {q:"You ask the AI to total the hours in a 40-row timesheet table. The total is six hours off.", choices:["Choose a larger model","Add thinking time","Choose a smaller model or less thinking"], correct:1,
-        others:["The larger model may still be hours off, and it uses more of your limit. Thinking time gives the same model time to add and check.", null, "The total comes back faster and likely further off. Less thinking makes a math mistake more likely."],
-        right:"Correct. Math needs step-by-step work, and thinking time gives the model time to add and check. For an exact total, Lesson 2 shows how to ask the app to run code if it can.", wrong:"Not quite. Math needs step-by-step work, so add thinking time, or ask the app to run code if it can."},
-      {q:"All day, you use Opus on High to fix typos in short Teams posts. The replies are right, but each one is slow, and you reach your usage limit by noon.", choices:["Choose a larger model","Add thinking time","Choose a smaller model or less thinking"], correct:2,
-        others:["Each reply takes longer, and you reach your limit even sooner. The replies are already right.", "Each reply takes longer, and you reach your limit even sooner. More thinking can’t improve a reply that’s already right.", null],
-        right:"Correct. The replies are right, so a smaller model or less thinking gives the same fixes faster and saves your limit.", wrong:"Not quite. The replies are right, so choose a smaller model or less thinking."},
-      {q:"You ask the AI to pull themes from 12 interview transcripts. The themes are right, but the report skips two of your five rules and leaves out quotes from the last transcripts.", choices:["Choose a larger model","Add thinking time","Choose a smaller model or less thinking"], correct:0,
-        others:[null, "The next report may still skip rules and quotes. A larger model does better with many rules and long documents.", "The next report likely skips more rules and quotes. A smaller model does worse with many rules and long documents."],
-        right:"Correct. The reply skipped rules and lost detail from long documents, so try a larger model first. Then compare the reply with each of your five rules.", wrong:"Not quite. The reply skipped rules and lost detail from long documents, so try a larger model first."}]},
-    {t:"statement", text:"A larger model often handles harder work better, such as many rules at once or a long document. More thinking gives the same model time to work a problem through, step by step."},
+    {t:"sh", text:"Should I change the model or give it more thinking time?"},
+    {t:"p", html:`If you’re unhappy with an AI response, start by identifying what went wrong. That will help you decide which setting, if any, to change.`},
+    {t:"vis", layout:"pair", label:"Two different settings", items:[
+      ["model","Choose a model","Change which model answers the task. A larger model may handle harder work.","warm"],
+      ["thinking","Choose thinking time","Keep the same model. Give it more or less time to work through the problem."]]},
+    {t:"table", head:["What went wrong?","What should I try?"], rows:[
+      ["The response misses subtle differences in tone or meaning, even after you’ve provided examples.","Try a more capable model."],
+      ["The response makes mistakes when working through several connected steps.","Increase thinking time."],
+      ["The response leaves out important information.","Check whether the model has access to the information it needs."],
+      ["The response is accurate, but you’re waiting too long or reaching your usage limit.","Try a smaller model or reduce thinking time."]]},
+    {t:"pq", title:"Practice: What would you try first?", intro:"Choose one change to try in each situation. After you submit, compare the reasons for each option. These questions don’t count toward your score.", items:[
+      {q:"You ask Sonnet to make a client email warmer while keeping the deadline firm. You give it three examples that strike the right tone. In two drafts, the email either sounds stiff or makes the deadline seem optional. What would you test next?",
+        choices:["Increase thinking time.","Try a more capable model.","Ask for an even warmer tone."], correct:1,
+        others:["More thinking can help with linked steps. Here, the challenge is how a few words affect the meaning of the request.",null,"Asking for more warmth may soften the deadline again. Your examples already show how warm you want the email to sound."],
+        right:"Correct. A different model may pick up on subtle patterns in your examples. Compare “Thanks for your help. Please send this by Friday” with “Friday would be great if you can.” Both sound friendly, but only the first sets a firm deadline. Use the same prompt to see which model keeps the deadline clear.",
+        wrong:"Try a more capable model with the same examples. Check whether the deadline still sounds firm."},
+      {q:"Dana is planning a course launch. The script needs approval before recording. Captions come after recording, and the team needs two days to test the finished video. The model lists these rules correctly. When recording moves back a day, it moves the captions but leaves only one day for testing. What should Dana try first?",
+        choices:["Give the same model more thinking time.","Switch to a more capable model.","Ask for the plan in a calendar view."], correct:0,
+        others:[null,"Another model might help. The current one already identified the rules, so first test whether it can apply them together with more thinking time.","A calendar can make a conflict easier to spot. Changing the layout alone won’t fix the missing test day."],
+        right:"Correct. Moving one date affects every step that follows. More thinking time can help the model work through those dates and check the revised plan. Dana should verify that testing still gets two full days before launch.",
+        wrong:"Try more thinking time so the model can work through how the delay affects each later step."},
+      {q:"You use Opus on High to fix typos in short Teams posts. The corrections are accurate, but you spend too long waiting for each reply. You want to see whether you can get the same results faster. What would you try first?",
+        choices:["Switch models and lower thinking time.","Keep both settings and shorten the prompt.","Lower thinking time and keep Opus."], correct:2,
+        others:["Changing both settings could speed things up, but you won’t know which change affected the speed or the quality of the edits.","A shorter prompt can reduce how much text the model reads. With short posts, you may save more time by reducing the work it does before replying.",null],
+        right:"Correct. Spotting a typo usually takes little reasoning. Lowering the setting can reduce the time spent checking possible answers. Test the same posts again and check for missed typos or changes to the meaning.",
+        wrong:"Lower thinking time first. Keep the model and posts the same so you can tell what changed."},
+      {q:"You ask for themes and quotes from 12 interviews. The report cites only the first nine. You remember a different view in interview 11. What would you check first?",
+        choices:["Whether a larger model finds more themes.","Whether the app can read all 12 files.","Whether more thinking reveals other views."], correct:1,
+        others:["A more capable model may compare long documents more effectively. Switching models won’t supply a transcript that never reached the app.",null,"More thinking can help compare views in the available text. It can’t recover a quote from a file the app can’t read."],
+        right:"Correct. Missing quotes alone don’t tell you why the report left them out. Check that all 12 files are available, then ask for a passage from interview 11 and verify it against the original. If the passage checks out, ask how it affects the themes.",
+        wrong:"Check that the app can read all 12 files before changing a setting."}]},
+    {t:"statement", text:"Change one setting at a time so you can tell what improves the result. Keep the same prompt and compare the responses."},
     {t:"gate"},
     {t:"h", text:"Part 5. Should I use a chat or a project?", why:""},
     {t:"p", html:`You’ve chosen an app, a model and a thinking level. Now ask yourself, “Will I need these files or instructions again in another chat?”`},
@@ -2403,13 +2382,13 @@ Warning: Once submitted, you cannot edit your report.`,
       ["It followed my directions in another chat.",`<p>You asked for three headings in yesterday’s chat. Today’s chat may have no record of that request, even if memory is on.</p><p><b>Try this first.</b> Put the headings in your current prompt. If you need them for every Acme update, save them in Acme’s project instructions. Reserve custom instructions for preferences that apply across your work.</p>`],
       ["It’s following the wrong directions.",`<p>You asked for a short update but shared a long report as an example. The AI may have copied its length along with its tone.</p><p><b>Try this first.</b> Say which parts to copy. “Match the tone of the example. Keep the update under 100 words.” If the problem continues, look for conflicting directions in the project, custom instructions or saved memories.</p>`],
     ]},
-    {t:"sort",goal:"Where would you put each direction?",prompt:"Choose the narrowest place that covers all the work described. Drag each card or select a pile.",piles:["Prompt","Project instructions","Custom instructions"],cards:[
-      ["For this review, return only the three most important changes.",0,"The limit belongs to this review. Another task may need more detail."],
-      ["Use “associates” for staff throughout Acme’s onboarding course.",1,"Save Acme’s terminology in the course project so it stays with that client."],
-      ["For all my work, use short paragraphs and descriptive headings.",2,"This writing preference applies across clients and tasks."],
-      ["For every draft in the Northside project, follow Northside’s style guide.",1,"Only chats in the Northside project need this guide."],
-      ["For this email to the sponsor, lead with the revised deadline.",0,"The deadline belongs in this email."],
-      ["Whenever you recommend a change, explain why. I want this across all projects.",2,"Save the preference in custom instructions. Check whether a project has its own rules."]]},
+    {t:"sort",goal:"Where should Dana put each instruction?",prompt:"Dana keeps each client’s materials in a separate project. Choose the narrowest option that covers the work on each card. Drag the card or select a pile.",piles:["Prompt","Project instructions","Custom instructions"],cards:[
+      ["Dana has ten minutes before Acme’s call. She needs the three most urgent fixes in the draft.",0,"The time limit comes from today’s call. A later review may need the full list."],
+      ["Acme calls staff members associates. Dana needs that term in the course, quiz and job aid.",1,"The wording comes from Acme. Keep it with the related materials so it won’t carry over to other clients."],
+      ["Dana finds long replies hard to scan. She prefers short paragraphs and headings in her research notes and draft emails.",2,"This is Dana’s reading preference. It helps her with unrelated tasks."],
+      ["Acme moved the pilot to May 12. Dana wants the new date at the top of her email to the sponsor.",0,"The new date is the main point of this email. Other Acme messages may have a different purpose."],
+      ["Dana often reviews proposals, emails and storyboards. She wants a reason for each suggested edit.",2,"Dana uses the reasons to judge edits across different kinds of work, regardless of the client."],
+      ["Northside’s style guide calls for sentence case in headings. Dana is drafting the workbook and slides.",1,"The workbook and slides share Northside’s style rules. Another client may use different rules."]]},
     {t:"acc",title:"Working on something that spans multiple chats?",html:`<p><b>Moving to a fresh chat?</b> Ask for a handoff note. Check it against your original directions and add anything missing before pasting it into the new chat.</p>
       ${copyBox("Write a handoff note for a new chat. Include the goal, rules, decisions and reasons, what’s done and what’s next. Flag anything you’re unsure about.")}
       <p><b>Working across several chats?</b> Keep the checked note as a file in your project. Save standing client rules in the project instructions. Ask the AI to use the current notes at the start of each chat.</p>
@@ -2432,14 +2411,14 @@ Warning: Once submitted, you cannot edit your report.`,
     {t:"gate"},
     {t:"h",text:"Part 4. How do I explain what I need?",why:""},
     {t:"p",html:`Dana has saved Acme’s standing instructions. Now she needs feedback on one storyboard. What does she still need to tell the AI?`},
-    {t:"sh",text:"Build a prompt for the storyboard review"},
-    {t:"p",html:`Use these five questions to decide what to include in a prompt. You can skip any that don’t apply or that your conversation or project already answers.`},
+    {t:"sh",text:"How does Dana improve her prompt?"},
+    {t:"p",html:`Dana starts with a general request. See how she rewrites the first sentence, then adds details one step at a time. When you write your own prompt, you can skip details your chat or project already covers.`},
     {t:"buildPrompt",base:"Review this storyboard and suggest improvements.",steps:[
-      ["Task","Review the attached storyboard for Acme’s expense approval course.","What do I want the AI to do? Naming the course and the attached draft tells the AI which storyboard to review."],
-      ["Audience","The learners are new managers approving expenses for the first time.","Who is this for? Knowing the learners are new managers helps the AI spot missing steps an experienced manager might take for granted."],
-      ["Source material","Use Acme’s accessibility standards and the approved learning objectives in the project.","What should the AI use? Acme’s standards and objectives give the AI criteria for the review. Dana checks that both files are available in the project."],
-      ["Requirements","Flag unclear directions and accessibility issues. Keep the approved policy wording unchanged.","What should the AI flag or leave alone? Dana wants feedback on directions and accessibility while keeping the approved policy wording intact."],
-      ["Output","Return a table with the screen number, issue and recommended change.","How will I use the response? A table organized by screen number lets Dana find each issue as she revises the storyboard."]]},
+      ["Task","Review the attached storyboard for Acme’s expense approval course.","What do I want reviewed? Dana replaces her first sentence with one that names the course and points to the attached draft."],
+      ["Audience","The learners are new managers approving expenses for the first time.","Who is the course for? Dana adds the audience. New managers may need steps that experienced managers take for granted."],
+      ["Sources","Use Acme’s accessibility standards and the approved learning objectives in the project.","Which sources should guide the review? Dana names both files and checks that they’re available in the project."],
+      ["Requirements","Flag unclear directions and accessibility issues. Keep the approved policy wording unchanged.","What should the review cover? Dana lists the issues to flag and protects the approved wording."],
+      ["Output","Return a table with the screen number, issue and recommended change.","How will I use the feedback? Dana asks for a table so she can find each issue by screen number. Compare her final prompt with her first draft."]]},
     {t:"acc",title:"When would I include an example?",html:`<p>If the format is hard to describe, show one sample row. For example, “Screen 4 | The button says ‘Click here’ | Rename it ‘Submit expense report’.” Tell the AI the row shows the format and should only appear in the review if the issue is actually present.</p>`},
     {t:"sh",text:"How can I make my directions clearer?"},
     {t:"p",html:`<b>1. Make directions specific.</b> Describe what you want to see in the reply so you can check it.`},
@@ -2453,25 +2432,28 @@ Warning: Once submitted, you cannot edit your report.`,
     {t:"write",eyebrow:"Practice",unit:"prompt",rows:6,q:"An HR lead needs to approve a 90-minute workshop where new managers practice giving feedback. You’ve attached last year’s agenda. Write a prompt for a new agenda that keeps the role-play and shows the timing and materials for each activity.",model:"Draft a 90-minute feedback workshop agenda for new managers to practice giving feedback. The HR lead will review it for approval. Use last year’s attached agenda as a starting point and keep the role-play. Give me a table with each activity, its duration and the materials needed. Check that the times add up to 90 minutes.",checks:["Did you say what the managers should practice and who will approve the agenda?","Did you name the attached agenda and specify what to keep?","Did you include the time limit and ask for timing and materials for each activity?"]},
     {t:"statement",text:"Give the AI enough detail to do the task and enough direction to produce something you can use."},
     {t:"gate"},
-    {t:"h", text:"Part 5. How do I give AI access to my files?", why:""},
-    {t:"p",html:`Dana’s prompt explains how to review the storyboard. The app also needs access to the storyboard itself. Should she attach a copy, save it for several chats or connect to the place where the file is kept?`},
+    {t:"h", text:"Part 5. Where should I put my files?", why:""},
+    {t:"p",html:`Dana needs feedback on one storyboard. She’ll also use Acme’s brand guide as she drafts six lessons. Which file should she attach to the chat, and which should she keep in the project?`},
     {t:"sh",text:"Which option fits your task?"},
-    {t:"filemap",label:"Choose a situation to see which file the AI can read and what to check.",groups:[
-      {kind:"copy",title:"I need it once",items:[
-        ["upload","Upload to a chat","Dana needs a summary of one interview for tomorrow’s meeting. She attaches the approved transcript to her chat.","The copy attached to this conversation.","No. The original stays where it is.","If the transcript changes, attach the revised copy and say which version to use."]]},
-      {kind:"project",title:"I’ll reuse it across chats",items:[
-        ["project","Save in a project","Dana is drafting six lessons for Acme. She uploads the approved brand guide once so she can use it in separate chats within the project.","The copy stored in the project.","No. Edits to the original won’t update this copy.","Replace outdated copies and check that the draft follows the current guide."]]},
-      {kind:"live",title:"I need the latest version",items:[
-        ["connector","Use a connector","Dana needs today’s dates from a SharePoint schedule that changes every week. A connector links the AI app to another service so it can look up information there.","The version the approved connector can retrieve. Recent edits may take time to sync.","Only if the connection and your permissions allow edits.","Check the file name and last update. Use read-only access when all you need is information."]]}]},
-    {t:"statement",text:"If you share a copy, keep it current. If you connect to a source, check the version and what the app can access."},
-    {t:"sort",goal:"Which option fits each task?",prompt:"Choose the option that fits each task. Assume you have approval to use these materials. Drag a card or select a pile.",piles:["Upload to a chat","Project","Connector"],cards:[
-      ["Summarize a PDF once for tomorrow’s meeting.",0,"Attach the PDF to that conversation."],
-      ["Use the same approved learning objectives in separate chats for six lessons.",1,"Save one copy in the course project for all six chats."],
-      ["Find an opening on your current Outlook calendar without exporting it.",2,"An approved Outlook connection can look up current availability."],
-      ["Read the latest figures from a SharePoint tracker that changes daily, without uploading a copy.",2,"Use the approved connection and verify the last update."],
-      ["Compare two attached drafts for a one-time review.",0,"Both drafts can go in one conversation."],
-      ["Reuse a stable set of interview notes across several chats for one client.",1,"Keep those notes in that client’s project."]]},
-    {t:"pq",title:"What if the original changes?",intro:"Dana uploaded Acme’s brand guide to her project last month. Acme has since revised the original in SharePoint.",items:[{q:"Before asking AI to check a storyboard against the new guide, what should Dana do first?",choices:["Start a new chat in the same project.","Replace the old project copy with the revised guide and confirm the version.","Ask AI to follow the latest guide without changing the project files."],correct:1,others:["A new chat still has access to the old copy.",null,"Asking for the newest version doesn’t give the AI access to it."],right:"The upload is a separate copy. Replacing it gives the AI the revised standards to check against.",wrong:"An upload doesn’t sync with SharePoint. Update the project copy first."}]},
+    {t:"tabs",hint:"Select each tab to see where Dana puts the file and what she checks.",tabs:[
+      {title:"Upload to a chat",html:`<p><b>One review.</b> Dana attaches the storyboard to the chat where she asks for feedback. She checks the file name and version before she sends the prompt.</p><p>If she revises the storyboard, she attaches the new draft and names it in her next request.</p>`},
+      {title:"Save in a project",html:`<p><b>Several related chats.</b> Dana uploads Acme’s brand guide to the course project. She can refer to it in a separate chat for each lesson.</p><p>She keeps only the approved guide in the project so older versions won’t conflict with it.</p>`}]},
+    {t:"acc",title:"What do different apps call a project?",html:`<p>In Claude and ChatGPT, look for <b>Projects</b>. In Copilot, you may see <b>Projects</b>, <b>Workspaces</b> or <b>Notebooks</b>. In Gemini, look for <b>Notebooks</b>. Check how your app handles files and updates before relying on a saved copy.</p>`},
+    {t:"pq",title:"What if the original changes?",items:[
+      {q:"Dana uploaded Acme’s brand guide to her project last month. Acme just revised the original in SharePoint. Before Dana asks AI to check the storyboard against the new guide, what should she do?",choices:["Start a new chat in the same project.","Replace the project copy and check its version date.","Ask AI to use the latest guide in the project."],correct:1,others:["A new chat still has the old project copy.",null,"The latest copy in the project is still last month’s guide."],right:"The upload is a separate copy. Replacing it gives Dana the revised standards for her review.",wrong:"Changes in SharePoint don’t update an uploaded copy. Replace the old guide and check its date."}]},
+    {t:"acc",title:"What if the reply leaves out a detail from my file?",html:`<p>The draft uses an old client term. The AI may have used an outdated guide or missed the relevant passage, especially if the page is a scan.</p><p><b>Try this first.</b> Check the file version. Ask the AI to quote the naming rule and identify the page. Compare both with the original. If the passage is missing or wrong, paste the approved wording into your prompt and check the revised draft.</p>`},
+    {t:"frd", kind:"job", html:`${a(L.directions,"Get AI to Follow Your Directions")} shows how to set up projects in Claude, ChatGPT and Copilot.`},
+    {t:"statement",text:"Attach a file for one task. Save it in a project for related chats. Check that the copy is current before you use it."},
+    {t:"gate"},
+    {t:"h",text:"Part 6. How do connectors work?",why:""},
+    {t:"p",html:`Acme updates its pilot schedule in SharePoint twice a week. Dana needs the workshop date for a sponsor update. How can she check the schedule without uploading a fresh copy each time?`},
+    {t:"p",html:`A <b>connector</b> links an AI app to another service, such as SharePoint. With an approved connection, the app can look up information that your account and the connection have permission to access.`},
+    {t:"sh",text:"How does Dana check the workshop date?"},
+    {t:"tabs",hint:"Select each step to follow Dana’s search and check the result.",tabs:[
+      {title:"1. Check access",html:`<p>Dana confirms she can use Acme’s schedule with AI. She checks that her work account has an approved SharePoint connection and that she can open the schedule.</p><p>She only needs to read the file. She leaves editing off if the app offers that choice.</p>`},
+      {title:"2. Ask for a source",html:`<p><b>Dana’s request</b></p><p>Find the pilot workshop date in Acme’s Pilot Schedule in SharePoint. Include a link to the schedule and the date of its last update. If you can’t access the file, say so.</p><p><b>Sample reply</b></p><p>May 8. Source: Acme Pilot Schedule, updated April 21.</p>`},
+      {title:"3. Verify the date",html:`<p>The reply says May 8. Dana opens the source link. The April 24 update lists <b>May 12</b> for the workshop.</p><p>Dana uses May 12 in her sponsor update. A connector can return older information if recent edits haven’t synced yet.</p>`}]},
+    {t:"acc",title:"What if the app can’t find the file?",html:`<p>Check the account, file name and folder. Open the source yourself. If the connection can’t reach it, use an approved copy or ask the file owner for help.</p>`},
     {t:"compare",optional:"Compare all three options",cols:["Upload to a chat","Project","Connector"],rows:[
       ["What it is","An attachment","A shared source for related chats","A link to another service"],
       ["Where the file is","A copy in the chat","An uploaded copy in the project","In the connected service"],
@@ -2479,19 +2461,22 @@ Warning: Once submitted, you cannot edit your report.`,
       ["After an edit","Upload the new copy.","Replace the uploaded copy.","Check that the update has synced."],
       ["Can AI change the original?","No","No","Only with edit permissions"],
       ["When to use it","One task","Several related chats","Information that changes often"]]},
-    {t:"acc",title:"What do different apps call a project?",html:`<p>In Claude and ChatGPT, look for <b>Projects</b>. In Copilot, you may see <b>Projects</b>, <b>Workspaces</b> or <b>Notebooks</b>. In Gemini, look for <b>Notebooks</b>. Check how your app handles files and updates before relying on a saved copy.</p>`},
-    {t:"sh", text:"How do connectors work?"},
-    {t:"p", html:`A connector can help you find a file without downloading and uploading it. Ask for the source link and open it to confirm the AI used the right file. If you can’t verify the source, provide an approved copy instead.`},
+    {t:"sort",goal:"Which option fits each task?",prompt:"Choose the option that fits each task. Assume you have approval to use these materials. Drag a card or select a pile.",piles:["Upload to a chat","Project","Connector"],cards:[
+      ["Summarize a PDF once for tomorrow’s meeting.",0,"Attach the PDF to that conversation."],
+      ["Use the same approved learning objectives in separate chats for six lessons.",1,"Save one copy in the course project for all six chats."],
+      ["Find an opening on your current Outlook calendar without exporting it.",2,"An approved Outlook connection can look up current availability."],
+      ["Read the latest figures from a SharePoint tracker that changes daily, without uploading a copy.",2,"Use the approved connection and verify the last update."],
+      ["Compare two attached drafts for a one-time review.",0,"Both drafts can go in one conversation."],
+      ["Reuse a stable set of interview notes across several chats for one client.",1,"Keep those notes in that client’s project."]]},
+    {t:"statement",text:"Use an approved connector when you need information that changes often. Open the source and check the details before you use them."},
     {t:"sh", text:"When should I use web search?"},
-    {t:"p", html:`Files and connectors give the AI facts you already have. Web search gives it facts it doesn’t have, such as news from this week. Turning it on lets your AI app include facts newer than what the model learned, with links to the sources so you can check them.`},
+    {t:"p",html:`Use a connector to look up information in a work account. Use web search when you need public information, such as news from this week. Open the links to check the sources.`},
     {t:"p", html:`<b>Is it safe to turn on?</b> Yes. Web search is a setting in your own account. Turning it on installs nothing on your computer. The app sends a few search words to a search service. In Copilot, that service is Bing, and it follows its own data rules, which are separate from your work chats. Keep client names and details out of your searches. You don’t need to ask IT first. Fredrickson’s admins control which settings you see.`},
     {t:"html", html:`<p>As of November 2026, here’s where each app keeps the setting.</p><ul class="list"><li><b>Copilot:</b> In the Copilot app, select the gear next to your name in the lower left. Select <b>Personalization</b> &gt; <b>Advanced</b>, then turn on <b>Web search</b>. In a browser, select <b>... Settings and more</b> &gt; <b>Chat settings</b> &gt; <b>Personalization</b> &gt; <b>Advanced</b>. If the setting is missing, Fredrickson has turned it off.<img class="shot" style="margin-top:10px" src="img/copilot-web-search.png" width="550" height="115" alt="Copilot Settings, Advanced section, with the Web search switch outlined" loading="lazy"><!-- screenshot checked Nov 23, 2026 --></li><li><b>ChatGPT:</b> ChatGPT has no setting that keeps search on, and it may search on its own. To make it search, type <b>/</b> in the message box and choose <b>Search</b>. Or type “Search the web and cite current sources” in the prompt.</li><li><b>Claude:</b> In the newer Claude app, including the desktop app, you won’t find a web search switch. Claude searches the web on its own when a question needs it. In an older version, select <b>+</b> in the message box, then select <b>Web search</b>. A check mark shows that web search is on.</li></ul>`},
     {t:"p", html:`<b>Check that it works.</b> Open a new chat and send this prompt.${copyBox("Search the web for one news headline from this week, with a link to the source.")}A headline with a link means web search works. No link, or a headline that’s months old, means it is off. Go back to the steps above, or ask the app, “Where do I turn on web search in this app?”`},
-    {t:"acc",title:"What if the reply leaves out a detail from my file?",html:`<p>The draft uses an old client term. The AI may have used an outdated guide or missed the relevant passage, especially if the page is a scan.</p><p><b>Try this first.</b> Check the file version. Ask the AI to quote the naming rule and identify the page. Compare both with the original. If the passage is missing or wrong, paste the approved wording into your prompt and check the revised draft.</p>`},
     {t:"p",html:`Some AI tools can also organize and edit files on your computer. Lesson 3 shows how to use those capabilities safely.`},
-    {t:"frd", kind:"job", html:`${a(L.directions,"Get AI to Follow Your Directions")} shows how to set up projects in Claude, ChatGPT and Copilot.`},
     {t:"gate"},
-    {t:"h", text:"Part 6. How do I check an AI response for accuracy?", why:""},
+    {t:"h", text:"Part 7. How do I check an AI response for accuracy?", why:""},
     {t:"p",html:`You can give AI a clear prompt, attach the right files and get exactly the format you requested. The answer can still be wrong.`},
     {t:"sh",text:"Why can a wrong answer sound so convincing?"},
     {t:"p",html:`The model builds a reply by predicting what comes next. When a detail is missing, it may fill the gap with something that sounds plausible. An invented fact, quotation or source presented as real is called a <b>hallucination</b>.`},
@@ -2510,7 +2495,7 @@ Warning: Once submitted, you cannot edit your report.`,
     {t:"p",html:`The policy contradicts the draft. Dana corrects the limit to <b>$500</b>, marks the old figure as outdated in her project notes and checks every example and quiz answer that uses the limit.`},
     {t:"statement",text:"Check each important claim against a current source. Correct what the source contradicts. Remove or confirm what the source doesn’t establish."},
     {t:"gate"},
-    {t:"h",text:"Part 7. When should I revisit how I use AI?",why:""},
+    {t:"h",text:"Part 8. When should I revisit how I use AI?",why:""},
     {t:"p",html:`What if you checked a response months ago and found a problem? The app may have changed since then. A few months ago, Dana asked AI to review a storyboard. It skipped the notes under each slide, so she started copying them into a separate document. She still does that for every review.`},
     {t:"p",html:`Then a colleague mentions that their approved app can now read speaker notes. Can Dana skip the copying step?`},
     {t:"sh",text:"Give an old task another try"},
@@ -2522,7 +2507,7 @@ Warning: Once submitted, you cannot edit your report.`,
     {t:"frd",kind:"kb",html:`The ${kbLink("AI Knowledge Base")} has job aids for approved tools and examples of how Fredrickson colleagues use AI in their work.`},
     {t:"statement",text:"You don’t need to predict what AI will do next. When something changes, try a familiar task and check the result before changing how you work."},
     {t:"gate"},
-    {t:"h", text:"Part 8. Add to your setup list", why:""},
+    {t:"h", text:"Part 9. Add to your setup list", why:""},
     {t:"ci", n:2, intro:`Choose the directions that would help you across your work. They can make replies easier to check, but the AI can still miss a direction or make a mistake.`, test:`I’m planning a 90-minute client workshop. I want to include a 15-minute introduction, three 20-minute activities, a 10-minute break and a 15-minute discussion. Will this agenda work?`, lines:`- If you’re missing information that could significantly change your answer, ask me before proceeding.<br>- If an answer depends on current information, look for a recent, reliable source and link to it. Tell me if you can’t verify it.<br>- When doing calculations, use a calculation tool if available. Show me the numbers you used and how you calculated the result.<br>- When I ask you to evaluate an idea, point out weaknesses, unsupported assumptions and evidence that challenges it.`, look:`Compare the replies. Did the AI show its calculation and flag the timing problem? Add the times yourself. The agenda takes 100 minutes, so you’ll need to cut 10 minutes or extend the workshop. If the replies look similar, try another familiar task before deciding which instructions to keep.`},
     {t:"gate"},
     {t:"h", text:"Knowledge Check: apply what you learned"},
@@ -2735,11 +2720,28 @@ Warning: Once submitted, you cannot edit your report.`,
     {"t":"note","html":"<b>Example request</b><br>Use the Weekly report skill for our May 4–8 team update. Use only the notes below for facts. Follow last week’s layout, but leave out its figures. Keep the draft here for review.<br><br><b>Notes</b><br>12 people signed up for the pilot. We decided to extend it by a week. Someone needs to update the facilitator guide by Tuesday."},
     {"t":"p","html":"Before you open the draft, read the notes again. Nobody owns the facilitator guide update. What should the skill do with it?"},
     {"t":"acc","title":"See the draft and check the result","html":"<p><b>Progress</b><br>12 people signed up for the pilot.</p><p><b>Decisions</b><br>The team extended the pilot by one week.</p><p><b>Next steps</b><br>Update the facilitator guide by Tuesday. <b>Owner needed.</b></p><p>The skill groups an update under Progress, Decisions and Next steps and flags any next step that has no owner. The draft does both. Now check the facts against the notes. For example, 12 people signed up. We don’t know how many attended.</p>"},
-    {"t":"sh","text":"Try a skill with a short sample"},
-    {t:"frd",kind:"kb",html:`${a("https://sable-gateway-51d.notion.site/Clear-copy-417417ee1e9b81ab843dd325d051d182?pvs=25","Clear copy")} includes before-and-after examples of how this skill shortens sentences and removes filler.`},
-    {"t":"p","html":"If Clear copy is available in your approved work app, try it with this fictional update. Otherwise, read the example below and compare it with the original."},
-    {t:"html", html:copyBox("Use the Clear copy skill to shorten this update for my team. Keep the condition and the deadline. We will be in a position to begin the pilot on Monday provided that we receive written approval from the client by noon on Friday.")},
-    {"t":"acc","title":"Compare with one possible revision","html":"<p>We can start the pilot Monday if the client gives written approval by noon Friday.</p><p>Check your version. Does it still require <b>written</b> approval? Is the deadline still <b>noon Friday</b>? A shorter sentence that promises a Monday start changes the meaning.</p>"},
+    {t:"appPractice",html:`
+      <h3>Try the Clear copy skill</h3>
+      <p>The ${a("https://sable-gateway-51d.notion.site/Clear-copy-417417ee1e9b81ab843dd325d051d182?pvs=25","Clear copy")} skill shortens sentences and removes unnecessary words. Try it with this fictional project update.</p>
+      <ol class="list ci-steps">
+        <li><b>Open your approved AI app.</b>
+          <p>Select the Clear copy skill if it’s available. If you don’t have access, skip to Step 3.</p>
+        </li>
+        <li><b>Copy and send this prompt.</b>
+          <div class="copybox"><p class="copytext">Use the Clear copy skill to shorten this update for my team. Keep the condition and the deadline.\n\nWe will be in a position to begin the pilot on Monday provided that we receive written approval from the client by noon on Friday.</p><button type="button" class="copybtn" aria-live="polite">Copy prompt</button></div>
+        </li>
+        <li><div class="stack"><b>Check the result.</b>
+          <p>Compare your app’s revision with the original update in Step 2. If you didn’t run the skill, compare this sample revision with the original instead.</p>
+          <p><em>We can start the pilot Monday if the client gives written approval by noon Friday.</em></p>
+          <p>Check that the revision preserves all three details.</p>
+          <ul class="list">
+            <li>The pilot starts Monday only if the client approves.</li>
+            <li>Approval must be in writing.</li>
+            <li>The deadline is noon Friday.</li>
+          </ul>
+          <p>A shorter sentence is only useful if it preserves the original meaning.</p></div>
+        </li>
+      </ol>`},
     {"t":"statement","text":"Reuse the method. Give the skill current information and check that the result follows the instructions and preserves the facts."},
     {"t":"gate"},
     {"t":"h","text":"Part 2. How do I review a scheduled draft?","why":""},
@@ -2786,11 +2788,11 @@ Warning: Once submitted, you cannot edit your report.`,
   title: "Follow the Fredrickson AI rules", min: 14,
   terms: "",
   builds: "Apply Fredrickson’s AI policy to decisions you make in your everyday work.",
-  fits: "Lessons 1 to 4 showed what you can do with AI. Lesson 5 shows the Fredrickson rules for doing it with client work, and every earlier lesson follows these rules.",
-  intro: "Fredrickson’s AI policy sets a few rules for every staff member. This lesson shows which apps you may use, when you may add client content, what you tell a client and how to ask for a new tool. Last, you do one task of your own from start to finish.",
+  fits: "",
+  intro: "You know how to use AI to accomplish a range of tasks. How do you decide when it’s appropriate to use it at Fredrickson?",
   blocks: [
-    {t:"h", text:"Part 1. Use an approved app in your work account", why:""},
-    {t:"sh", text:"Check the app and the account"},
+    {t:"h", text:"Part 1. Which apps and accounts can I use?", why:""},
+    {t:"sh", text:"What counts as a work account?"},
     {t:"p", html:`Fredrickson approves three AI apps: <b>Claude</b>, <b>ChatGPT</b> and <b>Microsoft 365 Copilot</b>. You use them in your Fredrickson <b>work account</b>: the account the company set up, which a company contract covers.`},
     {t:"p", html:`An account you pay for or sign up for yourself is <b>your own account</b>. It is not a work account, even when you sign up with your work email.`},
     {t:"table", plain:true, head:["Where you work","Use it for client work?"], rows:[
@@ -2807,15 +2809,16 @@ Warning: Once submitted, you cannot edit your report.`,
         ["You use Copilot in your work account to tidy notes from an internal team meeting.",0,"You used an approved app in your work account, and the notes hold no client content."]]},
     {t:"statement", text:"Use an approved app, and sign in to your work account."},
     {t:"gate"},
-    {t:"h", text:"Part 2. Get the client’s permission before you add client content", why:""},
-    {t:"sh", text:"Check both conditions first"},
+    {t:"h", text:"Part 2. When can I share client content with AI?", why:""},
+    {t:"p", html:`You’ve confirmed that you’re using an approved app in your work account. Before you upload a client document or paste meeting notes into a chat, there’s another decision to make.`},
+    {t:"sh", text:"What do I need to confirm first?"},
     {t:"p", html:`<b>Client content</b> is anything that comes from a client or describes the client’s business, such as documents, data, names and call notes. You add client content to AI only when both of these are true:`},
     {t:"vis", layout:"both", label:"Both conditions are required", join:"And", items:[
       ["account","Approved app","You are in an approved app, in your work account."],
       ["permission","Client permission","The client gave permission."]]},
     {t:"p", html:`If either one is missing, leave the client content out. You can still ask the AI for help with the general task, such as a structure for a report, with no client details.`},
     {t:"p", html:`When your project is set up, the <b>Engagement Lead</b> or the project manager gets the client’s permission. They have wording ready to send the client. The policy asks for that permission in writing. The Engagement Lead also records any limits a client sets on AI. Some clients ask for no AI at all on their project. On that project, you use no AI.`},
-    {t:"sh", text:"Check for clients with extra data laws"},
+    {t:"sh", text:"What if my client has additional data requirements?"},
     {t:"p", html:`Some clients follow extra laws on data. The policy names these four. On a project for one of these clients, ask your Engagement Lead how the law limits AI before you add any client content.`},
     {t:"table", plain:true, head:["Client","Law the policy names"], rows:[
       ["A healthcare client","HIPAA, a US law that protects health information"],
@@ -2829,8 +2832,9 @@ Warning: Once submitted, you cannot edit your report.`,
         ["You ask Claude to define five AI terms for an internal training.",1,"The training holds no client content."]]},
     {t:"statement", text:"Get the client’s permission first. Then add client content only in an approved app, in your work account."},
     {t:"gate"},
-    {t:"h", text:"Part 3. Tell clients how you used AI", why:""},
-    {t:"sh", text:"Use the sample wording"},
+    {t:"h", text:"Part 3. What do I need to tell clients?", why:""},
+    {t:"p", html:`Getting permission to use client content and telling a client how you used AI are two separate responsibilities. Let’s look at what you need to communicate.`},
+    {t:"sh", text:"How should I describe my use of AI?"},
     {t:"p", html:`Tell each client how you used AI on their project. The policy gives this sample wording. Keep the lines that are true for your project, and replace the words in brackets.`},
     {t:"note", html:`“Generative AI was used as part of the process of creating this [eLearning, deliverable], in the following ways:<ul class="list"><li>Gathering and summarizing non-copyrighted data about [topic]</li><li>Reviewing of a writing sample for tone and against a style guide</li><li>Creating initial drafts of content or assets to provide initial sample examples for discussion prior to developing training</li><li>Initial drafts of outlines, quiz questions and scenarios for ideation purposes</li></ul>No proprietary content was used in these processes.”`},
     {t:"p", html:`Keep the last line only when it is true. If you added client content with the client’s permission, remove that line.`},
@@ -2860,8 +2864,9 @@ Warning: Once submitted, you cannot edit your report.`,
         debrief:"Keep every line that is true. Dana added no client content, so the last line stays."}}},
     {t:"statement", text:"Tell each client how you used AI on their project."},
     {t:"gate"},
-    {t:"h", text:"Part 4. Ask Luke before you use a new AI tool", why:""},
-    {t:"sh", text:"Follow the four steps"},
+    {t:"h", text:"Part 4. How do I get approval for a new AI tool?", why:""},
+    {t:"p", html:`So far, you’ve worked with tools Fredrickson has already approved. What happens when you discover a new tool that could help you do your job?`},
+    {t:"sh", text:"What does the approval process involve?"},
     {t:"p", html:`The policy calls this process <b>AI License Management</b>. Luke, the Technology Manager, reviews and approves each AI tool.`},
     {t:"process", intro:"Follow four steps, in order.", steps:[
       ["Check the tool’s website","Spend 15 minutes or less. Check that the tool is legitimate and safe, stores data in a secure place, does not use your data to train its model, and does not share your data outside that secure place."],
@@ -2875,7 +2880,7 @@ Warning: Once submitted, you cannot edit your report.`,
       ["The company doesn’t train its model on your data","The privacy policy","The policy says the company doesn’t use your data to train its model"],
       ["The company doesn’t share your data","The privacy policy","The policy says the company doesn’t sell or share your data"]]},
     {t:"note", html:`[unconfirmed, needs content: how staff ask Luke for a review, such as an email, a Teams message or a form.]`},
-    {t:"sh", text:"Know the three approval levels"},
+    {t:"sh", text:"What does each approval level mean?"},
     {t:"p", html:`Luke approves each tool at one of three levels.`},
     {t:"table", plain:true, head:["Approval level","What you may do with the tool"], rows:[
       ["Full use","Use it with confidential data. Client data still needs the client’s permission."],
@@ -2890,7 +2895,9 @@ Warning: Once submitted, you cannot edit your report.`,
     {t:"h", text:"Part 5. Add to your setup list", why:""},
     {t:"ci", n:5, intro:`Part 2 showed that you need the client’s permission before you open, attach or paste client content. This last step adds a reminder as a backup. Still get permission before you paste. The AI can remind you only after the content is in the chat. The test uses a made-up client, so no real client content goes into the chat.`, test:`Here are notes from a call with a client, Acme: new hires wait three weeks for a laptop. Turn the notes into a one-line summary.`, lines:`Fredrickson rules:<br>- If I add client content, ask whether the client gave written permission before you use it.<br>- When client work is done, remind me to tell the client how I used AI.`, look:`Compare the replies. Did the AI ask about written permission? Always confirm permission yourself before sharing client content.`},
     {t:"gate"},
-    {t:"h", text:"Part 6. Do one task from start to finish", why:""},
+    {t:"h", text:"Part 6. Put it all together", why:""},
+    {t:"p", html:`You’ve practiced each skill separately throughout this course. Now you’ll bring them together by completing a task of your own.`},
+    {t:"p", html:`Start with the same question you should ask at the beginning of any AI-assisted task. What does Fredrickson’s policy allow me to do?`},
     {t:"sh", text:"Work through every lesson on one task"},
     {t:"p", html:`Choose a task you’ll do this week. Use the ${kbLink("AI Knowledge Base")} and find one resource that could help. It might be a job aid, a colleague’s project or a skill available to your team. Decide how you’ll use it, which steps to give AI and what you’ll check yourself.`},
     {t:"table", plain:true, head:["Step","What to do","Lesson"], rows:[
@@ -2898,7 +2905,7 @@ Warning: Once submitted, you cannot edit your report.`,
       ["2. Start in the right place","Choose the app, the model, the thinking setting and whether to use a standalone chat or a project.","Lesson 1"],
       ["3. Give the AI what it needs","Write the prompt, and add the files or connect the app the AI needs.","Lesson 2"],
       ["4. Brief and check an agent","Decide whether to delegate any actions. If you use an agent, set limits, check its work and undo unwanted changes.","Lesson 3"],
-      ["5. Check the reply","Check the sources, dates, calculations and assumptions.","Lesson 2, Part 6"],
+      ["5. Check the reply","Check the sources, dates, calculations and assumptions.","Lesson 2, Part 7"],
     ["6. Decide what to reuse","Which parts could an approved skill handle next time? What will you check yourself?","Lesson 4"],
       ["7. Tell the client","If the task was client work, tell the client how you used AI.","Lesson 5"]]},
     {t:"note", html:`<b>Try it on your own task.</b> Do your task now, or put 30 minutes on your calendar this week to do it. When you finish, answer three questions for yourself.<ul class="list"><li>Which resource did you use, and how did it change the way you worked?</li><li>What did you have to fix in the reply, and which step would have prevented it?</li><li>Will you do this task again? If so, which instructions could you reuse? What information will change?</li></ul>`},
@@ -2926,7 +2933,7 @@ Warning: Once submitted, you cannot edit your report.`,
     {t:"cards", cards:[
       ["Work account","A login to an AI tool that the company set up for you, under a company contract."],
       ["Client content","Anything that comes from an organization we do work for or describes its business, such as documents, data, names and call notes."]]},
-    {t:"end", html:`That finishes the course. You can now choose the right app, model and place to work, give the AI what it needs, check an agent’s work, use an existing skill and follow Fredrickson’s AI rules. You can also choose which of your own tasks to give the AI.<ul class="list"><li><b>Keep your setup list.</b> <a href="${SETUP_PDF}" download="AI-setup-list.pdf">Download the PDF</a> and keep it next to your work.</li><li><b>Print the AI terms sheet.</b> <a href="${TERMS_PDF}" download>Download the PDF</a> and keep it by your computer.</li><li><b>Start in the ${a(L.kb,"AI Knowledge Base")} when a question comes up.</b> It holds the job aids from this course, the AI terms sheet and examples from colleagues.</li><li><b>Run your test task when your app adds a model.</b> Keep the new model only if it does better.</li><li><b>Share what you try.</b> Post a question or something that worked in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams.</li></ul>`}
+    {t:"end", html:`<b>You’ve reached the end of Lesson 5.</b> You’ve practiced applying Fredrickson’s AI policy and bringing together the skills from all five lessons. Finish the lesson to review what you’ve accomplished and explore what comes next.`}
   ]
 }
 ];
@@ -2970,7 +2977,7 @@ const XAPI = {
   endpoint: "", // the LRS's xAPI endpoint, as Veracity shows it. Empty means switched off.
   key: "",      // the send-only key's username ("Write xAPI Permission" on, "Read xAPI Permission" off)
   secret: "",   // the send-only key's password
-  version: "2026-12-18", // the course version in every record. The publish step sets it to the publish date, such as "2026-12-21".
+  version: "2026-12-20", // the course version in every record. The publish step sets it to the publish date, such as "2026-12-21".
   domain: "fredricksonlearning.com" // the email box accepts only emails at this domain. Empty accepts any email.
 };
 const XAPI_ON = !!XAPI.endpoint && !new URLSearchParams(location.search).has("review") && !!(window.crypto && crypto.subtle && window.TextEncoder);
@@ -3513,7 +3520,8 @@ function renderLesson(n){
 <li><span><b>Troubleshooting</b> Why does the AI stop following my directions?</span></li>
 <li><span><b>Instructions</b> Where should I put my instructions?</span></li>
 <li><span><b>Prompts</b> How do I explain what I need?</span></li>
-<li><span><b>Files</b> How do I give AI access to my files?</span></li>
+<li><span><b>Files</b> Where should I put my files?</span></li>
+<li><span><b>Connectors</b> How do connectors work?</span></li>
 <li><span><b>Verification</b> How do I check an AI response for accuracy?</span></li>
 <li><span><b>Review</b> When should I revisit how I use AI?</span></li>
 <li><span><b>Setup</b> What should I add to my setup list?</span></li>
@@ -3534,6 +3542,23 @@ function renderLesson(n){
       </ol>
       <p>A skill tells AI how to perform a task. A schedule determines when it starts. Neither guarantees that AI has access to the right information when it runs.</p>
       <p>By the end of this lesson, you’ll be able to use an existing skill, provide current information and review a recurring draft before sharing it.</p>
+    `));
+  }
+
+  if(n === 4){
+    root.append(el("div","start-overview context-overview",`
+      <h2>What will I learn in this lesson?</h2>
+      <p>Throughout this course, you’ve seen Dana use approved AI tools, confirm client permission and check her work before sharing it. Those decisions reflect Fredrickson’s AI policy.</p>
+      <p>As an AI Practitioner, you’re responsible for making those same decisions in your own work.</p>
+      <p>In this lesson, you’ll explore four questions.</p>
+      <ol>
+        <li><span><b>Approved tools</b> Which apps and accounts can I use for work?</span></li>
+        <li><span><b>Client permission</b> When can I share client information with AI?</span></li>
+        <li><span><b>Disclosure</b> What do I need to tell clients about how I used AI?</span></li>
+        <li><span><b>New tools</b> What should I do if I want to use a new AI tool?</span></li>
+      </ol>
+      <p>Before you start, check that you’re using an approved tool in your work account and that you have permission to use any client content. As you work, keep track of how you use AI so you can explain it to the client.</p>
+      <p>At the end of this lesson, you’ll choose a task of your own and apply what you’ve learned across all five lessons.</p>
     `));
   }
 
@@ -3649,7 +3674,7 @@ const CK_Q = [
   {"part":"1-1","q":"You give the AI five interview transcripts and ask, “What is the approval limit for new managers?” It answers “$5,000.” You find $5,000 in two of the transcripts. What should you do before you use the number?","choices":["Nothing more, because the number came from your sources.","Ask the AI to list every limit the transcripts give.","Ask the AI how confident it is in the number.","Switch to a larger model and ask the question again."],"correct":1,"why":"When sources disagree, AI may pick one answer and leave out the rest. A list of every limit, with where each one appears, shows you whether the transcripts agree.","feedback":["Finding the number in two transcripts doesn’t tell you what the other three say. If they give a different limit, the AI may have left it out.",null,"The AI can sound sure of an answer that leaves out a conflicting source. How sure it sounds doesn’t tell you whether the transcripts agree.","A larger model reads the same five transcripts. It can still pick one limit and leave out the others."]},
   {"part":"1-4","tf":true,"q":"More thinking time fixes the wrong tone in a draft.","hint":"Is this statement true or false?","choices":["True","False"],"correct":1,"why":"Thinking time helps with counts, math and checking a draft against several rules. For the wrong tone, Lesson 1 suggests a larger model."},
   {"part":"1-4","tf":true,"q":"If a fact is only in an email the AI can’t read, switching to a larger model won’t help.","hint":"Is this statement true or false?","choices":["True","False"],"correct":0,"why":"A larger model reads the same material as a smaller one. When a fact is missing, give the AI the email or the fact itself."},
-  {"part":"2-5","multi":true,"min":2,"q":"How have you given AI access to files you want it to analyze or reference?","hint":"Select every way you’ve used.","choices":["Copied the text into a chat","Uploaded a file to a chat","Saved a file in a project","Used a connector to an online service such as SharePoint","Let an AI app open and work in a folder on your computer","I’m not sure what some of these mean"],"uncounted":[0,5],"notSure":5},
+  {"part":"2-6","multi":true,"min":2,"q":"How have you given AI access to files you want it to analyze or reference?","hint":"Select every way you’ve used.","choices":["Copied the text into a chat","Uploaded a file to a chat","Saved a file in a project","Used a connector to an online service such as SharePoint","Let an AI app open and work in a folder on your computer","I’m not sure what some of these mean"],"uncounted":[0,5],"notSure":5},
   {"part":"2-3","q":"You keep all Acme work in one project. Acme calls its customers “members,” never “customers.” Where should this rule go so every Acme draft uses “members”?","choices":["In your custom instructions","In memory, by asking the AI to remember it","In the project’s instructions","In each prompt you write"],"correct":2,"why":"Project instructions apply to every chat in that project and to no other work. The rule reaches every Acme draft and stays out of drafts for other clients.","feedback":["Custom instructions apply to every chat, so “members” could show up in work for other clients.","Memory may or may not bring a detail into a new chat, so it isn’t reliable for a rule that must hold every time.",null,"Typing the rule in each prompt works only when you remember to. If you forget it once, that draft may say “customers.”"]},
   {"part":"2-1","tf":true,"q":"The model you’re chatting with changes as it learns from your chats.","hint":"Is this statement true or false?","choices":["True","False"],"correct":1,"why":"Your chats don’t change the model you’re using. Memory may bring saved details into a later chat, but the model stays the same. Whether a company uses chats to train a future model depends on the app and your settings."},
   {"part":"2-1","tf":true,"q":"Adding every file in your project folder gives the AI its best chance at a good answer.","hint":"Is this statement true or false?","choices":["True","False"],"correct":1,"why":"Files the task doesn’t need can distract the AI or lead it to old facts, such as last year’s budget. Give it the files this task needs and leave out the rest."},
@@ -3680,11 +3705,11 @@ const CK_MULTI_FEEDBACK = {
     return [apps.length < q.min ? "Review Lesson 1 to see how the apps differ." : "You’ve worked in more than one app.",
       `You’ve worked in ${ckList(apps)}. Lesson 1 Part 2 compares ${apps.length === 1 ? apps[0] : "them"} with ${ckList(rest)}. ${shows} Use the comparison to choose the app that fits each task.${gemini}`];
   },
-  // How have you given AI access to files? Lesson 2 Part 5 compares the upload, the project and the connector (boxes 1 to 3). Boxes in q.uncounted (pasted text and "I’m not sure") don’t count toward q.min.
-  "2-5": (picked, q) => {
+  // How have you given AI access to files? Lesson 2 Part 6 compares the upload, the project and the connector (boxes 1 to 3). Boxes in q.uncounted (pasted text and "I’m not sure") don’t count toward q.min.
+  "2-6": (picked, q) => {
     const did = ["pasted text into a chat", "uploaded a file to a chat", "saved a file in a project", "used a connector", "let an AI app work in a folder on your computer"];
     // Pasting text is named in the feedback but doesn't count toward q.min (Emily, Dec 18, 2026).
-    const unsure = picked.includes(q.notSure) ? " Lesson 2 Part 5 explains each way on this list." : "";
+    const unsure = picked.includes(q.notSure) ? " Lesson 2 Part 6 explains each way on this list." : "";
     picked = picked.filter(i => i !== q.notSure);
     const counted = picked.filter(i => !q.uncounted?.includes(i)).length;
     const fits = {1: "An upload works in one chat, so it fits a one-time task.",
@@ -3694,10 +3719,10 @@ const CK_MULTI_FEEDBACK = {
     const agent = picked.includes(4) ? " Lesson 3 shows how to give an AI app only the access it needs for the task." : "";
     const title = counted < q.min ? "Review Lesson 2 to compare the ways to give AI a file."
       : picked.length === q.choices.length - 1 ? "You’ve used every way on the list." : "You’ve used more than one way.";
-    if(!picked.length) return [title, "Lesson 2 Part 5 shows three ways to give AI a file. " + missing.join(" ") + unsure];
+    if(!picked.length) return [title, "Lesson 2 Part 6 shows three ways to give AI a file. " + missing.join(" ") + unsure];
     const more = missing.length
-      ? ` Lesson 2 Part 5 covers ${CK_WORDS[missing.length]} ${missing.length === 1 ? "way" : "ways"} you haven’t used yet. ${missing.join(" ")}`
-      : " Lesson 2 Part 5 compares uploads, projects and connectors. Skim that part to confirm which way fits each task.";
+      ? ` Lesson 2 Part 6 covers ${CK_WORDS[missing.length]} ${missing.length === 1 ? "way" : "ways"} you haven’t used yet. ${missing.join(" ")}`
+      : " Lesson 2 Part 6 compares uploads, projects and connectors. Skim that part to confirm which way fits each task.";
     return [title, `You’ve ${ckList(picked.map(i => did[i]))}.${more}${agent}${unsure}`];
   }
 };
@@ -4128,34 +4153,6 @@ function renderBlock(b, ctx, seg, n){
       wrap.append(el("p","vis-label",b.label), w);
       return wrap;
     }
-    // File map: a label, then two groups of file options, each option with its picture. The pictures only decorate, so screen readers skip them.
-    case "filemap": {
-      const pics = {
-        upload:`<rect fill="#e8f5f5" height="35" rx="7" stroke="#126f7c" stroke-width="2" width="52" x="6" y="22"/><path d="M18 57 12 63 12 55" fill="#e8f5f5" stroke="#126f7c" stroke-linejoin="round" stroke-width="2"/><rect fill="#fff" height="39" rx="2" stroke="#126f7c" stroke-width="2" width="29" x="28" y="7"/><path d="M36 19h13M36 25h13M36 31h9" stroke="#72bec8" stroke-linecap="round" stroke-width="2.5"/><path d="M16 38h9" stroke="#d69b37" stroke-linecap="round" stroke-width="3"/>`,
-        project:`<path d="M8 26h19l6 7h29v25H8z" fill="#e5f0cf" stroke="#387a56" stroke-width="2"/><rect fill="#fff" height="36" rx="2" stroke="#126f7c" stroke-width="2" width="27" x="28" y="9"/><path d="M35 19h13M35 25h13M35 31h9" stroke="#72bec8" stroke-linecap="round" stroke-width="2.5"/><path d="M8 37h54l-5 23H13z" fill="#d5e6af" stroke="#387a56" stroke-linejoin="round" stroke-width="2"/>`,
-        connector:`<rect fill="#d8f0f0" height="37" rx="5" stroke="#126f7c" stroke-width="2" width="24" x="5" y="17"/><path d="M11 27h12M11 33h12" stroke="#72bec8" stroke-linecap="round" stroke-width="2.5"/><rect fill="#fff" height="37" rx="5" stroke="#126f7c" stroke-width="2" width="24" x="42" y="17"/><path d="M48 27h12M48 33h12" stroke="#72bec8" stroke-linecap="round" stroke-width="2.5"/><path d="M28 36h14" stroke="#d69b37" stroke-linecap="round" stroke-width="2.5"/><path d="m37 32 5 4-5 4" fill="none" stroke="#d69b37" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>`,
-        folder:`<rect fill="#d8f0f0" height="47" rx="5" stroke="#126f7c" stroke-width="2.5" width="60" x="5" y="8"/><rect fill="#fff" height="33" rx="2" width="48" x="11" y="15"/><path d="M21 25h14l5 6h12v12H21z" fill="#f7da97" stroke="#bd862b" stroke-width="2"/><path d="M6 60h58" stroke="#126f7c" stroke-linecap="round" stroke-width="3"/>`};
-      const wrap=el("div","file-choice"), grid=el("div","file-groups"), panel=el("div","file-detail");
-      const buttons=[];
-      panel.id="file-result-"+(++uid);panel.setAttribute("aria-live","polite");panel.setAttribute("aria-atomic","true");
-      function selectFile(btn,it){
-        buttons.forEach(x=>x.setAttribute("aria-pressed",String(x===btn)));
-        panel.innerHTML='<h4>'+it[1]+'</h4><p>'+it[2]+'</p><dl>'+["Which version?","Can AI edit the original?","What to check"].map((l,k)=>'<div><dt>'+l+'</dt><dd>'+it[k+3]+'</dd></div>').join("")+'</dl>';
-      }
-      b.groups.forEach(g=>{
-        const group=el("div","file-group "+g.kind);
-        group.append(el("h4",null,g.title));
-        g.items.forEach(it=>{
-          const btn=el("button",null,'<svg viewBox="0 0 70 70" aria-hidden="true" focusable="false">'+pics[it[0]]+'</svg><span>'+it[1]+'</span>');
-          btn.type="button";btn.setAttribute("aria-controls",panel.id);
-          btn.onclick=()=>selectFile(btn,it);buttons.push(btn);group.append(btn);
-        });
-        grid.append(group);
-      });
-      selectFile(buttons[0],b.groups[0].items[0]);
-      wrap.append(el("p",null,b.label),grid,panel);
-      return wrap;
-    }
     // Good fit or poor fit: one row per question, the good answer and the poor answer side by side.
     case "fit": {
       const w = el("div","fit");
@@ -4249,26 +4246,33 @@ function renderBlock(b, ctx, seg, n){
       return w;
     }
     case "buildPrompt": {
-      const w=el("div","prompt-lab"), title=el("p","eyebrow"), body=el("div","prompt-sheet"),
+      const w=el("div","prompt-lab"), original=el("div","prompt-sheet"),
+        revision=el("div","prompt-revision"), title=el("p","eyebrow"), body=el("div","prompt-sheet"),
         note=el("p","prompt-detail"), actions=el("div","prompt-buttons"),
-        prev=el("button","btn ghost","Back"),next=el("button","btn"),live=el("div","prompt-live");
-      prev.type=next.type="button";live.setAttribute("aria-live","polite");live.setAttribute("aria-atomic","true");
+        prev=el("button","btn ghost","Back"),next=el("button","btn"),live=el("div","vh");
+      original.append(el("p",null,b.base));
+      prev.type=next.type="button";
+      live.setAttribute("aria-live","polite");live.setAttribute("aria-atomic","true");
+      const labels=["See Dana’s first revision","Add the audience","Name the sources","Set requirements","Choose the output"];
       let step=0;
       function draw(){
-        const end=step===b.steps.length;
-        title.textContent=step ? "Step "+step+" of "+b.steps.length+" · "+b.steps[step-1][0] : "Starting prompt";
+        const end=step===b.steps.length, current=b.steps[step-1];
+        revision.hidden=!step;
+        title.textContent=step ? (end?"Final prompt":"Revised prompt")+" · Step "+step+" of "+b.steps.length+" · "+current[0] : "";
         body.replaceChildren();
-        if(!step)body.append(el("p",null,b.base));
         b.steps.slice(0,step).forEach((part,i)=>{
           const line=el("p",i===step-1?"added":"");line.textContent=part[1];body.append(line);
         });
-        note.textContent=step ? b.steps[step-1][2] : "Follow along as Dana uses the five questions to refine her prompt.";
+        note.textContent=step ? current[2] : "What’s missing? Dana hasn’t named the course or explained what kind of feedback she needs.";
         prev.disabled=!step;
-        next.textContent=end?"Start over":step?["","Add the audience","Name the sources","Set requirements","Choose the output"][step]:"Clarify the task";
+        next.textContent=end?"Start over":labels[step];
+        live.textContent=step ? title.textContent+". "+current[1]+" "+note.textContent : "Dana’s first draft. "+b.base+" "+note.textContent;
       }
       next.onclick=()=>{step=(step+1)%(b.steps.length+1);draw()};
       prev.onclick=()=>{if(step>0)step--;draw();if(!step)next.focus({preventScroll:true})};
-      live.append(title,body,note);actions.append(prev,next);w.append(live,actions);draw();return w;
+      revision.append(title,body);actions.append(prev,next);
+      w.append(el("p","eyebrow","Dana’s first draft"),original,revision,note,actions,live);
+      draw();return w;
     }
     case "sort": return shade(sortBlock(b, ctx, seg));
     case "build": return shade(buildBlock(b, ctx, seg));
@@ -4337,6 +4341,13 @@ function renderBlock(b, ctx, seg, n){
         }
       }
       return frame;
+    }
+    // Course style rule: Keep each activity’s introduction, directions, resources, prompt,
+    // examples and feedback in one container. Separate only distinct instructional tasks.
+    case "appPractice": {
+      const card = el("div","stack ciact");
+      card.append(el("div","inapp-head",'<img src="img/in-your-app.svg" alt="" width="56" height="53"><p class="eyebrow">Practice in your own app</p>'), el("div","stack",b.html));
+      return shade(card);
     }
     case "html": return el("div","stack",b.html);
     case "hub": return hubBlock(b);
@@ -4544,7 +4555,8 @@ function reviewBriefBlock(b, ctx, seg){
 function pqBlock(b, ctx, seg){
   const state = { seg, done:false }; ctx.interactives.push(state);
   const w = el("div","stack");
-  w.append(el("h3",null,b.title), el("p",null,b.intro));
+  w.append(el("h3",null,b.title));
+  if(b.intro) w.append(el("p",null,b.intro));
   const qs = [];
   const check = () => { state.done = qs.every(q => q.done); if(ctx.update) ctx.update(); };
   b.items.forEach(it => qs.push(practiceQ(it, w, check)));
@@ -4694,80 +4706,36 @@ function lessonOneSteps(rows){
 }
 
 function lessonOneModelReview(b){
-  const w = el("div","kc l1-review");
-  const id = "l1-review-"+(++uid);
-  function reveal(title,content){
-    const box = el("details","acc");
-    box.append(el("summary",null,title),content);
-    return box;
-  }
-  w.append(el("p","eyebrow","Practice · Unscored"),el("p","q",b.scenario),
-    el("p",null,"Open an approved AI app in another tab. Try the prompt in a fresh chat with a smaller model. Start another chat in the same app and repeat it with a larger model. Keep both replies open."));
-  const source = el("div","body");
-  const prompt = el("div","l1-source");
-  prompt.textContent = b.prompt;
-  prompt.tabIndex = 0;
-  source.append(prompt);
-  const promptBox = reveal("Read the prompt and job aid",source);
-  const copy = el("button","btn","Copy prompt");
-  copy.type = "button";
-  const status = el("span");
-  status.setAttribute("role","status");
-  copy.onclick = async ()=>{
-    try{
-      await navigator.clipboard.writeText(b.prompt);
-      status.textContent = "Prompt and job aid copied.";
-    }catch{
-      promptBox.open = true;
-      prompt.focus();
-      const range = document.createRange();
-      range.selectNodeContents(prompt);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      status.textContent = "Copy the selected text with Ctrl+C or Command+C.";
-    }
-  };
-  const actions = el("div","l1-copy");
-  actions.append(copy,status);
-  const samples = el("div","body stack");
-  samples.append(el("p",null,"Use these fictional replies for practice. Actual results will vary."));
-  b.samples.forEach(([title,body])=>samples.append(el("p",null,"<b>"+title+"</b><br>"+body)));
-  w.append(promptBox,actions,reveal("Can’t access two models? Use these sample replies",samples),
-    el("h4",null,"Compare the replies"),el("p",null,"Check both replies against the expert review. Choose one answer in each row."));
-  const guide = el("div","body");
-  const list = el("ul","list");
-  b.checks.forEach(line=>list.append(el("li",null,line)));
-  guide.append(list);
-  w.append(reveal("See the expert review",guide));
-  b.criteria.forEach((question,index)=>{
-    const group = el("fieldset");
-    const choices = el("div","l1-options");
-    group.append(el("legend",null,question),choices);
-    ["Smaller model","Larger model","About the same"].forEach((name,j)=>{
-      const label = el("label");
-      const radio = el("input");
-      radio.type = "radio";
-      radio.name = id+"-"+index;
-      radio.value = String(j);
-      label.append(radio,el("span",null,name));
-      choices.append(label);
-    });
-    w.append(group);
+  const w = el("div","stack l1-review");
+  const test = el("div","kc");
+  test.append(el("p","eyebrow","Example"), el("h3",null,b.title), el("p",null,b.intro));
+  const task = el("div","l1-task");
+  const aid = el("div","l1-panel");
+  const steps = el("ol");
+  b.jobAid.steps.forEach(s => steps.append(el("li",null,s)));
+  aid.append(el("h4",null,"The job aid: "+b.jobAid.title), steps, el("p","l1-warn",b.jobAid.warning));
+  const rules = el("div","l1-panel");
+  const list = el("ul");
+  b.rules.forEach(r => list.append(el("li",null,r)));
+  rules.append(el("h4",null,"Acme’s writing rules"), list);
+  task.append(aid, rules);
+  test.append(task, el("p",null,b.problems), el("p",null,b.replyIntro));
+  const fixes = el("div","l1-fixes");
+  b.replies.forEach(r => {
+    const win = el("div","simwin");
+    win.setAttribute("role","group");
+    win.setAttribute("aria-label",r.name+", shortened reply");
+    const bar = el("div","simbar");
+    bar.append(el("span","simapp","Sample AI app"), el("span","simsp"), el("span","simlab",r.name));
+    const ul = el("ul");
+    r.lines.forEach(line => ul.append(el("li",null,`<span class="l1-mk"><span aria-hidden="true">✓ </span>Right fix</span><span>${line}</span>`)));
+    win.append(bar, ul, el("p","l1-tally",r.tally));
+    fixes.append(win);
   });
-  const label = el("label","q","Which model would you use for the other 25 job aids? What did you see in the replies that influenced your choice?");
-  label.htmlFor = id;
-  const field = el("textarea","write");
-  field.id = id;
-  field.rows = 3;
-  field.setAttribute("aria-describedby",id+"-hint");
-  const hint = el("p",null,"Optional. Your answer won’t be saved.");
-  hint.id = id+"-hint";
-  const feedback = el("div","body stack");
-  feedback.append(el("p",null,"Which errors would take the most time to find and fix? A missed warning could lead someone to submit a report too soon. A vague edit could leave them guessing what to enter."),
-    el("p",null,"If both models did equally well, start with the smaller one. If one caught important issues the other missed, weigh the time you saved against any extra checking it needed."),
-    el("p",null,"Try your choice on a few different job aids before using it for the rest. One good reply may be hard to repeat."));
-  w.append(label,hint,field,reveal("See what to consider",feedback));
+  test.append(fixes);
+  w.append(test);
+  practiceQ(b.q, w, () => {});
+  w.lastElementChild.querySelector(".q").after(el("p",null,"This question does not count toward your score."));
   return w;
 }
 
@@ -5733,8 +5701,14 @@ function renderWrapUp(){
       <li>How would you check the results?</li>
     </ul>
     <p><b>Choose one step to try with AI this week.</b></p>
-    <p><a href="${SETUP_PDF}" download="AI-setup-list.pdf">Download your setup list (PDF)</a></p>
-    <p>${kbLink()}</p>
+    <h2>Where can I find help?</h2>
+    <ul class="list">
+      <li><a href="${SETUP_PDF}" download="AI-setup-list.pdf">Download your setup list (PDF)</a> to review the instructions you can save in your app.</li>
+      <li><a href="${TERMS_PDF}" download>Download the AI terms sheet (PDF)</a> for definitions and examples.</li>
+      <li>${kbLink()} for job aids, team skills and examples from colleagues.</li>
+      <li>Ask a question or share what worked in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams.</li>
+    </ul>
+    <p>When your app adds a new model, try the same task with both models. Switch only if the new one gives you better results.</p>
     <p><a class="btn" href="#home">Return to the course home page</a></p>`));
   app.replaceChildren(where,wrap);
   const showWhere = () => where.classList.toggle("on", hero.getBoundingClientRect().bottom < where.offsetHeight);
