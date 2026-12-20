@@ -2781,11 +2781,11 @@ Warning: Once submitted, you cannot edit your report.`,
   title: "Follow the Fredrickson AI rules", min: 14,
   terms: "",
   builds: "Apply Fredrickson’s AI policy to decisions you make in your everyday work.",
-  fits: "Lessons 1 to 4 showed what you can do with AI. Lesson 5 shows the Fredrickson rules for doing it with client work, and every earlier lesson follows these rules.",
-  intro: "Fredrickson’s AI policy sets a few rules for every staff member. This lesson shows which apps you may use, when you may add client content, what you tell a client and how to ask for a new tool. Last, you do one task of your own from start to finish.",
+  fits: "",
+  intro: "You know how to use AI to accomplish a range of tasks. How do you decide when it’s appropriate to use it at Fredrickson?",
   blocks: [
-    {t:"h", text:"Part 1. Use an approved app in your work account", why:""},
-    {t:"sh", text:"Check the app and the account"},
+    {t:"h", text:"Part 1. Which apps and accounts can I use?", why:""},
+    {t:"sh", text:"What counts as a work account?"},
     {t:"p", html:`Fredrickson approves three AI apps: <b>Claude</b>, <b>ChatGPT</b> and <b>Microsoft 365 Copilot</b>. You use them in your Fredrickson <b>work account</b>: the account the company set up, which a company contract covers.`},
     {t:"p", html:`An account you pay for or sign up for yourself is <b>your own account</b>. It is not a work account, even when you sign up with your work email.`},
     {t:"table", plain:true, head:["Where you work","Use it for client work?"], rows:[
@@ -2802,15 +2802,16 @@ Warning: Once submitted, you cannot edit your report.`,
         ["You use Copilot in your work account to tidy notes from an internal team meeting.",0,"You used an approved app in your work account, and the notes hold no client content."]]},
     {t:"statement", text:"Use an approved app, and sign in to your work account."},
     {t:"gate"},
-    {t:"h", text:"Part 2. Get the client’s permission before you add client content", why:""},
-    {t:"sh", text:"Check both conditions first"},
+    {t:"h", text:"Part 2. When can I share client content with AI?", why:""},
+    {t:"p", html:`You’ve confirmed that you’re using an approved app in your work account. Before you upload a client document or paste meeting notes into a chat, there’s another decision to make.`},
+    {t:"sh", text:"What do I need to confirm first?"},
     {t:"p", html:`<b>Client content</b> is anything that comes from a client or describes the client’s business, such as documents, data, names and call notes. You add client content to AI only when both of these are true:`},
     {t:"vis", layout:"both", label:"Both conditions are required", join:"And", items:[
       ["account","Approved app","You are in an approved app, in your work account."],
       ["permission","Client permission","The client gave permission."]]},
     {t:"p", html:`If either one is missing, leave the client content out. You can still ask the AI for help with the general task, such as a structure for a report, with no client details.`},
     {t:"p", html:`When your project is set up, the <b>Engagement Lead</b> or the project manager gets the client’s permission. They have wording ready to send the client. The policy asks for that permission in writing. The Engagement Lead also records any limits a client sets on AI. Some clients ask for no AI at all on their project. On that project, you use no AI.`},
-    {t:"sh", text:"Check for clients with extra data laws"},
+    {t:"sh", text:"What if my client has additional data requirements?"},
     {t:"p", html:`Some clients follow extra laws on data. The policy names these four. On a project for one of these clients, ask your Engagement Lead how the law limits AI before you add any client content.`},
     {t:"table", plain:true, head:["Client","Law the policy names"], rows:[
       ["A healthcare client","HIPAA, a US law that protects health information"],
@@ -2824,8 +2825,9 @@ Warning: Once submitted, you cannot edit your report.`,
         ["You ask Claude to define five AI terms for an internal training.",1,"The training holds no client content."]]},
     {t:"statement", text:"Get the client’s permission first. Then add client content only in an approved app, in your work account."},
     {t:"gate"},
-    {t:"h", text:"Part 3. Tell clients how you used AI", why:""},
-    {t:"sh", text:"Use the sample wording"},
+    {t:"h", text:"Part 3. What do I need to tell clients?", why:""},
+    {t:"p", html:`Getting permission to use client content and telling a client how you used AI are two separate responsibilities. Let’s look at what you need to communicate.`},
+    {t:"sh", text:"How should I describe my use of AI?"},
     {t:"p", html:`Tell each client how you used AI on their project. The policy gives this sample wording. Keep the lines that are true for your project, and replace the words in brackets.`},
     {t:"note", html:`“Generative AI was used as part of the process of creating this [eLearning, deliverable], in the following ways:<ul class="list"><li>Gathering and summarizing non-copyrighted data about [topic]</li><li>Reviewing of a writing sample for tone and against a style guide</li><li>Creating initial drafts of content or assets to provide initial sample examples for discussion prior to developing training</li><li>Initial drafts of outlines, quiz questions and scenarios for ideation purposes</li></ul>No proprietary content was used in these processes.”`},
     {t:"p", html:`Keep the last line only when it is true. If you added client content with the client’s permission, remove that line.`},
@@ -2855,8 +2857,9 @@ Warning: Once submitted, you cannot edit your report.`,
         debrief:"Keep every line that is true. Dana added no client content, so the last line stays."}}},
     {t:"statement", text:"Tell each client how you used AI on their project."},
     {t:"gate"},
-    {t:"h", text:"Part 4. Ask Luke before you use a new AI tool", why:""},
-    {t:"sh", text:"Follow the four steps"},
+    {t:"h", text:"Part 4. How do I get approval for a new AI tool?", why:""},
+    {t:"p", html:`So far, you’ve worked with tools Fredrickson has already approved. What happens when you discover a new tool that could help you do your job?`},
+    {t:"sh", text:"What does the approval process involve?"},
     {t:"p", html:`The policy calls this process <b>AI License Management</b>. Luke, the Technology Manager, reviews and approves each AI tool.`},
     {t:"process", intro:"Follow four steps, in order.", steps:[
       ["Check the tool’s website","Spend 15 minutes or less. Check that the tool is legitimate and safe, stores data in a secure place, does not use your data to train its model, and does not share your data outside that secure place."],
@@ -2870,7 +2873,7 @@ Warning: Once submitted, you cannot edit your report.`,
       ["The company doesn’t train its model on your data","The privacy policy","The policy says the company doesn’t use your data to train its model"],
       ["The company doesn’t share your data","The privacy policy","The policy says the company doesn’t sell or share your data"]]},
     {t:"note", html:`[unconfirmed, needs content: how staff ask Luke for a review, such as an email, a Teams message or a form.]`},
-    {t:"sh", text:"Know the three approval levels"},
+    {t:"sh", text:"What does each approval level mean?"},
     {t:"p", html:`Luke approves each tool at one of three levels.`},
     {t:"table", plain:true, head:["Approval level","What you may do with the tool"], rows:[
       ["Full use","Use it with confidential data. Client data still needs the client’s permission."],
@@ -2885,7 +2888,9 @@ Warning: Once submitted, you cannot edit your report.`,
     {t:"h", text:"Part 5. Add to your setup list", why:""},
     {t:"ci", n:5, intro:`Part 2 showed that you need the client’s permission before you open, attach or paste client content. This last step adds a reminder as a backup. Still get permission before you paste. The AI can remind you only after the content is in the chat. The test uses a made-up client, so no real client content goes into the chat.`, test:`Here are notes from a call with a client, Acme: new hires wait three weeks for a laptop. Turn the notes into a one-line summary.`, lines:`Fredrickson rules:<br>- If I add client content, ask whether the client gave written permission before you use it.<br>- When client work is done, remind me to tell the client how I used AI.`, look:`Compare the replies. Did the AI ask about written permission? Always confirm permission yourself before sharing client content.`},
     {t:"gate"},
-    {t:"h", text:"Part 6. Do one task from start to finish", why:""},
+    {t:"h", text:"Part 6. Put it all together", why:""},
+    {t:"p", html:`You’ve practiced each skill separately throughout this course. Now you’ll bring them together by completing a task of your own.`},
+    {t:"p", html:`Start with the same question you should ask at the beginning of any AI-assisted task. What does Fredrickson’s policy allow me to do?`},
     {t:"sh", text:"Work through every lesson on one task"},
     {t:"p", html:`Choose a task you’ll do this week. Use the ${kbLink("AI Knowledge Base")} and find one resource that could help. It might be a job aid, a colleague’s project or a skill available to your team. Decide how you’ll use it, which steps to give AI and what you’ll check yourself.`},
     {t:"table", plain:true, head:["Step","What to do","Lesson"], rows:[
@@ -2921,7 +2926,7 @@ Warning: Once submitted, you cannot edit your report.`,
     {t:"cards", cards:[
       ["Work account","A login to an AI tool that the company set up for you, under a company contract."],
       ["Client content","Anything that comes from an organization we do work for or describes its business, such as documents, data, names and call notes."]]},
-    {t:"end", html:`That finishes the course. You can now choose the right app, model and place to work, give the AI what it needs, check an agent’s work, use an existing skill and follow Fredrickson’s AI rules. You can also choose which of your own tasks to give the AI.<ul class="list"><li><b>Keep your setup list.</b> <a href="${SETUP_PDF}" download="AI-setup-list.pdf">Download the PDF</a> and keep it next to your work.</li><li><b>Print the AI terms sheet.</b> <a href="${TERMS_PDF}" download>Download the PDF</a> and keep it by your computer.</li><li><b>Start in the ${a(L.kb,"AI Knowledge Base")} when a question comes up.</b> It holds the job aids from this course, the AI terms sheet and examples from colleagues.</li><li><b>Run your test task when your app adds a model.</b> Keep the new model only if it does better.</li><li><b>Share what you try.</b> Post a question or something that worked in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams.</li></ul>`}
+    {t:"end", html:`<b>You’ve reached the end of Lesson 5.</b> You’ve practiced applying Fredrickson’s AI policy and bringing together the skills from all five lessons. Finish the lesson to review what you’ve accomplished and explore what comes next.`}
   ]
 }
 ];
@@ -3530,6 +3535,23 @@ function renderLesson(n){
       </ol>
       <p>A skill tells AI how to perform a task. A schedule determines when it starts. Neither guarantees that AI has access to the right information when it runs.</p>
       <p>By the end of this lesson, you’ll be able to use an existing skill, provide current information and review a recurring draft before sharing it.</p>
+    `));
+  }
+
+  if(n === 4){
+    root.append(el("div","start-overview context-overview",`
+      <h2>What will I learn in this lesson?</h2>
+      <p>Throughout this course, you’ve seen Dana use approved AI tools, confirm client permission and check her work before sharing it. Those decisions reflect Fredrickson’s AI policy.</p>
+      <p>As an AI Practitioner, you’re responsible for making those same decisions in your own work.</p>
+      <p>In this lesson, you’ll explore four questions.</p>
+      <ol>
+        <li><span><b>Approved tools</b> Which apps and accounts can I use for work?</span></li>
+        <li><span><b>Client permission</b> When can I share client information with AI?</span></li>
+        <li><span><b>Disclosure</b> What do I need to tell clients about how I used AI?</span></li>
+        <li><span><b>New tools</b> What should I do if I want to use a new AI tool?</span></li>
+      </ol>
+      <p>Before you start, check that you’re using an approved tool in your work account and that you have permission to use any client content. As you work, keep track of how you use AI so you can explain it to the client.</p>
+      <p>At the end of this lesson, you’ll choose a task of your own and apply what you’ve learned across all five lessons.</p>
     `));
   }
 
@@ -5716,8 +5738,14 @@ function renderWrapUp(){
       <li>How would you check the results?</li>
     </ul>
     <p><b>Choose one step to try with AI this week.</b></p>
-    <p><a href="${SETUP_PDF}" download="AI-setup-list.pdf">Download your setup list (PDF)</a></p>
-    <p>${kbLink()}</p>
+    <h2>Where can I find help?</h2>
+    <ul class="list">
+      <li><a href="${SETUP_PDF}" download="AI-setup-list.pdf">Download your setup list (PDF)</a> to review the instructions you can save in your app.</li>
+      <li><a href="${TERMS_PDF}" download>Download the AI terms sheet (PDF)</a> for definitions and examples.</li>
+      <li>${kbLink()} for job aids, team skills and examples from colleagues.</li>
+      <li>Ask a question or share what worked in the ${a(L.teams,"Learning and practicing with AI tools")} channel in Teams.</li>
+    </ul>
+    <p>When your app adds a new model, try the same task with both models. Switch only if the new one gives you better results.</p>
     <p><a class="btn" href="#home">Return to the course home page</a></p>`));
   app.replaceChildren(where,wrap);
   const showWhere = () => where.classList.toggle("on", hero.getBoundingClientRect().bottom < where.offsetHeight);
