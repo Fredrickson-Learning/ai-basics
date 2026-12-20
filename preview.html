@@ -2736,11 +2736,28 @@ Warning: Once submitted, you cannot edit your report.`,
     {"t":"note","html":"<b>Example request</b><br>Use the Weekly report skill for our May 4–8 team update. Use only the notes below for facts. Follow last week’s layout, but leave out its figures. Keep the draft here for review.<br><br><b>Notes</b><br>12 people signed up for the pilot. We decided to extend it by a week. Someone needs to update the facilitator guide by Tuesday."},
     {"t":"p","html":"Before you open the draft, read the notes again. Nobody owns the facilitator guide update. What should the skill do with it?"},
     {"t":"acc","title":"See the draft and check the result","html":"<p><b>Progress</b><br>12 people signed up for the pilot.</p><p><b>Decisions</b><br>The team extended the pilot by one week.</p><p><b>Next steps</b><br>Update the facilitator guide by Tuesday. <b>Owner needed.</b></p><p>The skill groups an update under Progress, Decisions and Next steps and flags any next step that has no owner. The draft does both. Now check the facts against the notes. For example, 12 people signed up. We don’t know how many attended.</p>"},
-    {"t":"sh","text":"Try a skill with a short sample"},
-    {t:"frd",kind:"kb",html:`${a("https://sable-gateway-51d.notion.site/Clear-copy-417417ee1e9b81ab843dd325d051d182?pvs=25","Clear copy")} includes before-and-after examples of how this skill shortens sentences and removes filler.`},
-    {"t":"p","html":"If Clear copy is available in your approved work app, try it with this fictional update. Otherwise, read the example below and compare it with the original."},
-    {t:"html", html:copyBox("Use the Clear copy skill to shorten this update for my team. Keep the condition and the deadline. We will be in a position to begin the pilot on Monday provided that we receive written approval from the client by noon on Friday.")},
-    {"t":"acc","title":"Compare with one possible revision","html":"<p>We can start the pilot Monday if the client gives written approval by noon Friday.</p><p>Check your version. Does it still require <b>written</b> approval? Is the deadline still <b>noon Friday</b>? A shorter sentence that promises a Monday start changes the meaning.</p>"},
+    {t:"appPractice",html:`
+      <h3>Try the Clear copy skill</h3>
+      <p>The ${a("https://sable-gateway-51d.notion.site/Clear-copy-417417ee1e9b81ab843dd325d051d182?pvs=25","Clear copy")} skill shortens sentences and removes unnecessary words. Try it with this fictional project update.</p>
+      <ol class="list ci-steps">
+        <li><b>Open your approved AI app.</b>
+          <p>Select the Clear copy skill if it’s available. If you don’t have access, skip to Step 3.</p>
+        </li>
+        <li><b>Copy and send this prompt.</b>
+          <div class="copybox"><p class="copytext">Use the Clear copy skill to shorten this update for my team. Keep the condition and the deadline.\n\nWe will be in a position to begin the pilot on Monday provided that we receive written approval from the client by noon on Friday.</p><button type="button" class="copybtn" aria-live="polite">Copy prompt</button></div>
+        </li>
+        <li><div class="stack"><b>Check the result.</b>
+          <p>Compare your app’s revision with the original update in Step 2. If you didn’t run the skill, compare this sample revision with the original instead.</p>
+          <p><em>We can start the pilot Monday if the client gives written approval by noon Friday.</em></p>
+          <p>Check that the revision preserves all three details.</p>
+          <ul class="list">
+            <li>The pilot starts Monday only if the client approves.</li>
+            <li>Approval must be in writing.</li>
+            <li>The deadline is noon Friday.</li>
+          </ul>
+          <p>A shorter sentence is only useful if it preserves the original meaning.</p></div>
+        </li>
+      </ol>`},
     {"t":"statement","text":"Reuse the method. Give the skill current information and check that the result follows the instructions and preserves the facts."},
     {"t":"gate"},
     {"t":"h","text":"Part 2. How do I review a scheduled draft?","why":""},
@@ -4338,6 +4355,13 @@ function renderBlock(b, ctx, seg, n){
         }
       }
       return frame;
+    }
+    // Course style rule: Keep each activity’s introduction, directions, resources, prompt,
+    // examples and feedback in one container. Separate only distinct instructional tasks.
+    case "appPractice": {
+      const card = el("div","stack ciact");
+      card.append(el("div","inapp-head",'<img src="img/in-your-app.svg" alt="" width="56" height="53"><p class="eyebrow">Practice in your own app</p>'), el("div","stack",b.html));
+      return shade(card);
     }
     case "html": return el("div","stack",b.html);
     case "hub": return hubBlock(b);
