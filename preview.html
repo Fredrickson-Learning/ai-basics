@@ -1783,6 +1783,8 @@ ul.list.l1-tips{padding-left:1.25em;gap:12px}
 .wrap-courses li:last-child{background:#e5f4eb}
 .wrap-courses svg{width:100%;height:auto}
 .wrap-courses h3{font:700 22px/1.25 var(--font-head);color:inherit;margin:0 0 5px}
+.wrap-courses li:first-child h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.wrap-courses li:first-child h3 span{background:#ffda75;color:#103f43;border-radius:1em;padding:3px 10px;font:700 14px/1.35 var(--font-head);white-space:nowrap}
 .wrap-courses p{color:inherit;line-height:1.5;margin:0}
 @media(max-width:540px){
   .wrap-courses li{grid-template-columns:52px 1fr;padding:16px;gap:10px 14px}
@@ -5681,7 +5683,7 @@ function renderWrapUp(){
     </ul>
     <p>With practice, you’ll get better at spotting when AI can save you time, improve the quality of your work or introduce unnecessary risk.</p>`));
   wrap.append(el("section","stack",`<h2>What could I learn next?</h2>
-    <p>AI Basics is part of Fredrickson’s AI Practitioner courses. We’ll offer optional AI Builder and AI Leader courses in the future. You can take either one on its own if it fits your work or interests.</p>
+    <p>This course has prepared you to be an AI Practitioner. In the future, you will have the opportunity to take AI Builder and AI Leader courses to further develop your skills.</p>
     <ul class="wrap-courses" role="list">
       <li>
         <svg aria-hidden="true" viewBox="0 0 100 100" fill="#c2e6e4" stroke="#105458" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
@@ -5693,7 +5695,7 @@ function renderWrapUp(){
           <rect x="60" y="49" width="36" height="28" rx="4" fill="white"/>
           <path fill="#ffc733" d="m66 63 5-5 5 5 10-11 5 5-15 16z"/>
         </svg>
-        <div><h3>AI Practitioner</h3><p>Decide when to use AI, give clear instructions and check the results before you share your work.</p></div>
+        <div><h3>AI Practitioner <span>You’re here</span></h3><p>Decide when to use AI, give clear instructions and check the results before you share your work.</p></div>
       </li>
       <li>
         <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="#103f43" stroke-width="2.5" stroke-linejoin="round">
