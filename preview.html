@@ -2404,13 +2404,13 @@ Warning: Once submitted, you cannot edit your report.`,
       ["It followed my directions in another chat.",`<p>You asked for three headings in yesterday’s chat. Today’s chat may have no record of that request, even if memory is on.</p><p><b>Try this first.</b> Put the headings in your current prompt. If you need them for every Acme update, save them in Acme’s project instructions. Reserve custom instructions for preferences that apply across your work.</p>`],
       ["It’s following the wrong directions.",`<p>You asked for a short update but shared a long report as an example. The AI may have copied its length along with its tone.</p><p><b>Try this first.</b> Say which parts to copy. “Match the tone of the example. Keep the update under 100 words.” If the problem continues, look for conflicting directions in the project, custom instructions or saved memories.</p>`],
     ]},
-    {t:"sort",goal:"Where would you put each direction?",prompt:"Choose the narrowest place that covers all the work described. Drag each card or select a pile.",piles:["Prompt","Project instructions","Custom instructions"],cards:[
-      ["For this review, return only the three most important changes.",0,"The limit belongs to this review. Another task may need more detail."],
-      ["Use “associates” for staff throughout Acme’s onboarding course.",1,"Save Acme’s terminology in the course project so it stays with that client."],
-      ["For all my work, use short paragraphs and descriptive headings.",2,"This writing preference applies across clients and tasks."],
-      ["For every draft in the Northside project, follow Northside’s style guide.",1,"Only chats in the Northside project need this guide."],
-      ["For this email to the sponsor, lead with the revised deadline.",0,"The deadline belongs in this email."],
-      ["Whenever you recommend a change, explain why. I want this across all projects.",2,"Save the preference in custom instructions. Check whether a project has its own rules."]]},
+    {t:"sort",goal:"Where should Dana put each instruction?",prompt:"Dana keeps each client’s materials in a separate project. Choose the narrowest option that covers the work on each card. Drag the card or select a pile.",piles:["Prompt","Project instructions","Custom instructions"],cards:[
+      ["Dana has ten minutes before Acme’s call. She needs the three most urgent fixes in the draft.",0,"The time limit comes from today’s call. A later review may need the full list."],
+      ["Acme calls staff members associates. Dana needs that term in the course, quiz and job aid.",1,"The wording comes from Acme. Keep it with the related materials so it won’t carry over to other clients."],
+      ["Dana finds long replies hard to scan. She prefers short paragraphs and headings in her research notes and draft emails.",2,"This is Dana’s reading preference. It helps her with unrelated tasks."],
+      ["Acme moved the pilot to May 12. Dana wants the new date at the top of her email to the sponsor.",0,"The new date is the main point of this email. Other Acme messages may have a different purpose."],
+      ["Dana often reviews proposals, emails and storyboards. She wants a reason for each suggested edit.",2,"Dana uses the reasons to judge edits across different kinds of work, regardless of the client."],
+      ["Northside’s style guide calls for sentence case in headings. Dana is drafting the workbook and slides.",1,"The workbook and slides share Northside’s style rules. Another client may use different rules."]]},
     {t:"acc",title:"Working on something that spans multiple chats?",html:`<p><b>Moving to a fresh chat?</b> Ask for a handoff note. Check it against your original directions and add anything missing before pasting it into the new chat.</p>
       ${copyBox("Write a handoff note for a new chat. Include the goal, rules, decisions and reasons, what’s done and what’s next. Flag anything you’re unsure about.")}
       <p><b>Working across several chats?</b> Keep the checked note as a file in your project. Save standing client rules in the project instructions. Ask the AI to use the current notes at the start of each chat.</p>
