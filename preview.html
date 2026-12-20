@@ -1666,33 +1666,6 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 @media(max-width:710px){.direction-scope li{grid-template-columns:minmax(76px,32%) minmax(0,1fr);gap:12px;padding:16px}.direction-scope p{grid-column:1/-1}.prompt-lab,.prompt-sheet{padding:16px}}
 @media(max-width:480px){.prompt-buttons .btn{width:100%}}
 
-.file-choice{container-type:inline-size;min-width:0}
-.file-choice>p{margin:0 0 16px}
-.file-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.file-group{padding:16px;display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:10px;background:#e3f4fc;border-radius:20px}
-.file-group.project{background:#d9f2da}.file-group.live{background:#fef5d4}
-.file-group h4,.file-detail h4{margin:0 0 4px;color:#0e4b50;font:700 18px/1.3 var(--font-head)}
-.file-group button{position:relative;flex-direction:column;justify-content:center;display:flex;align-items:center;gap:10px;color:#0e4b50;background:white;border:2px solid transparent;border-radius:12px;text-align:center;font:700 17px/1.25 var(--font);padding:8px 10px;cursor:pointer}
-.file-group svg{width:44px;flex-shrink:0}
-.file-group button:hover{border-color:#6ba6a7}
-.file-group button[aria-pressed=true]{border-color:#136977;box-shadow:inset 0 0 0 1px #136977}
-.file-group button[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:9px;color:#136977;font-weight:bold}
-.file-group button:focus-visible{outline:3px solid #0e4b50;outline-offset:2px}
-.file-detail{padding:20px 4px 0}
-.file-detail p{margin:6px 0 14px}
-.file-detail dl{margin:0}
-.file-detail dl div{display:grid;grid-template-columns:30% 1fr;gap:12px;border-top:1px solid #cadfdf;padding:10px 0}
-.file-detail dt{font-weight:700;color:#0e4b50}
-.file-detail dd{margin:0}
-.file-compare .tbl.cmp{margin:0 12px 16px;background:white;border-radius:12px;mask-image:none}
-.file-compare .cmp table{min-width:570px}
-@container(max-width:620px){
-.file-groups{grid-template-columns:1fr}
-.file-group{grid-row:auto;grid-template-rows:auto auto;padding:12px;gap:6px}
-.file-group button{flex-direction:row;justify-content:flex-start;padding:6px 30px 6px 10px}
-.file-group svg{width:32px}
-.file-detail dl div{grid-template-columns:1fr;gap:2px}
-}
 .agent-video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:#E3F4FC}
 .agent-video::cue{font-size:clamp(18px,2vw,24px);color:white;background:rgba(10,35,39,.96)}
 /* Lesson 3: align the progress tabs, illustration and step text within one frame. */
@@ -2452,25 +2425,28 @@ Warning: Once submitted, you cannot edit your report.`,
     {t:"write",eyebrow:"Practice",unit:"prompt",rows:6,q:"An HR lead needs to approve a 90-minute workshop where new managers practice giving feedback. You’ve attached last year’s agenda. Write a prompt for a new agenda that keeps the role-play and shows the timing and materials for each activity.",model:"Draft a 90-minute feedback workshop agenda for new managers to practice giving feedback. The HR lead will review it for approval. Use last year’s attached agenda as a starting point and keep the role-play. Give me a table with each activity, its duration and the materials needed. Check that the times add up to 90 minutes.",checks:["Did you say what the managers should practice and who will approve the agenda?","Did you name the attached agenda and specify what to keep?","Did you include the time limit and ask for timing and materials for each activity?"]},
     {t:"statement",text:"Give the AI enough detail to do the task and enough direction to produce something you can use."},
     {t:"gate"},
-    {t:"h", text:"Part 5. How do I give AI access to my files?", why:""},
-    {t:"p",html:`Dana’s prompt explains how to review the storyboard. The app also needs access to the storyboard itself. Should she attach a copy, save it for several chats or connect to the place where the file is kept?`},
+    {t:"h", text:"Part 5. Where should I put my files?", why:""},
+    {t:"p",html:`Dana needs feedback on one storyboard. She’ll also use Acme’s brand guide as she drafts six lessons. Which file should she attach to the chat, and which should she keep in the project?`},
     {t:"sh",text:"Which option fits your task?"},
-    {t:"filemap",label:"Choose a situation to see which file the AI can read and what to check.",groups:[
-      {kind:"copy",title:"I need it once",items:[
-        ["upload","Upload to a chat","Dana needs a summary of one interview for tomorrow’s meeting. She attaches the approved transcript to her chat.","The copy attached to this conversation.","No. The original stays where it is.","If the transcript changes, attach the revised copy and say which version to use."]]},
-      {kind:"project",title:"I’ll reuse it across chats",items:[
-        ["project","Save in a project","Dana is drafting six lessons for Acme. She uploads the approved brand guide once so she can use it in separate chats within the project.","The copy stored in the project.","No. Edits to the original won’t update this copy.","Replace outdated copies and check that the draft follows the current guide."]]},
-      {kind:"live",title:"I need the latest version",items:[
-        ["connector","Use a connector","Dana needs today’s dates from a SharePoint schedule that changes every week. A connector links the AI app to another service so it can look up information there.","The version the approved connector can retrieve. Recent edits may take time to sync.","Only if the connection and your permissions allow edits.","Check the file name and last update. Use read-only access when all you need is information."]]}]},
-    {t:"statement",text:"If you share a copy, keep it current. If you connect to a source, check the version and what the app can access."},
-    {t:"sort",goal:"Which option fits each task?",prompt:"Choose the option that fits each task. Assume you have approval to use these materials. Drag a card or select a pile.",piles:["Upload to a chat","Project","Connector"],cards:[
-      ["Summarize a PDF once for tomorrow’s meeting.",0,"Attach the PDF to that conversation."],
-      ["Use the same approved learning objectives in separate chats for six lessons.",1,"Save one copy in the course project for all six chats."],
-      ["Find an opening on your current Outlook calendar without exporting it.",2,"An approved Outlook connection can look up current availability."],
-      ["Read the latest figures from a SharePoint tracker that changes daily, without uploading a copy.",2,"Use the approved connection and verify the last update."],
-      ["Compare two attached drafts for a one-time review.",0,"Both drafts can go in one conversation."],
-      ["Reuse a stable set of interview notes across several chats for one client.",1,"Keep those notes in that client’s project."]]},
-    {t:"pq",title:"What if the original changes?",intro:"Dana uploaded Acme’s brand guide to her project last month. Acme has since revised the original in SharePoint.",items:[{q:"Before asking AI to check a storyboard against the new guide, what should Dana do first?",choices:["Start a new chat in the same project.","Replace the old project copy with the revised guide and confirm the version.","Ask AI to follow the latest guide without changing the project files."],correct:1,others:["A new chat still has access to the old copy.",null,"Asking for the newest version doesn’t give the AI access to it."],right:"The upload is a separate copy. Replacing it gives the AI the revised standards to check against.",wrong:"An upload doesn’t sync with SharePoint. Update the project copy first."}]},
+    {t:"tabs",hint:"Select each tab to see where Dana puts the file and what she checks.",tabs:[
+      {title:"Upload to a chat",html:`<p><b>One review.</b> Dana attaches the storyboard to the chat where she asks for feedback. She checks the file name and version before she sends the prompt.</p><p>If she revises the storyboard, she attaches the new draft and names it in her next request.</p>`},
+      {title:"Save in a project",html:`<p><b>Several related chats.</b> Dana uploads Acme’s brand guide to the course project. She can refer to it in a separate chat for each lesson.</p><p>She keeps only the approved guide in the project so older versions won’t conflict with it.</p>`}]},
+    {t:"acc",title:"What do different apps call a project?",html:`<p>In Claude and ChatGPT, look for <b>Projects</b>. In Copilot, you may see <b>Projects</b>, <b>Workspaces</b> or <b>Notebooks</b>. In Gemini, look for <b>Notebooks</b>. Check how your app handles files and updates before relying on a saved copy.</p>`},
+    {t:"pq",title:"What if the original changes?",items:[
+      {q:"Dana uploaded Acme’s brand guide to her project last month. Acme just revised the original in SharePoint. Before Dana asks AI to check the storyboard against the new guide, what should she do?",choices:["Start a new chat in the same project.","Replace the project copy and check its version date.","Ask AI to use the latest guide in the project."],correct:1,others:["A new chat still has the old project copy.",null,"The latest copy in the project is still last month’s guide."],right:"The upload is a separate copy. Replacing it gives Dana the revised standards for her review.",wrong:"Changes in SharePoint don’t update an uploaded copy. Replace the old guide and check its date."}]},
+    {t:"acc",title:"What if the reply leaves out a detail from my file?",html:`<p>The draft uses an old client term. The AI may have used an outdated guide or missed the relevant passage, especially if the page is a scan.</p><p><b>Try this first.</b> Check the file version. Ask the AI to quote the naming rule and identify the page. Compare both with the original. If the passage is missing or wrong, paste the approved wording into your prompt and check the revised draft.</p>`},
+    {t:"frd", kind:"job", html:`${a(L.directions,"Get AI to Follow Your Directions")} shows how to set up projects in Claude, ChatGPT and Copilot.`},
+    {t:"statement",text:"Attach a file for one task. Save it in a project for related chats. Check that the copy is current before you use it."},
+    {t:"gate"},
+    {t:"h",text:"Part 6. How do connectors work?",why:""},
+    {t:"p",html:`Acme updates its pilot schedule in SharePoint twice a week. Dana needs the workshop date for a sponsor update. How can she check the schedule without uploading a fresh copy each time?`},
+    {t:"p",html:`A <b>connector</b> links an AI app to another service, such as SharePoint. With an approved connection, the app can look up information that your account and the connection have permission to access.`},
+    {t:"sh",text:"How does Dana check the workshop date?"},
+    {t:"tabs",hint:"Select each step to follow Dana’s search and check the result.",tabs:[
+      {title:"1. Check access",html:`<p>Dana confirms she can use Acme’s schedule with AI. She checks that her work account has an approved SharePoint connection and that she can open the schedule.</p><p>She only needs to read the file. She leaves editing off if the app offers that choice.</p>`},
+      {title:"2. Ask for a source",html:`<p><b>Dana’s request</b></p><p>Find the pilot workshop date in Acme’s Pilot Schedule in SharePoint. Include a link to the schedule and the date of its last update. If you can’t access the file, say so.</p><p><b>Sample reply</b></p><p>May 8. Source: Acme Pilot Schedule, updated April 21.</p>`},
+      {title:"3. Verify the date",html:`<p>The reply says May 8. Dana opens the source link. The April 24 update lists <b>May 12</b> for the workshop.</p><p>Dana uses May 12 in her sponsor update. A connector can return older information if recent edits haven’t synced yet.</p>`}]},
+    {t:"acc",title:"What if the app can’t find the file?",html:`<p>Check the account, file name and folder. Open the source yourself. If the connection can’t reach it, use an approved copy or ask the file owner for help.</p>`},
     {t:"compare",optional:"Compare all three options",cols:["Upload to a chat","Project","Connector"],rows:[
       ["What it is","An attachment","A shared source for related chats","A link to another service"],
       ["Where the file is","A copy in the chat","An uploaded copy in the project","In the connected service"],
@@ -2478,19 +2454,22 @@ Warning: Once submitted, you cannot edit your report.`,
       ["After an edit","Upload the new copy.","Replace the uploaded copy.","Check that the update has synced."],
       ["Can AI change the original?","No","No","Only with edit permissions"],
       ["When to use it","One task","Several related chats","Information that changes often"]]},
-    {t:"acc",title:"What do different apps call a project?",html:`<p>In Claude and ChatGPT, look for <b>Projects</b>. In Copilot, you may see <b>Projects</b>, <b>Workspaces</b> or <b>Notebooks</b>. In Gemini, look for <b>Notebooks</b>. Check how your app handles files and updates before relying on a saved copy.</p>`},
-    {t:"sh", text:"How do connectors work?"},
-    {t:"p", html:`A connector can help you find a file without downloading and uploading it. Ask for the source link and open it to confirm the AI used the right file. If you can’t verify the source, provide an approved copy instead.`},
+    {t:"sort",goal:"Which option fits each task?",prompt:"Choose the option that fits each task. Assume you have approval to use these materials. Drag a card or select a pile.",piles:["Upload to a chat","Project","Connector"],cards:[
+      ["Summarize a PDF once for tomorrow’s meeting.",0,"Attach the PDF to that conversation."],
+      ["Use the same approved learning objectives in separate chats for six lessons.",1,"Save one copy in the course project for all six chats."],
+      ["Find an opening on your current Outlook calendar without exporting it.",2,"An approved Outlook connection can look up current availability."],
+      ["Read the latest figures from a SharePoint tracker that changes daily, without uploading a copy.",2,"Use the approved connection and verify the last update."],
+      ["Compare two attached drafts for a one-time review.",0,"Both drafts can go in one conversation."],
+      ["Reuse a stable set of interview notes across several chats for one client.",1,"Keep those notes in that client’s project."]]},
+    {t:"statement",text:"Use an approved connector when you need information that changes often. Open the source and check the details before you use them."},
     {t:"sh", text:"When should I use web search?"},
-    {t:"p", html:`Files and connectors give the AI facts you already have. Web search gives it facts it doesn’t have, such as news from this week. Turning it on lets your AI app include facts newer than what the model learned, with links to the sources so you can check them.`},
+    {t:"p",html:`Use a connector to look up information in a work account. Use web search when you need public information, such as news from this week. Open the links to check the sources.`},
     {t:"p", html:`<b>Is it safe to turn on?</b> Yes. Web search is a setting in your own account. Turning it on installs nothing on your computer. The app sends a few search words to a search service. In Copilot, that service is Bing, and it follows its own data rules, which are separate from your work chats. Keep client names and details out of your searches. You don’t need to ask IT first. Fredrickson’s admins control which settings you see.`},
     {t:"html", html:`<p>As of November 2026, here’s where each app keeps the setting.</p><ul class="list"><li><b>Copilot:</b> In the Copilot app, select the gear next to your name in the lower left. Select <b>Personalization</b> &gt; <b>Advanced</b>, then turn on <b>Web search</b>. In a browser, select <b>... Settings and more</b> &gt; <b>Chat settings</b> &gt; <b>Personalization</b> &gt; <b>Advanced</b>. If the setting is missing, Fredrickson has turned it off.<img class="shot" style="margin-top:10px" src="img/copilot-web-search.png" width="550" height="115" alt="Copilot Settings, Advanced section, with the Web search switch outlined" loading="lazy"><!-- screenshot checked Nov 23, 2026 --></li><li><b>ChatGPT:</b> ChatGPT has no setting that keeps search on, and it may search on its own. To make it search, type <b>/</b> in the message box and choose <b>Search</b>. Or type “Search the web and cite current sources” in the prompt.</li><li><b>Claude:</b> In the newer Claude app, including the desktop app, you won’t find a web search switch. Claude searches the web on its own when a question needs it. In an older version, select <b>+</b> in the message box, then select <b>Web search</b>. A check mark shows that web search is on.</li></ul>`},
     {t:"p", html:`<b>Check that it works.</b> Open a new chat and send this prompt.${copyBox("Search the web for one news headline from this week, with a link to the source.")}A headline with a link means web search works. No link, or a headline that’s months old, means it is off. Go back to the steps above, or ask the app, “Where do I turn on web search in this app?”`},
-    {t:"acc",title:"What if the reply leaves out a detail from my file?",html:`<p>The draft uses an old client term. The AI may have used an outdated guide or missed the relevant passage, especially if the page is a scan.</p><p><b>Try this first.</b> Check the file version. Ask the AI to quote the naming rule and identify the page. Compare both with the original. If the passage is missing or wrong, paste the approved wording into your prompt and check the revised draft.</p>`},
     {t:"p",html:`Some AI tools can also organize and edit files on your computer. Lesson 3 shows how to use those capabilities safely.`},
-    {t:"frd", kind:"job", html:`${a(L.directions,"Get AI to Follow Your Directions")} shows how to set up projects in Claude, ChatGPT and Copilot.`},
     {t:"gate"},
-    {t:"h", text:"Part 6. How do I check an AI response for accuracy?", why:""},
+    {t:"h", text:"Part 7. How do I check an AI response for accuracy?", why:""},
     {t:"p",html:`You can give AI a clear prompt, attach the right files and get exactly the format you requested. The answer can still be wrong.`},
     {t:"sh",text:"Why can a wrong answer sound so convincing?"},
     {t:"p",html:`The model builds a reply by predicting what comes next. When a detail is missing, it may fill the gap with something that sounds plausible. An invented fact, quotation or source presented as real is called a <b>hallucination</b>.`},
@@ -2509,7 +2488,7 @@ Warning: Once submitted, you cannot edit your report.`,
     {t:"p",html:`The policy contradicts the draft. Dana corrects the limit to <b>$500</b>, marks the old figure as outdated in her project notes and checks every example and quiz answer that uses the limit.`},
     {t:"statement",text:"Check each important claim against a current source. Correct what the source contradicts. Remove or confirm what the source doesn’t establish."},
     {t:"gate"},
-    {t:"h",text:"Part 7. When should I revisit how I use AI?",why:""},
+    {t:"h",text:"Part 8. When should I revisit how I use AI?",why:""},
     {t:"p",html:`What if you checked a response months ago and found a problem? The app may have changed since then. A few months ago, Dana asked AI to review a storyboard. It skipped the notes under each slide, so she started copying them into a separate document. She still does that for every review.`},
     {t:"p",html:`Then a colleague mentions that their approved app can now read speaker notes. Can Dana skip the copying step?`},
     {t:"sh",text:"Give an old task another try"},
@@ -2521,7 +2500,7 @@ Warning: Once submitted, you cannot edit your report.`,
     {t:"frd",kind:"kb",html:`The ${kbLink("AI Knowledge Base")} has job aids for approved tools and examples of how Fredrickson colleagues use AI in their work.`},
     {t:"statement",text:"You don’t need to predict what AI will do next. When something changes, try a familiar task and check the result before changing how you work."},
     {t:"gate"},
-    {t:"h", text:"Part 8. Add to your setup list", why:""},
+    {t:"h", text:"Part 9. Add to your setup list", why:""},
     {t:"ci", n:2, intro:`Choose the directions that would help you across your work. They can make replies easier to check, but the AI can still miss a direction or make a mistake.`, test:`I’m planning a 90-minute client workshop. I want to include a 15-minute introduction, three 20-minute activities, a 10-minute break and a 15-minute discussion. Will this agenda work?`, lines:`- If you’re missing information that could significantly change your answer, ask me before proceeding.<br>- If an answer depends on current information, look for a recent, reliable source and link to it. Tell me if you can’t verify it.<br>- When doing calculations, use a calculation tool if available. Show me the numbers you used and how you calculated the result.<br>- When I ask you to evaluate an idea, point out weaknesses, unsupported assumptions and evidence that challenges it.`, look:`Compare the replies. Did the AI show its calculation and flag the timing problem? Add the times yourself. The agenda takes 100 minutes, so you’ll need to cut 10 minutes or extend the workshop. If the replies look similar, try another familiar task before deciding which instructions to keep.`},
     {t:"gate"},
     {t:"h", text:"Knowledge Check: apply what you learned"},
@@ -2914,7 +2893,7 @@ Warning: Once submitted, you cannot edit your report.`,
       ["2. Start in the right place","Choose the app, the model, the thinking setting and whether to use a standalone chat or a project.","Lesson 1"],
       ["3. Give the AI what it needs","Write the prompt, and add the files or connect the app the AI needs.","Lesson 2"],
       ["4. Brief and check an agent","Decide whether to delegate any actions. If you use an agent, set limits, check its work and undo unwanted changes.","Lesson 3"],
-      ["5. Check the reply","Check the sources, dates, calculations and assumptions.","Lesson 2, Part 6"],
+      ["5. Check the reply","Check the sources, dates, calculations and assumptions.","Lesson 2, Part 7"],
     ["6. Decide what to reuse","Which parts could an approved skill handle next time? What will you check yourself?","Lesson 4"],
       ["7. Tell the client","If the task was client work, tell the client how you used AI.","Lesson 5"]]},
     {t:"note", html:`<b>Try it on your own task.</b> Do your task now, or put 30 minutes on your calendar this week to do it. When you finish, answer three questions for yourself.<ul class="list"><li>Which resource did you use, and how did it change the way you worked?</li><li>What did you have to fix in the reply, and which step would have prevented it?</li><li>Will you do this task again? If so, which instructions could you reuse? What information will change?</li></ul>`},
@@ -3529,7 +3508,8 @@ function renderLesson(n){
 <li><span><b>Troubleshooting</b> Why does the AI stop following my directions?</span></li>
 <li><span><b>Instructions</b> Where should I put my instructions?</span></li>
 <li><span><b>Prompts</b> How do I explain what I need?</span></li>
-<li><span><b>Files</b> How do I give AI access to my files?</span></li>
+<li><span><b>Files</b> Where should I put my files?</span></li>
+<li><span><b>Connectors</b> How do connectors work?</span></li>
 <li><span><b>Verification</b> How do I check an AI response for accuracy?</span></li>
 <li><span><b>Review</b> When should I revisit how I use AI?</span></li>
 <li><span><b>Setup</b> What should I add to my setup list?</span></li>
@@ -3665,7 +3645,7 @@ const CK_Q = [
   {"part":"1-1","q":"You give the AI five interview transcripts and ask, “What is the approval limit for new managers?” It answers “$5,000.” You find $5,000 in two of the transcripts. What should you do before you use the number?","choices":["Nothing more, because the number came from your sources.","Ask the AI to list every limit the transcripts give.","Ask the AI how confident it is in the number.","Switch to a larger model and ask the question again."],"correct":1,"why":"When sources disagree, AI may pick one answer and leave out the rest. A list of every limit, with where each one appears, shows you whether the transcripts agree.","feedback":["Finding the number in two transcripts doesn’t tell you what the other three say. If they give a different limit, the AI may have left it out.",null,"The AI can sound sure of an answer that leaves out a conflicting source. How sure it sounds doesn’t tell you whether the transcripts agree.","A larger model reads the same five transcripts. It can still pick one limit and leave out the others."]},
   {"part":"1-4","tf":true,"q":"More thinking time fixes the wrong tone in a draft.","hint":"Is this statement true or false?","choices":["True","False"],"correct":1,"why":"Thinking time helps with counts, math and checking a draft against several rules. For the wrong tone, Lesson 1 suggests a larger model."},
   {"part":"1-4","tf":true,"q":"If a fact is only in an email the AI can’t read, switching to a larger model won’t help.","hint":"Is this statement true or false?","choices":["True","False"],"correct":0,"why":"A larger model reads the same material as a smaller one. When a fact is missing, give the AI the email or the fact itself."},
-  {"part":"2-5","multi":true,"min":2,"q":"How have you given AI access to files you want it to analyze or reference?","hint":"Select every way you’ve used.","choices":["Copied the text into a chat","Uploaded a file to a chat","Saved a file in a project","Used a connector to an online service such as SharePoint","Let an AI app open and work in a folder on your computer","I’m not sure what some of these mean"],"uncounted":[0,5],"notSure":5},
+  {"part":"2-6","multi":true,"min":2,"q":"How have you given AI access to files you want it to analyze or reference?","hint":"Select every way you’ve used.","choices":["Copied the text into a chat","Uploaded a file to a chat","Saved a file in a project","Used a connector to an online service such as SharePoint","Let an AI app open and work in a folder on your computer","I’m not sure what some of these mean"],"uncounted":[0,5],"notSure":5},
   {"part":"2-3","q":"You keep all Acme work in one project. Acme calls its customers “members,” never “customers.” Where should this rule go so every Acme draft uses “members”?","choices":["In your custom instructions","In memory, by asking the AI to remember it","In the project’s instructions","In each prompt you write"],"correct":2,"why":"Project instructions apply to every chat in that project and to no other work. The rule reaches every Acme draft and stays out of drafts for other clients.","feedback":["Custom instructions apply to every chat, so “members” could show up in work for other clients.","Memory may or may not bring a detail into a new chat, so it isn’t reliable for a rule that must hold every time.",null,"Typing the rule in each prompt works only when you remember to. If you forget it once, that draft may say “customers.”"]},
   {"part":"2-1","tf":true,"q":"The model you’re chatting with changes as it learns from your chats.","hint":"Is this statement true or false?","choices":["True","False"],"correct":1,"why":"Your chats don’t change the model you’re using. Memory may bring saved details into a later chat, but the model stays the same. Whether a company uses chats to train a future model depends on the app and your settings."},
   {"part":"2-1","tf":true,"q":"Adding every file in your project folder gives the AI its best chance at a good answer.","hint":"Is this statement true or false?","choices":["True","False"],"correct":1,"why":"Files the task doesn’t need can distract the AI or lead it to old facts, such as last year’s budget. Give it the files this task needs and leave out the rest."},
@@ -3696,11 +3676,11 @@ const CK_MULTI_FEEDBACK = {
     return [apps.length < q.min ? "Review Lesson 1 to see how the apps differ." : "You’ve worked in more than one app.",
       `You’ve worked in ${ckList(apps)}. Lesson 1 Part 2 compares ${apps.length === 1 ? apps[0] : "them"} with ${ckList(rest)}. ${shows} Use the comparison to choose the app that fits each task.${gemini}`];
   },
-  // How have you given AI access to files? Lesson 2 Part 5 compares the upload, the project and the connector (boxes 1 to 3). Boxes in q.uncounted (pasted text and "I’m not sure") don’t count toward q.min.
-  "2-5": (picked, q) => {
+  // How have you given AI access to files? Lesson 2 Part 6 compares the upload, the project and the connector (boxes 1 to 3). Boxes in q.uncounted (pasted text and "I’m not sure") don’t count toward q.min.
+  "2-6": (picked, q) => {
     const did = ["pasted text into a chat", "uploaded a file to a chat", "saved a file in a project", "used a connector", "let an AI app work in a folder on your computer"];
     // Pasting text is named in the feedback but doesn't count toward q.min (Emily, Dec 18, 2026).
-    const unsure = picked.includes(q.notSure) ? " Lesson 2 Part 5 explains each way on this list." : "";
+    const unsure = picked.includes(q.notSure) ? " Lesson 2 Part 6 explains each way on this list." : "";
     picked = picked.filter(i => i !== q.notSure);
     const counted = picked.filter(i => !q.uncounted?.includes(i)).length;
     const fits = {1: "An upload works in one chat, so it fits a one-time task.",
@@ -3710,10 +3690,10 @@ const CK_MULTI_FEEDBACK = {
     const agent = picked.includes(4) ? " Lesson 3 shows how to give an AI app only the access it needs for the task." : "";
     const title = counted < q.min ? "Review Lesson 2 to compare the ways to give AI a file."
       : picked.length === q.choices.length - 1 ? "You’ve used every way on the list." : "You’ve used more than one way.";
-    if(!picked.length) return [title, "Lesson 2 Part 5 shows three ways to give AI a file. " + missing.join(" ") + unsure];
+    if(!picked.length) return [title, "Lesson 2 Part 6 shows three ways to give AI a file. " + missing.join(" ") + unsure];
     const more = missing.length
-      ? ` Lesson 2 Part 5 covers ${CK_WORDS[missing.length]} ${missing.length === 1 ? "way" : "ways"} you haven’t used yet. ${missing.join(" ")}`
-      : " Lesson 2 Part 5 compares uploads, projects and connectors. Skim that part to confirm which way fits each task.";
+      ? ` Lesson 2 Part 6 covers ${CK_WORDS[missing.length]} ${missing.length === 1 ? "way" : "ways"} you haven’t used yet. ${missing.join(" ")}`
+      : " Lesson 2 Part 6 compares uploads, projects and connectors. Skim that part to confirm which way fits each task.";
     return [title, `You’ve ${ckList(picked.map(i => did[i]))}.${more}${agent}${unsure}`];
   }
 };
@@ -4144,34 +4124,6 @@ function renderBlock(b, ctx, seg, n){
       wrap.append(el("p","vis-label",b.label), w);
       return wrap;
     }
-    // File map: a label, then two groups of file options, each option with its picture. The pictures only decorate, so screen readers skip them.
-    case "filemap": {
-      const pics = {
-        upload:`<rect fill="#e8f5f5" height="35" rx="7" stroke="#126f7c" stroke-width="2" width="52" x="6" y="22"/><path d="M18 57 12 63 12 55" fill="#e8f5f5" stroke="#126f7c" stroke-linejoin="round" stroke-width="2"/><rect fill="#fff" height="39" rx="2" stroke="#126f7c" stroke-width="2" width="29" x="28" y="7"/><path d="M36 19h13M36 25h13M36 31h9" stroke="#72bec8" stroke-linecap="round" stroke-width="2.5"/><path d="M16 38h9" stroke="#d69b37" stroke-linecap="round" stroke-width="3"/>`,
-        project:`<path d="M8 26h19l6 7h29v25H8z" fill="#e5f0cf" stroke="#387a56" stroke-width="2"/><rect fill="#fff" height="36" rx="2" stroke="#126f7c" stroke-width="2" width="27" x="28" y="9"/><path d="M35 19h13M35 25h13M35 31h9" stroke="#72bec8" stroke-linecap="round" stroke-width="2.5"/><path d="M8 37h54l-5 23H13z" fill="#d5e6af" stroke="#387a56" stroke-linejoin="round" stroke-width="2"/>`,
-        connector:`<rect fill="#d8f0f0" height="37" rx="5" stroke="#126f7c" stroke-width="2" width="24" x="5" y="17"/><path d="M11 27h12M11 33h12" stroke="#72bec8" stroke-linecap="round" stroke-width="2.5"/><rect fill="#fff" height="37" rx="5" stroke="#126f7c" stroke-width="2" width="24" x="42" y="17"/><path d="M48 27h12M48 33h12" stroke="#72bec8" stroke-linecap="round" stroke-width="2.5"/><path d="M28 36h14" stroke="#d69b37" stroke-linecap="round" stroke-width="2.5"/><path d="m37 32 5 4-5 4" fill="none" stroke="#d69b37" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>`,
-        folder:`<rect fill="#d8f0f0" height="47" rx="5" stroke="#126f7c" stroke-width="2.5" width="60" x="5" y="8"/><rect fill="#fff" height="33" rx="2" width="48" x="11" y="15"/><path d="M21 25h14l5 6h12v12H21z" fill="#f7da97" stroke="#bd862b" stroke-width="2"/><path d="M6 60h58" stroke="#126f7c" stroke-linecap="round" stroke-width="3"/>`};
-      const wrap=el("div","file-choice"), grid=el("div","file-groups"), panel=el("div","file-detail");
-      const buttons=[];
-      panel.id="file-result-"+(++uid);panel.setAttribute("aria-live","polite");panel.setAttribute("aria-atomic","true");
-      function selectFile(btn,it){
-        buttons.forEach(x=>x.setAttribute("aria-pressed",String(x===btn)));
-        panel.innerHTML='<h4>'+it[1]+'</h4><p>'+it[2]+'</p><dl>'+["Which version?","Can AI edit the original?","What to check"].map((l,k)=>'<div><dt>'+l+'</dt><dd>'+it[k+3]+'</dd></div>').join("")+'</dl>';
-      }
-      b.groups.forEach(g=>{
-        const group=el("div","file-group "+g.kind);
-        group.append(el("h4",null,g.title));
-        g.items.forEach(it=>{
-          const btn=el("button",null,'<svg viewBox="0 0 70 70" aria-hidden="true" focusable="false">'+pics[it[0]]+'</svg><span>'+it[1]+'</span>');
-          btn.type="button";btn.setAttribute("aria-controls",panel.id);
-          btn.onclick=()=>selectFile(btn,it);buttons.push(btn);group.append(btn);
-        });
-        grid.append(group);
-      });
-      selectFile(buttons[0],b.groups[0].items[0]);
-      wrap.append(el("p",null,b.label),grid,panel);
-      return wrap;
-    }
     // Good fit or poor fit: one row per question, the good answer and the poor answer side by side.
     case "fit": {
       const w = el("div","fit");
@@ -4574,7 +4526,8 @@ function reviewBriefBlock(b, ctx, seg){
 function pqBlock(b, ctx, seg){
   const state = { seg, done:false }; ctx.interactives.push(state);
   const w = el("div","stack");
-  w.append(el("h3",null,b.title), el("p",null,b.intro));
+  w.append(el("h3",null,b.title));
+  if(b.intro) w.append(el("p",null,b.intro));
   const qs = [];
   const check = () => { state.done = qs.every(q => q.done); if(ctx.update) ctx.update(); };
   b.items.forEach(it => qs.push(practiceQ(it, w, check)));
