@@ -1771,6 +1771,16 @@ ul.list.l1-tips{padding-left:1.25em;gap:12px}
 .l1-result dd{margin:4px 0 0}
 .l1-context{font-size:.92em}
 .l1-answer{display:grid;gap:6px}
+.l1-plan-form,.l1-plan-review{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.l1-plan-form .btn,.l1-plan-review .btn{justify-self:start}
+.l1-plan-review h4,.l1-plan-review dd{margin:0}
+.l1-plan-review dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 0}
+.l1-plan-review dl div{padding:12px 14px;border-radius:12px;background:#f3f6f7;color:#183f46;overflow-wrap:anywhere}
+.l1-plan-review dl div+div{background:#e3f5ed}
+.l1-plan-review dt{font-weight:700;margin-bottom:4px}
+.l1-plan-review dd{white-space:pre-wrap}
+.l1-plan-review h4,.l1-plan-form textarea{scroll-margin-top:90px}
+@media(max-width:650px){.l1-plan-review dl{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){
   details[open].l1-deck li{animation:l1Reveal .26s ease-out both;animation-delay:calc(var(--step) * 65ms)}
   @keyframes l1Reveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
@@ -2018,9 +2028,9 @@ const LESSONS = [
     {t:"taskPlan", scenario:"You need to send Acme a weekly project update. You have meeting notes, a list of open tasks and last week’s update. The team discussed two possible launch dates. Acme expects a date in today’s email.",
       questions:["What would you ask AI to do first?","What would you decide or confirm yourself?","What would you ask AI to do next?"],
       example:[
-        ["Find what changed.","Ask AI to compare the notes and task list with last week’s update. Ask for the source of each change so you can check it."],
-        ["Confirm the date.","Check with the project lead. A date mentioned in a meeting may still be a proposal. If the date is open, decide how to explain that to Acme."],
-        ["Draft the email.","Give AI the verified changes and what you can say about the date. Check the draft for promises the team hasn’t made."]]},
+        "Compare the notes and task list with last week’s update. Identify the source of each change.",
+        "Confirm the launch date with the project lead. A date discussed in a meeting may still be a proposal.",
+        "Draft the email using the verified changes. Check for promises the team hasn’t made."]},
     {t:"sh", text:"How could you use this in your work?"},
     {t:"p", html:"Think of a task you usually give AI in one request. Which step would you ask AI to do separately? What would you check before moving on?"},
     {t:"statement", text:"Break the work into steps. Use AI where you can check the result. Make the decisions that need your judgment before you ask for the next draft."},
@@ -4767,26 +4777,65 @@ function lessonOnePlan(b,ctx,seg){
   const state = {seg,done:false};
   ctx.interactives.push(state);
   const w = el("div","kc");
-  w.append(el("p","eyebrow","Practice"),el("h3",null,"Plan a project update"),el("p",null,b.scenario),
-    el("p",null,"Plan your steps, then compare them with one possible approach. The fields are optional. Your notes won’t be saved."));
-  b.questions.forEach(question=>{
+  const form = el("form","l1-plan-form");
+  form.autocomplete = "off";
+  form.append(el("p",null,"Answer the three questions below. Select <b>Submit</b> to compare your plan with an expert’s example. Your answers won’t be saved or graded."));
+  const review = el("div","l1-plan-review");
+  review.hidden = true;
+  const heading = el("h4","q","How does your plan compare?");
+  heading.tabIndex = -1;
+  review.append(heading);
+  const answers = b.questions.map((question,i)=>{
     const row = el("div","l1-answer");
     const field = el("textarea","write");
     field.id = "l1-plan-"+(++uid);
     field.rows = 2;
+    field.required = true;
+    field.addEventListener("input",()=>field.setCustomValidity(""));
     const label = el("label","q",question);
     label.htmlFor = field.id;
     row.append(label,field);
-    w.append(row);
+    form.append(row);
+
+    const pair = el("div");
+    const list = el("dl");
+    const yours = el("div"), expert = el("div");
+    const response = el("dd");
+    yours.append(el("dt",null,"Your answer"),response);
+    expert.append(el("dt",null,"Expert’s example"),el("dd",null,b.example[i]));
+    list.append(yours,expert);
+    pair.append(el("p","q",question),list);
+    review.append(pair);
+    return {field,response};
   });
-  const comparison = el("details","acc");
-  const body = el("div","body");
-  body.append(lessonOneSteps(b.example),el("p",null,"Where did you pause to check the facts? Did your plan keep the two possible dates from becoming a promise?"));
-  comparison.append(el("summary",null,"Compare your plan with an example"),body);
-  comparison.addEventListener("toggle",()=>{
-    if(comparison.open && !state.done){state.done=true;ctx.update();}
+  const submit = el("button","btn","Submit");
+  submit.type = "submit";
+  form.append(submit);
+  const edit = el("button","btn ghost","Edit my answers");
+  edit.type = "button";
+  review.append(el("p",null,"Where did you pause to check the facts? Did your plan keep the two possible dates from becoming a promise?"),edit);
+  form.addEventListener("submit",event=>{
+    event.preventDefault();
+    for(const {field} of answers){
+      if(!field.value.trim()){
+        field.setCustomValidity("Enter your answer before submitting.");
+        field.reportValidity();
+        return;
+      }
+    }
+    answers.forEach(({field,response})=>{response.textContent = field.value.trim();});
+    form.hidden = true;
+    review.hidden = false;
+    if(!state.done){state.done=true;ctx.update();}
+    heading.focus();
+    heading.scrollIntoView({block:"start"});
   });
-  w.append(comparison);
+  edit.addEventListener("click",()=>{
+    review.hidden = true;
+    form.hidden = false;
+    answers[0].field.focus();
+  });
+  w.append(el("p","eyebrow","Practice"),el("h3",null,"Plan a project update"),el("p",null,b.scenario),form,review);
   return w;
 }
 
