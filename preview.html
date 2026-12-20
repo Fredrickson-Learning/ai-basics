@@ -3529,6 +3529,23 @@ function renderLesson(n){
     `));
   }
 
+  if(n === 2){
+    root.append(el("div","start-overview context-overview",`
+      <h2>What will I learn in this lesson?</h2>
+      <p>In Lesson 2, you learned how to give AI clear instructions, provide the right information and check its responses.</p>
+      <p>When you work with an AI agent, those same skills apply. An agent can also open files, make changes and send messages on your behalf. That means you need to decide how much access to give it and when it should stop and ask for your approval.</p>
+      <p>In this lesson, you’ll explore four questions.</p>
+      <ol>
+        <li><span><b>Agents</b> How does an AI agent work?</span></li>
+        <li><span><b>Instructions</b> How do I give an agent a task?</span></li>
+        <li><span><b>Safety</b> How do I use an agent safely?</span></li>
+        <li><span><b>Review</b> How do I check and correct an agent’s work?</span></li>
+      </ol>
+      <p>You’ll follow an agent as it prepares a weekly status report, practice writing instructions and decide which actions to approve.</p>
+      <p>By the end of this lesson, you’ll be able to delegate a task to an agent, limit its access and verify what it did.</p>
+    `));
+  }
+
   if(n === 3){
     root.append(el("div","start-overview context-overview",`
       <h2>What will I learn in this lesson?</h2>
