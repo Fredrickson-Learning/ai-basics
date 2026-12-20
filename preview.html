@@ -1777,22 +1777,18 @@ ul.list.l1-tips{padding-left:1.25em;gap:12px}
 }
 
 /* Course wrap-up */
-.ai-path{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;border-radius:22px;overflow:hidden}
-.ai-path>div{display:flex;align-items:center;gap:14px;padding:24px 18px;background:#def3fb;color:#0a4149}
-.ai-path .leader{background:#dcf4e8}
-.ai-path .practitioner{grid-column:1/-1;grid-row:2;background:#105862;color:white}
-.ai-path svg{flex:0 0 72px;width:72px;height:72px;color:inherit}
-.ai-path h3{color:inherit;font:700 21px/1.2 var(--font-head);margin:0 0 6px}
-.ai-path h3 span{color:#ffca43}
-.ai-path p{font-size:16px;line-height:1.4;color:inherit;margin:0}
-.build-examples details{border-bottom:1px solid var(--line);padding:12px 0}
-.build-examples summary{color:var(--brand-ink);font-weight:700;cursor:pointer;padding:6px 0}
-.build-examples details p{margin:6px 0 10px}
-@media(max-width:720px){
-  .ai-path{grid-template-columns:1fr}
-  .ai-path .practitioner{grid-row:1}
-  .ai-path>div{padding:18px 14px}
-  .ai-path svg{flex-basis:54px;width:54px;height:54px}
+.wrap-courses{display:grid;gap:14px;list-style:none;margin:0;padding:0}
+.wrap-courses li{display:grid;grid-template-columns:clamp(60px,10vw,96px) 1fr;align-items:center;gap:clamp(14px,3vw,26px);padding:20px;border-radius:18px;background:#e4f3f7;color:#103f43}
+.wrap-courses li:first-child{background:#135356;color:white}
+.wrap-courses li:last-child{background:#e5f4eb}
+.wrap-courses svg{width:100%;height:auto}
+.wrap-courses h3{font:700 22px/1.25 var(--font-head);color:inherit;margin:0 0 5px}
+.wrap-courses p{color:inherit;line-height:1.5;margin:0}
+@media(max-width:540px){
+  .wrap-courses li{grid-template-columns:52px 1fr;padding:16px;gap:10px 14px}
+  .wrap-courses li div{display:contents}
+  .wrap-courses h3{margin:0;font-size:20px}
+  .wrap-courses p{grid-column:1/-1}
 }
 /* Lesson 1, Part 3 */
 .l1-task,.l1-fixes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
@@ -5684,33 +5680,46 @@ function renderWrapUp(){
       <li><b>Use AI responsibly.</b> Protect client information, follow Fredrickson’s AI policy and check the facts before sharing your work.</li>
     </ul>
     <p>With practice, you’ll get better at spotting when AI can save you time, improve the quality of your work or introduce unnecessary risk.</p>`));
-  const art = drawing => `<svg aria-hidden="true" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${drawing}</svg>`;
-  const laptop = art('<rect x="10" y="13" width="60" height="48" rx="6"/><path d="M3 61h74q-1 8-10 8H13Q4 69 3 61Z"/><path d="M36 26h22M36 38h19M36 50h23"/><path stroke="#ffca43" d="m19 25 4 4 7-9"/><rect x="20" y="35" width="6" height="6" rx="1"/><rect x="20" y="47" width="6" height="6" rx="1"/>');
-  const blocks = art('<path fill="#ffca43" d="m57 53 17-9v19l-17 9Z"/><path d="m40 7 17 9v19l17 9v19L57 72l-17-9-17 9-17-9V44l17-9V16Zm-17 9 17 9 17-9M40 25v19L23 35m17 9 17-9M6 44l17 9 17-9 17 9m-34 0v19m17-28v19"/>');
-  const team = art('<path d="M27 28Q17 25 17 16C17-2 63-2 63 16q0 15-25 14l-12 7Z"/><path stroke="none" fill="#ffbb21" d="m40 6 3 7 8 1-6 5 2 7-7-4-7 4 2-7-6-5 8-1Z"/><circle cx="40" cy="51" r="9"/><circle cx="14" cy="44" r="8"/><circle cx="66" cy="44" r="8"/><path d="M23 75c2-18 32-18 34 0M2 67q3-17 22-10m32 0q19-7 22 10"/>');
-  wrap.append(el("section","stack",`<h2>Where do my AI skills fit?</h2>
-    <p>Everyone at Fredrickson can keep growing as an AI Practitioner. Your interests and responsibilities may also lead you to build tools or guide a team.</p>
-    <div class="ai-path">
-      <div class="practitioner">${laptop}<div><h3>AI Practitioner${complete ? ' <span aria-hidden="true">✓</span><span class="vh"> (You are here)</span>' : ""}</h3><p>Choose when to use AI, give clear instructions and check the results.</p></div></div>
-      <div>${blocks}<div><h3>AI Builder</h3><p>Create tools your team can reuse.</p></div></div>
-      <div class="leader">${team}<div><h3>AI Leader</h3><p>Guide how your team uses AI.</p></div></div>
-    </div>`));
-  wrap.append(el("section","stack",`<h2>What could I build with AI?</h2>
-    <p>Lesson 4 covered how to use an existing skill. In the optional Builders course, you’ll learn to create your own. Imagine setting up a storyboard review process you can reuse every week.</p>
-    <div class="build-examples">
-      <details><summary>How could a skill help me review a storyboard?</summary><p>Write a set of instructions once. Each time you use the skill, it checks a draft against your design standards and groups feedback by slide.</p></details>
-      <details><summary>How could I share it with a plugin?</summary><p>Package the review skill with related tools so teammates can use the same checks on their projects.</p></details>
-      <details><summary>What could I automate with a hook?</summary><p>Set a formatting check to run each time an agent edits a storyboard file. Review the issues it flags before you share the draft.</p></details>
-    </div>`));
-  wrap.append(el("section","stack",`<h2>What will I try next?</h2>
-    <p>Think about a task you’ll need to complete in the next week. You might be preparing for a meeting, analyzing feedback, drafting a proposal or reviewing a document.</p>
-    <ul class="list">
-      <li>Which parts of the task could AI help with?</li>
-      <li>What information or instructions would you need to provide?</li>
-      <li>How would you check the results?</li>
-    </ul>
-    <p><b>Choose one step to try with AI this week.</b></p>
-    <h2>Where can I find help?</h2>
+  wrap.append(el("section","stack",`<h2>What could I learn next?</h2>
+    <p>AI Basics is part of Fredrickson’s AI Practitioner courses. We’ll offer optional AI Builder and AI Leader courses in the future. You can take either one on its own if it fits your work or interests.</p>
+    <ul class="wrap-courses" role="list">
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 100 100" fill="#c2e6e4" stroke="#105458" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="9" y="24" width="82" height="59" rx="5" stroke="white"/>
+          <path fill="white" d="M2 83h96q0 8-9 8H11q-9 0-9-8Z"/>
+          <rect x="24" y="10" width="52" height="72" rx="4" fill="white"/>
+          <path d="M24 20h52M30 15h1m4 0h1m4 0h1M45 32h21M45 48h17M45 64h9"/>
+          <path fill="none" d="m31 31 4 4 6-8m-10 20 4 4 6-8M31 60h8v8h-8z"/>
+          <rect x="60" y="49" width="36" height="28" rx="4" fill="white"/>
+          <path fill="#ffc733" d="m66 63 5-5 5 5 10-11 5 5-15 16z"/>
+        </svg>
+        <div><h3>AI Practitioner</h3><p>Decide when to use AI, give clear instructions and check the results before you share your work.</p></div>
+      </li>
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="#103f43" stroke-width="2.5" stroke-linejoin="round">
+          <path stroke="#69a4ac" d="M50 3v94M5 25l90 50M5 75l90-50"/>
+          <path fill="#f8ffff" d="m6 52 22-12 22 12v25L28 89 6 77z"/>
+          <path fill="#76afbb" d="m6 52 22 12v25L6 77z"/><path fill="#164f57" d="M28 64l22-12v25L28 89z"/>
+          <path fill="#ffdb6a" d="m50 52 22-12 22 12v25L72 89 50 77z"/>
+          <path fill="#ffc129" d="m72 64 22-12v25L72 89z"/><path d="m50 52 22 12M61 46l22 12v13"/>
+          <path fill="#f8ffff" d="M28 24 50 12l22 12v25L50 61 28 49z"/>
+          <path fill="#76afbb" d="m28 24 22 12v25L28 49z"/><path fill="#164f57" d="m50 36 22-12v25L50 61zM42 24l8-5 8 5-8 5z"/>
+        </svg>
+        <div><h3>AI Builder</h3><p>Create tools your team can reuse. Write skills for common tasks, share them through plugins and use hooks to run checks automatically.</p></div>
+      </li>
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 100 100" stroke="#103f43" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="#a7d7cd">
+          <path fill="white" d="M39 40Q22 36 22 23C22 0 78 0 78 23Q78 41 49 41L34 49Z"/>
+          <path fill="#ffc733" d="m50 11 4 8 9 1-7 7 2 9-8-5-8 5 2-9-7-7 9-1z"/>
+          <path d="M4 86v-5q0-15 17-15t17 15v5M62 86v-5q0-15 17-15t17 15v5"/>
+          <circle cx="21" cy="56" r="10"/><circle cx="79" cy="56" r="10"/>
+          <path fill="#164f57" d="M28 94q0-22 22-22t22 22"/><path fill="white" d="m40 74 10 12 10-12"/>
+          <circle cx="50" cy="63" r="12" fill="#e1f4ed"/>
+        </svg>
+        <div><h3>AI Leader</h3><p>Guide how your team uses AI. Choose where to try it, set expectations for reviewing the work and check whether it improves results.</p></div>
+      </li>
+    </ul>`));
+  wrap.append(el("section","stack",`<h2>Where can I find help?</h2>
     <ul class="list">
       <li><a href="${SETUP_PDF}" download="AI-setup-list.pdf">Download your setup list (PDF)</a> to review the instructions you can save in your app.</li>
       <li><a href="${TERMS_PDF}" download>Download the AI terms sheet (PDF)</a> for definitions and examples.</li>
