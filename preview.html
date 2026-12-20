@@ -1427,11 +1427,11 @@ section.seg:first-of-type{padding-top:calc(var(--section-gap) - 52px)}
 .seg{gap:var(--block-gap)}
 .ishade{padding:var(--band-pad) 0}
 .ishade + .ishade,.ishade + .score[hidden] + .ishade{margin-top:calc(var(--block-gap) * -1);padding-top:0}
-.seg > :is(p,ul,ol) + :is(p:not(.statement),ul,ol),.seg > h2 + :is(p,ul,ol){margin-top:calc(var(--text-gap) - var(--block-gap))}
+.seg > :is(p,ul,ol) + :is(p:not(.statement),ul,ol),.seg > h2 + :is(p,ul,ol),.seg > .listen + :is(p,ul,ol){margin-top:calc(var(--text-gap) - var(--block-gap))}
 .seg > h3.sub{margin-top:calc(var(--section-gap) - var(--block-gap))}
-.seg > h2 + h3.sub{margin-top:calc(42px - var(--block-gap))}
+.seg > h2 + h3.sub,.seg > .listen + h3.sub{margin-top:calc(42px - var(--block-gap))}
 /* Dec 12, 2026, Emily: a part's opening sentence sits between the part title and the first section heading. That heading keeps the smaller gap too. */
-.seg > h2 + p + h3.sub{margin-top:calc(42px - var(--block-gap))}
+.seg > h2 + p + h3.sub,.seg > .listen + p + h3.sub{margin-top:calc(42px - var(--block-gap))}
 .seg > h3.sub{margin-bottom:calc(14px - var(--block-gap))}
 .seg > :is(.vis-wrap,.fmap-wrap,.pnotes,.inj,.ladder-wrap,.flow,.tw,.ctx,.reach,.brief){margin-top:0;margin-bottom:0}
 @media (max-width:600px){:root{--block-gap:28px;--text-gap:18px;--section-gap:56px;--part-gap:76px;--band-pad:40px}}
@@ -1605,12 +1605,55 @@ section.seg.lesson-spacing{
 }
 section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 .lesson-spacing.seg > h3.sub{margin-bottom:calc(var(--heading-gap) - var(--block-gap))}
-.lesson-spacing.seg > h2 + :is(p,ul,ol){margin-top:calc(var(--heading-gap) - var(--block-gap))}
-.lesson-spacing.seg > h2 + h3.sub,.lesson-spacing.seg > h2 + p + h3.sub{margin-top:16px}
+.lesson-spacing.seg > h2 + :is(p,ul,ol),.lesson-spacing.seg > .listen + :is(p,ul,ol){margin-top:calc(var(--heading-gap) - var(--block-gap))}
+.lesson-spacing.seg > h2 + h3.sub,.lesson-spacing.seg > h2 + p + h3.sub,.lesson-spacing.seg > .listen + h3.sub,.lesson-spacing.seg > .listen + p + h3.sub{margin-top:16px}
 .lesson-spacing.seg > p:not(.statement) + :is(.note,.scratch-note,.vis-wrap,.tbl,.acc),
 .lesson-spacing.seg > :is(.note,.scratch-note) + p:not(.statement){margin-top:calc(var(--text-gap) - var(--block-gap))}
-.lesson-spacing.seg > :not(.ishade,.score,h2,.pstab) + .ishade{margin-top:calc(var(--band-pad) - var(--block-gap))}
+.lesson-spacing.seg > :not(.ishade,.score,h2,.pstab,.listen) + .ishade{margin-top:calc(var(--band-pad) - var(--block-gap))}
 .lesson-spacing > .ishade > h3.sub{margin:0 0 var(--heading-gap)}
+/* Listen (Dec 20, 2026, Emily, queue item 44). A plain "Listen" button sits under the part title: a play icon in a circle, then the word.
+   Once it starts, the button turns into a white player bar. The bar moves to the bottom of the screen when its place scrolls under the top bar. */
+.lesson-spacing.seg > h2 + .listen{margin-top:calc(6px - var(--block-gap))}
+/* "Add to your setup list" parts keep the title inside the shaded band. The band has no row gap, so the title's 24px bottom margin and the missing space under Listen are set here to match the other parts: 6px above the button, 12px below. */
+.lesson-spacing > .ishade > h2 + .listen{margin-top:calc(6px - 24px)} /* 24px is the title's bottom margin, set in ".ishade > h2" */
+.lesson-spacing > .ishade > .listen + *{margin-top:var(--heading-gap)}
+.listen{position:relative;z-index:5;display:flex;align-items:center;min-height:44px}
+.listen.docked{z-index:22}
+.listen-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 8px 0 0;border:0;border-radius:8px;background:none;color:var(--link);font:600 15px/1.2 var(--font-head);cursor:pointer}
+.listen-btn[hidden]{display:none}
+.listen-ic{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;box-sizing:border-box;border:1.5px solid currentColor;border-radius:50%}
+.listen-ic svg{width:14px;height:14px;margin-left:2px}
+.listen-btn:hover .listen-ic{background:var(--accent-soft)}
+.listen-btn:hover .listen-w{text-decoration:underline;text-underline-offset:3px}
+.lbar{display:flex;align-items:center;gap:2px;width:100%;max-width:600px;box-sizing:border-box;padding:4px 6px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 4px 18px rgba(11,61,69,.14);color:var(--ink)}
+.lbar[hidden]{display:none}
+.lb{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+.lb:hover{background:var(--accent-soft)}
+.lb svg{width:20px;height:20px}
+.lb-prog{flex:1 1 auto;min-width:48px;height:44px;margin:0 10px;padding:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.lb-prog::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--ink) var(--p,0%),var(--line) var(--p,0%))}
+.lb-prog::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--ink) var(--p,0%),var(--line) var(--p,0%))}
+.lb-prog::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;margin-top:-5px;border:0;border-radius:50%;background:var(--ink)}
+.lb-prog::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--ink)}
+.lb-prog:focus-visible{outline:3px solid var(--focus);outline-offset:0;border-radius:6px}
+.lb-more-wrap{position:relative;flex:none}
+.lb-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:2;width:max-content;min-width:180px;max-width:260px;box-sizing:border-box;padding:12px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(11,61,69,.18);color:var(--ink)}
+.lb-menu[hidden]{display:none}
+.listen.docked .lb-menu,.lb-menu.up{top:auto;bottom:calc(100% + 8px)}
+.lb-menu-t{margin:0 0 6px;font:700 15px/1.3 var(--font-head)}
+.lb-rates{display:flex;flex-direction:column;gap:2px}
+.lb-rates button{display:flex;align-items:center;min-height:40px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.lb-rates button:hover{background:var(--surface)}
+.lb-rates button[aria-pressed="true"]{background:var(--accent-soft);font-weight:700}
+.lb-menu-note{margin:10px 0 0;font-size:14px;line-height:1.4}
+/* Docked: the bar is fixed to the bottom of the screen. Its place under the title keeps its height, so the page doesn't jump. Script sets the bar's left edge and width to match the text column. */
+.listen.docked .lbar{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom, 0px));z-index:22}
+@media (max-width:420px){
+  .lbar{padding:2px 4px;gap:0}
+  .lb{width:40px;height:40px}
+  .lb-prog{margin:0 6px}
+}
+@media print{.listen{display:none}}
 .lesson-spacing > .ishade > .stack:has(> .kc){gap:var(--text-gap)}
 .lesson-spacing > .ishade > .stack > h3 + p{margin-top:-4px}
 .lesson-spacing > .ishade > .stack > .kc + .kc{margin-top:calc(var(--block-gap) - var(--text-gap))}
@@ -3620,9 +3663,8 @@ function renderLesson(n){
       s.prepend(el("span","pstab",`Part ${pm[1]} of ${total}`));
       const h2 = s.querySelector("h2");
       if(h2){ h2.textContent = ""; h2.append(el("span","vh",`Part ${pm[1]}. `), document.createTextNode(pm[2]));
-
-
-
+        // Dec 20, 2026 (Emily, queue item 44): a Listen button under the title of every Part. Knowledge Checks have no "Part N." title, so they get none.
+        if(LISTEN_OK) h2.after(listenSlot(s));
       }
     }
     if(si < segs.length - 1){
@@ -4128,6 +4170,351 @@ function buildOutline(n, heads, jump){
   closing.append(ending); list.append(closing);
   nav.append(sbox, list, el("div","kb-nav",kbLink("AI Knowledge Base")));
   return nav;
+}
+
+/* ---------- Listen (Dec 20, 2026, Emily, queue item 44) ----------
+   A "Listen" button under the title of every Part in Lessons 1 to 5 (not the Knowledge Checks or the Skill Check).
+   The browser reads the part aloud with its own voice (speechSynthesis). The course records nothing and sends no text itself.
+   Listen picks a voice that runs on the computer. It picks an online voice (some Edge and Chrome voices) only when the computer has no English voice at all (if its own voices fail, Listen rests on Play), and then the browser sends the text it reads to the company that runs that voice.
+   Listen never reads text the learner typed (see LSKIP).
+   Once it starts, the button turns into a player bar: pause or play, skip to the next paragraph, a progress line you can click,
+   a menu for reading speed, and a button that stops and closes the bar. */
+const LISTEN_OK = "speechSynthesis" in window && !!window.SpeechSynthesisUtterance;
+const LISTEN_RATE_KEY = "listen-rate";
+const LISTEN_RATES = [[0.75,"0.75"],[1,"Normal"],[1.25,"1.25"],[1.5,"1.5"]];
+// What Listen skips: buttons (except the answer choices in a scenario), pictures, code and copy-to-paste prompt boxes, closed accordions, hidden panels,
+// the Listen bar itself, the "Part N of M" tab, the Continue button, the sample app's window (its text changes as you click),
+// the hidden "(opens in a new tab)" note on a link, which would break the sentence it sits in,
+// and text the learner typed that the course shows back (Lesson 3, "Compare your instruction"), so typed text is never spoken.
+const LSKIP = "a[target=_blank] > .vh,.brief-response,button:not(.opt),svg,img,picture,video,audio,canvas,iframe,pre,.copybox,input,select,textarea,script,style,template,[hidden],[aria-hidden='true'],details:not([open]),.listen,.pstab,.gate,.simnav,.simbar .simapp,.simsp";
+const LATOM = /^(P|H[1-6]|LI|DT|DD|SUMMARY|LABEL|FIGCAPTION|CAPTION|BLOCKQUOTE|TR)$/;
+const LSTRUCT = "p,ul,ol,dl,table,h1,h2,h3,h4,h5,h6,details,blockquote,figure";
+const LSYM = /[\u2190-\u21FF\u2713-\u2717\u2794-\u27BF\u25A0-\u25FF\u2022*]/g; // arrows, check marks, shapes, bullets and footnote stars aren't read
+const LSEP = /\s+[>\u00B7]\s+/g; // "Settings > Usage" and "Week 46 · Folder activity" are read with a pause, not as "greater than" or "dot"
+const LBREAK = "\u0001";
+const LI_PLAY = `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6.5 4.2v11.6L16 10z" fill="currentColor"/></svg>`;
+const LI_PAUSE = `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="5" y="4" width="3.4" height="12" rx="1" fill="currentColor"/><rect x="11.6" y="4" width="3.4" height="12" rx="1" fill="currentColor"/></svg>`;
+const LI_NEXT = `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 4.2v11.6L13 10z" fill="currentColor"/><rect x="13.6" y="4.2" width="2.6" height="11.6" rx="1" fill="currentColor"/></svg>`;
+const LI_MORE = `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="4.5" r="1.8" fill="currentColor"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/><circle cx="10" cy="15.5" r="1.8" fill="currentColor"/></svg>`;
+const LI_STOP = `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`;
+let listenNow = null; // the one Listen bar that is open
+let listenVoice = null, listenHasLocal = false;
+function listenRate(){ try { const v = +localStorage.getItem("ai-basics-preview:" + LISTEN_RATE_KEY); return LISTEN_RATES.some(r => r[0] === v) ? v : 1; } catch(e){ return 1; } }
+function setListenRate(v){ try { localStorage.setItem("ai-basics-preview:" + LISTEN_RATE_KEY, String(v)); } catch(e){} }
+const listenBad = new Set(); // voices that could not speak during this visit
+const listenVoiceKey = v => v.voiceURI || v.name;
+// Pick an English voice that runs on the computer (localService), so the text stays on the computer. Plainer, but private.
+// An online voice (Edge's "Natural" voices, Chrome's "Google US English") is the fallback only for a computer with no English voice of its own.
+// A voice that failed earlier in this visit is left out.
+function listenPickVoice(){
+  const en = speechSynthesis.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang));
+  const vs = en.filter(v => !listenBad.has(listenVoiceKey(v)));
+  const us = v => /^en[-_]US/i.test(v.lang);
+  // Online voices are used only when the computer has no English voice of its own. If its own voices all fail, Listen rests on Play and sends nothing online.
+  listenHasLocal = en.some(v => v.localService);
+  const local = vs.filter(v => v.localService), online = listenHasLocal ? [] : vs.filter(v => !v.localService);
+  listenVoice = local.find(v => v.default && us(v)) || local.find(us) || local.find(v => v.default) || local[0]
+    || online.find(v => /natural/i.test(v.name) && us(v)) || online.find(v => /natural/i.test(v.name)) || online.find(v => v.name === "Google US English")
+    || online.find(v => v.default) || online.find(us) || online[0] || null;
+}
+// Set a voice aside after it fails and pick the next one. Returns true when another voice is left to try.
+function listenSetAside(v){ listenBad.add(listenVoiceKey(v)); listenPickVoice(); return !!listenVoice; }
+const LVOICE_ERR = /^(network|synthesis-|voice-unavailable|language-unavailable)/; // errors that are the voice's fault, not the audio device's or the page's
+if(LISTEN_OK){
+  listenPickVoice(); // Chrome lists its voices a moment after the page loads
+  if(speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", listenPickVoice); else speechSynthesis.onvoiceschanged = listenPickVoice;
+  // Stop reading when the learner leaves the page or opens another page of the course.
+  // stop() also resets the bar, so a learner who comes back with the Back button doesn't see a bar stuck on Pause.
+  addEventListener("pagehide", () => { if(listenNow) listenNow.stop(); else speechSynthesis.cancel(); });
+  addEventListener("hashchange", () => { if(listenNow) listenNow.stop(); });
+}
+function listenSkip(e){
+  if(e.matches(LSKIP)) return true;
+  const cs = getComputedStyle(e);
+  return cs.display === "none" || cs.visibility === "hidden";
+}
+// Text that is only hidden from the eye (class "vh") is part of its sentence, even though the browser counts it as a block.
+function listenIsBlock(e){ if(e.classList.contains("vh")) return false; const d = getComputedStyle(e).display; return !/^inline/.test(d) && d !== "contents"; }
+// The text of a node. Each block inside it (a cell, a paragraph) ends with a break that becomes a full stop.
+function listenText(n, top){
+  if(n.nodeType === 3) return n.textContent;
+  if(n.nodeType !== 1 || (!top && listenSkip(n))) return "";
+  if(n.tagName === "BR") return " ";
+  let s = "";
+  n.childNodes.forEach(c => { const t = listenText(c, false); s += c.nodeType === 1 && t && listenIsBlock(c) ? LBREAK + t + LBREAK : t; });
+  return s;
+}
+function listenClean(s){
+  return s.replace(LSYM, " ").replace(LSEP, ", ").split(LBREAK).map(p => p.replace(/\s+/g, " ").trim()).filter(Boolean)
+    .reduce((a, p) => !a ? p : a + (/[.!?:;\u2026]["'\u201D\u2019)\]]*$/.test(a) ? " " : ". ") + p, "");
+}
+// Words that CSS adds before a block, such as the "Key point" label.
+function listenLabel(e){
+  const m = /^"(.*)"$/.exec(getComputedStyle(e, "::before").content || "");
+  return m && /[A-Za-z]{3}/.test(m[1]) ? m[1] : ""; // three letters or more, so an icon letter such as the "i" on a note isn't read
+}
+// The part as a list of units in page order: one per heading, paragraph, list item, table row, open tab panel and so on.
+// It is worked out again before each unit, so a tab or accordion the learner opens while it reads is picked up.
+function listenUnits(sec){
+  const out = [];
+  const add = (node, raw) => { const t = listenClean(raw); if(t) out.push({node, text:t}); };
+  const walk = e => {
+    if(listenSkip(e)) return;
+    // The sample app's window: read only the prompt that a quick demo opens with.
+    if(e.matches(".sim .simwin")){ e.querySelectorAll(".simintro").forEach(p => { if(!listenSkip(p) && p.getClientRects().length) add(p, listenText(p, true)); }); return; }
+    // An open tab panel: read the tab's name first, so the learner hears which app or option the panel is about.
+    if(e.matches("[role=tabpanel]")){ const tab = document.getElementById(e.getAttribute("aria-labelledby") || ""); if(tab) add(tab, listenText(tab, true)); }
+    const label = listenLabel(e);
+    if(e.matches("button.opt") || (LATOM.test(e.tagName) && !e.querySelector(LSTRUCT))){ add(e, (label ? label + LBREAK : "") + listenText(e, true)); return; }
+    if(label) add(e, label);
+    // Text and inline tags next to each other become one unit. Blocks are walked on their own.
+    let run = [];
+    const flush = () => { if(run.length){ add(run[0], run.map(n => listenText(n, false)).join("")); run = []; } };
+    e.childNodes.forEach(c => {
+      if(c.nodeType === 3){ run.push(c); return; }
+      if(c.nodeType !== 1) return;
+      if(listenIsBlock(c) || c.matches(LSTRUCT) || c.matches("button.opt") || c.querySelector(LSTRUCT)){ flush(); walk(c); }
+      else run.push(c);
+    });
+    flush();
+  };
+  walk(sec);
+  return out;
+}
+// One utterance per sentence, because Chrome's online voices can stop after about 15 seconds. A very long sentence is split at a comma.
+function listenSentences(t){
+  const raw = window.Intl && Intl.Segmenter ? [...new Intl.Segmenter("en", {granularity:"sentence"}).segment(t)].map(s => s.segment)
+    : (t.match(/[^.!?]+(?:[.!?]+["'\u201D\u2019)\]]*|$)/g) || [t]);
+  const out = [];
+  raw.forEach(s => {
+    s = s.trim();
+    while(s.length > 220){
+      let cut = Math.max(s.lastIndexOf(", ", 220), s.lastIndexOf("; ", 220));
+      if(cut < 60) cut = s.lastIndexOf(" ", 220);
+      if(cut < 1) break;
+      out.push(s.slice(0, cut + 1).trim()); s = s.slice(cut + 1).trim();
+    }
+    if(s) out.push(s);
+  });
+  return out;
+}
+function listenSlot(sec){
+  const id = "lb" + (++uid);
+  const slot = el("div","listen");
+  const btn = el("button","listen-btn",`<span class="listen-ic" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M5.5 3.8v8.4L12 8z" fill="currentColor"/></svg></span><span class="listen-w">Listen</span>`);
+  btn.type = "button";
+  // The part's name goes in the button's name, so a screen reader can tell the Listen buttons on different parts apart.
+  const h2 = sec.querySelector("h2"), title = h2 ? h2.textContent.replace(/\s+/g, " ").trim() : "this part";
+  btn.setAttribute("aria-label", "Listen to " + title);
+  const bar = el("div","lbar"); bar.hidden = true; bar.setAttribute("role","group"); bar.setAttribute("aria-label","Listen to " + title);
+  const mk = (cls, label, icon) => { const b = el("button","lb " + cls, icon); b.type = "button"; b.setAttribute("aria-label", label); b.title = label; return b; };
+  const play = mk("lb-play", "Pause", LI_PAUSE);
+  const next = mk("lb-next", "Skip to the next paragraph", LI_NEXT);
+  const prog = document.createElement("input");
+  prog.type = "range"; prog.className = "lb-prog"; prog.min = "0"; prog.max = "0"; prog.step = "1"; prog.value = "0"; prog.setAttribute("aria-label","Reading position");
+  const moreWrap = el("div","lb-more-wrap");
+  const more = mk("lb-more", "Change reading speed", LI_MORE);
+  more.setAttribute("aria-expanded","false"); more.setAttribute("aria-controls", id + "-m");
+  const menu = el("div","lb-menu"); menu.id = id + "-m"; menu.hidden = true;
+  menu.append(el("p","lb-menu-t","Reading speed"));
+  menu.querySelector(".lb-menu-t").id = id + "-t";
+  const rates = el("div","lb-rates"); rates.setAttribute("role","group"); rates.setAttribute("aria-labelledby", id + "-t");
+  const rateBtns = LISTEN_RATES.map(([v, name]) => { const b = el("button",null,name); b.type = "button"; b.dataset.rate = v; rates.append(b); return b; });
+  // The voice comes from the computer or the browser, so it sounds different from one device and browser to the next.
+  menu.append(rates, el("p","lb-menu-note","The voice depends on your device and browser."));
+  moreWrap.append(more, menu);
+  const stopBtn = mk("lb-stop", "Stop listening", LI_STOP);
+  bar.append(play, next, prog, moreWrap, stopBtn);
+  slot.append(btn, bar);
+
+  let units = [], i = 0, sents = [], si = 0, playing = false, gen = 0, cur = null, io = null, mo = null, wait = 0, startedAt = 0, canDock = true;
+  const show = () => {
+    prog.max = String(Math.max(0, units.length - 1)); prog.value = String(i);
+    prog.setAttribute("aria-valuetext", `Paragraph ${i + 1} of ${units.length}`);
+    prog.style.setProperty("--p", (units.length > 1 ? i / (units.length - 1) * 100 : 0) + "%");
+  };
+  // Work out the units again and keep the place, even if a block above was opened or closed.
+  const refresh = () => {
+    const key = units[i] && units[i].node;
+    units = listenUnits(sec);
+    const j = key ? units.findIndex(u => u.node === key) : -1;
+    i = Math.max(0, j >= 0 ? j : Math.min(i, units.length - 1));
+    show();
+    return j >= 0; // false when the paragraph that was being read is gone, such as after the learner picks another tab
+  };
+  const setPlaying = p => {
+    playing = p; play.innerHTML = p ? LI_PAUSE : LI_PLAY;
+    const label = p ? "Pause" : "Play"; play.setAttribute("aria-label", label); play.title = label;
+  };
+  // Cancel only when something is speaking or waiting. Some phone browsers drop a sentence that is queued right after a cancel() with nothing to cancel.
+  const hush = () => { gen++; clearTimeout(wait); if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); };
+  // Work out the units again before the reader moves or starts, because the learner may have switched a tab or closed an accordion while it was paused.
+  // If the paragraph at the place is gone, the sentences are dropped too, so the unit that took its place is read from its start.
+  const resync = () => { const kept = refresh(); if(!kept){ si = 0; sents = []; } return kept; };
+  // Speak the current sentence. Pause cancels the speech and keeps the place, and Play starts that sentence again, because pause() doesn't work in every browser.
+  const speak = retried => {
+    hush();
+    const g = gen;
+    if(!units[i]) return stop();
+    if(!sents.length) sents = listenSentences(units[i].text);
+    const text = sents[si] || "", vc = listenVoice;
+    // The computer has its own English voices but none is left to try: rest on Play. A voice-less utterance would let the browser pick its own default, which could be an online voice.
+    if(!vc && listenHasLocal) return setPlaying(false);
+    const u = new SpeechSynthesisUtterance(text);
+    if(vc){ u.voice = vc; u.lang = vc.lang; } else u.lang = "en-US";
+    u.rate = listenRate();
+    // A voice that can't speak (an online voice with no connection, or a firewall in the way) is set aside, and the next voice reads this sentence again.
+    // If that voice fails too, or no voice is left, the bar rests on Play, and Play tries the next voice.
+    const fail = () => {
+      if(g !== gen) return;
+      if(vc && listenSetAside(vc) && !retried){ wait = setTimeout(() => speak(true), 0); return; }
+      setPlaying(false);
+    };
+    // If a sentence "ends" at once with no sound (a voice that doesn't work), treat it as a failed voice instead of racing through the whole part.
+    const t0 = performance.now();
+    u.onend = () => { if(g !== gen) return; if(text.length > 12 && performance.now() - t0 < 80) return fail(); advance(); };
+    u.onerror = e => {
+      if(g !== gen || e.error === "interrupted" || e.error === "canceled") return;
+      if(!e.error || LVOICE_ERR.test(e.error)) fail(); else setPlaying(false);
+    };
+    cur = u; // keep a reference, or some browsers drop the utterance and never send "end"
+    speechSynthesis.speak(u);
+  };
+  const go = k => { i = k; si = 0; sents = []; show(); };
+  // Move to the next paragraph. Returns false at the end of the part.
+  const step = () => {
+    const kept = refresh();
+    const k = kept ? i + 1 : i; // if the paragraph just read is gone, the next one has taken its place
+    if(k >= units.length) return false;
+    go(k); return true;
+  };
+  const advance = () => {
+    if(++si < sents.length) return speak();
+    if(step()) speak(); else stop(); // stop() at the end of the part
+  };
+  // The docked bar is "position:fixed". A browser that treats the lesson column as a layout container (container-type) would fix it to the column and not to the screen.
+  // A test box finds that out: if a fixed box doesn't fill the screen's height, the bar stays under the title and never docks.
+  const fixedToScreen = () => {
+    const t = document.createElement("div");
+    t.style.cssText = "position:fixed;top:0;bottom:0;left:0;width:0;visibility:hidden;pointer-events:none";
+    slot.append(t);
+    const ok = Math.abs(t.getBoundingClientRect().height - window.innerHeight) < 120; // loose on purpose: a phone's toolbar changes the height by up to about 100px, while a box fixed to the column would be far off
+    t.remove();
+    return ok;
+  };
+  const dock = () => {
+    const where = document.querySelector(".where");
+    const edge = where ? Math.max(0, where.getBoundingClientRect().bottom) : 0;
+    const r = slot.getBoundingClientRect();
+    const docked = canDock && (r.top + r.bottom) / 2 < edge;
+    if(docked !== slot.classList.contains("docked")){
+      slot.style.height = docked ? slot.offsetHeight + "px" : "";
+      slot.classList.toggle("docked", docked);
+    }
+    const w = Math.min(r.width, 600);
+    bar.style.left = docked ? r.left + "px" : "";
+    bar.style.width = docked ? w + "px" : "";
+    // Review mode has its own toolbar at the bottom of the screen. If it covers the docked bar, the bar sits above it.
+    const rv = document.querySelector(".rv-bar");
+    let lift = "";
+    if(docked && rv && rv.getClientRects().length){
+      const q = rv.getBoundingClientRect();
+      if(r.left < q.right && r.left + w > q.left) lift = Math.max(0, window.innerHeight - q.top) + 8 + "px";
+    }
+    bar.style.bottom = lift;
+    placeMenu();
+  };
+  // The speed menu opens below the bar. If it would run off the bottom of the screen, it opens above the bar instead.
+  const placeMenu = () => {
+    if(menu.hidden) return;
+    menu.classList.remove("up");
+    if(menu.getBoundingClientRect().bottom > window.innerHeight - 8){
+      menu.classList.add("up");
+      if(menu.getBoundingClientRect().top < 8) menu.classList.remove("up"); // neither side fits (a very short screen): stay below, where the page can scroll
+    }
+  };
+  // Opening or closing the course menu moves the lesson column without a scroll or resize, so follow it for as long as the column slides.
+  const follow = () => {
+    const t0 = performance.now();
+    const tick = () => { if(listenNow !== api) return; dock(); if(performance.now() - t0 < 320) requestAnimationFrame(tick); };
+    tick();
+  };
+  const closeMenu = back => {
+    if(menu.hidden) return;
+    menu.hidden = true; more.setAttribute("aria-expanded","false");
+    document.removeEventListener("pointerdown", outside, true);
+    if(back) more.focus();
+  };
+  const outside = e => { if(!moreWrap.contains(e.target)) closeMenu(false); };
+  const markRate = () => { const r = listenRate(); rateBtns.forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.rate === r))); };
+  const start = () => {
+    if(listenNow && listenNow !== api) listenNow.stop();
+    units = listenUnits(sec);
+    if(!units.length) return;
+    listenNow = api;
+    go(0); markRate();
+    btn.hidden = true; bar.hidden = false;
+    startedAt = performance.now();
+    canDock = fixedToScreen();
+    setPlaying(true);
+    speak(); // inside the click, so iPhones allow the speech
+    play.focus();
+    // Stop when the whole part leaves the screen.
+    io = new IntersectionObserver(es => es.forEach(e => { if(!e.isIntersecting) stop(); }));
+    io.observe(sec);
+    addEventListener("scroll", dock, {passive:true}); addEventListener("resize", dock);
+    mo = new MutationObserver(follow); mo.observe(document.body, {attributes:true, attributeFilter:["class"]});
+    dock();
+  };
+  // Stop reading and show the Listen button again. If focus was in the bar, it moves to the button.
+  function stop(){
+    if(bar.hidden) return; // this bar isn't open, so it has nothing to stop, and it must not silence another bar's speech
+    if(listenNow === api) listenNow = null;
+    hush(); cur = null; playing = false;
+    if(io){ io.disconnect(); io = null; }
+    if(mo){ mo.disconnect(); mo = null; }
+    removeEventListener("scroll", dock); removeEventListener("resize", dock);
+    const hadFocus = bar.contains(document.activeElement);
+    closeMenu(false);
+    slot.classList.remove("docked"); slot.style.height = ""; bar.style.left = ""; bar.style.width = ""; bar.style.bottom = "";
+    bar.hidden = true; btn.hidden = false;
+    if(hadFocus) btn.focus({preventScroll:true});
+  }
+  const api = {stop};
+  btn.addEventListener("click", start);
+  // The bar opens where the Listen button was, so the second tap of a double-tap lands on Pause. A tap within half a second of the start is ignored.
+  play.addEventListener("click", () => {
+    if(performance.now() - startedAt < 500) return;
+    if(playing){ hush(); setPlaying(false); } else { listenBad.clear(); listenPickVoice(); setPlaying(true); resync(); speak(); } // Play gives every voice a fresh try
+  });
+  next.addEventListener("click", () => {
+    if(!step()) return stop();
+    if(playing) speak(); else hush();
+  });
+  // Dragging the progress line waits a moment before it reads, so it doesn't start every paragraph it passes.
+  // While paused, the list is worked out again first, so the line matches what is on the page now.
+  const prepProg = () => { if(!playing) resync(); };
+  prog.addEventListener("pointerdown", prepProg); prog.addEventListener("keydown", prepProg);
+  prog.addEventListener("input", () => {
+    go(+prog.value);
+    if(playing){ hush(); wait = setTimeout(speak, 250); }
+  });
+  more.addEventListener("click", () => {
+    if(!menu.hidden) return closeMenu(false);
+    markRate(); menu.hidden = false; more.setAttribute("aria-expanded","true");
+    placeMenu();
+    document.addEventListener("pointerdown", outside, true);
+  });
+  // Tabbing out of the menu closes it. A click outside is handled by the pointerdown check, because Safari doesn't move focus on a click.
+  moreWrap.addEventListener("focusout", e => { if(e.relatedTarget && !moreWrap.contains(e.relatedTarget)) closeMenu(false); });
+  moreWrap.addEventListener("keydown", e => { if(e.key === "Escape" && !menu.hidden){ e.preventDefault(); closeMenu(true); } });
+  rates.addEventListener("click", e => {
+    const b = e.target.closest("button"); if(!b) return;
+    setListenRate(+b.dataset.rate); markRate(); closeMenu(true);
+    if(playing) speak(); // start the sentence again at the new speed
+  });
+  stopBtn.addEventListener("click", stop);
+  return slot;
 }
 
 function renderBlock(b, ctx, seg, n){
@@ -5516,7 +5903,8 @@ function simBlock(b, ctx, seg){
   const thread = el("div","simthread"); thread.setAttribute("aria-live","polite");
   const hello = el("div","simhello");
   const go = el("button","btn","Start"); go.type = "button";
-  hello.append(el("span","simlogo","AI"), el("p","simhi",b.quickDemo ? b.prompt : "What can I help with?"), go);
+  // A quick demo opens with its own prompt in the app window. The class lets Listen read that prompt, because Listen skips the rest of the window.
+  hello.append(el("span","simlogo","AI"), el("p",b.quickDemo ? "simhi simintro" : "simhi",b.quickDemo ? b.prompt : "What can I help with?"), go);
   thread.append(hello);
   const box = el("div","siminput"); box.setAttribute("aria-hidden","true");
   const field = el("div","simfield");
