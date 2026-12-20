@@ -305,6 +305,10 @@ p:empty,h2:empty,h3:empty,li:empty{display:none}
 /* Knowledge check */
 .kc{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
 .kc .q{font-weight:700;font-size:18px}
+@media(max-width:480px){
+  .kc .opts[aria-describedby$="-practice-scenario"] .opt:is(.right,.wrong){display:grid;grid-template-columns:auto 1fr}
+  .kc .opts[aria-describedby$="-practice-scenario"] .opt:is(.right,.wrong)::after{grid-column:2;justify-self:start;margin-left:0}
+}
 .opts{display:flex;flex-direction:column;gap:8px;border:0;margin:0;padding:0}
 .opt{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border:1.5px solid var(--field-line);border-radius:8px;background:var(--bg);cursor:pointer}
 .opt input{margin-top:5px;accent-color:var(--brand);flex:none}
@@ -2594,7 +2598,7 @@ const LESSONS = [
     {"t":"p","html":"Your brief tells the agent what it <b>should</b> do. The permissions you give it determine what it <b>can</b> do."},
     {"t":"p","html":"For example, telling an agent to use only the Week 46 folder doesn’t prevent it from opening other folders it already has permission to access."},
     {"t":"p","html":"Before you start, check which files, folders and apps the agent can access. Where possible, restrict its access to what the task requires."},
-    {"t":"pq","title":"Choose what the agent can change","intro":"You want an agent to rename 30 project files using a new naming convention. The agent already has access to the entire client drive. You want to prevent it from changing any original files.","items":[{"q":"Which approach best accomplishes that?","choices":["Give the agent a list of the 30 files and instruct it to create renamed copies in a new folder.","Place copies in a working folder and restrict the agent’s file access to that folder.","Ask the agent to show you its proposed changes and wait for your approval before renaming the files."],"correct":1,"others":["The agent may follow your instructions, but it still has permission to change the originals.",null,"Reviewing proposed changes helps you catch mistakes, but the agent still has access to the original files."],"right":"Put copies in a working folder and limit the agent’s access to that folder. This keeps the originals out of reach. Ask the agent to show you the proposed names. Check for errors and duplicates before you approve the changes to the copies.","wrong":"The agent still has access to the originals. Put copies in a working folder and limit the agent’s access to that folder. Ask the agent to show you the proposed names. Check for errors and duplicates before you approve the changes to the copies."}]},
+    {"t":"pq","title":"Choose what the agent can change","items":[{"practiceScenario":"You need to rename 30 project files using a new naming convention. The agent has access to the entire client drive. You need to keep the original files unchanged.","q":"How should you set up the task so the agent can rename the files without changing the originals?","choices":["Give the agent a list of the 30 files and instruct it to create renamed copies in a new folder.","Place copies in a working folder and restrict the agent’s file access to that folder.","Ask the agent to show you its proposed changes and wait for your approval before renaming the files."],"correct":1,"others":["The agent may follow your instructions, but it still has permission to change the originals.",null,"Reviewing proposed changes helps you catch mistakes, but the agent still has access to the original files."],"right":"Put copies in a working folder and limit the agent’s access to that folder. This keeps the originals out of reach. Ask the agent to show you the proposed names. Check for errors and duplicates before you approve the changes to the copies.","wrong":"The agent still has access to the originals. Put copies in a working folder and limit the agent’s access to that folder. Ask the agent to show you the proposed names. Check for errors and duplicates before you approve the changes to the copies."}]},
     {"t":"sh","text":"Start small"},
     {"t":"p","html":"For larger tasks, try a small sample first. For example, ask the agent to rename three files before giving it all 30. This gives you a chance to catch misunderstandings early and can help conserve your usage limit."},
     {t:"frd",kind:"job",html:`${a(L.limits,"Make Your AI Usage Limits Last Longer")} shows other ways to save usage.`},
@@ -4568,8 +4572,15 @@ function practiceQ(b, parent, onDone){
   const w = el("div","kc");
   const appName = b.app ? APPS.find(x => x[0] === b.app)[1] : "";
   w.append(el("p","eyebrow", appName ? "Practice in " + appName : "Practice"));
-  const q = el("p","q",b.q); q.id = name+"-q"; w.append(q);
+  const q = el("p","q",b.q); q.id = name+"-q";
   const fs = el("div","opts"); fs.setAttribute("role","radiogroup"); fs.setAttribute("aria-labelledby", q.id);
+  if(b.practiceScenario){
+    const scenario = el("p",null,b.practiceScenario);
+    scenario.id = name+"-practice-scenario";
+    fs.setAttribute("aria-describedby", scenario.id);
+    w.append(scenario);
+  }
+  w.append(q);
   const labels = b.choices.map((c,i)=>{
     const lab = el("label","opt"); const inp = document.createElement("input");
     inp.type="radio"; inp.name=name; inp.value=i;
