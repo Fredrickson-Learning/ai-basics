@@ -4348,6 +4348,7 @@ const LISTEN_RATES = [[0.75,"0.75"],[1,"Normal"],[1.25,"1.25"],[1.5,"1.5"]];
    A recording plays only while the fingerprint still matches the Part, so a file never plays words that changed after it was made. A missing or broken file falls back to the browser voice too.
    To add one, follow CLAUDE.md, "Add a recording for Listen". */
 const LISTEN_FILES = {
+  "l1-p2": {fp:"370bd5b1", src:"audio/lesson-1-part-2.mp3", endAtPractice:true},
 };
 const LISTEN_MAX_MB = 50; // one file: GitHub warns about a file over 50 MB and refuses one over 100 MB
 const LISTEN_BUDGET_MB = 250; // all recordings together: room to record the course and redo it once, far under the 1 GB that GitHub Pages allows for the site
@@ -4653,7 +4654,17 @@ function listenSlot(sec, rec){
     a.defaultPlaybackRate = a.playbackRate = listenRate(); // the default too, because loading a file resets the speed to the default
     file = a;
     ["loadedmetadata","durationchange","timeupdate","seeked"].forEach(ev => a.addEventListener(ev, () => { if(file === a) showFile(); }));
-    a.addEventListener("ended", () => { if(file === a) stop(); });
+    a.addEventListener("ended", () => {
+      if(file !== a) return;
+      stop();
+      if(!rec.endAtPractice) return;
+      const heading = sec.querySelector("[data-listen-practice] h3");
+      if(!heading || !heading.getClientRects().length) return;
+      heading.tabIndex = -1;
+      heading.style.scrollMarginTop = "90px";
+      heading.focus({preventScroll:true});
+      heading.scrollIntoView({block:"start", behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+    });
     a.addEventListener("error", () => { if(file === a) useVoice(); }); // a missing or unreadable file: the browser voice reads instead
     a.src = rec.src;
     next.hidden = true; menuNote.hidden = true; // a recording has no paragraphs to skip to: the progress line moves around in it
@@ -4971,7 +4982,11 @@ function renderBlock(b, ctx, seg, n){
       if(!b.hint) return g;
       const w = el("div","stack"); w.append(el("p","tabhint",b.hint), g); return w;
     }
-    case "pq": return shade(pqBlock(b, ctx, seg));
+    case "pq": {
+      const practice = shade(pqBlock(b, ctx, seg));
+      practice.dataset.listenPractice = "";
+      return practice;
+    }
     case "process": return processBlock(b);
     // One task, set up a little more at each step: [title, what happens, what you still do, pieces it uses].
     case "ladder": { const w = el("div","ladder-wrap"); w.innerHTML = `<ol class="ladder">${b.steps.map(x => `<li><h4>${x[0]}</h4><p>${x[1]}</p><p>${x[2]}</p><p class="uses">${x[3]}</p></li>`).join("")}</ol>`; return w; }
