@@ -58,7 +58,7 @@ Publish only when the user says so. Then follow these steps in order:
 - You can't merge to `main`. `.claude/settings.json` blocks the merge commands, and a GitHub ruleset on `main` refuses every push that doesn't come through a pull request. The user merges each pull request in GitHub. Don't remove or work around these rules.
 - At the start of every session, clean up merged work on this computer without asking. In the main folder, run `git fetch --prune` and `git pull --ff-only`. Then, for each branch other than `main` that `git branch --merged main` lists, remove its worktree with `git worktree remove` (never `--force`) and delete the branch with `git branch -d` (never `-D`). Git refuses both when work would be lost, so skip anything git refuses. List what you deleted. Ask before you delete any other branch or worktree.
 - This repo and its live site are public. Never commit client names, the three course plan files, handoff notes or review files. The `.gitignore` blocks those files. Never force-add one.
-- To preview the course, start the server in `.claude/launch.json`. It runs on port 8765. The working copy is at `/preview.html`.
+- To preview the course, start the server in `.claude/launch.json`. It runs on port 8765. The working copy is at `/preview.html`. The server is `new-look/range_server.py`, which answers range requests, so the Listen progress line can jump inside a recording.
 
 ## Write and check the course content
 
@@ -81,6 +81,24 @@ Write the way a colleague talks a learner through the work. Every rule above sti
 - **Open each part with one sentence** that tells the learner what the part is about. Put this sentence in the first paragraph under the part heading, never in the heading's grey line. Example: "When you prompt AI, your prompt is only one part of the context that helps the model decide how to respond."
 - **End each part with a short recap,** two or three sentences long, just before the Key point. Say what the learner can now do. Don't repeat the Key point word for word.
 - **Make the text warm by talking to the learner, not by praising them.** Don't add "Great job," exclamation marks or jokes.
+
+## Add a recording for Listen
+
+Listen plays a recorded voice for any Part that has an entry in `LISTEN_FILES` in `preview.html`. The browser voice reads every other Part. Emily decided on Dec 20, 2026 to record every Part in Lessons 1 to 5 in Clipchamp, one lesson at a time. No recording is in the repo yet.
+
+Record a lesson only after it is Content locked. A text change after a recording means recording that Part again. The repo is public, so its history keeps every copy of every file. Keep re-recording rare.
+
+1. Open one branch and one pull request for the lesson. Add all of that lesson's recordings in it.
+2. Write a script for each Part from the Part's text. Put a full stop after each heading, so the voice pauses. For a Part with tabs, write one script that holds the page text and a short summary of what the tabs hold. End that script with a closing line, such as "Refer to the interactive tool in the course for more information." Emily makes each file in Clipchamp.
+3. Save each file as `audio/lesson-L-part-P.m4a`, such as `audio/lesson-2-part-8.m4a`. Keep each file under 50 MB and all the files together under 250 MB.
+4. Start the preview from `.claude/launch.json`, open `/preview.html` and run `listenCheck()` in the browser console. It lists every Part in Lessons 1 to 5 with its key (such as `l2-p8`) and its fingerprint.
+5. Add one line to `LISTEN_FILES` for each file, with the key and the fingerprint from that list: `"l2-p8": {fp:"8a6dfc5c", src:"audio/lesson-2-part-8.m4a"},`
+6. Run `listenCheck()` again. It gives each recording's size, length and bit rate. The last column names any problem: a changed Part, a missing file, a file over the limit or a key that matches no Part. Fix every problem. Then click Listen on each recorded Part. Check that the file plays, the progress line jumps to a new spot and stays there, and the speed menu changes the speed.
+7. If a Part is renumbered, rename its file with `git mv` and change its key and `src` to match. If a Part's text changes, its fingerprint no longer matches, so Listen reads that Part with the browser voice and logs a warning in the console. Record that Part again.
+
+Preview with the server in `.claude/launch.json`, not with `python -m http.server`. The `launch.json` server (`new-look/range_server.py`) answers range requests, as GitHub Pages does. The built-in server doesn't, so on it a jump in the progress line sends a recording back to 0:00.
+
+Nothing goes into `index.html` until a publish. The live site is built from `main`, so a recording is public at its address once its pull request merges. No page plays it until a publish copies `LISTEN_FILES` into `index.html`.
 
 ## End every session the same way
 

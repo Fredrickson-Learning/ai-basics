@@ -1628,6 +1628,7 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 .lbar{display:flex;align-items:center;gap:2px;width:100%;max-width:600px;box-sizing:border-box;padding:4px 6px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 4px 18px rgba(11,61,69,.14);color:var(--ink)}
 .lbar[hidden]{display:none}
 .lb{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+.lb[hidden]{display:none}
 .lb:hover{background:var(--accent-soft)}
 .lb svg{width:20px;height:20px}
 .lb .listen-ic svg{width:14px;height:14px}
@@ -3701,9 +3702,7 @@ function renderLesson(n){
     `));
   }
 
-  // split into segments at gates (page breaks, not locks)
-  const segs = [[]];
-  ls.blocks.forEach(b => { if(b.t === "gate") segs.push([]); else segs[segs.length-1].push(b); });
+  const segs = lessonSegs(ls);
   const heads = []; // every part and the check, for the outline
   ctx.checkTotal = ls.blocks.filter(b => b.t === "kc" && b.check).length;
   ctx.lesson = n; ctx.heads = heads; ctx.root = root;
@@ -3734,7 +3733,8 @@ function renderLesson(n){
       const h2 = s.querySelector("h2");
       if(h2){ h2.textContent = ""; h2.append(el("span","vh",`Part ${pm[1]}. `), document.createTextNode(pm[2]));
         // Dec 20, 2026 (Emily, queue item 44): a Listen button under the title of every Part. Knowledge Checks have no "Part N." title, so they get none.
-        if(LISTEN_OK) h2.after(listenSlot(s));
+        // A Part with a recording plays it (queue item 56). Any other Part is read by the browser voice.
+        if(LISTEN_OK) h2.after(listenSlot(s, listenRecording(listenPart(n, blocks))));
       }
     } else if(n === 0 && ownH?.text.startsWith("Knowledge Check: ")){
       const title = s.querySelector("h2");
@@ -4278,6 +4278,74 @@ function buildOutline(n, heads, jump){
 const LISTEN_OK = "speechSynthesis" in window && !!window.SpeechSynthesisUtterance;
 const LISTEN_RATE_KEY = "listen-rate";
 const LISTEN_RATES = [[0.75,"0.75"],[1,"Normal"],[1.25,"1.25"],[1.5,"1.5"]];
+/* Recorded audio for Listen (queue item 56). Emily decided on Dec 20, 2026 to record every Part in Lessons 1 to 5 in Clipchamp, one lesson at a time after it is Content locked.
+   A Part with a recording plays the file: play and pause, a progress line in seconds, and speed. There is no skip button, because the progress line does that job (Emily, Dec 20, 2026).
+   A Part with tabs has one recording, whatever tab is open. Every other Part is read by the browser voice.
+   Each entry is keyed "l<lesson>-p<part>" and holds the Part's fingerprint when it was recorded and the file's path, such as
+     "l2-p8": {fp:"0123abcd", src:"audio/lesson-2-part-8.m4a"},
+   A recording plays only while the fingerprint still matches the Part, so a file never plays words that changed after it was made. A missing or broken file falls back to the browser voice too.
+   To add one, follow CLAUDE.md, "Add a recording for Listen". */
+const LISTEN_FILES = {
+};
+const LISTEN_MAX_MB = 50; // one file: GitHub warns about a file over 50 MB and refuses one over 100 MB
+const LISTEN_BUDGET_MB = 250; // all recordings together: room to record the course and redo it once, far under the 1 GB that GitHub Pages allows for the site
+// FNV-1a, 32 bits, one UTF-16 code unit at a time.
+const listenFp = s => { let h = 0x811c9dc5; for(let k = 0; k < s.length; k++){ h ^= s.charCodeAt(k); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, "0"); };
+const listenTime = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+// A lesson's page sections: its blocks, split at each page break ("gate"). Each Part is one section.
+function lessonSegs(ls){ const segs = [[]]; ls.blocks.forEach(b => { if(b.t === "gate") segs.push([]); else segs[segs.length-1].push(b); }); return segs; }
+// The Part that a section's blocks hold: its key in LISTEN_FILES, its name and its fingerprint. null for a section with no "Part N." heading, such as a Knowledge Check.
+// The fingerprint covers the Part's whole lesson data, not only what is on screen, so every tab, step and closed accordion counts, whichever one the learner has open.
+function listenPart(n, blocks){
+  const h = blocks.find(b => b.t === "h"), m = h && h.text.match(/^Part (\d+)\. /);
+  return m ? {key:`l${n + 1}-p${m[1]}`, name:`Lesson ${n + 1} Part ${m[1]}`, fp:listenFp(JSON.stringify(blocks))} : null;
+}
+// The recording to play for a Part, or null when it has none or the Part changed after it was recorded.
+const listenWarned = new Set(); // keys already warned about, so the console says it once, not on every render
+function listenRecording(part){
+  const f = part && LISTEN_FILES[part.key];
+  if(!f) return null;
+  if(f.fp !== part.fp){ if(listenWarned.has(part.key)) return null; listenWarned.add(part.key); console.warn(`Listen: ${part.name} changed after it was recorded, so the browser voice reads it. See CLAUDE.md, "Add a recording for Listen".`); return null; }
+  return f;
+}
+// For the session that adds recordings: run listenCheck() in the browser console of the preview.
+// It lists every Part in Lessons 1 to 5 with its key and fingerprint. For each recording it gives the file's size, length and bit rate,
+// and names any problem: a changed Part, a missing file, a file over LISTEN_MAX_MB, a size the server doesn't report, an entry that matches no Part, or all files over LISTEN_BUDGET_MB.
+async function listenCheck(){
+  const rows = [], keys = new Set();
+  LESSONS.forEach((ls, n) => lessonSegs(ls).forEach(blocks => {
+    const p = listenPart(n, blocks); if(!p) return;
+    keys.add(p.key);
+    rows.push({part:p.name, key:p.key, fp:p.fp, file:"", mb:"", minutes:"", kbps:"", problem:""});
+  }));
+  Object.keys(LISTEN_FILES).filter(k => !keys.has(k)).forEach(k => rows.push({part:"", key:k, fp:"", file:"", mb:"", minutes:"", kbps:"", problem:"matches no Part"}));
+  const length = src => new Promise(done => {
+    const a = new Audio(); a.preload = "metadata";
+    let over = false, timer = 0;
+    const end = d => { if(over) return; over = true; clearTimeout(timer); a.removeAttribute("src"); a.load(); done(d); };
+    a.onloadedmetadata = () => end(a.duration); a.onerror = () => end(NaN); a.src = src;
+    timer = setTimeout(() => end(NaN), 15000);
+  });
+  let total = 0, unsized = false;
+  for(const r of rows){
+    const f = LISTEN_FILES[r.key]; if(!f) continue;
+    r.file = f.src;
+    const problems = r.problem ? [r.problem] : [];
+    if(r.fp && f.fp !== r.fp) problems.push(`changed since recording (recorded ${f.fp})`);
+    const res = await fetch(f.src, {method:"HEAD", cache:"no-store"}).catch(() => null);
+    if(!res || !res.ok){ problems.push("file not found"); r.problem = problems.join("; "); continue; }
+    // A server that sends no Content-Length gives no size. Say so, rather than count the file as 0 MB and pass both size limits.
+    const len = res.headers.get("content-length"), bytes = len ? +len : NaN, sized = isFinite(bytes), secs = await length(f.src);
+    if(sized){ total += bytes; r.mb = +(bytes / 1048576).toFixed(1); } else { unsized = true; r.mb = "unknown"; problems.push("size unknown (the server sent no Content-Length)"); }
+    if(isFinite(secs) && secs > 0){ r.minutes = +(secs / 60).toFixed(1); if(sized) r.kbps = Math.round(bytes * 8 / secs / 1000); } else problems.push("can't be played");
+    if(sized && r.mb > LISTEN_MAX_MB) problems.push(`over ${LISTEN_MAX_MB} MB`);
+    r.problem = problems.join("; ");
+  }
+  const mb = +(total / 1048576).toFixed(1);
+  rows.push({part:"All recordings", key:"", fp:"", file:"", mb, minutes:"", kbps:"", problem: mb > LISTEN_BUDGET_MB ? `over ${LISTEN_BUDGET_MB} MB` : unsized ? "total leaves out files of unknown size" : ""});
+  console.table(rows);
+  return rows;
+}
 // What Listen skips: buttons (except the answer choices in a scenario), pictures, code and copy-to-paste prompt boxes, closed accordions, hidden panels,
 // the Listen bar itself, the "Part N of M" tab, the Continue button, the sample app's window (its text changes as you click),
 // the hidden "(opens in a new tab)" note on a link, which would break the sentence it sits in,
@@ -4422,7 +4490,8 @@ function l1Curve(k){
   return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'><path d='M0 0H1440V${yr}C${c1x} ${c1y} ${c2x} ${c2y} 0 ${yl}Z'/></svg>`)}")`;
 }
 
-function listenSlot(sec){
+// rec: the Part's recording from LISTEN_FILES, or null for the browser voice.
+function listenSlot(sec, rec){
   const id = "lb" + (++uid);
   const slot = el("div","listen");
   const btn = el("button","listen-btn",LI_PLAY + `<span class="listen-w">Listen</span>`); // the same play symbol as the bar's Play button
@@ -4445,13 +4514,15 @@ function listenSlot(sec){
   const rates = el("div","lb-rates"); rates.setAttribute("role","group"); rates.setAttribute("aria-labelledby", id + "-t");
   const rateBtns = LISTEN_RATES.map(([v, name]) => { const b = el("button",null,name); b.type = "button"; b.dataset.rate = v; rates.append(b); return b; });
   // The voice comes from the computer or the browser, so it sounds different from one device and browser to the next.
-  menu.append(rates, el("p","lb-menu-note","The voice depends on your device and browser."));
+  // A recording sounds the same everywhere, so the note is hidden while one plays.
+  const menuNote = el("p","lb-menu-note","The voice depends on your device and browser.");
+  menu.append(rates, menuNote);
   moreWrap.append(more, menu);
   const stopBtn = mk("lb-stop", "Stop listening", LI_STOP);
   bar.append(play, next, prog, moreWrap, stopBtn);
   slot.append(btn, bar);
 
-  let units = [], i = 0, sents = [], si = 0, playing = false, gen = 0, cur = null, io = null, mo = null, wait = 0, startedAt = 0, canDock = true;
+  let units = [], i = 0, sents = [], si = 0, playing = false, gen = 0, cur = null, io = null, mo = null, wait = 0, startedAt = 0, canDock = true, file = null;
   const show = () => {
     prog.max = String(Math.max(0, units.length - 1)); prog.value = String(i);
     prog.setAttribute("aria-valuetext", `Paragraph ${i + 1} of ${units.length}`);
@@ -4475,6 +4546,42 @@ function listenSlot(sec){
   // Work out the units again before the reader moves or starts, because the learner may have switched a tab or closed an accordion while it was paused.
   // If the paragraph at the place is gone, the sentences are dropped too, so the unit that took its place is read from its start.
   const resync = () => { const kept = refresh(); if(!kept){ si = 0; sents = []; } return kept; };
+  // File mode: the bar plays the Part's recording. The progress line counts seconds, and the skip button is hidden.
+  // The line's top end is the last whole second before the end, because a position at or past the real length ends the recording and closes the bar.
+  let held = false; // the learner is dragging the progress line
+  const showFile = () => {
+    const d = file.duration, known = isFinite(d) && d > 0, t = known ? Math.min(file.currentTime, d) : 0;
+    prog.max = known ? String(Math.max(0, Math.ceil(d) - 1)) : "0";
+    if(!held) prog.value = String(Math.floor(t)); // while the line is held, a time update from the last seek would move the thumb out from under the learner
+    prog.setAttribute("aria-valuetext", known ? `${listenTime(t)} of ${listenTime(d)}` : "Loading");
+    prog.style.setProperty("--p", (known ? t / d * 100 : 0) + "%");
+  };
+  // Drop the recording. The bar goes back to paragraphs, so the browser voice can take over.
+  const dropFile = () => {
+    const a = file; if(!a) return;
+    file = null; held = false;
+    a.pause(); a.removeAttribute("src"); a.load();
+    next.hidden = false; menuNote.hidden = false;
+    show();
+  };
+  const useVoice = () => { dropFile(); if(playing) speak(); };
+  const playFile = () => {
+    const a = file, p = a.play();
+    // A browser that blocks the sound rests on Play. Any other failure hands the Part to the browser voice.
+    if(p && p.catch) p.catch(e => { if(file !== a || e.name === "AbortError") return; if(e.name === "NotAllowedError") setPlaying(false); else useVoice(); });
+  };
+  const openFile = () => {
+    const a = new Audio();
+    a.preload = "auto";
+    a.defaultPlaybackRate = a.playbackRate = listenRate(); // the default too, because loading a file resets the speed to the default
+    file = a;
+    ["loadedmetadata","durationchange","timeupdate","seeked"].forEach(ev => a.addEventListener(ev, () => { if(file === a) showFile(); }));
+    a.addEventListener("ended", () => { if(file === a) stop(); });
+    a.addEventListener("error", () => { if(file === a) useVoice(); }); // a missing or unreadable file: the browser voice reads instead
+    a.src = rec.src;
+    next.hidden = true; menuNote.hidden = true; // a recording has no paragraphs to skip to: the progress line moves around in it
+    showFile();
+  };
   // Speak the current sentence. Pause cancels the speech and keeps the place, and Play starts that sentence again, because pause() doesn't work in every browser.
   const speak = retried => {
     hush();
@@ -4572,6 +4679,7 @@ function listenSlot(sec){
   const outside = e => { if(!moreWrap.contains(e.target)) closeMenu(false); };
   const markRate = () => { const r = listenRate(); rateBtns.forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.rate === r))); };
   const start = () => {
+    if(!bar.hidden) return; // already open: starting again would leave the first recording playing
     if(listenNow && listenNow !== api) listenNow.stop();
     units = listenUnits(sec);
     if(!units.length) return;
@@ -4581,7 +4689,7 @@ function listenSlot(sec){
     startedAt = performance.now();
     canDock = fixedToScreen();
     setPlaying(true);
-    speak(); // inside the click, so iPhones allow the speech
+    if(rec){ openFile(); playFile(); } else speak(); // inside the click, so iPhones allow the sound
     play.focus();
     // Stop when the whole part leaves the screen.
     io = new IntersectionObserver(es => es.forEach(e => { if(!e.isIntersecting) stop(); }));
@@ -4594,7 +4702,7 @@ function listenSlot(sec){
   function stop(){
     if(bar.hidden) return; // this bar isn't open, so it has nothing to stop, and it must not silence another bar's speech
     if(listenNow === api) listenNow = null;
-    hush(); cur = null; playing = false;
+    hush(); cur = null; playing = false; dropFile();
     if(io){ io.disconnect(); io = null; }
     if(mo){ mo.disconnect(); mo = null; }
     removeEventListener("scroll", dock); removeEventListener("resize", dock);
@@ -4609,6 +4717,7 @@ function listenSlot(sec){
   // The bar opens where the Listen button was, so the second tap of a double-tap lands on Pause. A tap within half a second of the start is ignored.
   play.addEventListener("click", () => {
     if(performance.now() - startedAt < 500) return;
+    if(file){ if(playing){ file.pause(); setPlaying(false); } else { setPlaying(true); playFile(); } return; }
     if(playing){ hush(); setPlaying(false); } else { listenBad.clear(); listenPickVoice(); setPlaying(true); resync(); speak(); } // Play gives every voice a fresh try
   });
   next.addEventListener("click", () => {
@@ -4617,9 +4726,21 @@ function listenSlot(sec){
   });
   // Dragging the progress line waits a moment before it reads, so it doesn't start every paragraph it passes.
   // While paused, the list is worked out again first, so the line matches what is on the page now.
-  const prepProg = () => { if(!playing) resync(); };
+  const prepProg = () => { if(!file && !playing) resync(); };
   prog.addEventListener("pointerdown", prepProg); prog.addEventListener("keydown", prepProg);
+  // The release can land off the line, so it is caught on the page. When it comes, the thumb goes back to following the recording.
+  prog.addEventListener("pointerdown", e => {
+    if(e.button !== 0) return; // a right-click opens a menu and may never send the release
+    held = true;
+    const release = () => {
+      held = false;
+      document.removeEventListener("pointerup", release, true); document.removeEventListener("pointercancel", release, true);
+      if(file) showFile();
+    };
+    document.addEventListener("pointerup", release, true); document.addEventListener("pointercancel", release, true);
+  });
   prog.addEventListener("input", () => {
+    if(file){ if(isFinite(file.duration)) file.currentTime = +prog.value; return; } // seconds into the recording
     go(+prog.value);
     if(playing){ hush(); wait = setTimeout(speak, 250); }
   });
@@ -4635,7 +4756,8 @@ function listenSlot(sec){
   rates.addEventListener("click", e => {
     const b = e.target.closest("button"); if(!b) return;
     setListenRate(+b.dataset.rate); markRate(); closeMenu(true);
-    if(playing) speak(); // start the sentence again at the new speed
+    if(file) file.defaultPlaybackRate = file.playbackRate = listenRate(); // a recording changes speed without a restart
+    else if(playing) speak(); // start the sentence again at the new speed
   });
   stopBtn.addEventListener("click", stop);
   return slot;
