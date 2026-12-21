@@ -1871,39 +1871,51 @@ body.in-lesson .lesson-one .hero::after{background-image:url("data:image/svg+xml
   max-width:688px;margin-inline:auto;padding:0;border-radius:0;box-shadow:none;overflow:visible;
   --part-gap:clamp(44px,6vw,72px);--heading-gap:16px;--text-gap:20px;
 }
-/* One continuous silhouette avoids seams at fractional zoom. The parallel
-   curves rise and fall by roughly 5px on a one-line heading. */
-.lesson-one .seg > h2{
-  position:relative;isolation:isolate;padding:51px 0 27px;
-  font-size:clamp(24px,3vw,30px);line-height:1.25;
+/* Lesson 1 part openers (header A, "One deep curve", Emily, Dec 20, 2026). Each part opens
+   with a full-width band: a flat top, then one long curve along the bottom that leans a
+   different way in each part (set in renderLesson). The band colour says what kind of part
+   it is: sky = learn, mint = your turn, deep teal = Knowledge Check.
+   The mask sits on ::before, never on the opener, so the docked Listen bar
+   (position:fixed) is not clipped. The mask has two layers: a solid block, and the curve
+   in the bottom 120px. */
+.lesson-one .l1-open{position:relative;display:grid;gap:16px;padding:52px 0 112px;margin-top:0}
+.lesson-one .l1-open::before{
+  content:"";position:absolute;z-index:0;inset:0 auto 0 50%;width:100vw;margin-left:-50vw;
+  background:var(--open-fill,var(--sky));
+  -webkit-mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 119px) no-repeat,var(--open-curve) 0 100%/100% 120px no-repeat;
+  mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 119px) no-repeat,var(--open-curve) 0 100%/100% 120px no-repeat;
 }
-.lesson-one .seg > h2::before{
-  content:"";position:absolute;z-index:-1;inset:0 auto 0 50%;width:100vw;margin-left:-50vw;
-  background:var(--part-fill,var(--sky));
-  --part-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 116' preserveAspectRatio='none'%3E%3Cpath d='M0 6 C400 -11 800 23 1200 6 V110 C800 127 400 93 0 110 Z'/%3E%3C/svg%3E");
-  -webkit-mask:var(--part-wave) center/100% 100% no-repeat;
-  mask:var(--part-wave) center/100% 100% no-repeat;
+.lesson-one .l1-open[data-kind="do"]{--open-fill:var(--mint)}
+.lesson-one .l1-open[data-kind="check"]{--open-fill:var(--brand);color:#fff}
+.lesson-one .l1-open > *{position:relative}
+.lesson-one .l1-open-txt{display:grid;gap:10px;justify-items:start}
+.lesson-one .l1-open .pstab{position:static;background:none;color:var(--brand);padding:0;border-radius:0;line-height:1.4}
+.lesson-one .l1-open[data-kind="check"] .pstab{color:#D9F2DA}
+.lesson-one .l1-open h2{margin:0;padding:0;font-size:clamp(28px,3.2vw,36px);line-height:1.2;color:var(--brand-ink);scroll-margin-top:100px}
+.lesson-one .l1-open[data-kind="check"] h2{color:#fff}
+.lesson-one .l1-open .check-title .icon{display:none}
+.lesson-one .l1-open .listen{margin:6px 0 0}
+.lesson-one .l1-open + *{margin-top:var(--heading-gap,16px)}
+.lesson-one .l1-open + h3.sub{margin-top:16px}
+@media(max-width:600px){
+  .lesson-one .l1-open{padding:40px 0 92px;gap:12px}
 }
-.lesson-one #l1-s2{--part-fill:var(--butter)}
-.lesson-one #l1-s3{--part-fill:#EFEBF8}
-.lesson-one #l1-s4{--part-fill:#FCECE3}
-.lesson-one #l1-s5{--part-fill:#DFF4F2}
-.lesson-one #l1-s6{--part-fill:#E4F5E9}
-.lesson-one .seg .pstab{
-  left:0;top:27px;background:none;color:var(--brand);padding:0;line-height:1.4;
-}
-.lesson-one .seg > h2.check-title{--part-fill:var(--brand);color:white}
-.lesson-one .check-title .pstab{color:inherit}
-.lesson-one .check-title .icon{display:none}
-/* Overlap the middle fill with the wave edges on variable-height activities. */
+/* A Listen control that reads as a button: a white pill with a filled play circle,
+   the same white rounded look as the player bar it turns into. */
+.lesson-one .l1-open .listen-btn{background:#fff;border-radius:999px;padding:6px 18px 6px 6px;gap:10px;color:var(--brand-ink);font-size:16px;box-shadow:0 1px 2px rgba(11,61,69,.14),0 3px 10px rgba(11,61,69,.10)}
+.lesson-one .l1-open .listen-ic{width:34px;height:34px;border:0;background:var(--brand);color:#fff}
+.lesson-one .l1-open .listen-btn:hover{box-shadow:0 1px 2px rgba(11,61,69,.18),0 6px 16px rgba(11,61,69,.16)}
+.lesson-one .l1-open .listen-btn:hover .listen-ic{background:#0E5560}
+.lesson-one .l1-open .listen-btn:hover .listen-w{text-decoration:none}
+/* Green bands: the wave tile keeps its own 800px width. Stretching it to the
+   screen width (100vw) left it drawn in the middle only, with flat steps at both ends. */
 .lesson-one .ishade::before{
   --fill-height:calc(100% - var(--t) - var(--b) + 4px);
-  -webkit-mask-size:100vw var(--t),100% var(--fill-height),100vw var(--b);
-  mask-size:100vw var(--t),100% var(--fill-height),100vw var(--b);
+  -webkit-mask-size:800px var(--t),100% var(--fill-height),800px var(--b);
+  mask-size:800px var(--t),100% var(--fill-height),800px var(--b);
   -webkit-mask-position:0 0,0 calc(var(--t) - 2px),0 100%;
   mask-position:0 0,0 calc(var(--t) - 2px),0 100%;
 }
-.lesson-one .seg > h2 + h3.sub{margin-top:4px}
 .lesson-one .ishade::after{display:none}
 .lesson-one .ishade > .kc.branch{padding:0;background:none;border:0;box-shadow:none}
 .lesson-one :is(.kc,.simwin,.note,.acc){box-shadow:none}
@@ -3734,6 +3746,24 @@ function renderLesson(n){
       title.classList.add("check-title");
       title.replaceChildren(el("span","pstab",label), el("span","vh",": "), document.createTextNode(task.charAt(0).toUpperCase() + task.slice(1)));
     }
+    // Lesson 1 part openers (header A, Dec 20, 2026): the part tab, title and Listen button go in one full-width band with a curve along its bottom.
+    if(n === 0){
+      // The look comes from the title: "Part N" picks entry N, "Knowledge Check: ..." picks the check look. Any other section keeps a plain heading.
+      const h2 = s.querySelector(":scope > h2"), isCheck = !pm && !!ownH?.text.startsWith("Knowledge Check: ");
+      const k = pm ? +pm[1] - 1 : isCheck ? L1_OPEN.length : -1, spec = pm ? L1_OPEN[k] : isCheck ? L1_CHECK : null;
+      if(h2 && spec){
+        const open = el("div","l1-open"), txt = el("div","l1-open-txt");
+        open.dataset.kind = spec.kind;
+        open.style.setProperty("--open-curve", l1Curve(k));
+        const tab = s.querySelector(":scope > .pstab") || h2.querySelector(".pstab");
+        if(tab && spec.word) tab.textContent += " · " + spec.word;
+        const lis = s.querySelector(":scope > .listen");
+        h2.before(open);
+        if(tab && tab.parentNode === s) txt.append(tab);
+        txt.append(h2); if(lis) txt.append(lis);
+        open.append(txt);
+      }
+    }
     if(si < segs.length - 1){
       const g = el("div","gate");
       const nextH = segs[si+1].find(b => b.t === "h");
@@ -3742,9 +3772,11 @@ function renderLesson(n){
       g.append(btn); s.append(g);
       btn.addEventListener("click", () => {
         g.remove(); segEls[si+1].hidden = false;
-        segEls[si+1].scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+        // A Lesson 1 opener scrolls to its title, like the outline jump does: the title's scroll margin keeps the "Part N of 6" label below the top bar. Other sections scroll to their top.
+        const nh = segEls[si+1].querySelector("h2");
+        (segEls[si+1].querySelector(".l1-open h2") || segEls[si+1]).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
         // The button is gone, so move keyboard focus to the next part's heading instead of the page body.
-        const nh = segEls[si+1].querySelector("h2"); if(nh){ nh.focus({preventScroll:true}); setPart(n, +nh.dataset.h); }
+        if(nh){ nh.focus({preventScroll:true}); setPart(n, +nh.dataset.h); }
       });
     }
     return s;
@@ -4365,6 +4397,34 @@ function listenSentences(t){
   });
   return out;
 }
+// Lesson 1 part openers (header A, Dec 20, 2026). One entry per part, then one for the Knowledge Check.
+// kind: learn (sky), do (mint, your turn), check (deep teal). word: the decision's name from "What will I learn".
+const L1_OPEN = [
+  {kind:"learn", word:"Task"},
+  {kind:"learn", word:"App"},
+  {kind:"learn", word:"Model"},
+  {kind:"learn", word:"Thinking time"},
+  {kind:"learn", word:"Chat or project"},
+  {kind:"do", word:""}
+];
+const L1_CHECK = {kind:"check", word:""};
+// The bottom curve of each opener, so the bands don't repeat one shape. Each entry is
+// [right edge height, first control x, first control y, second control x, second control y, left edge height]
+// in a 1440 x 120 strip that is stretched to the band's width.
+const L1_CURVES = [
+  [40,1000,34,340,150,110],
+  [110,1100,150,440,34,40],
+  [46,1080,132,520,136,70],
+  [96,1000,140,400,30,44],
+  [44,900,36,300,140,104],
+  [84,1050,40,380,146,62],
+  [60,1200,130,600,24,92]
+];
+function l1Curve(k){
+  const [yr,c1x,c1y,c2x,c2y,yl] = L1_CURVES[k % L1_CURVES.length];
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'><path d='M0 0H1440V${yr}C${c1x} ${c1y} ${c2x} ${c2y} 0 ${yl}Z'/></svg>`)}")`;
+}
+
 function listenSlot(sec){
   const id = "lb" + (++uid);
   const slot = el("div","listen");
