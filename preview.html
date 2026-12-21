@@ -1630,6 +1630,8 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 .lb{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
 .lb:hover{background:var(--accent-soft)}
 .lb svg{width:20px;height:20px}
+.lb .listen-ic svg{width:14px;height:14px}
+.lb .listen-ic svg.pz{margin-left:0}
 .lb-prog{flex:1 1 auto;min-width:48px;height:44px;margin:0 10px;padding:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
 .lb-prog::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--ink) var(--p,0%),var(--line) var(--p,0%))}
 .lb-prog::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--ink) var(--p,0%),var(--line) var(--p,0%))}
@@ -4254,8 +4256,9 @@ const LSTRUCT = "p,ul,ol,dl,table,h1,h2,h3,h4,h5,h6,details,blockquote,figure";
 const LSYM = /[\u2190-\u21FF\u2713-\u2717\u2794-\u27BF\u25A0-\u25FF\u2022*]/g; // arrows, check marks, shapes, bullets and footnote stars aren't read
 const LSEP = /\s+[>\u00B7]\s+/g; // "Settings > Usage" and "Week 46 · Folder activity" are read with a pause, not as "greater than" or "dot"
 const LBREAK = "\u0001";
-const LI_PLAY = `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6.5 4.2v11.6L16 10z" fill="currentColor"/></svg>`;
-const LI_PAUSE = `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="5" y="4" width="3.4" height="12" rx="1" fill="currentColor"/><rect x="11.6" y="4" width="3.4" height="12" rx="1" fill="currentColor"/></svg>`;
+// Play and pause in the bar are drawn like the Listen button (a 30px ring with a 14px symbol), so the button and the bar's first control match when the bar opens (Emily, Dec 20, 2026).
+const LI_PLAY = `<span class="listen-ic" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M5.5 3.8v8.4L12 8z" fill="currentColor"/></svg></span>`;
+const LI_PAUSE = `<span class="listen-ic" aria-hidden="true"><svg class="pz" viewBox="0 0 16 16" focusable="false"><rect x="4.4" y="3.6" width="2.6" height="8.8" rx="0.8" fill="currentColor"/><rect x="9" y="3.6" width="2.6" height="8.8" rx="0.8" fill="currentColor"/></svg></span>`;
 const LI_NEXT = `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 4.2v11.6L13 10z" fill="currentColor"/><rect x="13.6" y="4.2" width="2.6" height="11.6" rx="1" fill="currentColor"/></svg>`;
 const LI_MORE = `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="4.5" r="1.8" fill="currentColor"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/><circle cx="10" cy="15.5" r="1.8" fill="currentColor"/></svg>`;
 const LI_STOP = `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`;
@@ -4362,7 +4365,7 @@ function listenSentences(t){
 function listenSlot(sec){
   const id = "lb" + (++uid);
   const slot = el("div","listen");
-  const btn = el("button","listen-btn",`<span class="listen-ic" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M5.5 3.8v8.4L12 8z" fill="currentColor"/></svg></span><span class="listen-w">Listen</span>`);
+  const btn = el("button","listen-btn",LI_PLAY + `<span class="listen-w">Listen</span>`); // the same play symbol as the bar's Play button
   btn.type = "button";
   // The part's name goes in the button's name, so a screen reader can tell the Listen buttons on different parts apart.
   const h2 = sec.querySelector("h2"), title = h2 ? h2.textContent.replace(/\s+/g, " ").trim() : "this part";
