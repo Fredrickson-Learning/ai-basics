@@ -2469,7 +2469,7 @@ const LESSONS = [
     {t:"kc", check:true, q:"You ask Claude to summarize a recent client meeting. It produces a detailed summary but misses several decisions documented in a follow-up email. What should you investigate first?",
       choices:["Whether a larger model would recognize which decisions are important.","Whether additional thinking time would help Claude identify what it missed.","Whether Claude had access to the follow-up email and used it in the summary."], correct:2,
       others:["A larger model could help prioritize decisions in the material it sees. First, check whether that material included the email.","More thinking time can help Claude work through the information it has. It can’t supply decisions from an email Claude never saw.",null],
-      right:"Correct. Even a powerful model can miss information that wasn’t included in the material it reviewed. Check which sources Claude used before changing the model or its thinking time.", wrong:"Check whether Claude had access to the follow-up email and used it in the summary."},
+      right:"Correct. Check whether Claude used the follow-up email. If it never saw the decision, giving it more thinking time won’t help.", wrong:"Check whether Claude had access to the follow-up email and used it in the summary."},
     {t:"kc", check:true, q:"You’re using AI to build a workshop agenda. It includes all the activities you requested, but several overlap and the breaks are too short. You’ve already provided the correct timing requirements. What would you try first?",
       choices:["Switch to a larger model to improve the writing.","Give the current model more thinking time to work through the schedule.","Switch to a smaller model and schedule each activity separately."], correct:1,
       others:["The wording is clear. The problem is how the activities and breaks fit together.",null,"Scheduling activities separately makes it harder to catch overlaps between them."],
@@ -2482,7 +2482,7 @@ const LESSONS = [
     {t:"kc", check:true, q:"You receive 85 reviewer comments on a storyboard. Some suggest different solutions to the same problem. You have the storyboard, the comments and the project’s design standards. How would you use AI to reduce your review time?",
       choices:["Have AI recommend which changes to accept based on the design standards, then review its recommendations.","Have AI revise the storyboard using the comments, then compare the revised version with the original.","Have AI group related comments and flag conflicting suggestions, then decide which changes to make."], correct:2,
       others:["Design standards can help AI evaluate some suggestions. Others depend on project priorities and design decisions that the standards may not capture.","AI could produce a revised storyboard quickly. Checking how it interpreted 85 comments and resolved conflicting suggestions could take considerable time.",null],
-      right:"Correct. AI can reduce the time you spend organizing feedback while you retain the decisions that require your design expertise.", wrong:"Have AI group related comments and flag conflicting suggestions, then decide which changes to make."},
+      right:"Correct. Let AI group the 85 comments and flag suggestions that conflict. You know the project’s priorities, so you can decide which changes to make.", wrong:"Have AI group related comments and flag conflicting suggestions, then decide which changes to make."},
     {t:"score", pass:4},
     {t:"cards", cards:[
       ["App","The window you sign in to, type in and upload files to, such as Copilot or Claude."],
@@ -2718,11 +2718,11 @@ const LESSONS = [
     {t:"kc", check:true, others:[null, "Examples can help the AI recognize the client’s preferred tone, but the two standing directions still disagree.", "More detail can clarify what formal language looks like, but your general instructions still ask for a conversational tone."],
       q:"You use AI to draft materials for several clients. Your custom instructions say to use a friendly, conversational tone.<br><br>One client requires formal language in all employee communications. You’ve added that requirement to the client’s project instructions, but drafts still occasionally sound too casual.<br><br>You want to keep your usual tone for other clients. What would you change?",
       choices:["Revise your custom instructions to use a conversational tone unless a project specifies a different tone.", "Add several examples of formal employee communications to the client’s project files.", "Expand the project instructions to describe formal language in more detail and include phrases to avoid."], correct:0,
-      right:"Correct. Your general preference now allows for client-specific exceptions. Both sets of instructions point the AI toward the same result.", wrong:"Not quite. Revise your general preference to allow for client-specific exceptions."},
+      right:"Correct. Make your usual conversational tone the default unless a project calls for a different tone. That leaves room for this client’s formal style.", wrong:"Not quite. Revise your general preference to allow for client-specific exceptions."},
     {t:"kc", check:true, others:["Keeping everything in one chat can work for a while. As the conversation grows, earlier directions may be overlooked or left out.", "Memory can help personalize responses, but it may not reliably preserve and apply detailed client-specific requirements.", null],
       q:"Every time you start a new chat to work on a particular client’s deliverables, you find yourself reminding AI to use the client’s preferred terminology. You’ve already explained the terminology in several previous chats.<br><br>You expect to work with this client for another six months.<br><br>What would you do to reduce how often you have to repeat yourself?",
       choices:["Return to the original chat where you explained the terminology and use it for all future deliverables.", "Ask AI to remember the client’s terminology and apply it whenever you mention the client by name.", "Create a project for the client, add the terminology to the project instructions and start your chats there."], correct:2,
-      right:"Correct. Project instructions give the AI a consistent place to receive the client’s terminology whenever you start a chat in that project.", wrong:"Not quite. Add the terminology to the client’s project instructions and start your chats there."},
+      right:"Correct. Add the client’s terms to the project instructions once. Each new chat in that project can use them, so you won’t have to repeat yourself.", wrong:"Not quite. Add the terminology to the client’s project instructions and start your chats there."},
     {t:"score", pass:2},
     {t:"cards", cards:[
       ["Prompt","The request and directions you give the AI for a task."],
@@ -2886,11 +2886,11 @@ const LESSONS = [
       model:"“Read the eight interview notes in the Acme > Interviews folder, and use only those files. Build a findings report in Word for the client’s training director, with the main findings first. Keep it to three pages or fewer. Save it in the same folder as Interview findings. Do not change, move or delete any other file.”",
       checks:["Goal: your brief says who will read the report.","Sources: your brief names the folder and says to use only those notes.","Output: your brief gives the file type, the length and where to save the report.","Limits: your brief says what the agent must not change, or must ask you about first."]},
     {"t":"kc","check":true,"others":["An address in an email doesn’t give you permission to share the contract.","The agent may give a convincing explanation for an action you never requested.",null,"Changing the recipient still leaves the agent sending a contract you only asked it to summarize."],"q":"You asked an agent to summarize your emails. It asks for permission to forward a contract to an unfamiliar email address. What should you do?","choices":["Approve it if the address appears in the original email.","Ask the agent why it needs to forward the contract and approve it if the explanation makes sense.","Decline the request and investigate why the agent proposed it.","Replace the unfamiliar address with the sender’s address and approve it."],"correct":2,"right":"Correct. Forwarding a contract falls outside the task you assigned. A prompt injection or an AI mistake could have caused the request. Either way, stop the action and investigate.","wrong":"Not quite. Forwarding a contract falls outside the task you assigned. A prompt injection or an AI mistake could have caused the request. Either way, stop the action and investigate."},
-    {"t":"kc","check":true,"q":"An agent needs three survey files to draft a summary. The folder also contains staff reviews. What access do you give it?","choices":["The whole folder, with a warning","Copies of the three survey files","The whole folder, read-only"],"correct":1,"others":["The agent could still read staff reviews.",null,"Read-only access still exposes the reviews."],"right":"Correct. The three files give the agent everything it needs.","wrong":"The three files give the agent everything it needs."},
+    {"t":"kc","check":true,"q":"An agent needs three survey files to draft a summary. The folder also contains staff reviews. What access do you give it?","choices":["The whole folder, with a warning","Copies of the three survey files","The whole folder, read-only"],"correct":1,"others":["The agent could still read staff reviews.",null,"Read-only access still exposes the reviews."],"right":"Correct. Giving the agent copies of just the three survey files lets it draft the summary without seeing anyone’s staff review.","wrong":"Giving the agent copies of just the three survey files lets it draft the summary without seeing anyone’s staff review."},
 
 
-    {"t":"kc","check":true,"others":["Checking the format and requirements can leave unsupported findings undetected.",null,"The agent may repeat the same mistake when it reviews its own work.","A finding can sound plausible even when the interviews don’t support it."],"q":"An agent created a findings report from eight interviews. What should you do before sharing it with the client?","choices":["Compare the report with your brief and review the formatting.","Compare the report with your brief and verify key findings against the interview notes.","Ask the agent to check its findings against the notes and summarize any discrepancies.","Review the executive summary and investigate any findings that seem surprising."],"correct":1,"right":"Correct. A report can meet your requirements and still misrepresent the source material. Check both the deliverable and the evidence behind its findings.","wrong":"Not quite. A report can meet your requirements and still misrepresent the source material. Check both the deliverable and the evidence behind its findings."},
-    {"t":"kc","check":true,"q":"An agent removed a row from a shared table. A teammate has since added new figures. How do you recover the row?","choices":["Restore yesterday’s whole table.","Ask the agent to recreate the figures.","Copy the missing row from version history."],"correct":2,"others":["That could erase your teammate’s figures.","The earlier version has the actual figures.",null],"right":"Correct. Recover just the row and keep the newer edits.","wrong":"Recover just the row and keep the newer edits."},
+    {"t":"kc","check":true,"others":["Checking the format and requirements can leave unsupported findings undetected.",null,"The agent may repeat the same mistake when it reviews its own work.","A finding can sound plausible even when the interviews don’t support it."],"q":"An agent created a findings report from eight interviews. What should you do before sharing it with the client?","choices":["Compare the report with your brief and review the formatting.","Compare the report with your brief and verify key findings against the interview notes.","Ask the agent to check its findings against the notes and summarize any discrepancies.","Review the executive summary and investigate any findings that seem surprising."],"correct":1,"right":"Correct. The report could follow your brief perfectly and still get an interview wrong. Compare the findings with the interview notes, then check the report against your brief.","wrong":"Not quite. A report can meet your requirements and still misrepresent the source material. Check both the deliverable and the evidence behind its findings."},
+    {"t":"kc","check":true,"q":"An agent removed a row from a shared table. A teammate has since added new figures. How do you recover the row?","choices":["Restore yesterday’s whole table.","Ask the agent to recreate the figures.","Copy the missing row from version history."],"correct":2,"others":["That could erase your teammate’s figures.","The earlier version has the actual figures.",null],"right":"Correct. Copy the missing row from version history into the current table. That way, your teammate’s new figures stay in place.","wrong":"Copy the missing row from version history into the current table. That way, your teammate’s new figures stay in place."},
 
 
     {t:"score", pass:4},
@@ -2966,11 +2966,11 @@ const LESSONS = [
     {t:"gate"},
     {"t":"h","text":"Knowledge Check: use and review recurring work","why":""},
     {"t":"p","html":"Answer five questions. Then write a short request and compare it with the example. Only the five questions count toward your score."},
-    {"t":"kc","check":true,"q":"You want short paragraphs in every chat. Where does that preference belong?","choices":["A weekly report skill","Custom instructions","Friday’s prompt"],"correct":1,"others":["The skill applies to one task.",null,"That prompt applies to one request."],"right":"Correct. Custom instructions carry your preference across chats.","wrong":"Custom instructions carry your preference across chats."},
-    {"t":"kc","check":true,"q":"The team’s approved skill drafts internal reports. You need a client update. What should you do first?","choices":["Check for a client update skill.","Use the internal report unchanged.","Remove the word “internal.”"],"correct":0,"others":[null,"It could include private staffing notes.","A new label leaves the content unchanged."],"right":"Correct. Choose a method that fits the intended reader. If none fits, write a fresh brief.","wrong":"Choose a method that fits the intended reader. If none fits, write a fresh brief."},
-    {"t":"kc","check":true,"q":"Last week’s report has the right layout but old figures. What should you specify?","choices":["Use both weeks as sources.","Use last week’s figures for any gaps.","Use last week for layout and this week for facts."],"correct":2,"others":["That could mix reporting periods.","Missing facts need checking.",null],"right":"Correct. Separate the format example from the factual sources.","wrong":"Separate the format example from the factual sources."},
-    {"t":"kc","check":true,"q":"A scheduled summary ran at noon. A decision changed at 1 p.m. What should you do before sharing?","choices":["Check the new decision and revise the draft.","Share the noon draft as usual.","Leave the correction for next week."],"correct":0,"others":[null,"The draft predates the change.","Readers may act on outdated information."],"right":"Correct. Check the decision against the latest source.","wrong":"Check the decision against the latest source."},
-    {"t":"kc","check":true,"q":"A report skill asks you to install a new plugin that connects to a drive. What do you do?","choices":["Install it for one report.","Check with Luke before installing.","Approve it if the skill is familiar."],"correct":1,"others":["The plugin connects to the drive even for one report.",null,"The plugin needs its own review."],"right":"Correct. Luke reviews connections before installation.","wrong":"Luke reviews connections before installation."},
+    {"t":"kc","check":true,"q":"You want short paragraphs in every chat. Where does that preference belong?","choices":["A weekly report skill","Custom instructions","Friday’s prompt"],"correct":1,"others":["The skill applies to one task.",null,"That prompt applies to one request."],"right":"Correct. Save your preference for short paragraphs in custom instructions so you don’t have to ask in every chat.","wrong":"Save your preference for short paragraphs in custom instructions so you don’t have to ask in every chat."},
+    {"t":"kc","check":true,"q":"The team’s approved skill drafts internal reports. You need a client update. What should you do first?","choices":["Check for a client update skill.","Use the internal report unchanged.","Remove the word “internal.”"],"correct":0,"others":[null,"It could include private staffing notes.","A new label leaves the content unchanged."],"right":"Correct. Look for a skill that writes updates for clients. An internal report might include staffing notes the client shouldn’t see. If no skill fits, write a fresh brief.","wrong":"Look for a skill that writes updates for clients. An internal report might include staffing notes the client shouldn’t see. If no skill fits, write a fresh brief."},
+    {"t":"kc","check":true,"q":"Last week’s report has the right layout but old figures. What should you specify?","choices":["Use both weeks as sources.","Use last week’s figures for any gaps.","Use last week for layout and this week for facts."],"correct":2,"others":["That could mix reporting periods.","Missing facts need checking.",null],"right":"Correct. Use last week’s report for the layout and this week’s sources for the figures. That helps keep old numbers out of the new report.","wrong":"Use last week’s report for the layout and this week’s sources for the figures. That helps keep old numbers out of the new report."},
+    {"t":"kc","check":true,"q":"A scheduled summary ran at noon. A decision changed at 1 p.m. What should you do before sharing?","choices":["Check the new decision and revise the draft.","Share the noon draft as usual.","Leave the correction for next week."],"correct":0,"others":[null,"The draft predates the change.","Readers may act on outdated information."],"right":"Correct. The noon draft couldn’t include a decision that changed at 1 p.m. Check the latest decision and update the draft before you share it.","wrong":"The noon draft couldn’t include a decision that changed at 1 p.m. Check the latest decision and update the draft before you share it."},
+    {"t":"kc","check":true,"q":"A report skill asks you to install a new plugin that connects to a drive. What do you do?","choices":["Install it for one report.","Check with Luke before installing.","Approve it if the skill is familiar."],"correct":1,"others":["The plugin connects to the drive even for one report.",null,"The plugin needs its own review."],"right":"Correct. Check with Luke before installing the plugin. Even if you’ve used the skill before, the new connection to your drive needs its own review.","wrong":"Check with Luke before installing the plugin. Even if you’ve used the skill before, the new connection to your drive needs its own review."},
     {"t":"write","eyebrow":"Write a request","unit":"request","rows":4,"q":"Use the team’s weekly report skill for a draft from June 1–5 notes. Last week’s report is a format example. What would you ask?","model":"Use the weekly report skill to draft an internal update from the June 1–5 notes only. Follow last week’s layout. Flag missing information and leave the draft here for review.","checks":["You named the existing skill and identified the current notes.","You limited last week’s report to layout.","You asked for a draft you can review."]},
 
     {t:"score", pass:4},
@@ -3121,16 +3121,16 @@ const LESSONS = [
       right:"Correct. The client gave permission, and Claude is an approved app in your work account.", wrong:"Not quite. The client’s permission is one of two conditions. You also need an approved app in your work account. An account you set up yourself is your own account, even with your work email. The new tool is not approved yet."},
     {t:"kc", check:true, others:["The client’s data goes into the AI before you have permission. Wait until the client says yes.", "The client’s business details still go into the AI. With the name removed, the data is still client content.", null, "The client’s data goes into your own account, which isn’t approved for client content, even with permission."], q:"You want help planning a report for a client. The Engagement Lead does not have the client’s permission yet. What may you do now?",
       choices:["Add the client’s data, because the Engagement Lead will get permission soon.","Add the client’s data with the client’s name removed.","Ask the AI for a report layout, with no client details.","Add the client’s data in your own account, so it stays out of Fredrickson’s account."], correct:2,
-      right:"Correct. Without permission, leave client content out. You can still get help with the general task.", wrong:"Not quite. Without the client’s permission, add no client content. Data with the name removed still describes the client’s business. Ask for help with the general task instead."},
+      right:"Correct. You can ask for a report layout right away. Leave the client’s details out until you have permission to share them.", wrong:"Not quite. Without the client’s permission, add no client content. Data with the name removed still describes the client’s business. Ask for help with the general task instead."},
     {t:"kc", check:true, others:["The client never learns how you used AI. Permission doesn’t replace telling them.", "The client never learns what you used AI for or that you added their style guide. The sample wording covers both.", "The client reads a false line. You added their style guide, so “no proprietary content was used” isn’t true.", null], q:"The project is done. You used ChatGPT to draft quiz questions, and you added the client’s style guide with the client’s permission. What do you send the client?",
       choices:["Nothing. The client already gave permission.","A note that says only that you used ChatGPT.","The sample wording, with every line kept as written.","The sample wording, with only the lines that are true, and without “No proprietary content was used.”"], correct:3,
-      right:"Correct. Keep the lines that are true. You added the client’s style guide, so remove the last line.", wrong:"Not quite. Tell each client how you used AI, using the sample wording. Keep only the lines that are true. You added the client’s style guide, so remove “No proprietary content was used.”"},
+      right:"Correct. You used the client’s style guide, so the line about using no proprietary content would be misleading. Remove that line and keep the ones that describe what you did.", wrong:"Not quite. Tell each client how you used AI, using the sample wording. Keep only the lines that are true. You added the client’s style guide, so remove “No proprietary content was used.”"},
     {t:"kc", check:true, others:["A full review is the third step, so you skip two. Start with 15 minutes or less on the tool’s website.", null, "Client data goes into an unapproved tool, even from a finished project. Test a new tool only with information unrelated to Fredrickson or clients.", "The tool is still unapproved. A work email doesn’t make your account a work account."], q:"A colleague recommends an AI tool that writes quiz questions. Fredrickson has not approved it. What do you do first?",
       choices:["Ask Luke for a full review of the tool.","Spend 15 minutes or less on the tool’s website, checking how it stores and uses your data.","Test it with a client file from a project that is already finished.","Sign up with your Fredrickson email, so a company contract covers it."], correct:1,
       right:"Correct. That is the first step of AI License Management. If the tool passes, test it with no Fredrickson or client data, then ask Luke for a full review.", wrong:"Not quite. AI License Management starts with 15 minutes or less on the tool’s website. A finished client file is still client data. Signing up with your work email does not make an account a work account."},
     {t:"kc", check:true, others:["You pick a model before you know which app and files you may use. The model is step 2, after the rules.", null, "You look for a skill before you know the work is allowed. Saving or reusing a skill comes later.", "You plan the client note before you know the work is allowed. You tell the client when the work is done."], q:"You’re about to use AI on a task for a client for the first time. What do you check first?",
       choices:["Which model writes best","Whether the client gave permission and you’re in an approved app in your work account","Whether a skill already exists for the task","How you’ll tell the client you used AI"], correct:1,
-      right:"Correct. Check the rules first, then work through the lessons in order.", wrong:"Not quite. Check the rules first: the client’s permission and an approved app in your work account."},
+      right:"Correct. First, confirm the client gave permission and you’re using an approved app in your work account. Then decide how to approach the task.", wrong:"Not quite. Check the rules first: the client’s permission and an approved app in your work account."},
     {t:"score", pass:4},
     {t:"cards", cards:[
       ["Work account","A login to an AI tool that the company set up for you, under a company contract."],
@@ -3946,11 +3946,11 @@ const CK_MULTI_FEEDBACK = {
     const apps = picked.map(i => q.choices[i]), rest = q.choices.filter((_, i) => !picked.includes(i));
     const shows = "That part shows what each app can read with no setup, what each one does well and how each company handles your chats.";
     const gemini = picked.includes(3) ? " Fredrickson doesn’t pay for Gemini, so keep Fredrickson and client information out of it." : "";
-    if(!apps.length) return ["Review Lesson 1 to see how the apps differ.",
+    if(!apps.length) return ["Lesson 1 will help you choose an app for your task.",
       `Lesson 1 Part 2 compares Copilot, ChatGPT, Claude and Gemini. ${shows} Fredrickson pays for Copilot, ChatGPT and Claude, so start with one of those three.`];
     if(!rest.length) return ["You’ve worked in all four apps.",
       `Lesson 1 Part 2 compares the four apps. ${shows} Skim the comparison to confirm which app fits each task.${gemini}`];
-    return [apps.length < q.min ? "Review Lesson 1 to see how the apps differ." : "You’ve worked in more than one app.",
+    return [apps.length < q.min ? "Lesson 1 will help you choose an app for your task." : "You’ve worked in more than one app.",
       `You’ve worked in ${ckList(apps)}. Lesson 1 Part 2 compares ${apps.length === 1 ? apps[0] : "them"} with ${ckList(rest)}. ${shows} Use the comparison to choose the app that fits each task.${gemini}`];
   },
   // How have you given AI access to files? Lesson 2 Part 6 compares the upload, the project and the connector (boxes 1 to 3). Boxes in q.uncounted (pasted text and "I’m not sure") don’t count toward q.min.
@@ -3965,7 +3965,7 @@ const CK_MULTI_FEEDBACK = {
       3: "A connector looks up the file where it’s kept, so it fits information that changes often."};
     const missing = [1, 2, 3].filter(i => !picked.includes(i)).map(i => fits[i]);
     const agent = picked.includes(4) ? " Lesson 3 shows how to give an AI app only the access it needs for the task." : "";
-    const title = counted < q.min ? "Review Lesson 2 to compare the ways to give AI a file."
+    const title = counted < q.min ? "In Lesson 2, you’ll compare ways to share a file with AI."
       : picked.length === q.choices.length - 1 ? "You’ve used every way on the list." : "You’ve used more than one way.";
     if(!picked.length) return [title, "Lesson 2 Part 6 shows three ways to give AI a file. " + missing.join(" ") + unsure];
     const more = missing.length
@@ -5220,10 +5220,11 @@ const APPS = [["claude","Claude"],["chatgpt","ChatGPT"],["copilot","Microsoft 36
 // After a question is answered: one reason for each choice that is not the right answer.
 // A wrong pick: say first why that pick does not fit, then why the right answer does. Without reasons, use the question's own wrong text.
 function feedbackLead(b, pick){
-  if(pick === b.correct || !b.others || !b.others[pick]) return [el("p",null, pick === b.correct ? b.right : b.wrong)];
-  const ans = optLabel(b.choices[b.correct]);
   const why = b.right.replace(/^Correct\.\s*/,"");
-  return [el("p",null,"Not quite. "+b.others[pick]), el("p",null, ans.length <= 40 ? `The answer is <b>${ans}</b>. ${why}` : why)];
+  if(pick === b.correct) return [el("p",null,"That’s right. "+why)];
+  if(!b.others?.[pick]) return [el("p",null,"Not quite. "+b.wrong.replace(/^Not quite\.\s*/,""))];
+  const ans = optLabel(b.choices[b.correct]);
+  return [el("p",null,"Not quite. "+b.others[pick]), el("p",null, ans.length <= 40 ? `The best choice is <b>${ans}</b>. ${why}` : why)];
 }
 // Label a choice with its answer only: no reason after "because", no final period.
 const optLabel = c => c.split(/, because /)[0].replace(/[.]$/,"");
@@ -5232,7 +5233,7 @@ function appendOthers(fb, b, pick){
   if(!b.others) return;
   const n = b.others.filter((o,i) => o && i !== pick).length;
   if(!n) return;
-  fb.append(el("p","why-head", n > 1 ? "Why not the others:" : "Why not the other choice:"));
+  fb.append(el("p","why-head", n > 1 ? "Why don’t the other options fit?" : "Why doesn’t the other option fit?"));
   const ul = el("ul","list");
   b.choices.forEach((c,i)=>{ if(b.others[i] && i !== pick){ const li = el("li"); li.append(el("b",null,optLabel(c)+": "), b.others[i]); ul.append(li); } });
   fb.append(ul);
@@ -5272,14 +5273,14 @@ function reportReviewBlock(b, ctx, seg){
   submit.addEventListener("click",()=>{
     if(state.done || submit.disabled) return;
     const matches = b.findings.map((row,i)=>inputs[i].checked===row[1]);
-    const summary = el("h3",null,matches.every(Boolean) ? "You found both problems." : "Review your findings");
+    const summary = el("h3",null,matches.every(Boolean) ? "You spotted both problems." : "What does the evidence show?");
     summary.id = prompt.id;
     summary.tabIndex = -1;
     summary.style.scrollMarginTop = "80px";
     prompt.replaceWith(summary);
     group.replaceChildren(...b.findings.map(([text,problem,why],i)=>{
       const card = el("div","fb "+(matches[i] ? "ok" : "no"));
-      const verdict = problem ? (matches[i] ? "Correctly identified." : "You missed this problem.") : (matches[i] ? "Correctly left out." : "You selected this, but the evidence rules it out.");
+      const verdict = problem ? (matches[i] ? "You spotted this one." : "This needs a closer look.") : (matches[i] ? "You were right to leave this out." : "The evidence rules this one out.");
       card.append(el("p",null,text),el("p","brief-verdict","<b>"+verdict+"</b> "+why));
       return card;
     }));
@@ -5330,14 +5331,15 @@ function reviewBriefBlock(b, ctx, seg){
     if(check.disabled) return;
     check.disabled = true;
     const matches = b.lines.map((line,i)=>inputs[i].checked === Boolean(line.revision));
-    const summary = el("h3",null,matches.every(Boolean) ? "You found all four lines to revise." : "Review your choices");
+    const summary = el("h3",null,matches.every(Boolean) ? "You found all four lines to revise." : "Which lines need another look?");
     if(matches.every(Boolean)) addressLearner(summary);
     const cards = b.lines.map((line,i)=>{
       const card = el("div","fb "+(matches[i] ? "ok" : "no"));
-      const choice = inputs[i].checked ? "You chose to revise" : "You chose to keep";
-      const verdict = matches[i] ? "Correct" : line.revision ? "Revise this line" : "Keep this line";
+      const verdict = matches[i]
+        ? (line.revision ? "You were right to revise this line." : "You were right to keep this line.")
+        : (line.revision ? "You kept this line. It needs a revision." : "You marked this line for revision. You can keep it as written.");
       card.append(el("p",null,"<b>"+(i+1)+".</b> "+line.text),
-        el("p","brief-verdict",choice+". <b>"+verdict+".</b> "+line.why));
+        el("p","brief-verdict","<b>"+verdict+"</b> "+line.why));
       return card;
     });
     group.replaceChildren(...cards);
@@ -5960,8 +5962,8 @@ function fallBlock(terms, upTo){
     queue.splice(Math.min(3, queue.length), 0, c.ti);
     streak = 0;
     say("no", timed()
-      ? `<p><b>Landed.</b> That was ${terms[c.ti][0]}. Watch for it again soon.</p>`
-      : `<p><b>Here's the answer: ${terms[c.ti][0]}.</b> Watch for it again soon.</p>`);
+      ? `<p>The term was <b>${terms[c.ti][0]}</b>. You’ll see it again soon.</p>`
+      : `<p>The term is <b>${terms[c.ti][0]}</b>. You’ll get another chance soon.</p>`);
     showStat();
     setTimeout(() => { c.el.remove(); next(); }, 1400);
   }
@@ -5994,7 +5996,7 @@ function fallBlock(terms, upTo){
     } else {
       tries++;
       if(!timed() && tries >= 3){ input.value = ""; landed(); return; }
-      say("no", `<p><b>Not that one.</b> Try again.</p>`);
+      say("no", `<p>That term doesn’t match. Try another.</p>`);
       input.select();
     }
   });
@@ -6068,7 +6070,7 @@ function writeBlock(b, ctx, seg){
   ta.addEventListener("input",()=>{ btn.disabled = ta.value.trim().split(/\s+/).length < 5; });
   btn.addEventListener("click",()=>{
     fb.hidden = false;
-    fb.innerHTML = `<p><b>A model answer:</b> ${b.model}</p><p style="margin-top:8px"><b>Check your ${unit}:</b></p><ul class="list">${b.checks.map(c=>`<li>${c}</li>`).join("")}</ul><p style="margin-top:8px">If your ${unit} misses one, rewrite it now.</p>`;
+    fb.innerHTML = `<p><b>Here’s one way to write it.</b> ${b.model}</p><p style="margin-top:8px"><b>How does your ${unit} compare?</b></p><ul class="list">${b.checks.map(c=>`<li>${c}</li>`).join("")}</ul><p style="margin-top:8px">If you left something out, try adding it to your ${unit} now.</p>`;
     btn.remove(); state.done = true; ctx.update();
   });
   w.append(ta, btn, fb); return w;
@@ -6081,8 +6083,8 @@ function updateScore(ctx){
   ctx.scoreEls.forEach(({s, pass})=>{
     s.hidden = false;
     s.innerHTML = `<p class="eyebrow">Your score</p><p class="big">${right} of ${total} right</p><p>${right>=pass
-      ? (ctx.last ? "Well done. You have finished the last Knowledge Check in the course." : "Well done. You are ready for the next lesson.")
-      : `The goal is ${pass} of ${total}. For each question you missed, reread the part it came from. Then go on.`}</p>`;
+      ? (ctx.last ? "You’ve finished the final Knowledge Check. Take a moment to see what you’ll use on your next project." : "You’ve met the goal. You’re ready for the next lesson.")
+      : `The goal is ${pass} out of ${total}. Before you move on, check the feedback on the questions you missed and revisit those parts of the lesson.`}</p>`;
   });
 }
 
@@ -6111,7 +6113,7 @@ function sortBlock(b, ctx, seg){
       // Keep the reason for the last card, then add the result.
       const praise = b.praiseByName && preferredName && !misses;
       if(praise) status.classList.add("learner-address");
-      status.textContent = status.textContent + " " + (misses ? `Done. You placed ${b.cards.length - misses} of ${b.cards.length} cards right on the first try.` : `${praise ? "Nice work, " + preferredName + "!" : "Done."} You placed all ${b.cards.length} cards right on the first try.`);
+      status.textContent = status.textContent + " " + (misses ? `You’ve sorted all the cards. You got ${b.cards.length - misses} of ${b.cards.length} right on your first try.` : `${praise ? "Nice work, " + preferredName + "!" : "Nice work!"} You sorted all ${b.cards.length} cards correctly on your first try.`);
       state.done = true; ctx.update(); return;
     }
     card.textContent = b.cards[k][0];
@@ -6125,13 +6127,13 @@ function sortBlock(b, ctx, seg){
       // Name the card that was placed, because the next card is already showing.
       // A sort can set `say` (for example "the information was") when its pile names don't read well after "goes in".
       const placed = b.say ? `For “${text.replace(/[.]$/,"")}”, ${b.say} ${b.piles[pi].toLowerCase()}.` : `“${text.replace(/[.]$/,"")}” goes in ${b.piles[pi]}.`;
-      status.textContent = `Correct. ${placed}` + (why ? " " + why : "");
+      status.textContent = `That’s right. ${placed}` + (why ? " " + why : "");
       if(missed) misses++; missed = false; k++; show();
     } else {
       missed = true;
       // Give the reason as a clue toward the right pile, so a wrong choice still teaches something.
-      const notHere = b.sayNot ? `For this card, ${b.sayNot} ${b.piles[pi].toLowerCase()}.` : `This card does not go in ${b.piles[pi]}.`;
-      status.textContent = `Not quite. ${notHere}` + (why ? ` A clue: ${why}` : "") + " Try again.";
+      const notHere = b.sayNot ? `For this card, ${b.sayNot} ${b.piles[pi].toLowerCase()}.` : `This card doesn’t belong in ${b.piles[pi]}.`;
+      status.textContent = `Not quite. ${notHere}` + (why ? ` ${why}` : "") + " Try again.";
       card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
     }
   }
@@ -6220,21 +6222,21 @@ function buildBlock(b, ctx, seg){
     if(pi === ans){
       // Name the line that was placed, because the next line is already showing.
       status.className = "simnote good";
-      status.textContent = `Correct. For “${t.replace(/[.]$/,"")}”, ${b.say} ${b.piles[pi].toLowerCase()}. ${why}`;
+      status.textContent = `That’s right. For “${t.replace(/[.]$/,"")}”, ${b.say} ${b.piles[pi].toLowerCase()}. ${why}`;
       if(pi === 0){ lines.push(t); text.append(el("span","simline in",t)); }
       if(missed) misses++; missed = false; k++;
       if(k < b.cards.length) showLine(); else finish();
     } else {
       missed = true;
       status.className = "simnote poor";
-      status.textContent = `Not quite. For this line, ${b.sayNot} ${b.piles[pi].toLowerCase()}. A clue: ${why} Try again.`;
+      status.textContent = `Not quite. For this line, ${b.sayNot} ${b.piles[pi].toLowerCase()}. ${why} Try again.`;
       line.classList.remove("shake"); void line.offsetWidth; line.classList.add("shake");
     }
   }
   function finish(){
     const n = b.cards.length;
     [...ask.children].forEach(c => { if(c !== status) c.remove(); });
-    ask.append(el("p","simnext", (misses ? `You placed all ${n} lines. ${n - misses} of ${n} were right on the first try.` : `You placed all ${n} lines, and every one was right on the first try.`) + " <b>Next:</b> select the send button at the right of the message box."));
+    ask.append(el("p","simnext", (misses ? `You’ve sorted all ${n} lines. You got ${n - misses} right on your first try.` : `You got all ${n} lines right on your first try.`) + " <b>Next:</b> select the send button at the right of the message box."));
     send.disabled = false; send.classList.add("point");
     send.focus({preventScroll:true});
   }
