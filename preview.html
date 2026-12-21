@@ -3802,9 +3802,9 @@ function renderLesson(n){
       s.prepend(el("span","pstab",`Part ${pm[1]} of ${total}`));
       const h2 = s.querySelector("h2");
       if(h2){ h2.textContent = ""; h2.append(el("span","vh",`Part ${pm[1]}. `), document.createTextNode(pm[2]));
-        // Dec 20, 2026 (Emily, queue item 44): a Listen button under the title of every Part. Knowledge Checks have no "Part N." title, so they get none.
-        // A Part with a recording plays it (queue item 56). Any other Part is read by the browser voice.
-        if(LISTEN_OK) h2.after(listenSlot(s, listenRecording(listenPart(n, blocks))));
+        // Lesson 1 opens with a narrated video that has its own playback controls.
+        const hasIntroVideo = n === 0 && pm[1] === "1";
+        if(LISTEN_OK && !hasIntroVideo) h2.after(listenSlot(s, listenRecording(listenPart(n, blocks))));
       }
     } else if(ownH?.text.startsWith("Knowledge Check: ")){
       const title = s.querySelector("h2");
