@@ -2630,19 +2630,7 @@ const LESSONS = [
     {t:"p",html:`The policy contradicts the draft. Dana corrects the limit to <b>$500</b>, marks the old figure as outdated in her project notes and checks every example and quiz answer that uses the limit.`},
     {t:"statement",text:"Check each important claim against a current source. Correct what the source contradicts. Remove or confirm what the source doesn’t establish."},
     {t:"gate"},
-    {t:"h",text:"Part 8. When should I revisit how I use AI?",why:""},
-    {t:"p",html:`What if you checked a response months ago and found a problem? The app may have changed since then. A few months ago, Dana asked AI to review a storyboard. It skipped the notes under each slide, so she started copying them into a separate document. She still does that for every review.`},
-    {t:"p",html:`Then a colleague mentions that their approved app can now read speaker notes. Can Dana skip the copying step?`},
-    {t:"sh",text:"Give an old task another try"},
-    {t:"p",html:`AI apps change. A task you ruled out may be worth another try, and a process you rely on may start giving you different results. You don’t need to follow every release. Pay attention when a change affects work you do.`},
-    {t:"p",html:`Dana tests a short sample deck she knows well. She asks the app to list the notes for each slide, then compares the reply with the original. It gets the first two right but misses a reminder on slide three. For now, she keeps copying the notes.`},
-    {t:"sh",text:"What’s worth changing?"},
-    {t:"p",html:`When you hear about a relevant update or notice a change in results, consider these questions.`},
-    {t:"html",html:`<ul class="list"><li>What did I stop asking AI to do because it didn’t work?</li><li>Which manual step could I try skipping?</li><li>What would I need to check before I relied on the new approach?</li></ul>`},
-    {t:"frd",kind:"kb",html:`The ${kbLink("AI Knowledge Base")} has job aids for approved tools and examples of how Fredrickson colleagues use AI in their work.`},
-    {t:"statement",text:"You don’t need to predict what AI will do next. When something changes, try a familiar task and check the result before changing how you work."},
-    {t:"gate"},
-    {t:"h", text:"Part 9. Add to your setup list", why:""},
+    {t:"h", text:"Part 8. Add to your setup list", why:""},
     {t:"ci", n:2, intro:`Choose the directions that would help you across your work. They can make replies easier to check, but the AI can still miss a direction or make a mistake.`, test:`I’m planning a 90-minute client workshop. I want to include a 15-minute introduction, three 20-minute activities, a 10-minute break and a 15-minute discussion. Will this agenda work?`, lines:`- If you’re missing information that could significantly change your answer, ask me before proceeding.<br>- If an answer depends on current information, look for a recent, reliable source and link to it. Tell me if you can’t verify it.<br>- When doing calculations, use a calculation tool if available. Show me the numbers you used and how you calculated the result.<br>- When I ask you to evaluate an idea, point out weaknesses, unsupported assumptions and evidence that challenges it.`, look:`Compare the replies. Did the AI show its calculation and flag the timing problem? Add the times yourself. The agenda takes 100 minutes, so you’ll need to cut 10 minutes or extend the workshop. If the replies look similar, try another familiar task before deciding which instructions to keep.`},
     {t:"gate"},
     {t:"h", text:"Knowledge Check: apply what you learned"},
@@ -3658,7 +3646,6 @@ function renderLesson(n){
 <li><span><b>Files</b> Where should I put my files?</span></li>
 <li><span><b>Connectors</b> How do connectors work?</span></li>
 <li><span><b>Verification</b> How do I check an AI response for accuracy?</span></li>
-<li><span><b>Review</b> When should I revisit how I use AI?</span></li>
 <li><span><b>Setup</b> What should I add to my setup list?</span></li>
 </ol>
     `));
@@ -6273,6 +6260,22 @@ function renderWrapUp(){
       <li><b>Use AI responsibly.</b> Protect client information, follow Fredrickson’s AI policy and check the facts before sharing your work.</li>
     </ul>
     <p>With practice, you’ll get better at spotting when AI can save you time, improve the quality of your work or introduce unnecessary risk.</p>`));
+  const revisit = el("section","stack");
+  const revisitBlocks = [
+    {t:"h",text:"When should I revisit how I use AI?",why:""},
+    {t:"p",html:`What if you checked a response months ago and found a problem? The app may have changed since then. A few months ago, Dana asked AI to review a storyboard. It skipped the notes under each slide, so she started copying them into a separate document. She still does that for every review.`},
+    {t:"p",html:`Then a colleague mentions that their approved app can now read speaker notes. Can Dana skip the copying step?`},
+    {t:"sh",text:"Give an old task another try"},
+    {t:"p",html:`AI apps change. A task you ruled out may be worth another try, and a process you rely on may start giving you different results. You don’t need to follow every release. Pay attention when a change affects work you do.`},
+    {t:"p",html:`Dana tests a short sample deck she knows well. She asks the app to list the notes for each slide, then compares the reply with the original. It gets the first two right but misses a reminder on slide three. For now, she keeps copying the notes.`},
+    {t:"sh",text:"What’s worth changing?"},
+    {t:"p",html:`When you hear about a relevant update or notice a change in results, consider these questions.`},
+    {t:"html",html:`<ul class="list"><li>What did I stop asking AI to do because it didn’t work?</li><li>Which manual step could I try skipping?</li><li>What would I need to check before I relied on the new approach?</li></ul>`},
+    {t:"frd",kind:"kb",html:`The ${kbLink("AI Knowledge Base")} has job aids for approved tools and examples of how Fredrickson colleagues use AI in their work.`},
+    {t:"statement",text:"You don’t need to predict what AI will do next. When something changes, try a familiar task and check the result before changing how you work."},
+  ];
+  for(const block of revisitBlocks) revisit.append(renderBlock(block));
+  wrap.append(revisit);
   wrap.append(el("section","stack",`<h2>What could I learn next?</h2>
     <p>This course has prepared you to be an AI Practitioner. In the future, you will have the opportunity to take AI Builder and AI Leader courses to further develop your skills.</p>
     <ul class="wrap-courses" role="list">
