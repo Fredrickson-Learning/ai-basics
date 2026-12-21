@@ -1385,7 +1385,6 @@ h3.sub{font-size:22px}
 .score{background:var(--sky);border:0}
 /* Wavy mint bands (Dec 8, 2026, Emily: the full-width block the content sits in has wavy edges) */
 .ishade{background:none;box-shadow:none;clip-path:none;position:relative;isolation:isolate;--t:20px;--b:20px}
-.lesson-one .seg > h2::before,
 .ishade::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:var(--mint);
   -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,0 200,0 400,10 S600,20 800,10 V20 H0Z'/%3E%3C/svg%3E"),linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,20 200,20 400,10 S600,0 800,10 V0 H0Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,0 200,0 400,10 S600,20 800,10 V20 H0Z'/%3E%3C/svg%3E"),linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='20' viewBox='0 0 800 20'%3E%3Cpath d='M0,10 C200,20 200,20 400,10 S600,0 800,10 V0 H0Z'/%3E%3C/svg%3E");
   -webkit-mask-repeat:repeat-x,no-repeat,repeat-x;mask-repeat:repeat-x,no-repeat,repeat-x;
@@ -1867,16 +1866,38 @@ body.in-lesson .lesson-one .hero::after{background-image:url("data:image/svg+xml
   max-width:688px;margin-inline:auto;padding:0;border-radius:0;box-shadow:none;overflow:visible;
   --part-gap:clamp(44px,6vw,72px);--heading-gap:16px;--text-gap:20px;
 }
+/* One continuous silhouette avoids seams at fractional zoom. The parallel
+   curves rise and fall by roughly 5px on a one-line heading. */
 .lesson-one .seg > h2{
-  position:relative;isolation:isolate;padding:44px 0;
+  position:relative;isolation:isolate;padding:51px 0 27px;
   font-size:clamp(24px,3vw,30px);line-height:1.25;
 }
-.lesson-one .seg > .pstab + h2{padding-top:72px}
-.lesson-one .seg > h2::before{background:var(--sky);--t:24px;--b:24px}
-.lesson-one .seg > .pstab{
-  left:0;top:40px;background:none;color:var(--brand);padding:0;line-height:1.4;
+.lesson-one .seg > h2::before{
+  content:"";position:absolute;z-index:-1;inset:0 auto 0 50%;width:100vw;margin-left:-50vw;
+  background:var(--part-fill,var(--sky));
+  --part-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 116' preserveAspectRatio='none'%3E%3Cpath d='M0 6 C400 -11 800 23 1200 6 V110 C800 127 400 93 0 110 Z'/%3E%3C/svg%3E");
+  -webkit-mask:var(--part-wave) center/100% 100% no-repeat;
+  mask:var(--part-wave) center/100% 100% no-repeat;
 }
-.lesson-one .seg > .pstab + .ishade:has(> h2){padding-top:72px}
+.lesson-one #l1-s2{--part-fill:var(--butter)}
+.lesson-one #l1-s3{--part-fill:#EFEBF8}
+.lesson-one #l1-s4{--part-fill:#FCECE3}
+.lesson-one #l1-s5{--part-fill:#DFF4F2}
+.lesson-one #l1-s6{--part-fill:#E4F5E9}
+.lesson-one .seg .pstab{
+  left:0;top:27px;background:none;color:var(--brand);padding:0;line-height:1.4;
+}
+.lesson-one .seg > h2.check-title{--part-fill:var(--brand);color:white}
+.lesson-one .check-title .pstab{color:inherit}
+.lesson-one .check-title .icon{display:none}
+/* Overlap the middle fill with the wave edges on variable-height activities. */
+.lesson-one .ishade::before{
+  --fill-height:calc(100% - var(--t) - var(--b) + 4px);
+  -webkit-mask-size:100vw var(--t),100% var(--fill-height),100vw var(--b);
+  mask-size:100vw var(--t),100% var(--fill-height),100vw var(--b);
+  -webkit-mask-position:0 0,0 calc(var(--t) - 2px),0 100%;
+  mask-position:0 0,0 calc(var(--t) - 2px),0 100%;
+}
 .lesson-one .seg > h2 + h3.sub{margin-top:4px}
 .lesson-one .ishade::after{display:none}
 .lesson-one .ishade > .kc.branch{padding:0;background:none;border:0;box-shadow:none}
@@ -3689,7 +3710,8 @@ function renderLesson(n){
     // A small heading right above an activity band moves into that band, so the heading and its content share one colour block (Emily, Dec 4, 2026).
     [...s.children].forEach(c => { const nx = c.nextElementSibling; if(c.matches("h3.sub") && nx && nx.classList.contains("ishade")) nx.prepend(c); });
     // Dec 8, 2026 (audit): a part that is all activity ("Add to your setup list") puts its part heading in the band too. Parts that open with "Do you already do this?" keep the heading on white, because it heads the whole part.
-    [...s.children].forEach(c => { const nx = c.nextElementSibling; if(c.matches("h2") && nx && nx.classList.contains("ishade") && nx.querySelector(":scope > .ciact")) nx.prepend(c); });
+    // Lesson 1 keeps the mint setup heading separate from its activity.
+    if(n !== 0) [...s.children].forEach(c => { const nx = c.nextElementSibling; if(c.matches("h2") && nx && nx.classList.contains("ishade") && nx.querySelector(":scope > .ciact")) nx.prepend(c); });
     // Part sheet: a "Part N of M" tab on top. The heading's "Part N. " stays in the text for screen readers and the side menu, but the tab shows it.
     const ownH = blocks.find(b => b.t === "h"), pm = ownH && ownH.text.match(/^Part (\d+)\. (.*)$/);
     if(pm){
@@ -3700,6 +3722,12 @@ function renderLesson(n){
         // Dec 20, 2026 (Emily, queue item 44): a Listen button under the title of every Part. Knowledge Checks have no "Part N." title, so they get none.
         if(LISTEN_OK) h2.after(listenSlot(s));
       }
+    } else if(n === 0 && ownH?.text.startsWith("Knowledge Check: ")){
+      const title = s.querySelector("h2");
+      const label = "Knowledge Check";
+      const task = ownH.text.slice(label.length + 2);
+      title.classList.add("check-title");
+      title.replaceChildren(el("span","pstab",label), el("span","vh",": "), document.createTextNode(task.charAt(0).toUpperCase() + task.slice(1)));
     }
     if(si < segs.length - 1){
       const g = el("div","gate");
