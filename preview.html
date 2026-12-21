@@ -1959,7 +1959,36 @@ body.in-lesson .course-bands .hero::after{background-image:url("data:image/svg+x
 .course-bands .l1-request .simchip,.course-bands .l1-request .l1-bubble{background:none;border:0;padding:0;max-width:100%}
 .course-bands .l1-request + p + p:has(> b:first-child){border-left:3px solid var(--brand);padding-left:18px;margin-top:8px}
 .course-bands .l1-request + p + p > b{display:block;color:var(--brand);font-size:1.1em}
+
+#name-welcome:not([hidden]){
+  display:grid;place-content:center;min-height:100vh;min-height:100svh;
+  box-sizing:border-box;padding:32px 22px;background:var(--accent-soft)
+}
+#name-welcome:not([hidden]) ~ .shell{display:none}
+#name-welcome form{max-width:430px}
+#name-welcome h1{margin:8px 0 22px}
+#name-welcome label{display:block;font-weight:700}
+#name-welcome input{box-sizing:border-box;width:100%;margin:6px 0;padding:10px 14px;
+  border:1px solid var(--field-line);border-radius:9px;font:inherit;color:var(--ink);background:var(--bg)}
+#name-welcome p{font-size:16px;margin:6px 0 20px}
+#name-welcome .name-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}
+.name-link{border:0;padding:0;background:none;font:inherit;font-size:16px;text-decoration:underline;cursor:pointer}
+.home h1{overflow-wrap:anywhere}
 </style>
+<main id="name-welcome" hidden>
+  <form>
+    <div class="eyebrow">AI Basics</div>
+    <h1>What should we call you?</h1>
+    <label for="preferred-name">First name or nickname (optional)</label>
+    <input id="preferred-name" autocomplete="given-name" maxlength="40" aria-describedby="name-info">
+    <p id="name-info">We’ll use your name to greet you. This course saves your choice only in this browser.</p>
+    <div class="name-actions">
+      <button class="btn" type="submit">Continue</button>
+      <button class="textlink name-link" type="button">Skip</button>
+    </div>
+  </form>
+</main>
+
 
 <div class="shell">
   <aside class="outline" id="outline" aria-label="Course menu"></aside>
@@ -3496,6 +3525,13 @@ function renderHome(){
     <p><b>Last updated ${UPDATED}.</b></p>`));
   // The hero has one text link: new learners see all lessons; anyone who took the Skill Check sees their results.
   const back = !!(getCheck() || ckSkipped() || setupDone() || done.length);
+  if(preferredName){
+    wrap.querySelector("h1").textContent = back ? `Welcome back, ${preferredName}!` : `Welcome to AI Basics, ${preferredName}!`;
+  }
+  const editName = el("button","textlink name-link",preferredName ? "Change or remove name" : "Add your name");
+  editName.type = "button";
+  editName.addEventListener("click", showNameScreen);
+  wrap.lastChild.append(editName);
   const saved0 = getCheck();
   if(saved0){
     const hgo = el("div","hero-go");
@@ -6502,7 +6538,41 @@ function renderWrapUp(){
   showWhere();
 }
 
+
+const nameScreen = document.getElementById("name-welcome");
+const nameField = document.getElementById("preferred-name");
+const skipName = nameScreen.querySelector('button[type="button"]');
+const nameKey = "ai-basics-preview:preferred-name";
+let preferredName = null;
+try { preferredName = localStorage.getItem(nameKey); } catch(e){}
+function showNameScreen(){
+  nameField.value = preferredName || "";
+  skipName.textContent = preferredName ? "Remove name" : "Skip";
+  nameScreen.hidden = false;
+  window.scrollTo(0,0);
+  const heading = nameScreen.querySelector("h1");
+  heading.tabIndex = -1;
+  heading.focus();
+}
+function finishWelcome(value){
+  preferredName = value.trim().slice(0,40);
+  nameField.value = "";
+  try { localStorage.setItem(nameKey, preferredName); } catch(e){}
+  nameScreen.hidden = true;
+  route();
+  const heading = app.querySelector("h1");
+  if(heading && !document.querySelector("dialog[open]")){
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+  }
+}
+nameScreen.querySelector("form").addEventListener("submit", e => {
+  e.preventDefault();
+  finishWelcome(nameField.value);
+});
+skipName.addEventListener("click", () => finishWelcome(""));
 function route(){
+  if(!nameScreen.hidden) return;
   if(location.hash === "#wrap-up"){ renderWrapUp(); return; }
   const m = /^#lesson-(\d+)$/.exec(location.hash);
   const i = m ? +m[1]-1 : -1;
@@ -6513,6 +6583,7 @@ function route(){
 }
 // After a new lesson or the home page loads, move focus to its title so screen readers announce the new page.
 addEventListener("hashchange", () => {
+  if(!nameScreen.hidden) return;
   route();
   const h1 = app.querySelector("h1"); if(h1){ h1.tabIndex = -1; h1.focus({preventScroll:true}); }
 });
@@ -6524,7 +6595,7 @@ document.addEventListener("click", e => {
   navigator.clipboard.writeText(text).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = label, 2000); })
     .catch(() => { b.textContent = "Select the text and copy it"; });
 });
-route();
+if(preferredName === null) showNameScreen(); else route();
 </script>
 <script>
 /* ---------- Review mode ----------
