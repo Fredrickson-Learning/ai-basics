@@ -1053,6 +1053,7 @@ html.motion-paused .hero::after,html.motion-paused .doodle{animation:none}
 @media(min-width:701px){
   .hero.has-art{grid-template-columns:1fr 46%;column-gap:clamp(24px,4vw,54px)}
   .hero.has-art .hero-text{padding-bottom:90px}
+  .hero.has-art .hero-text:has(+ img[src="img/lesson-1.webp"]){padding-block:72px 18px}
   .hero.has-art .hero-art{margin-top:54px}
   .hero.has-art .doodle.spark{right:2%}
   .hero.has-art .doodle.spark.s3{right:6%}
@@ -3716,7 +3717,7 @@ function renderLesson(n){
   if(n === 0){
     root.append(el("div","start-overview",`
       <h2>What will I learn in this lesson?</h2>
-      <p>Imagine you’re preparing for a meeting with Acme. You need to review interview notes, summarize the findings and recommend a next step. Where could AI help?</p>
+      <p>Imagine you’re preparing for a meeting with a client. You need to review interview notes, summarize the findings and recommend a next step. Where could AI help?</p>
       <p>You’ll work through five decisions as you plan your approach.</p>
       <ol>
         <li><b>Task</b> Which parts of the work should I give AI?</li>
