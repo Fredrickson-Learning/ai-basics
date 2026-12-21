@@ -1633,6 +1633,8 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 .lb .listen-ic svg{width:14px;height:14px}
 .lb .listen-ic svg.pz{margin-left:0}
 .lb-play{color:var(--link)} /* teal, like the Listen button's ring (Emily, Dec 20, 2026) */
+.lb-play:hover{background:none} /* on hover only the ring is tinted, like the Listen button (Emily: "Match the button", Dec 20, 2026) */
+.lb-play:hover .listen-ic{background:var(--accent-soft)}
 .lb-prog{flex:1 1 auto;min-width:48px;height:44px;margin:0 10px;padding:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
 .lb-prog::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--ink) var(--p,0%),var(--line) var(--p,0%))}
 .lb-prog::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--ink) var(--p,0%),var(--line) var(--p,0%))}
