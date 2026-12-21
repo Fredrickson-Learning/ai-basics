@@ -1894,7 +1894,27 @@ body.in-lesson .course-bands .hero::after{background-image:url("data:image/svg+x
 .course-bands .part-open h2{margin:0;padding:0;font-size:clamp(28px,3.2vw,36px);line-height:1.2;color:var(--brand-ink);scroll-margin-top:100px}
 .course-bands .part-open[data-kind="check"] h2{color:#fff}
 .course-bands .part-open .check-title .icon{display:none}
-.course-bands .part-open .listen{margin:6px 0 0}
+.course-bands .part-open .listen{margin:6px 0 0;min-height:54px}
+/* Keep the icon centered on the same point before and after opening. */
+.course-bands .part-open .lbar{padding-left:0}
+@media(max-width:420px){
+  .course-bands .part-open .listen{min-height:50px}
+  .course-bands .part-open .lbar{padding-left:2px}
+}
+/* Reveal the fully laid-out player without resizing its controls. */
+@keyframes listenOpen{
+  from{clip-path:inset(0 calc(100% - var(--listen-width)) 0 0 round 999px)}
+  to{clip-path:inset(-32px round 999px)}
+}
+@keyframes listenControls{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.motion-paused) .lbar:not([hidden]){
+    animation:listenOpen 320ms cubic-bezier(.33,0,.2,1);
+  }
+  html:not(.motion-paused) .lbar:not([hidden]) > :not(.lb-play){
+    animation:listenControls 160ms 80ms ease-out backwards;
+  }
+}
 .course-bands .part-open + *{margin-top:var(--heading-gap,16px)}
 .course-bands .part-open + h3.sub{margin-top:16px}
 @media(max-width:600px){
@@ -4582,12 +4602,13 @@ function listenSlot(sec){
     if(!units.length) return;
     listenNow = api;
     go(0); markRate();
+    bar.style.setProperty("--listen-width", btn.offsetWidth + "px");
     btn.hidden = true; bar.hidden = false;
     startedAt = performance.now();
     canDock = fixedToScreen();
     setPlaying(true);
     speak(); // inside the click, so iPhones allow the speech
-    play.focus();
+    play.focus({preventScroll:true});
     // Stop when the whole part leaves the screen.
     io = new IntersectionObserver(es => es.forEach(e => { if(!e.isIntersecting) stop(); }));
     io.observe(sec);
