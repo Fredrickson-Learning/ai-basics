@@ -1864,81 +1864,101 @@ ul.list.l1-tips{padding-left:1.25em;gap:12px}
 .l1-tally{margin:0;padding:10px 14px;border-top:1px solid var(--line);font-weight:700}
 .l1-review :focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 
-/* Lesson 1 pilot. Keep the reading column aligned with the orientation.
+/* Shared course bands. Keep the reading column aligned with the orientation.
    The shell clips full-width waves at the outer edge of the page. */
-body.in-lesson:has(.lesson-one){--page:#fff}
-body.in-lesson .lesson-one .hero::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0,72 C200,20 520,124 720,72 C920,20 1240,124 1440,72 L1440,120 L0,120 Z' fill='white'/%3E%3C/svg%3E")}
-.lesson-one section.seg.lesson-spacing{
+body.in-lesson:has(.course-bands){--page:#fff}
+body.in-lesson .course-bands .hero::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0,72 C200,20 520,124 720,72 C920,20 1240,124 1440,72 L1440,120 L0,120 Z' fill='white'/%3E%3C/svg%3E")}
+.course-bands section.seg.lesson-spacing{
   max-width:688px;margin-inline:auto;padding:0;border-radius:0;box-shadow:none;overflow:visible;
   --part-gap:clamp(44px,6vw,72px);--heading-gap:16px;--text-gap:20px;
 }
-/* Lesson 1 part openers (header A, "One deep curve", Emily, Dec 20, 2026). Each part opens
+/* Each part opens
    with a full-width band: a flat top, then one long curve along the bottom that leans a
    different way in each part (set in renderLesson). The band colour says what kind of part
    it is: sky = learn, mint = your turn, deep teal = Knowledge Check.
    The mask sits on ::before, never on the opener, so the docked Listen bar
    (position:fixed) is not clipped. The mask has two layers: a solid block, and the curve
    in the bottom 120px. */
-.lesson-one .l1-open{position:relative;display:grid;gap:16px;padding:52px 0 112px;margin-top:0}
-.lesson-one .l1-open::before{
+.course-bands .part-open{position:relative;display:grid;gap:16px;padding:52px 0 112px;margin-top:0}
+.course-bands .part-open::before{
   content:"";position:absolute;z-index:0;inset:0 auto 0 50%;width:100vw;margin-left:-50vw;
   background:var(--open-fill,var(--sky));
   -webkit-mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 119px) no-repeat,var(--open-curve) 0 100%/100% 120px no-repeat;
   mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 119px) no-repeat,var(--open-curve) 0 100%/100% 120px no-repeat;
 }
-.lesson-one .l1-open[data-kind="do"]{--open-fill:var(--mint)}
-.lesson-one .l1-open[data-kind="check"]{--open-fill:var(--brand);color:#fff}
-.lesson-one .l1-open > *{position:relative}
-.lesson-one .l1-open-txt{display:grid;gap:10px;justify-items:start}
-.lesson-one .l1-open .pstab{position:static;background:none;color:var(--brand);padding:0;border-radius:0;line-height:1.4}
-.lesson-one .l1-open[data-kind="check"] .pstab{color:#D9F2DA}
-.lesson-one .l1-open h2{margin:0;padding:0;font-size:clamp(28px,3.2vw,36px);line-height:1.2;color:var(--brand-ink);scroll-margin-top:100px}
-.lesson-one .l1-open[data-kind="check"] h2{color:#fff}
-.lesson-one .l1-open .check-title .icon{display:none}
-.lesson-one .l1-open .listen{margin:6px 0 0}
-.lesson-one .l1-open + *{margin-top:var(--heading-gap,16px)}
-.lesson-one .l1-open + h3.sub{margin-top:16px}
+.course-bands .part-open[data-kind="do"]{--open-fill:var(--mint)}
+.course-bands .part-open[data-kind="check"]{--open-fill:var(--brand);color:#fff}
+.course-bands .part-open > *{position:relative}
+.course-bands .part-open-txt{display:grid;gap:10px;justify-items:start}
+.course-bands .part-open .pstab{position:static;background:none;color:var(--brand);padding:0;border-radius:0;line-height:1.4}
+.course-bands .part-open[data-kind="check"] .pstab{color:#D9F2DA}
+.course-bands .part-open h2{margin:0;padding:0;font-size:clamp(28px,3.2vw,36px);line-height:1.2;color:var(--brand-ink);scroll-margin-top:100px}
+.course-bands .part-open[data-kind="check"] h2{color:#fff}
+.course-bands .part-open .check-title .icon{display:none}
+.course-bands .part-open .listen{margin:6px 0 0;min-height:54px}
+/* Keep the icon centered on the same point before and after opening. */
+.course-bands .part-open .lbar{padding-left:0}
+@media(max-width:420px){
+  .course-bands .part-open .listen{min-height:50px}
+  .course-bands .part-open .lbar{padding-left:2px}
+}
+/* Reveal the fully laid-out player without resizing its controls. */
+@keyframes listenOpen{
+  from{clip-path:inset(0 calc(100% - var(--listen-width)) 0 0 round 999px)}
+  to{clip-path:inset(-32px round 999px)}
+}
+@keyframes listenControls{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.motion-paused) .lbar:not([hidden]){
+    animation:listenOpen 320ms cubic-bezier(.33,0,.2,1);
+  }
+  html:not(.motion-paused) .lbar:not([hidden]) > :not(.lb-play){
+    animation:listenControls 160ms 80ms ease-out backwards;
+  }
+}
+.course-bands .part-open + *{margin-top:var(--heading-gap,16px)}
+.course-bands .part-open + h3.sub{margin-top:16px}
 @media(max-width:600px){
-  .lesson-one .l1-open{padding:40px 0 92px;gap:12px}
+  .course-bands .part-open{padding:40px 0 92px;gap:12px}
 }
 /* A Listen control that reads as a button: a white pill with a filled play circle,
    the same white rounded look as the player bar it turns into. */
-.lesson-one .l1-open .listen-btn{background:#fff;border-radius:999px;padding:6px 18px 6px 6px;gap:10px;color:var(--brand-ink);font-size:16px;box-shadow:0 1px 2px rgba(11,61,69,.14),0 3px 10px rgba(11,61,69,.10)}
-.lesson-one .l1-open .listen-ic{width:34px;height:34px;border:0;background:var(--brand);color:#fff}
-.lesson-one .l1-open .listen-btn:hover{box-shadow:0 1px 2px rgba(11,61,69,.18),0 6px 16px rgba(11,61,69,.16)}
-.lesson-one .l1-open .listen-btn:hover .listen-ic{background:#0E5560}
-.lesson-one .l1-open .listen-btn:hover .listen-w{text-decoration:none}
+.course-bands .part-open .listen-btn{background:#fff;border-radius:999px;padding:6px 18px 6px 6px;gap:10px;color:var(--brand-ink);font-size:16px;box-shadow:0 1px 2px rgba(11,61,69,.14),0 3px 10px rgba(11,61,69,.10)}
+.course-bands .part-open .listen-ic{width:34px;height:34px;border:0;background:var(--brand);color:#fff}
+.course-bands .part-open .listen-btn:hover{box-shadow:0 1px 2px rgba(11,61,69,.18),0 6px 16px rgba(11,61,69,.16)}
+.course-bands .part-open .listen-btn:hover .listen-ic{background:#0E5560}
+.course-bands .part-open .listen-btn:hover .listen-w{text-decoration:none}
 /* A mint opener (your turn) that sits right above a mint band joins it: no curve under the
    opener, no gap, and no wave on the band's top edge, so the two read as one mint area.
    The band's margin cancels the flex gap between them (24px, --block-gap) plus 1px of overlap,
    so no hairline of white shows between the two same-colour layers. */
-.lesson-one .l1-open[data-kind="do"]:has(+ .ishade){padding-bottom:16px}
-.lesson-one .l1-open[data-kind="do"]:has(+ .ishade)::before{-webkit-mask:none;mask:none}
-.lesson-one .l1-open[data-kind="do"]:has(+ .ishade) + .ishade{--t:0px;margin-top:calc(var(--block-gap) * -1 - 1px)}
+.course-bands .part-open[data-kind="do"]:has(+ .ishade){padding-bottom:16px}
+.course-bands .part-open[data-kind="do"]:has(+ .ishade)::before{-webkit-mask:none;mask:none}
+.course-bands .part-open[data-kind="do"]:has(+ .ishade) + .ishade{--t:0px;margin-top:calc(var(--block-gap) * -1 - 1px)}
 @media(max-width:600px){
-  .lesson-one .l1-open[data-kind="do"]:has(+ .ishade){padding-bottom:12px}
+  .course-bands .part-open[data-kind="do"]:has(+ .ishade){padding-bottom:12px}
 }
 /* Green bands: the wave tile keeps its own 800px width. Stretching it to the
    screen width (100vw) left it drawn in the middle only, with flat steps at both ends. */
-.lesson-one .ishade::before{
+.course-bands .ishade::before{
   --fill-height:calc(100% - var(--t) - var(--b) + 4px);
   -webkit-mask-size:800px var(--t),100% var(--fill-height),800px var(--b);
   mask-size:800px var(--t),100% var(--fill-height),800px var(--b);
   -webkit-mask-position:0 0,0 calc(var(--t) - 2px),0 100%;
   mask-position:0 0,0 calc(var(--t) - 2px),0 100%;
 }
-.lesson-one .ishade::after{display:none}
-.lesson-one .ishade > .kc.branch{padding:0;background:none;border:0;box-shadow:none}
-.lesson-one :is(.kc,.simwin,.note,.acc){box-shadow:none}
-.lesson-one .l1-request{background:var(--surface);border:1px solid var(--line);border-radius:10px}
-.lesson-one .l1-request .simbar{background:none;border:0;padding:18px 20px 0}
-.lesson-one .l1-request .simapp{color:var(--brand-ink)}
-.lesson-one .l1-request .simapp::before{display:none}
-.lesson-one .l1-request .l1-message{align-items:flex-start;padding:8px 20px 20px;gap:12px}
-.lesson-one .l1-request .simchips{justify-content:flex-start;gap:8px 20px}
-.lesson-one .l1-request .simchip,.lesson-one .l1-request .l1-bubble{background:none;border:0;padding:0;max-width:100%}
-.lesson-one .l1-request + p + p:has(> b:first-child){border-left:3px solid var(--brand);padding-left:18px;margin-top:8px}
-.lesson-one .l1-request + p + p > b{display:block;color:var(--brand);font-size:1.1em}
+.course-bands .ishade::after{display:none}
+.course-bands .ishade > .kc.branch{padding:0;background:none;border:0;box-shadow:none}
+.course-bands :is(.kc,.simwin,.note,.acc){box-shadow:none}
+.course-bands .l1-request{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.course-bands .l1-request .simbar{background:none;border:0;padding:18px 20px 0}
+.course-bands .l1-request .simapp{color:var(--brand-ink)}
+.course-bands .l1-request .simapp::before{display:none}
+.course-bands .l1-request .l1-message{align-items:flex-start;padding:8px 20px 20px;gap:12px}
+.course-bands .l1-request .simchips{justify-content:flex-start;gap:8px 20px}
+.course-bands .l1-request .simchip,.course-bands .l1-request .l1-bubble{background:none;border:0;padding:0;max-width:100%}
+.course-bands .l1-request + p + p:has(> b:first-child){border-left:3px solid var(--brand);padding-left:18px;margin-top:8px}
+.course-bands .l1-request + p + p > b{display:block;color:var(--brand);font-size:1.1em}
 </style>
 
 <div class="shell">
@@ -3531,6 +3551,7 @@ function renderHome(){
     nrow.append(nb,skip); next.append(nrow);
   }
   wrap.append(next);
+  styleCourseSections(wrap);
   app.replaceChildren(where, wrap);
   // Once the title band scrolls away, the top bar turns white to match the page.
   const hero = wrap.querySelector(".hero");
@@ -3603,7 +3624,7 @@ function renderLesson(n){
   document.title = "Lesson "+(n+1)+": "+ls.title;
   const ctx = { interactives: [], checks: [], scoreEls: [], last: n === LESSONS.length - 1 };
   const root = el("div");
-  if(n === 0) root.classList.add("lesson-one");
+  root.classList.add("course-bands");
   const head = el("div","lesson-head");
   const hero = el("div","stack hero");
   hero.append(el("p","eyebrow",`Lesson ${n+1} of ${LESSONS.length}, ${ls.min} minutes`));
@@ -3721,10 +3742,7 @@ function renderLesson(n){
       s.append(node);
     });
     // A small heading right above an activity band moves into that band, so the heading and its content share one colour block (Emily, Dec 4, 2026).
-    [...s.children].forEach(c => { const nx = c.nextElementSibling; if(c.matches("h3.sub") && nx && nx.classList.contains("ishade")) nx.prepend(c); });
-    // Dec 8, 2026 (audit): a part that is all activity ("Add to your setup list") puts its part heading in the band too. Parts that open with "Do you already do this?" keep the heading on white, because it heads the whole part.
-    // Lesson 1 keeps the mint setup heading separate from its activity.
-    if(n !== 0) [...s.children].forEach(c => { const nx = c.nextElementSibling; if(c.matches("h2") && nx && nx.classList.contains("ishade") && nx.querySelector(":scope > .ciact")) nx.prepend(c); });
+
     // Part sheet: a "Part N of M" tab on top. The heading's "Part N. " stays in the text for screen readers and the side menu, but the tab shows it.
     const ownH = blocks.find(b => b.t === "h"), pm = ownH && ownH.text.match(/^Part (\d+)\. (.*)$/);
     if(pm){
@@ -3736,30 +3754,22 @@ function renderLesson(n){
         // A Part with a recording plays it (queue item 56). Any other Part is read by the browser voice.
         if(LISTEN_OK) h2.after(listenSlot(s, listenRecording(listenPart(n, blocks))));
       }
-    } else if(n === 0 && ownH?.text.startsWith("Knowledge Check: ")){
+    } else if(ownH?.text.startsWith("Knowledge Check: ")){
       const title = s.querySelector("h2");
       const label = "Knowledge Check";
       const task = ownH.text.slice(label.length + 2);
       title.classList.add("check-title");
       title.replaceChildren(el("span","pstab",label), el("span","vh",": "), document.createTextNode(task.charAt(0).toUpperCase() + task.slice(1)));
     }
-    // Lesson 1 part openers (header A, Dec 20, 2026): the part tab, title and Listen button go in one full-width band with a curve along its bottom.
-    if(n === 0){
-      // The look comes from the title: "Part N" picks entry N, "Knowledge Check: ..." picks the check look. Any other section keeps a plain heading.
-      const h2 = s.querySelector(":scope > h2"), isCheck = !pm && !!ownH?.text.startsWith("Knowledge Check: ");
-      const k = pm ? +pm[1] - 1 : isCheck ? L1_OPEN.length : -1, spec = pm ? L1_OPEN[k] : isCheck ? L1_CHECK : null;
-      if(h2 && spec){
-        const open = el("div","l1-open"), txt = el("div","l1-open-txt");
-        open.dataset.kind = spec.kind;
-        open.style.setProperty("--open-curve", l1Curve(k));
-        const tab = s.querySelector(":scope > .pstab") || h2.querySelector(".pstab");
-        if(tab && spec.word) tab.textContent += " · " + spec.word;
-        const lis = s.querySelector(":scope > .listen");
-        h2.before(open);
-        if(tab && tab.parentNode === s) txt.append(tab);
-        txt.append(h2); if(lis) txt.append(lis);
-        open.append(txt);
-      }
+    // Keep the part number, title and optional Listen control together.
+    if(pm || ownH?.text.startsWith("Knowledge Check: ")){
+      const h2 = s.querySelector(":scope > h2");
+      const k = pm ? Number(pm[1]) - 1 : heads.length - 1;
+      const word = pm && PART_TOPICS[n]?.[k];
+      const kind = !pm ? "check" : word === "Your turn" ? "do" : "learn";
+      const tab = s.querySelector(":scope > .pstab");
+      if(tab && word) tab.textContent += " · " + word;
+      addCourseBand(h2, k, kind, tab, s.querySelector(":scope > .listen"));
     }
     if(si < segs.length - 1){
       const g = el("div","gate");
@@ -3769,9 +3779,9 @@ function renderLesson(n){
       g.append(btn); s.append(g);
       btn.addEventListener("click", () => {
         g.remove(); segEls[si+1].hidden = false;
-        // A Lesson 1 opener scrolls to its title, like the outline jump does: the title's scroll margin keeps the "Part N of 6" label below the top bar. Other sections scroll to their top.
+        // Keep the part label visible below the sticky bar when advancing.
         const nh = segEls[si+1].querySelector("h2");
-        (segEls[si+1].querySelector(".l1-open h2") || segEls[si+1]).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+        (segEls[si+1].querySelector(".part-open h2") || segEls[si+1]).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
         // The button is gone, so move keyboard focus to the next part's heading instead of the page body.
         if(nh){ nh.focus({preventScroll:true}); setPart(n, +nh.dataset.h); }
       });
@@ -4462,21 +4472,36 @@ function listenSentences(t){
   });
   return out;
 }
-// Lesson 1 part openers (header A, Dec 20, 2026). One entry per part, then one for the Knowledge Check.
-// kind: learn (sky), do (mint, your turn), check (deep teal). word: the decision's name from "What will I learn". Part 6 makes no decision, so its word is "Your turn".
-const L1_OPEN = [
-  {kind:"learn", word:"Task"},
-  {kind:"learn", word:"App"},
-  {kind:"learn", word:"Model"},
-  {kind:"learn", word:"Thinking time"},
-  {kind:"learn", word:"Chat or project"},
-  {kind:"do", word:"Your turn"}
+// Topic labels follow each lesson's overview. Setup and final practice use mint.
+const PART_TOPICS = [
+  ["Task", "App", "Model", "Thinking time", "Chat or project", "Your turn"],
+  ["Context", "Troubleshooting", "Instructions", "Prompts", "Files", "Connectors", "Verification", "Your turn"],
+  ["Agents", "Instructions", "Safety", "Review", "Your turn"],
+  ["Skills", "Scheduled tasks", "Your turn"],
+  ["Approved tools", "Client permission", "Disclosure", "New tools", "Your turn", "Your turn"]
 ];
-const L1_CHECK = {kind:"check", word:""};
+
+function addCourseBand(h2, index, kind, tab, listen){
+  const open = el("div","part-open"), txt = el("div","part-open-txt");
+  open.dataset.kind = kind;
+  open.style.setProperty("--open-curve", partCurve(index));
+  h2.before(open);
+  if(tab) txt.append(tab);
+  txt.append(h2);
+  if(listen) txt.append(listen);
+  open.append(txt);
+}
+
+function styleCourseSections(wrap){
+  wrap.classList.add("course-bands");
+  wrap.querySelectorAll(":scope > .stack > h2").forEach((h2, i) => {
+    addCourseBand(h2, i, h2.parentElement.classList.contains("home-next") ? "do" : "learn");
+  });
+}
 // The bottom curve of each opener, so the bands don't repeat one shape. Each entry is
 // [right edge height, first control x, first control y, second control x, second control y, left edge height]
 // in a 1440 x 120 strip that is stretched to the band's width.
-const L1_CURVES = [
+const PART_CURVES = [
   [40,1000,34,340,150,110],
   [110,1100,150,440,34,40],
   [46,1080,132,520,136,70],
@@ -4485,8 +4510,8 @@ const L1_CURVES = [
   [84,1050,40,380,146,62],
   [60,1200,130,600,24,92]
 ];
-function l1Curve(k){
-  const [yr,c1x,c1y,c2x,c2y,yl] = L1_CURVES[k % L1_CURVES.length];
+function partCurve(k){
+  const [yr,c1x,c1y,c2x,c2y,yl] = PART_CURVES[k % PART_CURVES.length];
   return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'><path d='M0 0H1440V${yr}C${c1x} ${c1y} ${c2x} ${c2y} 0 ${yl}Z'/></svg>`)}")`;
 }
 
@@ -4685,12 +4710,13 @@ function listenSlot(sec, rec){
     if(!units.length) return;
     listenNow = api;
     go(0); markRate();
+    bar.style.setProperty("--listen-width", btn.offsetWidth + "px");
     btn.hidden = true; bar.hidden = false;
     startedAt = performance.now();
     canDock = fixedToScreen();
     setPlaying(true);
     if(rec){ openFile(); playFile(); } else speak(); // inside the click, so iPhones allow the sound
-    play.focus();
+    play.focus({preventScroll:true});
     // Stop when the whole part leaves the screen.
     io = new IntersectionObserver(es => es.forEach(e => { if(!e.isIntersecting) stop(); }));
     io.observe(sec);
@@ -6446,6 +6472,7 @@ function renderWrapUp(){
     </ul>
     <p>When your app adds a new model, try the same task with both models. Switch only if the new one gives you better results.</p>
     <p><a class="btn" href="#home">Return to the course home page</a></p>`));
+  styleCourseSections(wrap);
   app.replaceChildren(where,wrap);
   const showWhere = () => where.classList.toggle("on", hero.getBoundingClientRect().bottom < where.offsetHeight);
   window.onscroll = () => requestAnimationFrame(showWhere);
