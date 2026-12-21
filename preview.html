@@ -1973,7 +1973,7 @@ body.in-lesson .course-bands .hero::after{background-image:url("data:image/svg+x
 #name-welcome p{font-size:16px;margin:6px 0 20px}
 #name-welcome .name-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}
 .name-link{border:0;padding:0;background:none;font:inherit;font-size:16px;text-decoration:underline;cursor:pointer}
-.home h1{overflow-wrap:anywhere}
+.home h1,.learner-address{overflow-wrap:anywhere}
 
 /* Illustrations beside the explanation, then below it on narrow lesson pages. */
 p.lesson-scene{display:grid;gap:16px;align-items:center;grid-template-columns:minmax(0,1fr)}
@@ -1990,7 +1990,7 @@ p.lesson-scene img{display:block;width:100%;max-width:440px;height:auto;justify-
     <h1>What should we call you?</h1>
     <label for="preferred-name">First name or nickname (optional)</label>
     <input id="preferred-name" autocomplete="given-name" maxlength="40" aria-describedby="name-info">
-    <p id="name-info">We’ll use your name to greet you. This course saves your choice only in this browser.</p>
+    <p id="name-info">We’ll use your name in greetings, activities and feedback. This course saves your choice only in this browser.</p>
     <div class="name-actions">
       <button class="btn" type="submit">Continue</button>
       <button class="textlink name-link" type="button">Skip</button>
@@ -2222,7 +2222,7 @@ const LESSONS = [
         "Confirm the launch date with the project lead. A date discussed in a meeting may still be a proposal.",
         "Draft the email using the verified changes. Check for promises the team hasn’t made."]},
     {t:"sh", text:"How could you use this in your work?"},
-    {t:"p", html:"Think of a task you usually give AI in one request. Which step would you ask AI to do separately? What would you check before moving on?"},
+    {t:"p", address:true, html:"Think of a task you usually give AI in one request. Which step would you ask AI to do separately? What would you check before moving on?"},
     {t:"statement", text:"Break the work into steps. Use AI where you can check the result. Make the decisions that need your judgment before you ask for the next draft."},
     {t:"gate"},
     {t:"h", text:"Part 2. Which app is right for my task?", why:""},
@@ -2517,7 +2517,7 @@ const LESSONS = [
       {title:"Just right",html:`<p>“Use Tuesday’s notes and the current brief to summarize the call for my project lead. List decisions, next steps and owners. Flag any missing owners.”</p><p>Now you can check the summary against two current sources and follow up on any gaps.</p>`}]},
     {t:"sh",text:"What does the AI need to know?"},
     {t:"html",html:`<div class="context-check"><p>Before you send a request, imagine you’re briefing a colleague who’s new to the project.</p><ol><li>Who is the work for?</li><li>What should the result help them do?</li><li>Which standards apply?</li><li>What must stay the same?</li><li>Which information should they use?</li></ol></div>`},
-    {t:"sort", goal:"You’re Dana: decide what Claude needs for a storyboard review.", prompt:`Dana, the instructional designer from Lesson 1, works in her work account. Acme agreed in writing that Fredrickson can use AI. Dana drafted the storyboard for Lesson 1 of the Acme course. She types, “Review this storyboard and suggest improvements,” and attaches the storyboard. Claude can read only the storyboard. Drag each item to the pile it fits, or select a pile.`, piles:["Add it","Leave it out"], say:"Dana should",
+    {t:"sort", praiseByName:true, goal:"You’re Dana: decide what Claude needs for a storyboard review.", prompt:`Dana, the instructional designer from Lesson 1, works in her work account. Acme agreed in writing that Fredrickson can use AI. Dana drafted the storyboard for Lesson 1 of the Acme course. She types, “Review this storyboard and suggest improvements,” and attaches the storyboard. Claude can read only the storyboard. Drag each item to the pile it fits, or select a pile.`, piles:["Add it","Leave it out"], say:"Dana should",
       cards:[["Who the learners are: Acme’s new managers, who will approve expenses for the first time.",0,"Without the learners, Claude suggests changes for a general audience."],
         ["Every proposal Fredrickson has sent Acme since 2023.",1,"Old proposals say nothing about this storyboard, and Claude may suggest changes to match them."],
         ["What a good lesson does: a manager can approve an expense under $500 correctly.",0,"The goal tells Claude what to judge each screen against."],
@@ -2899,7 +2899,7 @@ const LESSONS = [
     intro: "Every Friday, you turn team notes into a status report. The format stays the same. The facts change. Which parts can you reuse, and what needs a fresh look each week?",
   blocks: [
     {"t":"h","text":"Part 1. How do I use an existing skill?","why":""},
-    {"t":"p","html":"Think about the weekly report you gave an agent in Lesson 3. How much of that brief would you have to write again next Friday?"},
+    {"t":"p","address":true,"html":"Think about the weekly report you gave an agent in Lesson 3. How much of that brief would you have to write again next Friday?"},
     {"t":"p","html":"A <b>skill</b> gives AI a reusable set of instructions for a particular task. It can also include a template or examples. Your team can save the reporting method in a skill. You supply the notes, dates and any changes for the week. A skill covers one kind of task. Custom instructions, from Lesson 2, apply to every chat."},
     {"t":"sh","text":"Where can I find a skill for my task?"},
     {t:"p", html:`Open the ${kbLink("AI Knowledge Base")} and look for the <b>AI Skills Library</b>. Read the skill’s description and any examples. Who is the result for? What information does the skill need? What will it produce?`},
@@ -2990,7 +2990,7 @@ const LESSONS = [
       [`Any of those apps in <b>your own account</b>`,"No. The policy does not approve your own accounts for client content."],
       [`An AI tool that is <b>not approved</b>`,"Not yet. Part 4 shows how to ask for a new tool."]]},
     {t:"note", html:`<b>Easy to mix up.</b> A work email does not make an account a work account. Ask two questions: who set up the account, and does a company contract cover it?`},
-    {t:"sort", goal:"Practice using the rule on choices you will meet at work.", prompt:"Drag each choice to the pile it fits, or select a pile.", piles:["Follows the rule","Breaks the rule"],
+    {t:"sort", praiseByName:true, goal:"Practice using the rule on choices you will meet at work.", prompt:"Drag each choice to the pile it fits, or select a pile.", piles:["Follows the rule","Breaks the rule"],
       cards:[["You sign in to ChatGPT with your work account and add notes from a client call. The client gave permission.",0,"You used an approved app in your work account, and the client gave permission."],
         ["You use Claude in your own paid account to summarize a client’s report.",1,"Your own account is not approved for client content."],
         ["You try a new AI note-taking tool that a friend recommended, on a client project.",1,"The tool is not approved. Part 4 shows how to ask for a new tool."],
@@ -4189,6 +4189,17 @@ function ckStep(root){
   acts.append(next);turn.append(acts);
 }
 
+// Personalize only the opening text node, leaving links and formatting intact.
+// Names stay in text nodes and never enter lesson data or tracking statements.
+function addressLearner(element){
+  const opening = element.firstChild;
+  if(preferredName && opening?.nodeType === Node.TEXT_NODE && opening.data){
+    opening.data = preferredName + ", " + opening.data[0].toLowerCase() + opening.data.slice(1);
+    element.classList.add("learner-address");
+  }
+  return element;
+}
+
 function ckResults(root){
   const plan=ckPlan(ck);
   const first=plan.indexOf("Focus here"), review=plan.indexOf("Review");
@@ -4197,6 +4208,7 @@ function ckResults(root){
   hero.append(el("p","eyebrow","AI Skill Check"),el("h1",null,"Your learning path"),
     el("p","lede",n===5 ? "Start with Lesson 5. You can skim the earlier lessons and slow down anywhere you need practice." : "Start with Lesson "+n+". Complete Lesson 5 for Fredrickson’s rules on client work."),
     el("p",null,"You can open any lesson. Retake the full check anytime for a new recommendation."));
+  addressLearner(hero.querySelector(".lede"));
   root.append(hero);
   const reasons=[
     "Decide what to delegate and which app can access your material.",
@@ -4887,6 +4899,7 @@ function renderBlock(b, ctx, seg, n){
       f.append(el("div","stack slist",setupListHtml(b.n)));
       return f; }
     case "p": {
+      if(b.address) return addressLearner(el("p",null,b.html));
       if(!b.scene) return el("p",null,b.html);
       const paragraph = el("p","lesson-scene");
       const picture = el("img");
@@ -5296,6 +5309,7 @@ function reviewBriefBlock(b, ctx, seg){
     check.disabled = true;
     const matches = b.lines.map((line,i)=>inputs[i].checked === Boolean(line.revision));
     const summary = el("h3",null,matches.every(Boolean) ? "You found all four lines to revise." : "Review your choices");
+    if(matches.every(Boolean)) addressLearner(summary);
     const cards = b.lines.map((line,i)=>{
       const card = el("div","fb "+(matches[i] ? "ok" : "no"));
       const choice = inputs[i].checked ? "You chose to revise" : "You chose to keep";
@@ -6073,7 +6087,9 @@ function sortBlock(b, ctx, seg){
       card.remove(); deck.append(el("p",null,"All cards sorted."));
       pileEls.forEach(p=>{ p.removeAttribute("role"); p.removeAttribute("aria-label"); p.tabIndex = -1; p.style.cursor = "default"; });
       // Keep the reason for the last card, then add the result.
-      status.textContent = status.textContent + " " + (misses ? `Done. You placed ${b.cards.length - misses} of ${b.cards.length} cards right on the first try.` : `Done. You placed all ${b.cards.length} cards right on the first try.`);
+      const praise = b.praiseByName && preferredName && !misses;
+      if(praise) status.classList.add("learner-address");
+      status.textContent = status.textContent + " " + (misses ? `Done. You placed ${b.cards.length - misses} of ${b.cards.length} cards right on the first try.` : `${praise ? "Nice work, " + preferredName + "!" : "Done."} You placed all ${b.cards.length} cards right on the first try.`);
       state.done = true; ctx.update(); return;
     }
     card.textContent = b.cards[k][0];
@@ -6489,7 +6505,10 @@ function simBlock(b, ctx, seg){
 
 function endBlock(b, n){
   const w = el("div","stack");
-  w.append(el(b.html.includes("<ul") ? "div" : "p", null, b.html));
+  const summary = el(b.html.includes("<ul") ? "div" : "p", null, b.html);
+  // Lesson 5 leads straight to the personalized course wrap-up.
+  if(n < LESSONS.length - 1) addressLearner(summary);
+  w.append(summary);
   const f = el("div","finish");
   const nextOpen = LESSONS[n+1] && !LESSONS[n+1].soon;
   const last = n === LESSONS.length - 1;
@@ -6509,6 +6528,7 @@ function renderWrapUp(){
   const hero = el("div","stack hero",`<p class="eyebrow">Course wrap-up</p>
     <h1>Put your AI skills to work</h1>
     <p class="lede">${complete ? "You’ve completed AI Basics. " : ""}How would you use what you’ve learned on your next project?</p>`);
+  addressLearner(hero.querySelector(".lede"));
   heroArt(hero,"home");
   wrap.append(hero);
   wrap.append(el("section","stack",`<h2>What can I do now?</h2>
