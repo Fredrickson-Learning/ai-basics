@@ -4896,7 +4896,6 @@ function renderBlock(b, ctx, seg, n){
         const track = video.addTextTrack("captions","Agent updates","en");
         track.mode = "showing";
         for(const [start,end,text] of [
-          [12.1,17.7,"The draft left out the survey delay. I’ll add it."],
           [17.7,20,"Saved Status report Week 46."]
         ]){
           const cue = new VTTCue(start,end,text);
