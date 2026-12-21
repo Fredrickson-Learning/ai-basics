@@ -1610,7 +1610,9 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 .lesson-spacing.seg > p:not(.statement) + :is(.note,.scratch-note,.vis-wrap,.tbl,.acc),
 .lesson-spacing.seg > :is(.note,.scratch-note) + p:not(.statement){margin-top:calc(var(--text-gap) - var(--block-gap))}
 .lesson-spacing.seg > :not(.ishade,.score,h2,.pstab,.listen) + .ishade{margin-top:calc(var(--band-pad) - var(--block-gap))}
-.lesson-spacing > .ishade > h3.sub{margin:0 0 var(--heading-gap)}
+.lesson-spacing > .ishade > h3.sub{margin:0 0 12px;line-height:1.3;text-wrap:balance}
+.lesson-spacing > .ishade > h3.sub ~ p{margin:0 0 var(--text-gap)}
+.lesson-spacing > .ishade + .ishade > h3.sub{padding-top:calc(var(--section-gap) - var(--band-pad))}
 /* Listen (Dec 20, 2026, Emily, queue item 44). A plain "Listen" button sits under the part title: a play icon in a circle, then the word.
    Once it starts, the button turns into a white player bar. The bar moves to the bottom of the screen when its place scrolls under the top bar. */
 .lesson-spacing.seg > h2 + .listen{margin-top:calc(6px - var(--block-gap))}
@@ -3814,7 +3816,16 @@ function renderLesson(n){
       }
       s.append(node);
     });
-    // A small heading right above an activity band moves into that band, so the heading and its content share one colour block (Emily, Dec 4, 2026).
+    // Keep each activity heading and its introductory paragraphs on the same background.
+    s.querySelectorAll(":scope > h3.sub").forEach(heading => {
+      const intro = [heading];
+      let next = heading.nextElementSibling;
+      while(next?.matches("p:not(.statement)")){
+        intro.push(next);
+        next = next.nextElementSibling;
+      }
+      if(next?.matches(".ishade")) next.prepend(...intro);
+    });
 
     // Part sheet: a "Part N of M" tab on top. The heading's "Part N. " stays in the text for screen readers and the side menu, but the tab shows it.
     const ownH = blocks.find(b => b.t === "h"), pm = ownH && ownH.text.match(/^Part (\d+)\. (.*)$/);
