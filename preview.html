@@ -1053,6 +1053,7 @@ html.motion-paused .hero::after,html.motion-paused .doodle{animation:none}
 @media(min-width:701px){
   .hero.has-art{grid-template-columns:1fr 46%;column-gap:clamp(24px,4vw,54px)}
   .hero.has-art .hero-text{padding-bottom:90px}
+  .hero.has-art .hero-text:has(+ img[src="img/lesson-1.webp"]){padding-block:72px 18px}
   .hero.has-art .hero-art{margin-top:54px}
   .hero.has-art .doodle.spark{right:2%}
   .hero.has-art .doodle.spark.s3{right:6%}
@@ -2204,32 +2205,32 @@ const LESSONS = [
       <li><b>Give yourself a chance to practice.</b> If you’re learning how to write effective slide titles, write them yourself first. Then ask AI for feedback.</li>
     </ul>`},
     {t:"sh", text:"Which decisions should Dana make?"},
-    {t:"split", title:"Prepare for a client meeting", intro:"Dana is preparing a slide deck for a meeting with Acme’s leaders. She wants their support for a new training course for managers. She has a design document, three expert interviews and a slide template.", context:"Acme gave written permission to use AI. Dana uses an approved tool in her work account.", prompt:"Choose how Dana should handle each step as she makes the deck.",
+    {t:"split", title:"Prepare for a client meeting", intro:"Dana is preparing a slide deck for a meeting with a client’s leaders. She wants their support for a new training course for managers. She has a design document, three expert interviews and a slide template.", context:"The client gave written permission to use AI. Dana uses an approved tool in her work account.", prompt:"Choose how Dana should handle each step as she makes the deck.",
       aria:"who should handle this step", okHead:"That’s right.", noHead:"Not quite.",
-      choices:["Ask AI to draft it, then check the draft","Dana should decide","Ask Acme to confirm"],
-      plan:[["AI can help Dana","Summarize the interviews and draft slides from the plan."],["Dana needs to","Choose what to ask the leaders to approve, select an example and check the draft."],["Acme needs to","Confirm the expense approval limit before Dana presents it as policy."]],
-      endMixed:["Review the steps you missed","Check which steps need a draft, which need Dana’s judgment and which need an answer from Acme. You can change any choice."],
+      choices:["Ask AI to draft it, then check the draft","Dana should decide","Ask the client to confirm"],
+      plan:[["AI can help Dana","Summarize the interviews and draft slides from the plan."],["Dana needs to","Choose what to ask the leaders to approve, select an example and check the draft."],["The client needs to","Confirm the expense approval limit before Dana presents it as policy."]],
+      endMixed:["Review the steps you missed","Check which steps need a draft, which need Dana’s judgment and which need an answer from the client. You can change any choice."],
       steps:[
         ["Write a short summary of what the three experts said about expense approvals.",0,[
           "Dana can ask for each expert’s words and name. She can then check the summary against the interviews.",
           "Dana needs to choose what to present later. For now, she can check a draft summary against all three interviews.",
-          "The interviews already show what each person said. Dana can ask Acme about any differences after she checks the summary."]],
-        ["Choose what to ask Acme’s leaders to approve at the meeting.",1,[
+          "The interviews already show what each person said. Dana can ask the client about any differences after she checks the summary."]],
+        ["Choose what to ask the client’s leaders to approve at the meeting.",1,[
           "A draft may list several requests. Dana knows what her team needs from this meeting.",
           "Dana wants the leaders to approve the new course. She can ask about the schedule later.",
-          "Acme’s leaders will make the decision. Dana needs to tell them what she wants them to approve."]],
+          "The client’s leaders will make the decision. Dana needs to tell them what she wants them to approve."]],
         ["Choose which example will best show the leaders why managers need practice.",1,[
           "AI can list examples. Dana knows which one will help these leaders see why the training matters.",
           "Dana chooses a $750 expense. One expert says managers can approve up to $500. Another says $1,000. The same expense would lead to two different actions.",
-          "Dana can use the example to show the problem even while Acme checks the rule."]],
+          "Dana can use the example to show the problem even while the client checks the rule."]],
         ["Set the official limit on the slide. Maria says $500. Tom says $1,000. The files contain no policy.",2,[
           "A draft could give just one amount. Neither interview establishes the official rule.",
           "Dana can show both amounts, but she has no policy to support either one.",
-          "Dana asks Acme for the current policy. Until then, she labels both amounts as interview responses."]],
+          "Dana asks the client for the current policy. Until then, she labels both amounts as interview responses."]],
         ["Write six slides using the team’s plan, Dana’s example and the template.",0,[
           "Dana has chosen the goal and example. She can check each slide against her instructions and the files.",
           "Dana has already made the key decisions. She can save time by reviewing a draft.",
-          "Acme needs to confirm the policy. Dana can still prepare a draft that shows the open question."]]]},
+          "The client needs to confirm the policy. Dana can still prepare a draft that shows the open question."]]]},
     {t:"sh", text:"How would you break down this task?"},
     {t:"taskPlan", scenario:"You need to send Acme a weekly project update. You have meeting notes, a list of open tasks and last week’s update. The team discussed two possible launch dates. Acme expects a date in today’s email.",
       questions:["What would you ask AI to do first?","What would you decide or confirm yourself?","What would you ask AI to do next?"],
@@ -3716,7 +3717,7 @@ function renderLesson(n){
   if(n === 0){
     root.append(el("div","start-overview",`
       <h2>What will I learn in this lesson?</h2>
-      <p>Imagine you’re preparing for a meeting with Acme. You need to review interview notes, summarize the findings and recommend a next step. Where could AI help?</p>
+      <p>Imagine you’re preparing for a meeting with a client. You need to review interview notes, summarize the findings and recommend a next step. Where could AI help?</p>
       <p>You’ll work through five decisions as you plan your approach.</p>
       <ol>
         <li><b>Task</b> Which parts of the work should I give AI?</li>
