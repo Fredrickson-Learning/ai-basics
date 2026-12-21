@@ -1907,6 +1907,16 @@ body.in-lesson .lesson-one .hero::after{background-image:url("data:image/svg+xml
 .lesson-one .l1-open .listen-btn:hover{box-shadow:0 1px 2px rgba(11,61,69,.18),0 6px 16px rgba(11,61,69,.16)}
 .lesson-one .l1-open .listen-btn:hover .listen-ic{background:#0E5560}
 .lesson-one .l1-open .listen-btn:hover .listen-w{text-decoration:none}
+/* A mint opener (your turn) that sits right above a mint band joins it: no curve under the
+   opener, no gap, and no wave on the band's top edge, so the two read as one mint area.
+   The band's margin cancels the flex gap between them (24px, --block-gap) plus 1px of overlap,
+   so no hairline of white shows between the two same-colour layers. */
+.lesson-one .l1-open[data-kind="do"]:has(+ .ishade){padding-bottom:16px}
+.lesson-one .l1-open[data-kind="do"]:has(+ .ishade)::before{-webkit-mask:none;mask:none}
+.lesson-one .l1-open[data-kind="do"]:has(+ .ishade) + .ishade{--t:0px;margin-top:calc(var(--block-gap) * -1 - 1px)}
+@media(max-width:600px){
+  .lesson-one .l1-open[data-kind="do"]:has(+ .ishade){padding-bottom:12px}
+}
 /* Green bands: the wave tile keeps its own 800px width. Stretching it to the
    screen width (100vw) left it drawn in the middle only, with flat steps at both ends. */
 .lesson-one .ishade::before{
@@ -4398,14 +4408,14 @@ function listenSentences(t){
   return out;
 }
 // Lesson 1 part openers (header A, Dec 20, 2026). One entry per part, then one for the Knowledge Check.
-// kind: learn (sky), do (mint, your turn), check (deep teal). word: the decision's name from "What will I learn".
+// kind: learn (sky), do (mint, your turn), check (deep teal). word: the decision's name from "What will I learn". Part 6 makes no decision, so its word is "Your turn".
 const L1_OPEN = [
   {kind:"learn", word:"Task"},
   {kind:"learn", word:"App"},
   {kind:"learn", word:"Model"},
   {kind:"learn", word:"Thinking time"},
   {kind:"learn", word:"Chat or project"},
-  {kind:"do", word:""}
+  {kind:"do", word:"Your turn"}
 ];
 const L1_CHECK = {kind:"check", word:""};
 // The bottom curve of each opener, so the bands don't repeat one shape. Each entry is
