@@ -4237,7 +4237,7 @@ function buildOutline(n, heads, jump){
 /* ---------- Listen (Dec 20, 2026, Emily, queue item 44) ----------
    A "Listen" button under the title of every Part in Lessons 1 to 5 (not the Knowledge Checks or the Skill Check).
    The browser reads the part aloud with its own voice (speechSynthesis). The course records nothing and sends no text itself.
-   Listen picks a voice that runs on the computer. It picks an online voice (some Edge and Chrome voices) only when the computer has no English voice at all (if its own voices fail, Listen rests on Play), and then the browser sends the text it reads to the company that runs that voice.
+   Listen picks the most natural English voice. That is usually an online voice (some Edge and Chrome voices), so the browser sends the text it reads to the company that runs that voice. If that voice fails, the next voice reads the sentence, ending with the voices that run on the computer.
    Listen never reads text the learner typed (see LSKIP).
    Once it starts, the button turns into a player bar: pause or play, skip to the next paragraph, a progress line you can click,
    a menu for reading speed, and a button that stops and closes the bar. */
@@ -4260,23 +4260,22 @@ const LI_NEXT = `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><
 const LI_MORE = `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="4.5" r="1.8" fill="currentColor"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/><circle cx="10" cy="15.5" r="1.8" fill="currentColor"/></svg>`;
 const LI_STOP = `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`;
 let listenNow = null; // the one Listen bar that is open
-let listenVoice = null, listenHasLocal = false;
+let listenVoice = null, listenHasEn = false;
 function listenRate(){ try { const v = +localStorage.getItem("ai-basics-preview:" + LISTEN_RATE_KEY); return LISTEN_RATES.some(r => r[0] === v) ? v : 1; } catch(e){ return 1; } }
 function setListenRate(v){ try { localStorage.setItem("ai-basics-preview:" + LISTEN_RATE_KEY, String(v)); } catch(e){} }
 const listenBad = new Set(); // voices that could not speak during this visit
 const listenVoiceKey = v => v.voiceURI || v.name;
-// Pick an English voice that runs on the computer (localService), so the text stays on the computer. Plainer, but private.
-// An online voice (Edge's "Natural" voices, Chrome's "Google US English") is the fallback only for a computer with no English voice of its own.
+// Pick the most natural English voice: an online "Natural" voice (Edge) or "Google US English" (Chrome) first, then a voice that runs on the computer.
+// Emily chose online voices first (Dec 20, 2026). The course is public, so the text the browser sends to Microsoft or Google holds nothing private. Typed text is never read (see LSKIP).
 // A voice that failed earlier in this visit is left out.
 function listenPickVoice(){
   const en = speechSynthesis.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang));
   const vs = en.filter(v => !listenBad.has(listenVoiceKey(v)));
   const us = v => /^en[-_]US/i.test(v.lang);
-  // Online voices are used only when the computer has no English voice of its own. If its own voices all fail, Listen rests on Play and sends nothing online.
-  listenHasLocal = en.some(v => v.localService);
-  const local = vs.filter(v => v.localService), online = listenHasLocal ? [] : vs.filter(v => !v.localService);
-  listenVoice = local.find(v => v.default && us(v)) || local.find(us) || local.find(v => v.default) || local[0]
-    || online.find(v => /natural/i.test(v.name) && us(v)) || online.find(v => /natural/i.test(v.name)) || online.find(v => v.name === "Google US English")
+  listenHasEn = en.length > 0;
+  const local = vs.filter(v => v.localService), online = vs.filter(v => !v.localService);
+  listenVoice = online.find(v => /natural/i.test(v.name) && us(v)) || online.find(v => /natural/i.test(v.name)) || online.find(v => v.name === "Google US English")
+    || local.find(v => v.default && us(v)) || local.find(us) || local.find(v => v.default) || local[0]
     || online.find(v => v.default) || online.find(us) || online[0] || null;
 }
 // Set a voice aside after it fails and pick the next one. Returns true when another voice is left to try.
@@ -4420,8 +4419,8 @@ function listenSlot(sec){
     if(!units[i]) return stop();
     if(!sents.length) sents = listenSentences(units[i].text);
     const text = sents[si] || "", vc = listenVoice;
-    // The computer has its own English voices but none is left to try: rest on Play. A voice-less utterance would let the browser pick its own default, which could be an online voice.
-    if(!vc && listenHasLocal) return setPlaying(false);
+    // The browser has English voices but none is left to try: rest on Play, and Play gives every voice a fresh try.
+    if(!vc && listenHasEn) return setPlaying(false);
     const u = new SpeechSynthesisUtterance(text);
     if(vc){ u.voice = vc; u.lang = vc.lang; } else u.lang = "en-US";
     u.rate = listenRate();
