@@ -2693,7 +2693,7 @@ const LESSONS = [
     {t:"sh",text:"What happens when I give an agent a task?"},
     {t:"p",html:`You need to write a weekly status report. You have five sets of meeting notes saved in a folder. Instead of writing the report yourself, you give an AI agent access to the folder and ask it to create the report.`},
     {t:"p",html:`Watch what happens after the agent finishes its first draft.`},
-    {t:"agentVideo",html:`<video class="agent-video" controls preload="metadata" playsinline width="1920" height="1080" aria-label="Silent video of an agent writing the Week 46 status report from five sets of meeting notes. A text version follows the video."><source src="img/agent-run-week-46.mp4" type="video/mp4"></video>`},
+    {t:"agentVideo",html:`<video class="agent-video" controls preload="metadata" playsinline width="1920" height="1080" aria-label="Narrated video of an agent writing the Week 46 status report from five sets of meeting notes. A text version follows the video."><source src="img/agent-week-46-narrated.mp4" type="video/mp4"></video>`},
     {t:"acc",title:"Text version of the video: read what the agent does, step by step",html:`<p>The video starts with a folder named Week 46 that holds five sets of meeting notes. A panel on the right shows your request: “Write the Week 46 status report.”</p><ol class="list"><li><b>Plan.</b> The agent lists four steps: read the five sets of notes, write a draft, check the draft against the notes and save the report.</li><li><b>Act.</b> The agent reads each set of notes and marks it as read. It then writes a draft with sections such as Storyboards and Next steps.</li><li><b>Check.</b> The agent opens Meeting notes 3 beside the draft. The notes list the employee survey as delayed, but the draft has no Employee survey section. The panel says, “The notes mention a delayed survey. The draft misses it.”</li><li><b>Repeat.</b> The panel says, “Adding it.” The agent adds an Employee survey section marked Delayed, closes the notes and marks the check as done. It then saves the report as Status report Week 46. The new file appears in the folder, and the panel says, “Saved Status report Week 46.”</li></ol>`},
     {t:"sh",text:"What is an agent?"},
     {t:"p",html:`An <b>AI agent</b> is an AI system that can choose and carry out steps to accomplish a goal you give it.`},
@@ -5018,14 +5018,22 @@ function renderBlock(b, ctx, seg, n){
     case "agentVideo": {
       const frame = el("div","stack",b.html);
       const video = frame.querySelector("video");
-      // Keep the native speed controls available. Cue times use the original 20-second timeline.
-      video.defaultPlaybackRate = video.playbackRate = 0.625;
+      // The narrated cut runs at normal speed. Captions are available from the player menu.
       if(typeof VTTCue === "function" && video.addTextTrack){
-        const track = video.addTextTrack("captions","Agent updates","en");
-        track.mode = "showing";
+        const track = video.addTextTrack("captions","English","en");
+        track.mode = "disabled";
         for(const [start,end,text] of [
-          [12.1,17.7,"The draft left out the survey delay. I’ll add it."],
-          [17.7,20,"Saved Status report Week 46."]
+          [0.32,3.34,"You’ve asked the agent to write\nyour weekly status report."],
+          [3.58,6.32,"It starts by breaking the task into steps."],
+          [6.76,9.48,"Then it reads the five sets of meeting notes"],
+          [9.48,11.05,"and creates a draft."],
+          [11.88,13.95,"But watch what happens next."],
+          [14.72,17.48,"The agent checks its draft\nagainst the original notes"],
+          [17.48,19.45,"and finds something missing."],
+          [19.90,22.48,"The employee survey has been delayed."],
+          [23.10,24.70,"It updates the report"],
+          [24.76,26.65,"and saves the finished file,"],
+          [27.02,29.95,"all without another instruction from you."]
         ]){
           const cue = new VTTCue(start,end,text);
           cue.line = 0;
