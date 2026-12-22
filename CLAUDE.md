@@ -66,7 +66,7 @@ Publish only when the user says so. Then follow these steps in order:
 - Write learner copy at an 8th-grade reading level, in active voice.
 - Use literal words. Don't use idioms or metaphors, and don't describe tools as people.
 - A comparison the course teaches on purpose, such as working memory in Lesson 2 Part 1, is listed in `copy-lint-allow.txt` with its reason. The course defines it once and says where the comparison stops. Don't remove it as a metaphor.
-- Never use client names or client data. Worked cases use Dana or Acme.
+- Never use client names or client data. Worked cases use Dana and "the client." Don't give a client a name, even an invented one.
 - Don't add warm-up questions.
 
 ## Write in a warm, spoken tone (pilot)
