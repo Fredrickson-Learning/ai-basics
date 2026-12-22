@@ -2166,8 +2166,7 @@ const LESSONS = [
   blocks: [
     {t:"h", text:"Part 1. Which tasks should I give AI?", why:""},
     {t:"sh", text:"Should I give AI the entire task?"},
-    {t:"p", html:"AI can help with many parts of a task, but some decisions depend on what you know about your client. How do you decide which parts to hand off?"},
-    {t:"p", html:"<b>Watch the video to see how to break a task into steps and decide where AI can help.</b> (2:14)"},
+    {t:"p", html:`Watch how one designer splits a slide deck into steps. <b>Which decisions would you keep?</b> (2:14)`},
     {t:"html",html:`<video class="agent-video" controls preload="metadata" playsinline data-narrated onplay="if (listenNow) listenNow.stop()" width="1280" height="720" aria-label="What kind of tasks should you give AI?">
       <source src="img/AI-Tasks-v10.mp4" type="video/mp4">
       <track kind="captions" label="English" srclang="en" src="img/AI-Tasks-v10.vtt">
@@ -2186,12 +2185,12 @@ const LESSONS = [
       <p>Which steps require client knowledge, professional judgment or a decision you’re responsible for? Keep those decisions in your hands.</p>`},
     // Lesson 1 style rule: Use a bulleted list for multiple distinct points in one note.
     {t:"note", html:`<ul class="list l1-tips">
-      <li><b>Consider how long the step takes.</b> If you can do it faster than you can explain it, do it yourself.</li>
-      <li><b>Check the results before moving on.</b> An error in an interview summary can end up in every slide that uses it.</li>
-      <li><b>Give yourself a chance to practice.</b> If you’re learning how to write effective slide titles, write them yourself first. Then ask AI for feedback.</li>
+      <li><b>Time.</b> Could you do the step faster than you could explain it?</li>
+      <li><b>Accuracy.</b> Can you check the summary before an error spreads to every slide?</li>
+      <li><b>Practice.</b> Want to improve your slide titles? Write them first, then ask AI for feedback.</li>
     </ul>`},
     {t:"sh", text:"Which decisions should Dana make?"},
-    {t:"split", title:"Prepare for a client meeting", intro:"Dana is preparing a slide deck for a meeting with a client’s leaders. She wants their support for a new training course for managers. She has a design document, three expert interviews and a slide template.", context:"The client gave written permission to use AI. Dana uses an approved tool in her work account.", prompt:"Choose how Dana should handle each step as she makes the deck.",
+    {t:"split", title:"Prepare for a client meeting", intro:"Dana wants client leaders to approve a course for managers. She has a design document, three interviews and a slide template.", context:"The client gave written permission to use AI. Dana uses an approved tool in her work account.", prompt:"For each step, choose who should handle it.",
       aria:"who should handle this step", okHead:"That’s right.", noHead:"Not quite.",
       choices:["Ask AI to draft it, then check the draft","Dana should decide","Ask the client to confirm"],
       plan:[["AI can help Dana","Summarize the interviews and draft slides from the plan."],["Dana needs to","Choose what to ask the leaders to approve, select an example and check the draft."],["The client needs to","Confirm the expense approval limit before Dana presents it as policy."]],
@@ -2225,49 +2224,38 @@ const LESSONS = [
         "Confirm the launch date with the project lead. A date discussed in a meeting may still be a proposal.",
         "Draft the email using the verified changes. Check for promises the team hasn’t made."]},
     {t:"sh", text:"How could you use this in your work?"},
-    {t:"p", address:true, html:"Think of a task you usually give AI in one request. Which step would you ask AI to do separately? What would you check before moving on?"},
-    {t:"statement", text:"Break the work into steps. Use AI where you can check the result. Make the decisions that need your judgment before you ask for the next draft."},
+    {t:"p", address:true, html:"Pick a task you usually give AI all at once. Where would you pause to check the work?"},
+    {t:"statement", text:"Give AI one step you can check. Make the decisions that need your judgment."},
     {t:"gate"},
     {t:"h", text:"Part 2. Which app is right for my task?", why:""},
-    {t:"p", html:`Now that you’ve picked a task, consider where the files you need are stored and which apps can access them.`},
-    {t:"p", html:`Copilot, ChatGPT, Claude and Gemini are each an <b>app</b>: the window you sign in to, type in and upload files to. All four can write, summarize and answer questions, so most tasks can start in any of them. They differ in three ways: what each app can read with no setup, what each one does well and how each company handles your chats.`},
+    {t:"p", html:`An <b>app</b> is where you enter a request and share files. Think of a task you do often. Which app can already access the files you need?`},
     {t:"appq", apps:[["Copilot","Microsoft",true],["ChatGPT","OpenAI",true],["Claude","Anthropic",true],["Gemini","Google",false]], tabs:[
       {title:"When should I use it?", cells:["Work already in Microsoft 365, such as a missed meeting or a long email thread","Images, voice and web search in one app","Long documents, careful writing and tasks that use files on your computer","Your own work already in Google, such as a Google Doc you wrote. Not for client information."]},
       {title:"What can it read with no setup?", cells:["Word, Excel, PowerPoint, Outlook and Teams, including your email, meetings and files*","Only files you upload. You can link Microsoft 365.","Only files you upload. You can link Microsoft 365.","Nothing at first. You can connect Gmail and other Google apps in Gemini settings."]},
       {title:"Does it train on my chats?", cells:["No. Sign in with your Fredrickson account to keep this protection. A personal Microsoft account has different rules.","Yes on personal plans, until you turn it off in Data controls","Only if you allow it in Privacy settings. Anthropic then keeps those chats up to five years. Anthropic can also use chats flagged for safety review and chats you rate with thumbs up or down.","Yes on personal accounts. Gemini History and its chat-content setting are both on by default for adults. Human reviewers, including outside service providers, read some chats."]}]},
-    {t:"p", html:`*Copilot looks through your email, meetings and files on its own only with a <b>paid Microsoft 365 Copilot license</b>. Without one, Copilot Chat reads the web, the files you add and the Outlook or Teams item you have open.`},
-    {t:"frd", html:`<ul class="list"><li><b>Fredrickson pays for Copilot, ChatGPT and Claude.</b> Lesson 5 covers the rules for these three apps.</li><li><b>Fredrickson does not pay for Gemini.</b><span> Keep Fredrickson and client information out of Gemini. This course still covers Gemini, so you can compare the four apps.</span></li></ul>
+    {t:"p", html:`*Only a <b>paid Microsoft 365 Copilot license</b> lets Copilot search your email, meetings and files on its own. Copilot Chat can use the web, files you add and the open Outlook or Teams item.`},
+    {t:"frd", html:`<ul class="list"><li>Use your Fredrickson account for <b>Copilot, ChatGPT or Claude</b>. Lesson 5 covers client permissions.</li><li>Fredrickson doesn’t pay for <b>Gemini</b>. Keep Fredrickson and client information out of it.</li></ul>
       <details class="acc" style="margin-top:var(--text-gap, 20px)"><summary>Do I have a paid Copilot license?</summary><div class="body"><p class="">Not everyone has a paid license for every app, and Copilot is the easiest to mix up. Every Fredrickson Microsoft 365 account includes Copilot Chat. Only some people also have a paid Microsoft 365 Copilot license.</p><p class=""><br></p><p class="">To check, ask Copilot, “Summarize my three most recent emails.”</p><ul><li draggable="false" class="">If Copilot can read your email, you have the paid license.</li><li draggable="false" class="">If Copilot says it can’t, you have Copilot Chat. Copilot Chat follows the same security rules when you sign in with your Fredrickson account. But Copilot Chat can’t look through your email, meetings and files on its own.</li></ul><p>If you aren’t sure which apps you have, ask Luke.</p></div></details>`},
-    {t:"sh", text:"How are my coworkers using these apps?"},
-    {t:"frd", kind:"kb", html:`
-      <p>Explore the AI Showcase to see how your coworkers use different AI apps. As you browse, look for examples of what each app does well and consider how those capabilities could help you with your own tasks.</p>
-      <p><a class="btn" href="${L.kb}#416417ee1e9b80649e53e9ea3ee16cc1" target="_blank" rel="noopener noreferrer">Explore the AI Showcase<span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></p>`},
     {t:"pq", title:"Practice: choose the app", intro:"Choose the best answer for each situation. These questions do not count toward your score.", items:[
-      {q:"A client shares a confidential 60-page research report and says you may use AI on it. The client asks which of the four apps you will put the report in. What do you say?", choices:["Any of the four, because the client said I may use AI.","Copilot, ChatGPT or Claude, the apps Fredrickson pays for. Not Gemini.","Only Copilot, because it’s built into Microsoft 365."], correct:1,
+      {q:"A client shares a confidential 60-page research report and gives written permission to use AI on it. The client asks which of the four apps you will put the report in. What do you say?", choices:["Any of the four, because the client said I may use AI.","Copilot, ChatGPT or Claude, the apps Fredrickson pays for. Not Gemini.","Only Copilot, because it’s built into Microsoft 365."], correct:1,
         others:["The client’s permission doesn’t change how each app handles your chats. Fredrickson doesn’t pay for Gemini, so Fredrickson and client information stays out of it.", null, "Copilot suits work that is already in Microsoft 365, but a client’s report isn’t part of that work. Fredrickson also pays for ChatGPT and Claude, and client information can go in both."],
-        right:"Correct. Fredrickson pays for Copilot, ChatGPT and Claude, so client information can go in any of the three. Gemini stays out. You upload the report, because none of the apps has the file with no setup.", wrong:"Not quite. Client information goes in Copilot, ChatGPT or Claude, the apps Fredrickson pays for. Gemini stays out, even when the client allows AI. You upload the report, because none of the apps has the file with no setup."},
+        right:"Correct. With written permission, use an approved work account and upload the report.", wrong:"Use an approved work account and upload the report. Client permission doesn’t extend to Gemini."},
       {q:"You’re turning your rough draft in Word into an internal process document. You want the AI to edit the file you have open.", choices:["Copilot","Claude","ChatGPT"], correct:0,
         others:[null, "You copy the text out of Word into Claude, paste the edits back and fix any headings the paste changed.", "You copy the text out of Word into ChatGPT, paste the edits back and fix any headings the paste changed."],
-        right:"Correct. If your Word has Copilot, it edits the file you have open. It keeps the document’s format and structure, and you don’t copy text back and forth. Claude or ChatGPT can still help when the task needs a larger model, such as a rewrite against a long style guide. Then you paste the result back into Word.", wrong:"Not quite. If your Word has Copilot, it edits the file you have open. It keeps the document’s format and structure, and you don’t copy text back and forth."}]},
-    {t:"statement", text:"Choose the app by what it can read, what it does well and how it handles your chats. Keep client information in Copilot, ChatGPT or Claude, the apps Fredrickson pays for."},
+        right:"Correct. Copilot can edit the open Word file and keep its formatting.", wrong:"If Word includes Copilot, you can edit the document in place and keep its formatting."}]},
+    {t:"sh", text:"How are my coworkers using these apps?"},
+    {t:"frd", kind:"kb", html:`
+      <p>Find a coworker’s example you could adapt for your task.</p>
+      <p><a class="btn" href="${L.kb}#416417ee1e9b80649e53e9ea3ee16cc1" target="_blank" rel="noopener noreferrer">Explore the AI Showcase<span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></p>`},
+    {t:"statement", text:"Start with an approved app that can access the files you need."},
     {t:"gate"},
     {t:"h", text:"Part 3. Which model should I use?", why:""},
-    {t:"p", html:`Once you’ve chosen an app, you may still have a choice about which model to use. What difference does that make?`},
     {t:"sh", text:"What is a model?"},
-    {t:"p", html:`The app is the window you type in. The <b>model</b> is the AI behind the app that reads your request and answers it. One app offers a family of models. Think of the app as a house and the models as the family that lives in it. For example, ChatGPT is the app, and Sol and Astra are two of the models in its family.`},
-    {t:"acc", title:"How is a model made, and why are there so many?", html:`<p><b>How a model is made</b></p><ul class="list"><li>A model is a very large computer program <b>trained on text</b>, such as books, websites and code.</li><li>Over weeks or months, computers adjust billions of numbers inside the model until it can <b>guess the next word</b> in a sentence well.</li><li>Human reviewers, and sometimes other AI models, then train it further, so it <b>follows instructions</b> and declines harmful requests.</li><li>Training takes thousands of specialized computers running for months, so <b>only a few companies</b> make the largest models.</li></ul><p><b>Why one menu shows several models</b></p><ul class="list"><li><b>Sizes:</b> Each company makes models in several sizes. A larger model often does better on hard work, but it’s slower and costlier to run.</li><li><b>Versions:</b> Each company releases new models every few months, so newer and older models sit side by side for a while.</li></ul><p><b>Expect the menu to change</b></p><ul class="list"><li>Companies keep adding new models and retiring old ones.</li><li>More apps offer <b>Auto</b>, which chooses the model for you. This is called <b>model routing</b>.</li><li>The choice stays the same: a <b>smaller model for quick work</b>, a <b>larger model for hard work</b>.</li></ul>`},
-    {t:"sh", text:"Match the model size to the task"},
-    {t:"p", html:`Most apps offer models in several sizes. A model’s <b>size</b> tells you how hard a task it can handle. A larger model often does better on hard work, such as a long document or many rules at once. It is also slower and uses more of your <b>usage limit</b>: the amount of AI use your plan allows before you must wait or switch to a smaller model. A smaller model answers faster and uses less of your limit.`},
-    {t:"table", head:["The task","What to choose"], rows:[
-      ["A quick fix, such as the grammar in one sentence or a list turned into a table","A smaller model"],
-      ["Everyday work, such as an email reply or a summary of one file","The everyday model, which is usually the app’s default"],
-      ["A long document, a plan with many steps or writing that must follow many rules at once","A larger model"]]},
-    {t:"p", html:`You don’t have to remember which model fits each task. In Part 6, you save a line in your app’s settings that tells the AI to say when a task needs a larger model.`},
+    {t:"p", html:`The <b>model</b> generates the reply. In the same app, you can switch models and ask the same question again.`},
     {t:"sh", text:"What difference does the model make?"},
-    {t:"p", html:`In this sample app, you’ll compare how three models handle two tasks. First, they’ll fix a sentence. Then they’ll write a course description that fits a 150-character limit.`},
-    {t:"p", html:`Select <b>Start</b> to begin. For each task, switch models and compare the replies. What would you need to fix before you could use each reply?`},
-    {t:"sim", label:"Model", bestLabel:"Best model for this task", prompt:"Try each task in the sample app. Every reply is real: we sent each task to Claude’s Haiku, Sonnet and Opus, and we set Claude’s Effort setting, which controls how much it thinks, to Low for all three. Even on Low, a model can choose to think for a few seconds on a harder task, and the reply shows when it did. Change the model, and the app answers again.",
-      key:"In Claude, these are Haiku, Sonnet and Opus. In ChatGPT Work, Sol balances speed and reasoning, and Astra is the larger model. In Copilot, choose Claude Sonnet for everyday work and Claude Opus for larger work. In Gemini, Helium is the everyday model, and Neon and Carbon are the larger models.",
+    {t:"p", html:`Compare real replies from three Claude models. For each task, switch models and check what you’d need to fix.`},
+    {t:"sim", label:"Model", bestLabel:"Best model for this task", quickDemo:true, prompt:"Would a smaller model do the job?",
+      key:"Smaller = Haiku. Everyday = Sonnet. Larger = Opus. All three used Low effort.",
       settings:[["Smaller model","Low"],["Everyday model","Medium"],["Larger model","High"]], start:1,
       tasks:[
         {ask:"Fix the grammar: “Each of the managers have their own login, and they needs to reset it by Friday.”", best:0,
@@ -2275,27 +2263,34 @@ const LESSONS = [
             ["Answered without thinking", `<p>Each of the managers has their own login, and they need to reset it by Friday.</p><p>The subject “each” is singular, so the verb becomes “has,” and “they” pairs with the plural verb “need.”</p>`, "Right, with a one-line reason. The small model used the least of your limit.", "good"],
             ["Answered without thinking", `<p>Corrected: “Each of the managers has their own login, and they need to reset it by Friday.”</p><p>Two fixes:</p><ul class="list"><li>“have” → “has”: “Each” is singular, so it takes a singular verb.</li><li>“needs” → “need”: “they” is plural, so the verb shouldn’t take an -s.</li></ul><p>If you’d like it to be consistently singular, you could also write: “Each of the managers has their own login, and each needs to reset it by Friday.” Or, to sidestep the issue entirely: “The managers each have their own logins and need to reset them by Friday.”</p>`, "Right. It also offers two other versions you didn’t ask for.", "ok"],
             ["Answered without thinking", `<p>“Each of the managers has their own login, and they need to reset it by Friday.”</p><p>Two fixes: “Each” is singular, so it takes “has,” and “they” takes “need,” not “needs.”</p>`, "Right, the same fix. The larger model used more of your limit for the same answer.", "ok"]],
-          why:"Haiku, Sonnet and Opus all fixed the sentence without thinking. For a quick fix, the small model gives the same answer and uses the least of your limit."},
+          why:"All three fixed the grammar. Haiku used the least of your limit."},
         {ask:"Write the catalog description for this course in our LMS. The description field holds exactly 150 characters, including spaces, and cuts off anything longer. Use as much of the 150 as you can. Give me only the description. Course: Giving Feedback That Lands. A 45-minute e-learning course for new managers. It covers the SBI model (situation, behavior, impact), how to give feedback in a one-on-one, and how to follow up. Learners practice with three scenarios.", best:1,
           replies:[
             ["Answered without thinking", `<p>Learn to give feedback that lands using the SBI model (situation, behavior, impact). Practice one-on-one delivery and follow-up across three realistic scenarios in 45 minutes.</p>`, "It reads well, but it’s 175 characters. The LMS cuts it off after “across three realistic.”", "poor"],
             ["Thought for 3 seconds", `<p>Learn the SBI model to give clear feedback in one-on-ones and follow up well. Practice with three scenarios in this 45-minute course for new managers.</p>`, "Exactly 150 characters, and it keeps every main point.", "good"],
             ["Thought for 4 seconds", `<p>New managers learn the SBI model to give clear feedback in one-on-ones and follow up well, then practice with three realistic scenarios. 45 minutes.</p>`, "148 characters, so it fits. The everyday model did the same job with less of your limit.", "ok"]],
-          why:"Haiku answered without thinking and wrote 175 characters. Sonnet and Opus each thought for a few seconds, counted the characters and fit the limit. Part 4 shows a second fix on this same task: more thinking time for Haiku."}]},
+          why:"Haiku wrote 175 characters. Sonnet and Opus both fit the limit. In Part 4, try the same task with Haiku again."}]},
+    {t:"acc", title:"How is a model made, and why are there so many?", html:`<p><b>How a model is made</b></p><ul class="list"><li>A model is a very large computer program <b>trained on text</b>, such as books, websites and code.</li><li>Over weeks or months, computers adjust billions of numbers inside the model until it can <b>guess the next word</b> in a sentence well.</li><li>Human reviewers, and sometimes other AI models, then train it further, so it <b>follows instructions</b> and declines harmful requests.</li><li>Training takes thousands of specialized computers running for months, so <b>only a few companies</b> make the largest models.</li></ul><p><b>Why one menu shows several models</b></p><ul class="list"><li><b>Sizes:</b> Each company makes models in several sizes. A larger model often does better on hard work, but it’s slower and costlier to run.</li><li><b>Versions:</b> Each company releases new models every few months, so newer and older models sit side by side for a while.</li></ul><p><b>Expect the menu to change</b></p><ul class="list"><li>Companies keep adding new models and retiring old ones.</li><li>More apps offer <b>Auto</b>, which chooses the model for you. This is called <b>model routing</b>.</li><li>The choice stays the same: a <b>smaller model for quick work</b>, a <b>larger model for hard work</b>.</li></ul>`},
+    {t:"sh", text:`When is a smaller model enough?`},
+    {t:"p", html:`All three models fixed the sentence. Only two met the 150-character limit. A larger model can handle more requirements, but it may take longer and use more of your <b>usage limit</b>, the amount your plan allows before you have to wait or switch models.`},
+    {t:"table", head:["The task","What to choose"], rows:[
+      ["Fix a sentence or turn a list into a table","Smaller model"],
+      ["Draft an email or summarize a file","Everyday model (often the default)"],
+      ["Check a long draft against many rules","Larger model"]]},
     {t:"acc", title:"Will I reach my limit, and how do I check?", html:`<p class="">Probably not at first. Most early chats are one question and one answer, and don’t use up many tokens. Long documents and lengthy conversations use far more. Matching the model to the task now builds the habit before your work grows.</p><ul class="list"><li draggable="false" class=""><b>Claude:</b> Select your name in the lower left, then select <b>Settings</b> &gt; <b>Usage</b>. The page shows how much you’ve used and when your limit resets.</li><li draggable="false" class=""><b>ChatGPT:</b> ChatGPT tells you in the chat when you reach a limit, and when you can use that model again.</li><li draggable="false" class=""><b>Copilot:</b> Copilot warns you when you reach the limit for a model. Then you can switch to Auto and keep working.</li></ul>`},
-    {t:"sh", text:"Find the models in your app"},
-    {t:"p", html:`Select an app to see the models in its menu as of December 2026. Companies rename and replace models every few months, so check the menu in your app. The menu usually says which model is the most capable and which is the fastest.`},
+    {t:"sh", text:`Where can I switch models?`},
+    {t:"p", html:`Select your app to find its model menu. These examples are from December 2026. Your options may vary.`},
     {t:"tabs", tabs:[
-      {title:"Copilot", html:`<p>Copilot has a model menu in Chat, Word, Excel, PowerPoint and Copilot Cowork. Your admin decides which models appear, and the list can differ by license and region.<br><br></p><p>In the Copilot app, the model menu is at the top of the chat. It says <b>Auto</b> until you choose a model.</p><p><br></p><p><b>Should I leave it on Auto?</b> Yes, for most work. Choose a model yourself when an Auto reply misses on hard work, such as a long document. Choosing also tells you which model wrote the reply.</p><img class="shot" src="img/copilot-model-menu.png" width="304" height="50" alt="The top of a Copilot chat, with the model menu button, Auto, outlined" loading="lazy"><!-- screenshot checked Nov 23, 2026 -->${qrows([
+      {title:"Copilot", html:`<p>Open <b>Auto</b> at the top of the chat to choose a model. Options vary by license, region and admin settings.</p><img class="shot" src="img/copilot-model-menu.png" width="304" height="50" alt="The top of a Copilot chat, with the model menu button, Auto, outlined" loading="lazy"><!-- screenshot checked Nov 23, 2026 -->${qrows([
         ["Auto (the default)","Everyday questions, such as “What did I miss in this email thread?” Copilot chooses a model for each message.","Copilot picks the model for you. In Cowork, a badge on the reply shows which model answered."],
         ["Claude Opus 5.5","Complex, high-stakes work, such as comparing two versions of a document or turning a long report into a plan with dates. Microsoft describes it this way.","Slower than Sonnet. Anthropic runs this model for Microsoft, and your admin can turn it off."],
         ["Claude Sonnet 5.5","Everyday work, such as drafting a reply to an email or turning meeting notes into a to-do list. It’s fast.","Less capable than Opus on the hardest work."],
         ["GPT Sol","Work that takes several steps. Microsoft calls it efficient for hard work.","Like the other models you choose by name, it has a usage limit. At the limit, Copilot warns you, and you can switch to Auto."]])}<p>Copilot Cowork lists more models, such as GPT Astra and Grok 4.7. Your menu shows the version number of each model.</p>`},
-      {title:"ChatGPT", html:`<p>As of December 2026, ChatGPT is combining <b>Chat</b> and <b>Work</b> into one chat. Some accounts still show them as two tabs. Plus and Pro accounts can choose a model. Your workspace settings can change which models you can choose.<br><br></p><p>Select the model name in the message box, on the right.</p><img class="shot" src="img/chatgpt-model-menu.png" width="768" height="44" alt="The ChatGPT message box, with the model name outlined on the right" loading="lazy"><!-- screenshot checked Nov 23, 2026 -->${qrows([
+      {title:"ChatGPT", html:`<p>Select the model name on the right of the message box. Options depend on your plan and workspace.</p><img class="shot" src="img/chatgpt-model-menu.png" width="768" height="44" alt="The ChatGPT message box, with the model name outlined on the right" loading="lazy"><!-- screenshot checked Nov 23, 2026 -->${qrows([
         ["Sol","Work that takes several steps, such as a reply to a client email that uses facts from a few files.","Less careful than Astra on hard work."],
         ["Astra","Hard work, such as a plan with many steps or a long report that must follow many rules.","A larger model, so it generally uses more of your usage limit."],
         ["Luna","Quick, simple work, such as fixing the grammar in one paragraph.","Less careful than Sol, so check its replies on anything a client will read."]])}<p>The menu can also show Terra, a general-purpose model for everyday work.</p><p>The message box also has a thinking level, such as Light or Medium. Part 4 covers thinking levels.</p>`},
-      {title:"Claude", html:`<p><b>Tip:</b> For most work, switch between Sonnet and Opus. Start with Sonnet, and switch to Opus when the task is long or hard. Use Fable only for work that Opus does poorly.<br><br></p><p>Select the model name in the message box, on the right. Older models are under <b>More models</b>.</p><img class="shot" src="img/claude-model-menu.png" width="598" height="40" alt="The Claude message box, with the model name outlined on the right" loading="lazy"><!-- screenshot checked Nov 23, 2026 -->${qrows([
+      {title:"Claude", html:`<p>Select the model name on the right of the message box. Look under <b>More models</b> for older versions.</p><img class="shot" src="img/claude-model-menu.png" width="598" height="40" alt="The Claude message box, with the model name outlined on the right" loading="lazy"><!-- screenshot checked Nov 23, 2026 -->${qrows([
         ["Claude Fable 5.2","The hardest, longest jobs, such as checking a 100-page proposal against every requirement in the request.","Slower than Sonnet. It isn’t on every plan. Where it is included, it uses your usage limit faster than other models. On some plans it runs on paid usage credits instead."],
         ["Claude Opus 5.5","Long documents and complex plans, such as a one-page summary of a long report or a project plan with steps, owners and dates.","Slower than Sonnet."],
         ["Claude Sonnet 5.5","Everyday work, such as drafting an email, rewriting a paragraph in plainer words or summarizing a meeting. It’s fast.","Less capable than Opus and Fable on the hardest tasks."],
@@ -2306,21 +2301,21 @@ const LESSONS = [
         ["Gemini Neon","A question with several steps, such as comparing three vendor quotes. Google built it for deeper analysis.","Only on the AI Pro and AI Ultra plans."],
         ["Gemini Carbon","The hardest, longest problems and advanced coding, such as a budget forecast with several scenarios.","Only on AI Ultra. Google calls it its strongest model, so save it for the hardest work."]])}`}]},
     {t:"sh", text:"How do I compare two models?"},
-    {t:"p", html:`Choose a familiar task that uses no client information. Which model gives you an accurate result with less time spent checking and fixing it?`},
+    {t:"p", html:`Try a familiar task without client information. Which model saves you time once you count revisions?`},
     {t:"modelSteps", steps:[
-        ["Keep the task the same.","Start two new chats. Give each model the same prompt and files. Keep other settings the same when you can."],
-        ["Check both replies.","Look for mistakes, missing details and unnecessary changes. Time how long you spend checking and fixing each reply."],
-        ["Try a few more examples.","Repeat the test on two or three similar tasks. If quality and review time are about the same, choose the smaller model to use less of your limit."]]},
+      ["Keep the task the same.","Use two new chats, one per model. Keep the prompt, files and other settings the same."],
+      ["Check both replies.","Time how long it takes to spot and fix errors, omissions and unwanted changes."],
+      ["Repeat the test.","Try two or three more examples. If quality and review time are similar, choose the smaller model."]]},
     {t:"sh", text:"How can I use different models for different steps?"},
-    {t:"p", html:`So far, you chose one model for a task. A larger piece of work often has steps that need different strengths. You can give each step to the app or the model that does that step best.`},
-    {t:"p", html:`Here are four pieces of work, each split into steps. Three use different apps. The job aid uses two models in one app.<ul class="list"><li><b>A short video:</b> The Claude app writes the script, and the ChatGPT app makes the pictures. The Gemini app turns the pictures into a video clip. Use Gemini only when the video holds no Fredrickson or client information.</li><li><b>A job aid:</b> In the Claude app, the Sonnet model drafts the steps. Then the Opus model, also in Claude, checks the draft against all 20 rules in the style guide. Three of the rules are “Start each step with a verb,” “Put one action in each step” and “Bold each button name.” Opus returns three flags: step 2 starts with “You should,” step 5 has two actions and step 7 doesn’t bold <b>Save</b>. Checking many rules at once is the hard step, so it gets the larger model. Drafting is simpler work, so the smaller model does it well.</li><li><b>A plan from a meeting:</b> The Copilot app, with a license, lists the decisions from the Teams meeting. The Claude app turns the decisions into a plan with owners and dates.</li><li><b>A market briefing:</b> The ChatGPT app, in its Work mode, searches the web for news about three competitors. The Claude app turns the findings into a two-page briefing.</li></ul>`},
-    {t:"note", html:`<b>Check before you move work to another app.</b> Each move copies your work into that app. Keep Fredrickson and client information out of Gemini. Lesson 5 covers the rules for the three paid apps.`},
+    {t:"p", html:`You need a job aid that follows 20 style rules. Which step needs the larger model?`},
+    {t:"table", head:["Step","Model","What to check"], rows:[["Draft the steps","Sonnet (everyday)","Can a new user follow each step?"],["Check all 20 rules at once","Opus (larger)","Did it flag steps with two actions or button names that need bold type?"]]},
+    {t:"note", html:`<ul class="list"><li>Check permissions before copying work into another app.</li><li>Keep Fredrickson and client information out of Gemini.</li></ul>`},
     {t:"sh", text:"How could I use this in my work?"},
-    {t:"p", address:true, html:`Think of a task you regularly give AI. Which steps could a smaller model handle? Which might benefit from a larger model? How would you test your choices?`},
-    {t:"statement", text:"Choose a model for each step based on how well it handles the work. Count the time you spend checking and fixing the reply, too."},
+    {t:"p", address:true, html:`Which step in your own work would you test with a smaller model first?`},
+    {t:"statement", text:"If two models give equally good results in the same review time, choose the smaller one."},
     {t:"gate"},
     {t:"h", text:"Part 4. How much thinking time does my task need?", why:""},
-    {t:"scratch", html:`<p>With some models, you can adjust the thinking level without switching models. Adjusting the thinking level is like giving AI more or less scratch paper. More scratch paper gives it room to work through a problem, check its work and try another approach before answering.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 370" role="img" aria-labelledby="scratch-title scratch-desc"><title id="scratch-title">Less thinking and more thinking</title><desc id="scratch-desc">With less thinking, two lines appear on a small slip of paper. With more thinking, the sheet grows. A line is crossed out, a new idea is added and the work is checked before answering.</desc><g transform="translate(200 0)">
+    {t:"scratch", html:`<p>Some models let you adjust <b>thinking time</b>. A higher setting gives the same model more time to work through a problem and check its answer.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 370" role="img" aria-labelledby="scratch-title scratch-desc"><title id="scratch-title">Less thinking and more thinking</title><desc id="scratch-desc">With less thinking, two lines appear on a small slip of paper. With more thinking, the sheet grows. A line is crossed out, a new idea is added and the work is checked before answering.</desc><g transform="translate(200 0)">
 <text y="52" font-size="44" font-weight="700">Less thinking</text>
 <g class="appear" style="--t:0.00s"><g transform="rotate(-2 0 150)">
 <rect class="" x="-141" y="98" width="282" height="128" rx="6" fill="#dfebe9"/>
@@ -2339,25 +2334,10 @@ const LESSONS = [
 <path class="draw" style="--t:3.25s" d="M-111 231L92 220L-107 222L92 234" pathLength="1" fill="none" stroke="#c55b00" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path class="draw" style="--t:4.27s" d="M75 311l11 11 26 -33" pathLength="1" fill="none" stroke="#347323" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 </g></g></svg>`},
-    {t:"html", html:`<p>Adjusting thinking changes two things:</p><ul class="list"><li><b>Response time:</b> More thinking makes the reply take longer, from several seconds to a few minutes.</li><li><b>Accuracy:</b> More thinking often helps on difficult tasks, but it doesn’t guarantee a right answer. More thinking can’t add facts. It can only help the model break down what it already knows.</li></ul>`},
-    {t:"sh", text:"Find the thinking setting in your app"},
-    {t:"p", html:`Each app has its own names for thinking levels.`},
-    {t:"tabs", hint:"Select an app to see where to set thinking time.", tabs:[
-      {title:"Copilot", html:`<p>In Chat, choose Auto, Quick response or Think deeper.</p><p>In Copilot Cowork, <b>reasoning effort</b> offers Light, Medium, High, Extra High or Max.</p>`},
-      {title:"ChatGPT", html:`<p>In ChatGPT, the message box has a thinking level that you choose separately from the model. The levels you see depend on the model and your plan, and can include Instant, Light, Medium and higher levels.</p>`},
-      {title:"Claude", html:`<p>All four models can think before they answer, and each decides how much. <b>Effort</b> steers that choice: Low, Medium, High, Extra high or Max.</p><p>Each Claude model marks one effort level as Default in the menu. Start with that one.</p>`},
-      {title:"Gemini", html:`<p>When you pick a model by hand, you can choose a <b>thinking</b> level: Low, Medium or High. Low is the default. Who can pick by hand depends on your plan or license.</p><p>With Auto on, Gemini chooses the model and the thinking level for you.</p>`}]},
-    {t:"sh", text:"How do I choose a thinking level?"},
-    {t:"p", html:`Consider how many requirements the AI needs to meet at the same time. Even a short task, like writing a course description that fits a 150-character limit, can require more thinking time than summarizing a long document.`},
-    {t:"table", head:["The task","What to choose"], rows:[
-      ["A short email, a quick rewrite or one simple step repeated many times","Less thinking"],
-      ["A summary of one file or a first draft","The app’s default"],
-      ["An exact length or count, exact math, or checking a draft against a contract","More thinking. For exact math, also ask the app to run code if it can, as Lesson 2 shows. When a count matters, count it yourself."]]},
     {t:"sh", text:"What difference does thinking time make?"},
-    {t:"p", html:`In the sample app, you’ll try two tasks with the same model. You’ll ask it to split names into two columns and write a course description in 150 characters or less.`},
-    {t:"p", html:`Select <b>Start</b>. For each task, change the thinking level and compare the replies. When does the extra time improve the result?`},
-    {t:"sim", prompt:"Try each task in the sample app. Every reply is real: we sent each task to Claude’s Haiku, a small model, on three thinking levels: Low, Medium and High. Claude calls this setting effort. The model stays the same. Change how long it thinks, and the app answers again.",
-      key:"Each app has its own names for its thinking levels. The tabs above list them. In this sample app, less thinking is Low and more thinking is High.",
+    {t:"p", html:`Haiku missed the 150-character limit in Part 3. For each task, switch thinking levels and compare the replies.`},
+    {t:"sim", quickDemo:true, prompt:"When does extra thinking improve the reply?",
+      key:"These are real replies from Claude Haiku. Claude calls this setting effort. The default here is Medium.",
       settings:[["Less thinking","Low"],["Default","Medium"],["More thinking","High"]], start:1,
       tasks:[
         {ask:"Split this list into a First name column and a Last name column: Ana Ruiz, Ben Okafor, Chloe Park, Dev Patel, Mia Chen, Raj Singh, Sam Lee, Lena Torres", best:0,
@@ -2365,31 +2345,39 @@ const LESSONS = [
             ["Answered without thinking", `<table><tr><th>First name</th><th>Last name</th></tr><tr><td>Ana</td><td>Ruiz</td></tr><tr><td>Ben</td><td>Okafor</td></tr><tr><td>Chloe</td><td>Park</td></tr><tr><td>Dev</td><td>Patel</td></tr><tr><td>Mia</td><td>Chen</td></tr><tr><td>Raj</td><td>Singh</td></tr><tr><td>Sam</td><td>Lee</td></tr><tr><td>Lena</td><td>Torres</td></tr></table>`, "The table is complete and right the first time.", "good"],
             ["Answered without thinking", `<table><tr><th>First name</th><th>Last name</th></tr><tr><td>Ana</td><td>Ruiz</td></tr><tr><td>Ben</td><td>Okafor</td></tr><tr><td>Chloe</td><td>Park</td></tr><tr><td>Dev</td><td>Patel</td></tr><tr><td>Mia</td><td>Chen</td></tr><tr><td>Raj</td><td>Singh</td></tr><tr><td>Sam</td><td>Lee</td></tr><tr><td>Lena</td><td>Torres</td></tr></table>`, "The same table. The model chose not to think, because the task is simple.", "ok"],
             ["Answered without thinking", `<table><tr><th>First name</th><th>Last name</th></tr><tr><td>Ana</td><td>Ruiz</td></tr><tr><td>Ben</td><td>Okafor</td></tr><tr><td>Chloe</td><td>Park</td></tr><tr><td>Dev</td><td>Patel</td></tr><tr><td>Mia</td><td>Chen</td></tr><tr><td>Raj</td><td>Singh</td></tr><tr><td>Sam</td><td>Lee</td></tr><tr><td>Lena</td><td>Torres</td></tr></table>`, "The same table again. Even on the highest setting, the model skipped thinking.", "ok"]],
-          why:"Haiku gave the same table on every setting and never thought, even on High. The AI repeats one simple step for each name, so more thinking time adds nothing."},
+          why:"Every setting produced the same table. Splitting each name takes just one simple step."},
         {ask:"Write the catalog description for this course in our LMS. The description field holds exactly 150 characters, including spaces, and cuts off anything longer. Use as much of the 150 as you can. Give me only the description. Course: Giving Feedback That Lands. A 45-minute e-learning course for new managers. It covers the SBI model (situation, behavior, impact), how to give feedback in a one-on-one, and how to follow up. Learners practice with three scenarios.", best:1,
           replies:[
             ["Answered without thinking", `<p>Learn to give feedback that lands using the SBI model (situation, behavior, impact). Practice one-on-one delivery and follow-up across three realistic scenarios in 45 minutes.</p>`, "It reads well, but it’s 175 characters. The LMS cuts it off after “across three realistic.”", "poor"],
             ["Thought for 7 seconds", `<p>Learn the SBI model for giving feedback that lands. Practice in a one-on-one, work through three scenarios, and plan your follow-up. For new managers.</p>`, "Exactly 150 characters. The model counted, then trimmed until the description fit.", "good"],
             ["Thought for 7 seconds", `<p>Give feedback that lands. In 45 minutes, learn the SBI model, how to deliver feedback in a one-on-one, and how to follow up. Practice three scenarios.</p>`, "Also exactly 150 characters. More thinking gave the same result as the default here.", "ok"]],
-          why:"On Low, Haiku answered without thinking and ran over the limit. On Medium and High, Haiku thought for 7 seconds, counted and trimmed, and hit 150 exactly. Fitting an exact limit means counting, and thinking time gives the model time to count. In Part 3, a larger model fixed the same task."}]},
-    {t:"sh", text:"Let the AI help you choose"},
-    {t:"p", html:`Use any of these four ways to choose the model and the thinking setting. The first three work in every app.`},
+          why:"Low went over the limit. Medium and High both took seven seconds and produced exactly 150 characters."}]},
+    {t:"p", html:`Extra thinking can slow the reply. It can’t supply missing facts or guarantee accuracy.`},
+    {t:"sh", text:`Where can I adjust thinking time?`},
+    {t:"tabs", hint:"Select an app to see where to set thinking time.", tabs:[
+      {title:"Copilot", html:`<p>In Chat, choose Auto, Quick response or Think deeper.</p><p>In Copilot Cowork, <b>reasoning effort</b> offers Light, Medium, High, Extra High or Max.</p>`},
+      {title:"ChatGPT", html:`<p>In ChatGPT, the message box has a thinking level that you choose separately from the model. The levels you see depend on the model and your plan, and can include Instant, Light, Medium and higher levels.</p>`},
+      {title:"Claude", html:`<p>All four models can think before they answer, and each decides how much. <b>Effort</b> steers that choice: Low, Medium, High, Extra high or Max.</p><p>Each Claude model marks one effort level as Default in the menu. Start with that one.</p>`},
+      {title:"Gemini", html:`<p>When you pick a model by hand, you can choose a <b>thinking</b> level: Low, Medium or High. Low is the default. Who can pick by hand depends on your plan or license.</p><p>With Auto on, Gemini chooses the model and the thinking level for you.</p>`}]},
+    {t:"sh", text:"How do I choose a thinking level?"},
+    {t:"p", html:`Count the requirements the model must meet at once. A 150-character description can take more work than a long summary.`},
+    {t:"table", head:["The task","What to choose"], rows:[
+      ["Rewrite an email or repeat one simple step","Less thinking"],
+      ["Summarize a file or draft a document","Default"],
+      ["Meet an exact limit, calculate a total or check contract terms","More thinking. Verify counts yourself. For math, ask the app to run code if it can."]]},
+    {t:"sh", text:`How can I get help choosing a setting?`},
+    {t:"p", html:`Try one of these shortcuts when you’re unsure.`},
     {t:"table", head:["Way","What to do"], rows:[
-      ["Ask about the task","Ask: “Before you answer, tell me whether this task needs careful step-by-step reasoning or a quick answer.” Ask about the task, not about model names. A model knows little about models released after it was trained."],
-      ["Save a rule","Save this rule in the app’s settings, so the app adds it to every chat: “If a task needs more thinking time than this setting gives, say so before you answer.” Part 6 of this lesson shows you how."],
-      ["Test once","For a task you repeat, send the same prompt with two settings. Compare the replies, and keep the better setting for that task."],
-      ["Use Auto","In Copilot and Gemini, leave the setting on Auto. The app then chooses the setting for each message."]]},
+      ["Ask about the task","“Does this task need step-by-step reasoning or a quick answer?”"],
+      ["Save a rule","In Part 6, you’ll ask AI to flag tasks that may need a larger model or more thinking time."],
+      ["Test two settings","Compare replies to the same prompt."],
+      ["Use Auto","In Copilot or Gemini, Auto chooses a setting for each message."]]},
     {t:"sh", text:"Should I change the model or give it more thinking time?"},
-    {t:"p", html:`If you’re unhappy with an AI response, start by identifying what went wrong. That will help you decide which setting, if any, to change.`},
     {t:"vis", layout:"pair", label:"Two different settings", items:[
-      ["model","Choose a model","Change which model answers the task. A larger model may handle harder work.","warm"],
-      ["thinking","Choose thinking time","Keep the same model. Give it more or less time to work through the problem."]]},
-    {t:"table", head:["What went wrong?","What should I try?"], rows:[
-      ["The response misses subtle differences in tone or meaning, even after you’ve provided examples.","Try a more capable model."],
-      ["The response makes mistakes when working through several connected steps.","Increase thinking time."],
-      ["The response leaves out important information.","Check whether the model has access to the information it needs."],
-      ["The response is accurate, but you’re waiting too long or reaching your usage limit.","Try a smaller model or reduce thinking time."]]},
-    {t:"pq", title:"Practice: What would you try first?", intro:"Choose one change to try in each situation. After you submit, compare the reasons for each option. These questions don’t count toward your score.", items:[
+      ["model","Change the model","Try a more capable model for subtle differences in tone or meaning.","warm"],
+      ["thinking","Adjust thinking time","Give the same model more time to work through connected steps."]]},
+    {t:"p", html:`Missing a key fact? Check whether the model had access to the source before you change either setting.`},
+    {t:"pq", title:"Practice: What would you try first?", intro:"Choose one change per situation, then compare the reasons. This practice is unscored.", items:[
       {q:"You ask Sonnet to make a client email warmer while keeping the deadline firm. You give it three examples that strike the right tone. In two drafts, the email either sounds stiff or makes the deadline seem optional. What would you test next?",
         choices:["Increase thinking time.","Try a more capable model.","Ask for an even warmer tone."], correct:1,
         others:["More thinking can help with linked steps. Here, the challenge is how a few words affect the meaning of the request.",null,"Asking for more warmth may soften the deadline again. Your examples already show how warm you want the email to sound."],
@@ -2410,31 +2398,26 @@ const LESSONS = [
         others:["A more capable model may compare long documents more effectively. Switching models won’t supply a transcript that never reached the app.",null,"More thinking can help compare views in the available text. It can’t recover a quote from a file the app can’t read."],
         right:"Correct. Missing quotes alone don’t tell you why the report left them out. Check that all 12 files are available, then ask for a passage from interview 11 and verify it against the original. If the passage checks out, ask how it affects the themes.",
         wrong:"Check that the app can read all 12 files before changing a setting."}]},
-    {t:"statement", text:"Change one setting at a time so you can tell what improves the result. Keep the same prompt and compare the responses."},
+    {t:"statement", text:"Keep the prompt the same and change one setting at a time."},
     {t:"gate"},
     {t:"h", text:"Part 5. Should I use a chat or a project?", why:""},
-    {t:"p", html:`You’ve chosen an app, a model and a thinking level. Now ask yourself, “Will I need these files or instructions again in another chat?”`},
     {t:"sh", text:"What is a project?"},
-    {t:"p", html:`A <b>project</b> is a workspace where you keep related chats, files and instructions together. You still chat with the AI. When you start a new chat inside the project, the files and instructions are already there. ChatGPT and Claude call this a project. Copilot may call it Projects, Workspaces or Notebooks, and Gemini calls it Notebooks. Each app’s version works a little differently.`},
-    {t:"sh", text:"When should you use a project?"},
-    {t:"table", plain:true, head:["What you need to do","Where to start"], rows:[
-      ["Turn one set of interview notes into a short summary for a meeting.","<b>Start a chat.</b> Add the notes and explain what you need. You can ask for revisions in the same conversation."],
-      ["Use a client’s interview notes and style guide to draft a findings report, a course outline and six lessons.","<b>Start a project.</b> Add the notes and style guide once. Start a separate chat for each draft inside the project."]]},
-    {t:"sh", text:"What project instructions look like"},
-    {t:"p", html:`Save the directions that apply across the project. Put directions for just one draft in that chat.`},
-    {t:"note", html:`<b>Project instructions for the client’s course</b><ul class="list"><li>Write for the client’s new managers.</li><li>Call staff “associates” instead of “employees.”</li><li>Follow the client’s style guide.</li></ul>`},
-    {t:"p", html:`In the chat for the findings report, add “Use three headings — Findings, Evidence and Next steps. Include a quote from the notes for each finding.” The course outline can have its own structure.`},
-    {t:"acc", title:"Where do I add project instructions?", html:`<p>In ChatGPT, open <b>Projects</b> in the sidebar and create a project. Open the project’s <b>•••</b> menu and choose <b>Project settings</b> to add instructions.</p><p>In Claude, open <b>Projects</b> and select your project. Look for the project instructions there.</p><p>In Copilot, open your notebook. In the upper-right corner, select <b>More options (•••)</b>, then <b>Instructions</b>. Enter your instructions and select <b>Save</b>.</p>`},
+    {t:"p", html:`A <b>project</b> lets several chats share files and instructions. If you only need one conversation, start a standalone chat.`},
     {t:"pq",title:"Practice choosing a chat or a project",intro:"Choose where you’d start each task.",items:[
       {q:"You paste a meeting recap into the app. You want a shorter version, then a warmer version of the same message.",choices:["A standalone chat","A project"],correct:0,others:[null,"Two revisions of one message can stay in the same conversation."],right:"Both revisions use the same recap. Keep working in this chat.",wrong:"Keep both revisions in one chat."},
       {q:"Three writers send you drafts over the next month. You want a separate chat for each draft, all using the same editorial checklist.",choices:["A standalone chat","A project"],correct:1,others:["You’d need to add the checklist to each new standalone chat.",null],right:"Save the checklist in a project. Each draft can have its own chat there.",wrong:"A project keeps the checklist available across chats."},
       {q:"You have eight short interview files. You can attach them together and need just one list of questions for tomorrow’s meeting.",choices:["A standalone chat","A project"],correct:0,others:[null,"Eight files can still be a one-time task. You have no plans to reuse them across chats."],right:"One conversation is enough. The number of files alone doesn’t determine the choice.",wrong:"One chat can hold the files for this one-time request."}]},
+    {t:"sh", text:`Which instructions belong in the project?`},
+    {t:"p", html:`You’re drafting a findings report and a course outline for the same client. Save the directions both drafts share.`},
+    {t:"note", html:`<b>Project instructions for the client’s course</b><ul class="list"><li>Write for the client’s new managers.</li><li>Call staff “associates” instead of “employees.”</li><li>Follow the client’s style guide.</li></ul>`},
+    {t:"p", html:`<b>In the report chat only</b> Use three headings — Findings, Evidence and Next steps. Include a quote from the notes for each finding.`},
+    {t:"acc", title:"Where do I add project instructions?", html:`<p>ChatGPT and Claude use the name Projects. In Copilot, look for Projects, Workspaces or Notebooks. In Gemini, look for Notebooks.</p><p>In ChatGPT, open <b>Projects</b> in the sidebar and create a project. Open the project’s <b>•••</b> menu and choose <b>Project settings</b> to add instructions.</p><p>In Claude, open <b>Projects</b> and select your project. Look for the project instructions there.</p><p>In Copilot, open your notebook. In the upper-right corner, select <b>More options (•••)</b>, then <b>Instructions</b>. Enter your instructions and select <b>Save</b>.</p>`},
     {t:"frd",kind:"job",html:`${a(L.tool,"Choose the Right AI Tool for a Task")} helps you decide when to use a single chat and when to start a project.`},
-    {t:"statement",text:"Start a standalone chat for a one-time task. Start a project when several chats need the same files or instructions."},
-    {t:"p",html:`What if you want AI to open a folder of notes and save a report for you? An <b>agent</b> can take actions like these on your behalf. In Lesson 3, you’ll learn how to decide what it can do and check its work.`},
+    {t:"statement",text:"Will you need the same files or instructions in another chat? Start a project."},
+    {t:"p", html:`In Lesson 3, you’ll see how an <b>agent</b> can open a folder of notes and save a report for you.`},
     {t:"gate"},
     {t:"h", text:"Part 6. Add to your setup list", why:""},
-    {t:"ci", n:1, intro:`<b>Custom instructions</b> are saved directions for how you usually want the AI to respond across chats. Start with your role, audience and preferences. You’ll build on them in later lessons.`, test:`Write a two-sentence introduction of me for an email to a new client. Then suggest three ways to open my first call with that client.`, lines:`About me: I work at Fredrickson Learning. My job title is [job title]. My audience is usually [who reads my work].<br>- Write in short paragraphs. Use bullet points only when I ask for a list.<br>- If a task needs a larger model or more thinking time than this setting gives, say so in one line before you answer.`, where:`<p>As of November 2026, here’s where each app keeps custom instructions.</p>${CI_WHERE}<p>In Claude, Fredrickson plans a Starter Pack: shared instructions turned on for every Claude account. Until Fredrickson tells you the Starter Pack is on, review each lesson’s suggestions and add the ones that fit your work.</p>`, look:`Compare the replies. Did the second use your details and follow your formatting preference? Check both introductions for details you didn’t provide.`},
+    {t:"ci", n:1, intro:`<b>Custom instructions</b> tell AI how to respond across chats. Start with your role, audience and preferences.`, test:`Write a two-sentence introduction of me for an email to a new client. Then suggest three ways to open my first call with that client.`, lines:`About me: I work at Fredrickson Learning. My job title is [job title]. My audience is usually [who reads my work].<br>- Write in short paragraphs. Use bullet points only when I ask for a list.<br>- If a task needs a larger model or more thinking time than this setting gives, say so in one line before you answer.`, where:`<p>As of November 2026, here’s where each app keeps custom instructions.</p>${CI_WHERE}<p>In Claude, Fredrickson plans a Starter Pack: shared instructions turned on for every Claude account. Until Fredrickson tells you the Starter Pack is on, review each lesson’s suggestions and add the ones that fit your work.</p>`, look:`Compare the replies. Did the second use your details and follow your formatting preference? Check both introductions for details you didn’t provide.`},
     {t:"gate"},
     {t:"h", text:"Knowledge Check: apply what you learned"},
     {t:"p", html:`Answer all five questions. You need 4 correct answers to pass. Your score appears after the last question.`},
