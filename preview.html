@@ -2251,7 +2251,7 @@ const LESSONS = [
     {t:"gate"},
     {t:"h", text:"Part 3. Which model should I use?", why:""},
     {t:"sh", text:"What is a model?"},
-    {t:"p", html:`The <b>model</b> generates the reply. In the same app, you can switch models and ask the same question again.`},
+    {t:"p", html:`The <b>model</b> generates the reply. In the same app, you can switch models and ask the same question again. Think of the app as a house and the models as the family that lives in it. For example, ChatGPT is the app, and Sol and Astra are two of its models.`},
     {t:"sh", text:"What difference does the model make?"},
     {t:"p", html:`Compare real replies from three Claude models. For each task, switch models and check what you’d need to fix.`},
     {t:"sim", label:"Model", bestLabel:"Best model for this task", quickDemo:true, prompt:"Would a smaller model do the job?",
@@ -2309,13 +2309,14 @@ const LESSONS = [
     {t:"sh", text:"How can I use different models for different steps?"},
     {t:"p", html:`You need a job aid that follows 20 style rules. Which step needs the larger model?`},
     {t:"table", head:["Step","Model","What to check"], rows:[["Draft the steps","Sonnet (everyday)","Can a new user follow each step?"],["Check all 20 rules at once","Opus (larger)","Did it flag steps with two actions or button names that need bold type?"]]},
+    {t:"p", html:`You can also split work between two apps. For example, Copilot, with a paid license, lists the decisions, owners and dates from a Teams meeting. Then Claude turns that list into a project plan.`},
     {t:"note", html:`<ul class="list"><li>Check permissions before copying work into another app.</li><li>Keep Fredrickson and client information out of Gemini.</li></ul>`},
     {t:"sh", text:"How could I use this in my work?"},
     {t:"p", address:true, html:`Which step in your own work would you test with a smaller model first?`},
     {t:"statement", text:"If two models give equally good results in the same review time, choose the smaller one."},
     {t:"gate"},
     {t:"h", text:"Part 4. How much thinking time does my task need?", why:""},
-    {t:"scratch", html:`<p>Some models let you adjust <b>thinking time</b>. A higher setting gives the model more time to check its work, so you may wait longer for a reply. You still need to provide the facts and check the answer.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 370" role="img" aria-labelledby="scratch-title scratch-desc"><title id="scratch-title">Less thinking and more thinking</title><desc id="scratch-desc">With less thinking, two lines appear on a small slip of paper. With more thinking, the sheet grows. A line is crossed out, a new idea is added and the work is checked before answering.</desc><g transform="translate(200 0)">
+    {t:"scratch", html:`<p>Some models let you adjust <b>thinking time</b>. A higher setting gives the model more time to check its work, so you may wait longer for a reply. It’s like giving the model more scratch paper: it has room to work through the problem and try another approach. You still need to provide the facts and check the answer.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 370" role="img" aria-labelledby="scratch-title scratch-desc"><title id="scratch-title">Less thinking and more thinking</title><desc id="scratch-desc">With less thinking, two lines appear on a small slip of paper. With more thinking, the sheet grows. A line is crossed out, a new idea is added and the work is checked before answering.</desc><g transform="translate(200 0)">
 <text y="52" font-size="44" font-weight="700">Less thinking</text>
 <g class="appear" style="--t:0.00s"><g transform="rotate(-2 0 150)">
 <rect class="" x="-141" y="98" width="282" height="128" rx="6" fill="#dfebe9"/>
@@ -2375,6 +2376,10 @@ const LESSONS = [
     {t:"vis", layout:"pair", label:"Two different settings", items:[
       ["model","Change the model","Try a more capable model for subtle differences in tone or meaning.","warm"],
       ["thinking","Adjust thinking time","Give the same model more time to work through connected steps."]]},
+    {t:"p", html:`Here’s what to try for two other problems.`},
+    {t:"table", head:["What went wrong?","What should I try?"], rows:[
+      ["The reply leaves out important information.","Check that the app can read the file or email that holds the information."],
+      ["The reply is accurate, but it takes too long or uses too much of your usage limit.","Lower the thinking time or try a smaller model."]]},
     {t:"pq", title:"Practice: What would you try first?", intro:"Choose one change per situation, then compare the reasons. This practice is unscored.", items:[
       {q:"You ask Sonnet to make a client email warmer while keeping the deadline firm. You give it three examples that strike the right tone. In two drafts, the email either sounds stiff or makes the deadline seem optional. What would you test next?",
         choices:["Increase thinking time.","Try a more capable model.","Ask for an even warmer tone."], correct:1,
@@ -2405,6 +2410,7 @@ const LESSONS = [
       {q:"You paste a meeting recap into the app. You want a shorter version, then a warmer version of the same message.",choices:["A standalone chat","A project"],correct:0,others:[null,"Two revisions of one message can stay in the same conversation."],right:"Both revisions use the same recap. Keep working in this chat.",wrong:"Keep both revisions in one chat."},
       {q:"Three writers send you drafts over the next month. You want a separate chat for each draft, all using the same editorial checklist.",choices:["A standalone chat","A project"],correct:1,others:["You’d need to add the checklist to each new standalone chat.",null],right:"Save the checklist in a project. Each draft can have its own chat there.",wrong:"A project keeps the checklist available across chats."},
       {q:"You have eight short interview files. You can attach them together and need just one list of questions for tomorrow’s meeting.",choices:["A standalone chat","A project"],correct:0,others:[null,"Eight files can still be a one-time task. You have no plans to reuse them across chats."],right:"One conversation is enough. The number of files alone doesn’t determine the choice.",wrong:"One chat can hold the files for this one-time request."}]},
+    {t:"p", html:`<b>Project instructions</b> are directions the app adds to every chat in the project, such as “Call staff ‘associates’ instead of ‘employees.’” Put directions for just one draft in that draft’s chat.`},
     {t:"acc", title:"Where do I add project instructions?", html:`<p>ChatGPT and Claude use the name Projects. In Copilot, look for Projects, Workspaces or Notebooks. In Gemini, look for Notebooks.</p><p>In ChatGPT, open <b>Projects</b> in the sidebar and create a project. Open the project’s <b>•••</b> menu and choose <b>Project settings</b> to add instructions.</p><p>In Claude, open <b>Projects</b> and select your project. Look for the project instructions there.</p><p>In Copilot, open your notebook. In the upper-right corner, select <b>More options (•••)</b>, then <b>Instructions</b>. Enter your instructions and select <b>Save</b>.</p>`},
     {t:"frd",kind:"job",html:`${a(L.tool,"Choose the Right AI Tool for a Task")} helps you decide when to use a single chat and when to start a project.`},
     {t:"statement",text:"Will you need the same files or instructions in another chat? Start a project."},
