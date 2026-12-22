@@ -2817,7 +2817,7 @@ const LESSONS = [
 {
   title: "Make it repeatable", min: 15,
   terms: "",
-    builds: "Use an existing skill and check recurring drafts against current sources.",
+    builds: "Use an existing skill and check scheduled work against current sources.",
   fits: "",
     intro: "Every Friday, you turn team notes into a status report. The format stays the same. The facts change. Which parts can you reuse, and what needs a fresh look each week?",
   blocks: [
@@ -2857,9 +2857,11 @@ const LESSONS = [
       </ol>`},
     {"t":"statement","text":"Reuse the method. Give the skill current information and check that the result follows the instructions and preserves the facts."},
     {"t":"gate"},
-    {"t":"h","text":"Part 2. How do I review a scheduled draft?","why":""},
-    {"t":"p","html":"You’ve seen how a skill lets you reuse instructions for a recurring task. So far, you’ve been starting the task yourself. What if you wanted a draft waiting for you every Friday morning?"},
-    {"t":"p","scene":"schedule","html":"A <b>scheduled task</b> starts at a time you set. In this example, your team set a scheduled task to run the Weekly report skill and draft an update every Friday at 9 a.m. Check whether your app and plan let a scheduled task use a skill. At 10 a.m., you open the draft."},
+    {"t":"h","text":"Part 2. How do I use a scheduled task?","why":""},
+    {"t":"p","html":"You’ve seen how a skill lets you reuse instructions for a recurring task. So far, you’ve been starting the task yourself. A <b>scheduled task</b> starts at a time you set. It could summarize your unread email each morning, remind you about a deadline or update a project tracker every Friday."},
+    {"t":"sh","text":"What should a scheduled task do on its own?"},
+    {"t":"p","html":"A scheduled task can run when you’re not there to answer a question or stop a mistake. Decide what it can finish without you. Creating a summary for you to read is low risk, because you can check it before you use it. For a task that sends, shares, changes or deletes something, have it prepare the work and wait for your approval."},
+    {"t":"p","scene":"schedule","html":"Let’s look at one example. Your team set a scheduled task to run the Weekly report skill and draft an update every Friday at 9 a.m. Check whether your app and plan let a scheduled task use a skill. At 10 a.m., you open the draft."},
     {"t":"sh","text":"What did the task have access to?"},
     {"t":"p","html":"A scheduled task may have access to different files than you do. As of December 2026, a ChatGPT task you create in a project can’t open that project’s files. Check the sources and run details your app shows against the files you expected it to use."},
     {"t":"brief","title":"Friday’s draft and the shared drive","rows":[["8:45 a.m.","The facilitator posted a session plan in a separate folder."],["9:00 a.m.","The task couldn’t open the session plan. It wrote this draft: “12 people signed up for the pilot. We’ll offer two sessions of six.”"],["9:15 a.m.","The coordinator corrected the sign-up count to 10."]]},
@@ -2868,7 +2870,7 @@ const LESSONS = [
     {"t":"sh","text":"What should I check before sharing the report?"},
     {"t":"p","html":"Compare the draft with the latest notes, including anything the task missed. Check any conclusions that depended on the old numbers. Then make sure the report is appropriate for everyone who will receive it."},
     {"t":"p","html":"Read the first three results closely before you rely on the schedule. If the same source is missing each week, ask whoever manages the task to check its schedule and access. Share only what the task needs."},
-    {"t":"statement","text":"Check when the task ran, which sources it could read and what changed afterward. A fresh draft can still be missing information."},
+    {"t":"statement","text":"Decide what a scheduled task can do without you. Then check when it ran, which sources it could read and what changed afterward."},
     {"t":"gate"},
     {t:"h", text:"Part 3. Add to your setup list", why:""},
     {t:"ci", n:4, intro:`For recurring work, tell the AI which sources and dates to expect. It can then flag gaps for you to investigate.`, test:`Draft a May 4–8 update here using only these fictional notes. I expect updates from Design and Delivery. Design, May 4: Pilot scheduled. Delivery, April 30: Room confirmed.`, lines:`- Flag missing sources and dates outside the period I requested.`, look:`Compare the replies. Did the AI flag the April 30 note and point out that Delivery has no update for May 4–8? Check both dates yourself.`},
@@ -2887,7 +2889,7 @@ const LESSONS = [
       ["Skill","A saved set of instructions the AI uses for one kind of task, such as building a job aid."],
       ["Plugin","An add-on you install. It can bundle skills and connectors for one job."],
       ["Scheduled task","A saved prompt that an app runs at the times you set, without you starting it."]]},
-    {t:"end", html:`You can now use an existing skill, give it current information and review a scheduled draft. Lesson 5 covers Fredrickson’s rules for using AI at work.`}
+    {t:"end", html:`You can now use an existing skill, give it current information and check the results of a scheduled task. Lesson 5 covers Fredrickson’s rules for using AI at work.`}
   ]
 },
 /* Lesson 5: DRAFT, Nov 20, 2026. Holds no client names, client data or client samples.
@@ -3677,9 +3679,9 @@ function renderLesson(n){
       <p>In this lesson, you’ll explore two questions.</p>
       <ol>
         <li><span><b>Skills</b> How do I use an existing skill?</span></li>
-        <li><span><b>Scheduled tasks</b> How do I review a scheduled draft?</span></li>
+        <li><span><b>Scheduled tasks</b> How do I use a scheduled task?</span></li>
       </ol>
-      <p>A skill tells AI how to perform a task. A schedule determines when it starts. Neither guarantees that AI has access to the right information when it runs. By the end of this lesson, you’ll be able to use an existing skill, provide current information and review a recurring draft before sharing it.</p>
+      <p>A skill tells AI how to perform a task. A schedule determines when it starts. Neither guarantees that AI has access to the right information when it runs. By the end of this lesson, you’ll be able to use an existing skill, provide current information, decide what a scheduled task can do and check its results.</p>
     `));
   }
 
