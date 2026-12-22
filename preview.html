@@ -2897,7 +2897,7 @@ const LESSONS = [
    Facts come from the AI Knowledge Base home (Nov 15, 2026), Luke's confirmation of the approved apps (Nov 20, 2026),
    and the AI Policy and Guidelines OneNote, read Nov 20, 2026: Scope of Use, Employee Responsibilities, Compliance,
    Using AI with Client Work (sample wording) and AI License Management (steps and approval levels).
-   Each [needs: ...] marks a fact from the policy that is still missing. Fill each one before staff see this lesson. */
+   Each note that starts with "Still being decided" marks a policy detail that Luke and Robin haven't confirmed. Replace the note when they do. */
 {
   title: "Follow the Fredrickson AI rules", min: 14,
   terms: "",
@@ -2938,6 +2938,7 @@ const LESSONS = [
       ["A financial services client","FCRA, a US law on consumer credit reports"],
       ["A client in the European Union","GDPR, the EU law that protects personal data"],
       ["A client that does business in California","CCPA, a California law that protects personal data"]]},
+    {t:"note", html:`<b>Still being decided.</b> Two details aren’t settled yet. We’ll update this lesson and let you know when they are.<ul class="list"><li><b>Skills, connectors and scheduled tasks:</b> Fredrickson hasn’t confirmed how its rules cover these. For now, meet the same two conditions before you let any of them use client content.</li><li><b>Client content in your own account:</b> Fredrickson hasn’t confirmed what to do if you already added some. For now, tell Luke and your Engagement Lead right away.</li></ul>`},
     {t:"sort", goal:"Practice deciding when you need the client’s permission first.", prompt:"Drag each task to the pile it fits, or select a pile.", piles:["Needs client permission","No client permission needed"],
       cards:[["You paste a client’s spreadsheet into Claude.",0,"The spreadsheet came from the client."],
         ["You ask ChatGPT for a layout for a project plan, with no client details.",1,"You added no client content."],
@@ -2952,7 +2953,7 @@ const LESSONS = [
     {t:"note", html:`“Generative AI was used as part of the process of creating this [eLearning, deliverable], in the following ways:<ul class="list"><li>Gathering and summarizing non-copyrighted data about [topic]</li><li>Reviewing of a writing sample for tone and against a style guide</li><li>Creating initial drafts of content or assets to provide initial sample examples for discussion prior to developing training</li><li>Initial drafts of outlines, quiz questions and scenarios for ideation purposes</li></ul>No proprietary content was used in these processes.”`},
     {t:"note", html:`<b>Filled in for one project.</b> Dana built an eLearning course on new-hire onboarding for a client. She used AI for research and for first drafts, and she added no client content. She kept the opening line, two of the four bullets and the last line.<br><br>“Generative AI was used as part of the process of creating this eLearning course, in the following ways:<ul class="list"><li>Gathering and summarizing non-copyrighted data about new-hire onboarding</li><li>Initial drafts of outlines, quiz questions and scenarios for ideation purposes</li></ul>No proprietary content was used in these processes.”`},
     {t:"frd",kind:"kb",html:`The ${a(L.kb,"AI Knowledge Base")} links to Fredrickson’s <b>AI Policy and Guidelines</b> for client permission requirements and sample disclosure wording.`},
-    {t:"note", html:`[unconfirmed, needs content: where the wording goes, such as the email that sends the deliverable, the deliverable itself or the handoff document.]`},
+    {t:"note", html:`<b>Still being decided.</b> Fredrickson hasn’t confirmed where this wording goes, such as the email, the deliverable or the handoff document. For now, ask your Engagement Lead where to put it. We’ll update this lesson and let you know when that’s settled.`},
     {t:"branch", title:"You’re Dana again: follow the rules on a client project", intro:"In this fictional project, decide when Dana needs permission to use AI and what she should tell the client. Your choices change what happens.", start:"start", nodes:{
       start:{say:"A new client project has started, and Dana has notes from the kickoff call. She wants a first draft of the project outline. A colleague says a new AI tool turns call notes into an outline in seconds.", q:"You’re Dana. Where do you draft the outline?",
         choices:[["In the new tool my colleague recommends","newtool"],["In Claude, in my Fredrickson work account","work"]]},
@@ -2991,13 +2992,14 @@ const LESSONS = [
       ["The company stores your data securely","The Trust or Security page","The page says an outside firm checks the company’s security, such as a SOC 2 audit"],
       ["The company doesn’t train its model on your data","The privacy policy","The policy says the company doesn’t use your data to train its model"],
       ["The company doesn’t share your data","The privacy policy","The policy says the company doesn’t sell or share your data"]]},
-    {t:"note", html:`[unconfirmed, needs content: how staff ask Luke for a review, such as an email, a Teams message or a form.]`},
+    {t:"note", html:`<b>Still being decided.</b> Fredrickson hasn’t confirmed how to ask for a review, such as an email, a Teams message or a form. For now, contact Luke directly. We’ll update this lesson and let you know when that’s settled.`},
     {t:"sh", text:"What does each approval level mean?"},
     {t:"p", html:`Luke approves each tool at one of three levels.`},
     {t:"table", plain:true, head:["Approval level","What you may do with the tool"], rows:[
       ["Full use","Use it with confidential data. Client data still needs the client’s permission."],
       ["Limited use","Use it for ideas, organizing and automation, with no confidential data."],
       ["No use","Do not use the tool for work."]]},
+    {t:"note", html:`<b>Still being decided.</b> Fredrickson hasn’t confirmed which level applies to Claude, ChatGPT and Copilot. For now, ask Luke before you add confidential Fredrickson information, such as pricing, to any of them. We’ll update this lesson and let you know when that’s settled.`},
     {t:"pq", title:"Practice: use a tool at its approval level", intro:"Use the approval levels above to decide which task Luke’s approval covers. This question does not count toward your score.", items:[
       {q:"Luke approved a new AI whiteboard tool for Limited use. Which task may you do with the tool?", choices:["List possible topics for a public workshop on giving feedback","Organize the notes from Fredrickson’s pricing meeting into a table","Summarize a client’s kickoff call, after the client gives permission"], correct:0,
         others:[null, "Fredrickson’s confidential pricing is now in a tool that allows no confidential data. Organizing alone would fit Limited use.", "The client’s confidential call is now in a tool that allows no confidential data. The client’s permission doesn’t change the tool’s approval level."],
@@ -3695,6 +3697,7 @@ function renderLesson(n){
         <li><span><b>Disclosure</b> What do I need to tell clients about how I used AI?</span></li>
         <li><span><b>New tools</b> What should I do if I want to use a new AI tool?</span></li>
       </ol>
+      <p>Some details of Fredrickson’s AI rules aren’t settled yet. A note that starts with <b>Still being decided</b> tells you what to do for now. We’ll update this lesson as each decision is made and let you know what changed.</p>
       <p>At the end of this lesson, you’ll choose a task of your own and apply what you’ve learned across all five lessons.</p>
     `));
   }
