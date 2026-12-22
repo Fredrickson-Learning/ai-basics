@@ -2315,7 +2315,7 @@ const LESSONS = [
     {t:"statement", text:"If two models give equally good results in the same review time, choose the smaller one."},
     {t:"gate"},
     {t:"h", text:"Part 4. How much thinking time does my task need?", why:""},
-    {t:"scratch", html:`<p>Some models let you adjust <b>thinking time</b>. A higher setting gives the same model more time to work through a problem and check its answer.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 370" role="img" aria-labelledby="scratch-title scratch-desc"><title id="scratch-title">Less thinking and more thinking</title><desc id="scratch-desc">With less thinking, two lines appear on a small slip of paper. With more thinking, the sheet grows. A line is crossed out, a new idea is added and the work is checked before answering.</desc><g transform="translate(200 0)">
+    {t:"scratch", html:`<p>Some models let you adjust <b>thinking time</b>. A higher setting gives the model more time to check its work, so you may wait longer for a reply. You still need to provide the facts and check the answer.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 370" role="img" aria-labelledby="scratch-title scratch-desc"><title id="scratch-title">Less thinking and more thinking</title><desc id="scratch-desc">With less thinking, two lines appear on a small slip of paper. With more thinking, the sheet grows. A line is crossed out, a new idea is added and the work is checked before answering.</desc><g transform="translate(200 0)">
 <text y="52" font-size="44" font-weight="700">Less thinking</text>
 <g class="appear" style="--t:0.00s"><g transform="rotate(-2 0 150)">
 <rect class="" x="-141" y="98" width="282" height="128" rx="6" fill="#dfebe9"/>
@@ -2352,7 +2352,6 @@ const LESSONS = [
             ["Thought for 7 seconds", `<p>Learn the SBI model for giving feedback that lands. Practice in a one-on-one, work through three scenarios, and plan your follow-up. For new managers.</p>`, "Exactly 150 characters. The model counted, then trimmed until the description fit.", "good"],
             ["Thought for 7 seconds", `<p>Give feedback that lands. In 45 minutes, learn the SBI model, how to deliver feedback in a one-on-one, and how to follow up. Practice three scenarios.</p>`, "Also exactly 150 characters. More thinking gave the same result as the default here.", "ok"]],
           why:"Low went over the limit. Medium and High both took seven seconds and produced exactly 150 characters."}]},
-    {t:"p", html:`Extra thinking can slow the reply. It can’t supply missing facts or guarantee accuracy.`},
     {t:"sh", text:`Where can I adjust thinking time?`},
     {t:"tabs", hint:"Select an app to see where to set thinking time.", tabs:[
       {title:"Copilot", html:`<p>In Chat, choose Auto, Quick response or Think deeper.</p><p>In Copilot Cowork, <b>reasoning effort</b> offers Light, Medium, High, Extra High or Max.</p>`},
@@ -2376,7 +2375,6 @@ const LESSONS = [
     {t:"vis", layout:"pair", label:"Two different settings", items:[
       ["model","Change the model","Try a more capable model for subtle differences in tone or meaning.","warm"],
       ["thinking","Adjust thinking time","Give the same model more time to work through connected steps."]]},
-    {t:"p", html:`Missing a key fact? Check whether the model had access to the source before you change either setting.`},
     {t:"pq", title:"Practice: What would you try first?", intro:"Choose one change per situation, then compare the reasons. This practice is unscored.", items:[
       {q:"You ask Sonnet to make a client email warmer while keeping the deadline firm. You give it three examples that strike the right tone. In two drafts, the email either sounds stiff or makes the deadline seem optional. What would you test next?",
         choices:["Increase thinking time.","Try a more capable model.","Ask for an even warmer tone."], correct:1,
@@ -2407,10 +2405,6 @@ const LESSONS = [
       {q:"You paste a meeting recap into the app. You want a shorter version, then a warmer version of the same message.",choices:["A standalone chat","A project"],correct:0,others:[null,"Two revisions of one message can stay in the same conversation."],right:"Both revisions use the same recap. Keep working in this chat.",wrong:"Keep both revisions in one chat."},
       {q:"Three writers send you drafts over the next month. You want a separate chat for each draft, all using the same editorial checklist.",choices:["A standalone chat","A project"],correct:1,others:["You’d need to add the checklist to each new standalone chat.",null],right:"Save the checklist in a project. Each draft can have its own chat there.",wrong:"A project keeps the checklist available across chats."},
       {q:"You have eight short interview files. You can attach them together and need just one list of questions for tomorrow’s meeting.",choices:["A standalone chat","A project"],correct:0,others:[null,"Eight files can still be a one-time task. You have no plans to reuse them across chats."],right:"One conversation is enough. The number of files alone doesn’t determine the choice.",wrong:"One chat can hold the files for this one-time request."}]},
-    {t:"sh", text:`Which instructions belong in the project?`},
-    {t:"p", html:`You’re drafting a findings report and a course outline for the same client. Save the directions both drafts share.`},
-    {t:"note", html:`<b>Project instructions for the client’s course</b><ul class="list"><li>Write for the client’s new managers.</li><li>Call staff “associates” instead of “employees.”</li><li>Follow the client’s style guide.</li></ul>`},
-    {t:"p", html:`<b>In the report chat only</b> Use three headings — Findings, Evidence and Next steps. Include a quote from the notes for each finding.`},
     {t:"acc", title:"Where do I add project instructions?", html:`<p>ChatGPT and Claude use the name Projects. In Copilot, look for Projects, Workspaces or Notebooks. In Gemini, look for Notebooks.</p><p>In ChatGPT, open <b>Projects</b> in the sidebar and create a project. Open the project’s <b>•••</b> menu and choose <b>Project settings</b> to add instructions.</p><p>In Claude, open <b>Projects</b> and select your project. Look for the project instructions there.</p><p>In Copilot, open your notebook. In the upper-right corner, select <b>More options (•••)</b>, then <b>Instructions</b>. Enter your instructions and select <b>Save</b>.</p>`},
     {t:"frd",kind:"job",html:`${a(L.tool,"Choose the Right AI Tool for a Task")} helps you decide when to use a single chat and when to start a project.`},
     {t:"statement",text:"Will you need the same files or instructions in another chat? Start a project."},
