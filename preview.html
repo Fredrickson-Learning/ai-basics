@@ -2454,7 +2454,7 @@ const LESSONS = [
   terms: "",
   builds: "Choose what to share, decide where instructions belong and write a prompt for the task.",
   fits: "",
-  intro: "The same prompt can produce very different replies. What makes the difference?",
+  intro: "What does AI need to know to give you useful feedback?",
   blocks: [
     {t:"h", text:"Part 1. What information can AI see?", why:""},
     {t:"p",html:`Dana starts a new chat and attaches her storyboard. In another chat, she explained that the course is for new managers. Will the model receive that detail this time?`},
@@ -3648,8 +3648,11 @@ function renderLesson(n){
   if(n === 1){
     root.append(el("div","start-overview context-overview",`
       <h2>What will I learn in this lesson?</h2>
-<p>Dana asks for feedback on a client’s storyboard. The first review uses the three headings she requested. The next one comes back as a single paragraph. What changed?</p>
-<p>In this lesson, you’ll practice giving clear directions, finding out what went wrong and checking the results.</p>
+<p>In Lesson 1, you helped Dana prepare for a client meeting. Now she’s designing a course for new managers who’ll approve expenses for the first time. She’s drafted a storyboard that lays out what learners will see and do on each screen.</p>
+<p>One screen says, <b>“Check the receipt, then select Approve.”</b> Dana wants a second opinion before she sends the draft to the client. She plans to attach the draft and type, “Review this storyboard and suggest improvements.”</p>
+<p>Imagine you’re reviewing that screen. An experienced manager might know exactly what to check. A new manager might ask, <b>“What should I compare the receipt with?”</b></p>
+<p>How would you change Dana’s request so AI can help her spot missing steps like this one?</p>
+<p>In this lesson, you’ll decide what to share with AI, refine Dana’s request and check AI’s answers against the client’s policy.</p>
 <ol>
 <li><span><b>Context</b> What information can AI see?</span></li>
 <li><span><b>Troubleshooting</b> Why does the AI stop following my directions?</span></li>
