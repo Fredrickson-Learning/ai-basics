@@ -84,15 +84,22 @@ Write the way a colleague talks a learner through the work. Every rule above sti
 
 ## Add a recording for Listen
 
-Listen plays a recorded voice for any Part that has an entry in `LISTEN_FILES` in `preview.html`. The browser voice reads every other Part. Emily decided on Dec 20, 2026 to record every Part in Lessons 1 to 5 in Clipchamp, one lesson at a time. No recording is in the repo yet.
+Listen plays a recorded voice for any Part that has an entry in `LISTEN_FILES` in `preview.html`. The browser voice reads every other Part. Emily decided on Dec 20, 2026 to record every Part in Lessons 1 to 5 in Clipchamp, one lesson at a time. Lesson 1 Parts 2 to 5 are recorded. Lesson 1 Part 1 opens with a narrated video and setup-list Parts are self-directed, so neither has a Listen button or needs a recording.
 
 Record a lesson only after it is Content locked. A text change after a recording means recording that Part again. The repo is public, so its history keeps every copy of every file. Keep re-recording rare.
 
 1. Open one branch and one pull request for the lesson. Add all of that lesson's recordings in it.
-2. Write a script for each Part from the Part's text. Put a full stop after each heading, so the voice pauses. For a Part with tabs, write one script that holds the page text and a short summary of what the tabs hold. End that script with a closing line, such as "Refer to the interactive tool in the course for more information." Emily makes each file in Clipchamp.
-3. Save each file as `audio/lesson-L-part-P.m4a`, such as `audio/lesson-2-part-8.m4a`. Keep each file under 50 MB and all the files together under 250 MB.
+2. Write a script for each Part from the Part's text, in a spoken style:
+   - Put a full stop or a question mark after each heading, so the voice pauses.
+   - Tell the learner where they are, such as "In Part 2, you chose an app. In this part, you’ll choose a model." Count items aloud, such as "Step one."
+   - Read a short table as sentences, such as "To fix a sentence, choose a smaller model."
+   - For tabs, a large table or an activity, ask the learner to pause and use the page: "Pause the audio and select your app on the page. When you’ve found the setting, resume the audio." Don't summarize what the tabs hold.
+   - Follow the order of the page. End with the key point and what comes next.
+3. Emily makes each file in Clipchamp. Compare the recording with its script. Then lengthen the pauses in the file, without changing the speaking speed: 2 seconds after each "resume the audio," 1.5 seconds before each heading and 1 second after each heading. Save it as `audio/lesson-L-part-P.mp3`, such as `audio/lesson-2-part-8.mp3`. An `.m4a` file also works. Keep each file under 50 MB and all the files together under 250 MB.
 4. Start the preview from `.claude/launch.json`, open `/preview.html` and run `listenCheck()` in the browser console. It lists every Part in Lessons 1 to 5 with its key (such as `l2-p8`) and its fingerprint.
-5. Add one line to `LISTEN_FILES` for each file, with the key and the fingerprint from that list: `"l2-p8": {fp:"8a6dfc5c", src:"audio/lesson-2-part-8.m4a"},`
+5. Add one line to `LISTEN_FILES` for each file, with the key and the fingerprint from that list: `"l2-p8": {fp:"8a6dfc5c", src:"audio/lesson-2-part-8.mp3?v=1a2b3c4d"},`
+   - After `?v=`, put the first 8 characters of `git hash-object audio/lesson-2-part-8.mp3`. Change them each time the file changes, so browsers don't play an old copy.
+   - Add `endAtPractice:true` only when the script ends by sending the learner to the practice. When the recording ends, Listen then moves the learner to that practice. Leave it out when the script continues past the practice.
 6. Run `listenCheck()` again. It gives each recording's size, length and bit rate. The last column names any problem: a changed Part, a missing file, a file over the limit or a key that matches no Part. Fix every problem. Then click Listen on each recorded Part. Check that the file plays, the progress line jumps to a new spot and stays there, and the speed menu changes the speed.
 7. If a Part is renumbered, rename its file with `git mv` and change its key and `src` to match. If a Part's text changes, its fingerprint no longer matches, so Listen reads that Part with the browser voice and logs a warning in the console. Record that Part again.
 

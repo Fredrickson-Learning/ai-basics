@@ -4344,7 +4344,7 @@ const LISTEN_RATES = [[0.75,"0.75"],[1,"Normal"],[1.25,"1.25"],[1.5,"1.5"]];
    A Part with a recording plays the file: play and pause, a progress line in seconds, and speed. There is no skip button, because the progress line does that job (Emily, Dec 20, 2026).
    A Part with tabs has one recording, whatever tab is open. Every other Part is read by the browser voice.
    Each entry is keyed "l<lesson>-p<part>" and holds the Part's fingerprint when it was recorded and the file's path, such as
-     "l2-p1": {fp:"0123abcd", src:"audio/lesson-2-part-1.m4a"},
+     "l2-p1": {fp:"0123abcd", src:"audio/lesson-2-part-1.mp3?v=1a2b3c4d"},
    A recording plays only while the fingerprint still matches the Part, so a file never plays words that changed after it was made. A missing or broken file falls back to the browser voice too.
    To add one, follow CLAUDE.md, "Add a recording for Listen". */
 const LISTEN_FILES = {
