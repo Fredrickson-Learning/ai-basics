@@ -2467,7 +2467,7 @@ const LESSONS = [
       <figcaption><strong>What the model receives for this reply</strong>If the app includes Acme’s style guide with your storyboard, the model can check the draft against that guide.</figcaption>
     </figure>`},
     {t:"sh",text:"How much can the AI read?"},
-    {t:"cw",html:`<div><p>The <b>context window</b> limits how much information the model can use at once. Your messages, file content and the reply all count toward that limit. The app counts that space in tokens.</p><p>In a long chat, the app may shorten or leave out earlier messages. You may still see a direction when you scroll back even if the model didn’t receive it for this reply.</p></div><figure><svg viewBox="0 0 228 210" role="img" aria-label="Six chat bubbles gradually fill the available space in the context window.">
+    {t:"cw",html:`<div><p>The <b>context window</b> limits how much information the model can use at once. Your messages, file content and the reply all count toward that limit. The app counts that space in tokens, which are small pieces of text.</p><p>In a long chat, the app may shorten or leave out earlier messages. You may still see a direction when you scroll back even if the model didn’t receive it for this reply.</p></div><figure><svg viewBox="0 0 228 210" role="img" aria-label="Six chat bubbles gradually fill the available space in the context window.">
 <defs><clipPath id="cwInside"><rect x="5" y="5" width="218" height="200" rx="16"/></clipPath></defs>
 <g clip-path="url(#cwInside)"><g transform="translate(215 12) scale(-1 1)"><path class="b0" fill="#a3dbf5" d="M14 0 H92 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
 <g transform="translate(13 44) scale(1 1)"><path class="b1" fill="#a8e0d2" d="M14 0 H128 a12 12 0 0 1 0 24 H14 Q9 24 7 22 Q4 25 0 25 Q4 21 2 16 Q0 0 14 0Z"/></g>
@@ -2516,7 +2516,7 @@ const LESSONS = [
       ["This task","Prompt","Flag accessibility issues in this draft of Lesson 1."],
       ["This project","Project instructions","Follow Acme’s accessibility standards for every lesson in this course."],
       ["Across my work","Custom instructions","Use plain language and explain recommendations with examples."]]},
-    {t:"p",html:`Use custom instructions for your usual preferences. As of December 2026, project instructions in ChatGPT take priority over your general custom instructions inside that project. When two saved directions conflict, the AI may follow either one, so remove the conflict.`},
+    {t:"p",html:`Use custom instructions for your usual preferences. As of December 2026, project instructions in ChatGPT take priority over your general custom instructions inside that project. Even so, when two saved directions conflict, the AI may follow either one, so remove the conflict.`},
     {t:"acc",title:"What about memory?",html:`<p>With memory enabled, the app may bring details from earlier chats into a new one. It might remember that you’re an instructional designer or that you prefer tables.</p><p>For an important rule, write it where it belongs and check that the AI followed it.</p>`},
     {t:"sh",text:"What changes when I save a direction?"},
     {t:"sim",prompt:"Select Start to try the same rule in a prompt and in custom instructions. Which version carries over to a new chat?",unit:"Rule",label:"Put the rule in",newChat:"New chat, different task",
@@ -2540,7 +2540,7 @@ const LESSONS = [
       ["Acme moved the pilot to May 12. Dana wants the new date at the top of her email to the sponsor.",0,"The new date is the main point of this email. Other Acme messages may have a different purpose."],
       ["Dana often reviews proposals, emails and storyboards. She wants a reason for each suggested edit.",2,"Dana uses the reasons to judge edits across different kinds of work, regardless of the client."],
       ["Northside’s style guide calls for sentence case in headings. Dana is drafting the workbook and slides.",1,"The workbook and slides share Northside’s style rules. Another client may use different rules."]]},
-    {t:"acc",title:"Working on something that spans multiple chats?",html:`<p><b>Moving to a fresh chat?</b> Ask for a handoff note, a short summary of the work so far. Check it against your original directions and add anything missing before pasting it into the new chat.</p>
+    {t:"acc",title:"Working on something that spans multiple chats?",html:`<p><b>Moving to a fresh chat?</b> If repeating a direction doesn’t fix a long chat, start a new one. First, ask for a handoff note, a short summary of the work so far. Check it against your original directions and add anything missing before pasting it into the new chat.</p>
       ${copyBox("Write a handoff note for a new chat. Include the goal, rules, decisions and reasons, what’s done and what’s next. Flag anything you’re unsure about.")}
       <p><b>Working across several chats?</b> Keep the checked note as a file in your project. Save standing client rules in the project instructions. Ask the AI to use the current notes at the start of each chat.</p>
       <p>At the end of each session, update the decisions, progress and next steps. Check the changes and replace the old project file.</p>`},
@@ -3883,11 +3883,11 @@ const CK_MULTI_FEEDBACK = {
     return [apps.length < q.min ? "Lesson 1 will help you choose an app for your task." : "You’ve worked in more than one app.",
       `You’ve worked in ${ckList(apps)}. Lesson 1 Part 2 compares ${apps.length === 1 ? apps[0] : "them"} with ${ckList(rest)}. ${shows} Use the comparison to choose the app that fits each task.${gemini}`];
   },
-  // How have you given AI access to files? Lesson 2 Part 6 compares the upload, the project and the connector (boxes 1 to 3). Boxes in q.uncounted (pasted text and "I’m not sure") don’t count toward q.min.
+  // How have you given AI access to files? Lesson 2 Parts 5 and 6 cover the upload, the project and the connector (boxes 1 to 3). Boxes in q.uncounted (pasted text and "I’m not sure") don’t count toward q.min.
   "2-6": (picked, q) => {
     const did = ["pasted text into a chat", "uploaded a file to a chat", "saved a file in a project", "used a connector", "let an AI app work in a folder on your computer"];
     // Pasting text is named in the feedback but doesn't count toward q.min (Emily, Dec 18, 2026).
-    const unsure = picked.includes(q.notSure) ? " Lesson 2 Part 6 explains each way on this list." : "";
+    const unsure = picked.includes(q.notSure) ? " Lesson 2 Parts 5 and 6 explain uploads, projects and connectors." : "";
     picked = picked.filter(i => i !== q.notSure);
     const counted = picked.filter(i => !q.uncounted?.includes(i)).length;
     const fits = {1: "An upload works in one chat, so it fits a one-time task.",
@@ -3897,10 +3897,10 @@ const CK_MULTI_FEEDBACK = {
     const agent = picked.includes(4) ? " Lesson 3 shows how to give an AI app only the access it needs for the task." : "";
     const title = counted < q.min ? "In Lesson 2, you’ll compare ways to share a file with AI."
       : picked.length === q.choices.length - 1 ? "You’ve used every way on the list." : "You’ve used more than one way.";
-    if(!picked.length) return [title, "Lesson 2 Part 6 shows three ways to give AI a file. " + missing.join(" ") + unsure];
+    if(!picked.length) return [title, "Lesson 2 Parts 5 and 6 show three ways to give AI a file. " + missing.join(" ") + unsure];
     const more = missing.length
-      ? ` Lesson 2 Part 6 covers ${CK_WORDS[missing.length]} ${missing.length === 1 ? "way" : "ways"} you haven’t used yet. ${missing.join(" ")}`
-      : " Lesson 2 Part 6 compares uploads, projects and connectors. Skim that part to confirm which way fits each task.";
+      ? ` Lesson 2 Parts 5 and 6 cover ${CK_WORDS[missing.length]} ${missing.length === 1 ? "way" : "ways"} you haven’t used yet. ${missing.join(" ")}`
+      : " Lesson 2 Parts 5 and 6 cover uploads, projects and connectors. Skim those parts to confirm which way fits each task.";
     return [title, `You’ve ${ckList(picked.map(i => did[i]))}.${more}${agent}${unsure}`];
   }
 };
