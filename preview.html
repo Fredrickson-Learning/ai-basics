@@ -2315,7 +2315,7 @@ const LESSONS = [
     {t:"statement", text:"If two models give equally good results in the same review time, choose the smaller one."},
     {t:"gate"},
     {t:"h", text:"Part 4. How much thinking time does my task need?", why:""},
-    {t:"scratch", html:`<p>Some models let you adjust <b>thinking time</b>. A higher setting gives the same model more time to work through a problem and check its answer.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 370" role="img" aria-labelledby="scratch-title scratch-desc"><title id="scratch-title">Less thinking and more thinking</title><desc id="scratch-desc">With less thinking, two lines appear on a small slip of paper. With more thinking, the sheet grows. A line is crossed out, a new idea is added and the work is checked before answering.</desc><g transform="translate(200 0)">
+    {t:"scratch", html:`<p>Some models let you adjust <b>thinking time</b>. A higher setting gives the model more time to check its work, so you may wait longer for a reply. You still need to provide the facts and check the answer.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 370" role="img" aria-labelledby="scratch-title scratch-desc"><title id="scratch-title">Less thinking and more thinking</title><desc id="scratch-desc">With less thinking, two lines appear on a small slip of paper. With more thinking, the sheet grows. A line is crossed out, a new idea is added and the work is checked before answering.</desc><g transform="translate(200 0)">
 <text y="52" font-size="44" font-weight="700">Less thinking</text>
 <g class="appear" style="--t:0.00s"><g transform="rotate(-2 0 150)">
 <rect class="" x="-141" y="98" width="282" height="128" rx="6" fill="#dfebe9"/>
@@ -2352,7 +2352,6 @@ const LESSONS = [
             ["Thought for 7 seconds", `<p>Learn the SBI model for giving feedback that lands. Practice in a one-on-one, work through three scenarios, and plan your follow-up. For new managers.</p>`, "Exactly 150 characters. The model counted, then trimmed until the description fit.", "good"],
             ["Thought for 7 seconds", `<p>Give feedback that lands. In 45 minutes, learn the SBI model, how to deliver feedback in a one-on-one, and how to follow up. Practice three scenarios.</p>`, "Also exactly 150 characters. More thinking gave the same result as the default here.", "ok"]],
           why:"Low went over the limit. Medium and High both took seven seconds and produced exactly 150 characters."}]},
-    {t:"p", html:`Extra thinking can slow the reply. It can’t supply missing facts or guarantee accuracy.`},
     {t:"sh", text:`Where can I adjust thinking time?`},
     {t:"tabs", hint:"Select an app to see where to set thinking time.", tabs:[
       {title:"Copilot", html:`<p>In Chat, choose Auto, Quick response or Think deeper.</p><p>In Copilot Cowork, <b>reasoning effort</b> offers Light, Medium, High, Extra High or Max.</p>`},
