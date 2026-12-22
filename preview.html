@@ -2822,15 +2822,17 @@ const LESSONS = [
     intro: "Every Friday, you turn team notes into a status report. The format stays the same. The facts change. Which parts can you reuse, and what needs a fresh look each week?",
   blocks: [
     {"t":"h","text":"Part 1. How do I use an existing skill?","why":""},
-    {"t":"p","address":true,"html":"Think about the weekly report you gave an agent in Lesson 3. How much of that brief would you have to write again next Friday?"},
-    {"t":"p","html":"A <b>skill</b> gives AI a reusable set of instructions for a particular task. It can also include a template or examples. Your team can save the reporting method in a skill. You supply the notes, dates and any changes for the week. A skill covers one kind of task. Custom instructions, from Lesson 2, apply to every chat."},
+    {"t":"sh","text":"What is a skill?"},
+    {"t":"p","address":true,"html":"Think about the weekly report you gave an agent in Lesson 3. How much of that brief would you have to write again next Friday? Most of it would stay the same. You can save that part in a <b>skill</b>, a reusable set of instructions for one kind of task. A skill can also include a template or examples. Each week, you add only what changes, such as the notes and dates. Custom instructions, from Lesson 2, apply to every chat."},
     {"t":"sh","text":"Where can I find a skill for my task?"},
     {t:"p", html:`Open the ${kbLink("AI Knowledge Base")} and look for the <b>AI Skills Library</b>. Read the skill’s description and any examples. Who is the result for? What information does the skill need? What will it produce?`},
+    {"t":"p","html":"Some skills come in a <b>plugin</b>, an add-on you install that can bundle skills and connectors. An approved skill doesn’t automatically mean a new plugin is approved. Check with Luke before installing one."},
     {"t":"sh","text":"What information do I need to provide?"},
-    {"t":"p","html":"If the approved skill is available in your work app, select it or ask the AI to use it by name. Attach the current sources or tell the AI where to find them. Without them, the AI can draft a convincing report from the skill’s name alone. If the skill isn’t available, ask your team how to get access."},
-    {"t":"note","html":"<b>Example request</b><br>Use the Weekly report skill for our May 4–8 team update. Use only the notes below for facts. Follow last week’s layout, but leave out its figures. Keep the draft here for review.<br><br><b>Notes</b><br>12 people signed up for the pilot. We decided to extend it by a week. Someone needs to update the facilitator guide by Tuesday."},
-    {"t":"p","html":"Before you open the draft, read the notes again. Nobody owns the facilitator guide update. What should the skill do with it?"},
-    {"t":"acc","title":"See the draft and check the result","html":"<p><b>Progress</b><br>12 people signed up for the pilot.</p><p><b>Decisions</b><br>The team extended the pilot by one week.</p><p><b>Next steps</b><br>Update the facilitator guide by Tuesday. <b>Owner needed.</b></p><p>The skill groups an update under Progress, Decisions and Next steps and flags any next step that has no owner. The draft does both. Now check the facts against the notes. For example, 12 people signed up. We don’t know how many attended.</p>"},
+    {"t":"p","html":"If the approved skill is available in your work app, select it or ask the AI to use it by name. Attach the current sources or tell the AI where to find them. Without them, the AI may make up details that sound right. If the skill isn’t available, ask your team how to get access."},
+    {"t":"p","html":"Say your team has a Weekly report skill. Here’s how you might ask for this week’s update."},
+    {"t":"brief","title":"Example request","rows":[["Request","Use the Weekly report skill for our May 4–8 team update. Use only the notes below for facts. Follow last week’s layout, but leave out its figures. Keep the draft here for review."],["Notes","12 people signed up for the pilot. We decided to extend it by a week. Someone needs to update the facilitator guide by Tuesday."]]},
+    {"t":"p","html":"Before you open the draft, read the notes again. What’s missing from them?"},
+    {"t":"acc","title":"See the draft and check the result","html":"<p><b>Progress</b><br>12 people signed up for the pilot.</p><p><b>Decisions</b><br>The team extended the pilot by one week.</p><p><b>Next steps</b><br>Update the facilitator guide by Tuesday. <b>Owner needed.</b></p><p>The notes don’t say who will update the facilitator guide. This skill groups an update under Progress, Decisions and Next steps and flags any next step that has no owner. The draft does both. Now check the facts against the notes. For example, 12 people signed up. We don’t know how many attended.</p>"},
     {t:"appPractice",html:`
       <h3>Try the Clear copy skill</h3>
       <p>The ${a("https://sable-gateway-51d.notion.site/Clear-copy-417417ee1e9b81ab843dd325d051d182?pvs=25","Clear copy")} skill shortens sentences and removes unnecessary words. Try it on the fictional update below. Check whether the shorter version keeps the approval requirement and the deadline.</p>
@@ -2856,18 +2858,16 @@ const LESSONS = [
     {"t":"statement","text":"Reuse the method. Give the skill current information and check that the result follows the instructions and preserves the facts."},
     {"t":"gate"},
     {"t":"h","text":"Part 2. How do I review a scheduled draft?","why":""},
-    {"t":"p","html":"You’ve seen how a skill lets you reuse instructions for a recurring task. So far, you’ve been starting the task yourself."},
-    {"t":"p","html":"What if you wanted a draft waiting for you every Friday morning?"},
-    {"t":"p","scene":"schedule","html":"A <b>scheduled task</b> starts at a time you set. In this example, your team set a scheduled task to run the Weekly report skill and draft an update every Friday at 9 a.m. Not every app lets a scheduled task use a skill, so check yours. At 10 a.m., you open the draft."},
+    {"t":"p","html":"You’ve seen how a skill lets you reuse instructions for a recurring task. So far, you’ve been starting the task yourself. What if you wanted a draft waiting for you every Friday morning?"},
+    {"t":"p","scene":"schedule","html":"A <b>scheduled task</b> starts at a time you set. In this example, your team set a scheduled task to run the Weekly report skill and draft an update every Friday at 9 a.m. Check whether your app and plan let a scheduled task use a skill. At 10 a.m., you open the draft."},
     {"t":"sh","text":"What did the task have access to?"},
-    {"t":"p","html":"A <b>connector</b> lets the AI work with another service, such as a shared drive. A scheduled task may have access to different files than you do. As of December 2026, a ChatGPT task you create in a project can’t open that project’s files. Check the sources and run details your app shows against the files you expected it to use."},
-    {"t":"note","html":"<b>Friday’s draft, 9:00 a.m.</b><br>12 people signed up for the pilot. We’ll offer two sessions of six.<br><br><b>What you find in the shared drive</b><br>8:45 a.m. — The facilitator posted a session plan in a separate folder. The task couldn’t open it.<br>9:15 a.m. — The coordinator corrected the sign-up count to 10."},
+    {"t":"p","html":"A scheduled task may have access to different files than you do. As of December 2026, a ChatGPT task you create in a project can’t open that project’s files. Check the sources and run details your app shows against the files you expected it to use."},
+    {"t":"brief","title":"Friday’s draft and the shared drive","rows":[["8:45 a.m.","The facilitator posted a session plan in a separate folder."],["9:00 a.m.","The task couldn’t open the session plan. It wrote this draft: “12 people signed up for the pilot. We’ll offer two sessions of six.”"],["9:15 a.m.","The coordinator corrected the sign-up count to 10."]]},
     {"t":"p","html":"You could run the task again at 10 a.m. Which problem could that solve? What would still need your attention?"},
     {"t":"acc","title":"Check what a second run could fix","html":"<p><b>Timing.</b> A new run could pick up the correction if the task reads the updated source. Verify that the draft now shows 10 sign-ups.</p><p><b>Access.</b> Running the same task again won’t give it access to the session plan. Check the plan yourself or provide an approved copy of the relevant details. Don’t assume the group will split into two sessions of five.</p>"},
     {"t":"sh","text":"What should I check before sharing the report?"},
     {"t":"p","html":"Compare the draft with the latest notes, including anything the task missed. Check any conclusions that depended on the old numbers. Then make sure the report is appropriate for everyone who will receive it."},
-    {"t":"p","html":"If the same source is missing each week, ask whoever manages the task to check its schedule and access. Share only what the task needs."},
-    {"t":"acc","title":"What if the task asks for a plugin?","html":"<p>A <b>plugin</b> can bundle skills and connectors. An approved skill doesn’t automatically mean a new plugin is approved. Check with Luke before installing one.</p>"},
+    {"t":"p","html":"Read the first three results closely before you rely on the schedule. If the same source is missing each week, ask whoever manages the task to check its schedule and access. Share only what the task needs."},
     {"t":"statement","text":"Check when the task ran, which sources it could read and what changed afterward. A fresh draft can still be missing information."},
     {"t":"gate"},
     {t:"h", text:"Part 3. Add to your setup list", why:""},
@@ -3673,16 +3673,13 @@ function renderLesson(n){
   if(n === 3){
     root.append(el("div","start-overview context-overview",`
       <h2>What will I learn in this lesson?</h2>
-      <p>In Lesson 3, you learned how to give an agent a task and check its work. But what happens when you need to complete that same task every week?</p>
-      <p>You could write a new brief each time. You could also save the instructions you use repeatedly and, in some cases, schedule the work to happen automatically.</p>
-      <p>In this lesson, you’ll explore three questions.</p>
+      <p>In Lesson 3, you learned how to give an agent a task and check its work. But what happens when you need to complete that same task every week? You could write a new brief each time. You could also save the instructions you use repeatedly and, in some cases, schedule the work to happen automatically.</p>
+      <p>In this lesson, you’ll explore two questions.</p>
       <ol>
-        <li><span><b>Skills</b> How can I reuse a process that already works?</span></li>
-        <li><span><b>Scheduled tasks</b> How can I have AI start a task automatically?</span></li>
-        <li><span><b>Review</b> How do I know whether the results are current and accurate?</span></li>
+        <li><span><b>Skills</b> How do I use an existing skill?</span></li>
+        <li><span><b>Scheduled tasks</b> How do I review a scheduled draft?</span></li>
       </ol>
-      <p>A skill tells AI how to perform a task. A schedule determines when it starts. Neither guarantees that AI has access to the right information when it runs.</p>
-      <p>By the end of this lesson, you’ll be able to use an existing skill, provide current information and review a recurring draft before sharing it.</p>
+      <p>A skill tells AI how to perform a task. A schedule determines when it starts. Neither guarantees that AI has access to the right information when it runs. By the end of this lesson, you’ll be able to use an existing skill, provide current information and review a recurring draft before sharing it.</p>
     `));
   }
 
