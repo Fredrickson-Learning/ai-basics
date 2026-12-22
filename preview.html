@@ -5152,8 +5152,6 @@ function renderBlock(b, ctx, seg, n){
           [46.68,48.94,"It determined how to get there."]
         ]){
           const cue = new VTTCue(start,end,text);
-          // Leave the titles clear during the intro and recap.
-          if(start >= 8.23 && start < 38.77) cue.line = 0;
           track.addCue(cue);
         }
       }
