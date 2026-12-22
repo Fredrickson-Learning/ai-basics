@@ -2172,7 +2172,7 @@ const LESSONS = [
       <track kind="captions" label="English" srclang="en" src="img/AI-Tasks-v10.vtt">
       <a href="img/AI-Tasks-v10.mp4">Download the video</a>
     </video>`},
-    {t:"acc",title:"Read the video transcript",html:`
+    {t:"transcript",title:"Read the video transcript",html:`
       <p>What kind of tasks should you give AI? Imagine you need to create a slide deck that summarizes subject matter expert interviews for a client’s leadership team.</p>
       <p>Instead of asking AI to make the entire slide deck, break the work into steps. Then consider which steps play to AI’s strengths and which require your judgment. Let’s take a look.</p>
       <p>One. Group comments. AI is good at recognizing patterns in language. Two people might describe the same problem in completely different ways. AI can group those comments by topic, making it easier to identify common themes. Check the supporting quotes against the original interviews.</p>
@@ -2540,10 +2540,12 @@ const LESSONS = [
       ["A client moved the pilot to May 12. Dana wants the new date at the top of her email to the sponsor.",0,"The new date is the main point of this email. Other messages to that client may have a different purpose."],
       ["Dana often reviews proposals, emails and storyboards. She wants a reason for each suggested edit.",2,"Dana uses the reasons to judge edits across different kinds of work, regardless of the client."],
       ["Another client’s style guide calls for sentence case in headings. Dana is drafting that client’s workbook and slides.",1,"The workbook and slides share that client’s style rules. Other clients may use different rules."]]},
-    {t:"acc",title:"Working on something that spans multiple chats?",html:`<p><b>Moving to a fresh chat?</b> If repeating a direction doesn’t fix a long chat, start a new one. First, ask for a handoff note, a short summary of the work so far. Check it against your original directions and add anything missing before pasting it into the new chat.</p>
+    {t:"sh",text:"How do I pick up where I left off in a new chat?"},
+    {t:"p",html:`If AI keeps missing a direction in a long chat, ask for a <b>handoff note</b> to summarize the work so far. Try this prompt.`},
+    {t:"html",html:`
       ${copyBox("Write a handoff note for a new chat. Include the goal, rules, decisions and reasons, what’s done and what’s next. Flag anything you’re unsure about.")}
-      <p><b>Working across several chats?</b> Keep the checked note as a file in your project. Save standing client rules in the project instructions. Ask the AI to use the current notes at the start of each chat.</p>
-      <p>At the end of each session, update the decisions, progress and next steps. Check the changes and replace the old project file.</p>`},
+      <p>Compare the note with your original directions. Add anything missing before you paste it into the new chat.</p>
+      <p>For work that spans several chats, save the note in your project and update it after each session. Keep standing client rules in the project instructions.</p>`},
     {t:"branch",title:"Help Dana fix a client’s terminology",intro:"Dana’s draft uses the wrong term for the client’s staff. Help her fix it and keep the right term in future drafts.",start:"start",nodes:{
       start:{say:"Dana is drafting a proposal in her work account with the client’s approval. Early in a long Claude chat, she explained that the client calls its staff “associates.” The latest draft says “employees.”",q:"What would you try first?",choices:[["Repeat the rule and ask for a revision","repeat"],["Start a new chat with a checked handoff note","fresh"],["Switch models and send the same request","model"]]},
       repeat:{say:"That fixes the current draft. Dana checks the wording and moves on. Several drafts later, “employees” appears again.",q:"Dana has two more weeks of work across several chats. How can she carry the rule forward?",choices:[["Prepare a handoff note and check it against the client’s rules","fresh"],["Save the rule in custom instructions for all work","ci"]]},
@@ -2617,12 +2619,12 @@ const LESSONS = [
     {t:"sh",text:"Why can a wrong answer sound so convincing?"},
     {t:"p",scene:"accuracy",html:`The model builds a reply by predicting what comes next. When a detail is missing, it may fill the gap with something that sounds plausible. An invented fact, quotation or source presented as real is called a <b>hallucination</b>.`},
     {t:"sh",text:"What should you check?"},
-    {t:"accs",hint:"Explore four checks you can use before sharing a draft.",items:[
-      ["Facts and sources",`<p>Open the cited source and find the passage that supports the claim. For a quote, compare the exact words.</p><p>Suppose a draft says, “Most managers approve expenses every Friday.” A policy that says managers <b>can</b> approve expenses tells you who has authority. It says nothing about how often they do it. To make a claim about most managers, you’d need evidence of their actual practice.</p>`],
-      ["Current information",`<p>An old guide could accurately describe last year’s policy. The model’s <b>knowledge cutoff</b> marks the limit of its training information, and even a web search can turn up an older version.</p><p>Check the effective date and the owner of the policy. If two versions disagree, confirm which one applies before using either figure.</p>`],
-      ["Numbers and calculations",`<p>Check the inputs, units and calculation. If the draft budgets 20 minutes for each of three activities and 10 minutes for discussion, work it out separately.</p><p><b>3 × 20 + 10 = 70 minutes.</b> A 60-minute agenda would run 10 minutes over. Check that the revised agenda actually fits.</p><p>You can also ask the app to use a calculation tool and show its work. Check that it used the right numbers.</p>`],
-      ["Bias and assumptions",`<p>Read across the examples. Who makes decisions? Who makes mistakes? If every new manager struggles with technology and every experienced manager solves the problem, the draft may reinforce a stereotype.</p><p>Check what the interviews actually say. If experience level was never a factor, vary who solves the problem and keep the focus on the skill.</p>`]
-    ]},
+    {t:"html",html:`<ul class="list">
+      <li><b>Facts and sources.</b> Find the passage that supports each claim. Compare quotes word for word. A policy that says managers can approve expenses doesn’t tell you how often they do.</li>
+      <li><b>Current information.</b> A model’s <b>knowledge cutoff</b> is the limit of its training information. Even a web search can surface old policies. Check the effective date and confirm which version applies with the policy owner.</li>
+      <li><b>Numbers and calculations.</b> Check the inputs and units, then redo the math. Three 20-minute activities plus a 10-minute discussion take 70 minutes. They won’t fit in an hour.</li>
+      <li><b>Bias and assumptions.</b> Who makes mistakes? Who solves the problem? If every new manager struggles with technology, check whether the interviews support that assumption. Vary the examples if they don’t.</li>
+    </ul>`},
     {t:"sh",text:"Compare a claim with the original"},
     {t:"p",html:`Dana is checking a draft of the client’s expense approval course. One expert in Lesson 1 gave a $1,000 limit. Dana opens the current policy linked in the draft and finds this line.`},
     {t:"html",html:`<figure class="pnotes"><figcaption class="pnotes-t">Client expense policy · Section 2 · Sample</figcaption><dl><dt>Policy</dt><dd>Managers may approve individual expenses up to and including $500.</dd><dt>AI draft</dt><dd>Managers may approve individual expenses up to $1,000.</dd></dl></figure>`},
@@ -2667,7 +2669,7 @@ const LESSONS = [
     {t:"p",html:`You need to write a weekly status report. You have five sets of meeting notes saved in a folder. Instead of writing the report yourself, you give an AI agent access to the folder and ask it to create the report.`},
     {t:"p",html:`Watch what happens after the agent finishes its first draft.`},
     {t:"agentVideo",html:`<video class="agent-video" controls preload="metadata" playsinline width="1920" height="1080" aria-label="Narrated video of an agent writing the Week 46 status report from five sets of meeting notes. A text version follows the video."><source src="img/agent-week-46-overview.mp4" type="video/mp4"></video>`},
-    {t:"acc",title:"Text version of the video: read what the agent does, step by step",html:`<p>The video opens with “How does an AI agent work?” A checklist introduces four steps an agent can take to reach a goal. The example starts with a folder named Week 46 that holds five sets of meeting notes. A panel on the right shows your request: “Write the Week 46 status report.”</p><ol class="list"><li><b>Plan.</b> The agent lists four steps: read the five sets of notes, write a draft, check the draft against the notes and save the report.</li><li><b>Act.</b> The agent reads each set of notes and marks it as read. It then writes a draft with sections such as Storyboards and Next steps.</li><li><b>Check.</b> The agent opens Meeting notes 3 beside the draft. The notes list the employee survey as delayed, but the draft has no Employee survey section. The panel says, “The notes mention a delayed survey. The draft misses it.”</li><li><b>Repeat.</b> The panel says, “Adding it.” The agent adds an Employee survey section marked Delayed, closes the notes and marks the check as done. It then saves the report as Status report Week 46. The new file appears in the folder, and the panel says, “Saved Status report Week 46.”</li></ol><p>The recap shows the four steps again. The agent planned, acted, checked and repeated steps as needed. You gave it the goal. It determined how to get there.</p>`},
+    {t:"transcript",title:"Text version of the video: read what the agent does, step by step",html:`<p>The video opens with “How does an AI agent work?” A checklist introduces four steps an agent can take to reach a goal. The example starts with a folder named Week 46 that holds five sets of meeting notes. A panel on the right shows your request: “Write the Week 46 status report.”</p><ol class="list"><li><b>Plan.</b> The agent lists four steps: read the five sets of notes, write a draft, check the draft against the notes and save the report.</li><li><b>Act.</b> The agent reads each set of notes and marks it as read. It then writes a draft with sections such as Storyboards and Next steps.</li><li><b>Check.</b> The agent opens Meeting notes 3 beside the draft. The notes list the employee survey as delayed, but the draft has no Employee survey section. The panel says, “The notes mention a delayed survey. The draft misses it.”</li><li><b>Repeat.</b> The panel says, “Adding it.” The agent adds an Employee survey section marked Delayed, closes the notes and marks the check as done. It then saves the report as Status report Week 46. The new file appears in the folder, and the panel says, “Saved Status report Week 46.”</li></ol><p>The recap shows the four steps again. The agent planned, acted, checked and repeated steps as needed. You gave it the goal. It determined how to get there.</p>`},
     {t:"sh",text:"What is an agent?"},
     {t:"p",html:`An <b>AI agent</b> is an AI system that can choose and carry out steps to accomplish a goal you give it.`},
     {t:"p",html:`In the video, you gave the agent one instruction: write the weekly status report. You didn’t have to tell it to open each file, check its draft against the notes or correct missing information. The agent determined which steps to take and used the tools available to complete them.`},
@@ -2678,7 +2680,8 @@ const LESSONS = [
     {t:"p", html:`The AI model uses your instructions and the information available to decide what to do next. To carry out each step, the agent uses <b>tools</b>. A tool lets the agent perform a specific action, such as opening a file, searching the web or sending an email.`},
     {t:"p", html:`The tools available to an agent depend on the app you use and the permissions you grant.`},
     {t:"p", html:`A <b>connector</b>, which you learned about in Lesson 2, can let the agent read notes in SharePoint.`},
-    {t:"acc",title:"What do different apps call agents and connectors?",html:`<p>Some apps use <b>agent</b> for an assistant that answers questions. Others let an agent change files or send messages. Check which actions it can take before giving it access.</p><p>As of December 2026, look for settings labeled <b>Connectors</b> or <b>Plugins</b>. Help pages may also call them <b>Apps</b> or <b>Connected apps</b>. Check what the connection allows the AI to read or change.</p>`},
+    {t:"p",html:`Before you grant access, check what the agent can do. Can it only read the notes, or can it also edit the file or send it to someone?`},
+    {t:"acc",title:"What do different apps call connectors?",html:`<p>As of December 2026, look for settings labeled <b>Connectors</b> or <b>Plugins</b>. Help pages may also call them <b>Apps</b> or <b>Connected apps</b>.</p>`},
     {t:"sh", text:"How do I follow an agent’s progress?"},
     {t:"process", tabs:true, tabsLabel:"Monitor an agent’s progress", intro:"An agent’s attempt to complete a task is called a <b>run</b>. Some apps show progress updates during a run. These updates can help you spot problems before the agent finishes. Explore each step to see what to look for as the agent prepares the weekly status report.", steps:[
       ["Plan","Is the agent using the right files?", `<img class="stepart" src="img/agent-plan.webp" alt="" width="960" height="472" loading="lazy" decoding="async">`],
@@ -2759,7 +2762,7 @@ const LESSONS = [
       partial:{end:true,ok:false,title:"The agent would still contact the vendor.",debrief:"Removing the estimate reduces what the agent shares. It would still send Dana’s contact details to a vendor. Dana can flag the missing price and decide separately whether to request a quote."},
       decline:{end:true,ok:true,title:"That keeps the research within Dana’s brief.",debrief:"Dana can compare the information that’s publicly available and decide separately whether to contact the vendor."}
     },reflection:"The vendor’s form may be legitimate. An agent trying to complete a task can propose an unexpected action even when nobody is trying to manipulate it. You can decide whether the action fits your brief without having to diagnose a prompt injection."},
-    {t:"acc", title:"See examples from security research", html:`<p>In these tests, researchers showed how instructions from one source could affect information the AI could access elsewhere.</p><p><b>Microsoft 365 Copilot.</b> A September 2025 case study described how an email could cause Copilot to disclose private information even if the user hadn’t opened the message. Microsoft has since fixed the problem. ${a("https://arxiv.org/abs/2509.10540","Read the EchoLeak study")}</p><p><b>Claude Cowork.</b> A January 2026 report described how researchers tricked the agent into uploading files it had permission to read. ${a("https://simonwillison.net/2026/Jan/14/claude-cowork-exfiltrates-files/","Read about the Claude demonstration")}</p>`},
+    {t:"acc", title:"What have researchers found about prompt injection?", html:`<p>In these tests, researchers showed how instructions from one source could affect information the AI could access elsewhere.</p><p><b>Microsoft 365 Copilot.</b> A September 2025 case study described how an email could cause Copilot to disclose private information even if the user hadn’t opened the message. Microsoft has since fixed the problem. ${a("https://arxiv.org/abs/2509.10540","Read the EchoLeak study")}</p><p><b>Claude Cowork.</b> A January 2026 report described how researchers tricked the agent into uploading files it had permission to read. ${a("https://simonwillison.net/2026/Jan/14/claude-cowork-exfiltrates-files/","Read about the Claude demonstration")}</p>`},
     {t:"statement", text:"Give an agent only the access it needs for the task. Before approving an action, check what it will do, what information it will use and where that information will go."},
 
     {t:"gate"},
@@ -3719,8 +3722,13 @@ function renderLesson(n){
   ctx.lesson = n; ctx.heads = heads; ctx.root = root;
   const segEls = segs.map((blocks, si) => {
     const s = el("section","seg lesson-spacing"); if(si > 0) s.hidden = true;
+    // Collect optional questions within this part. Transcripts stay beside their videos.
+    const questions = [];
+    const groupFAQ = n < 3; // Lessons 1–3. Later lessons use accordions for practice feedback.
     blocks.forEach(b => {
       const node = renderBlock(b, ctx, si, n); if(!node) return;
+      if(groupFAQ && b.t === "acc"){ questions.push(node); return; }
+      if(groupFAQ && b.t === "frd") questions.push(...node.querySelectorAll("details.acc"));
       if(b.t === "h"){
         const h2 = node.nodeName === "H2" ? node : node.querySelector("h2");
         h2.dataset.h = heads.length; h2.id = `l${n+1}-s${heads.length+1}`; h2.tabIndex = -1;
@@ -3731,6 +3739,17 @@ function renderLesson(n){
       }
       s.append(node);
     });
+    if(questions.length){
+      const faq = el("div","stack part-faq");
+      faq.dataset.part = heads.length - 1;
+      const group = el("div","accg");
+      for(const question of questions){
+        question.style.removeProperty("margin-top");
+        group.append(question);
+      }
+      faq.append(el("h3","sub","FAQ"), group);
+      s.append(faq);
+    }
     // Keep explanations and their steps on the page background. Reserve containers for
     // examples, interactions, practice and callouts. Keep activity introductions with the activity.
     s.querySelectorAll(":scope > h3.sub").forEach(heading => {
@@ -4386,7 +4405,7 @@ async function listenCheck(){
 // the Listen bar itself, the "Part N of M" tab, the Continue button, the sample app's window (its text changes as you click),
 // the hidden "(opens in a new tab)" note on a link, which would break the sentence it sits in,
 // and text the learner typed that the course shows back (Lesson 3, "Compare your instruction"), so typed text is never spoken.
-const LSKIP = "a[target=_blank] > .vh,.brief-response,button:not(.opt),svg,img,picture,video,audio,canvas,iframe,pre,.copybox,input,select,textarea,script,style,template,[hidden],[aria-hidden='true'],details:not([open]),.listen,.pstab,.gate,.simnav,.simbar .simapp,.simsp";
+const LSKIP = "a[target=_blank] > .vh,.brief-response,button:not(.opt),svg,img,picture,video,audio,canvas,iframe,pre,.copybox,input,select,textarea,script,style,template,[hidden],[aria-hidden='true'],details:not([open]),.part-faq,.listen,.pstab,.gate,.simnav,.simbar .simapp,.simsp";
 const LATOM = /^(P|H[1-6]|LI|DT|DD|SUMMARY|LABEL|FIGCAPTION|CAPTION|BLOCKQUOTE|TR)$/;
 const LSTRUCT = "p,ul,ol,dl,table,h1,h2,h3,h4,h5,h6,details,blockquote,figure";
 const LSYM = /[\u2190-\u21FF\u2713-\u2717\u2794-\u27BF\u25A0-\u25FF\u2022*]/g; // arrows, check marks, shapes, bullets and footnote stars aren't read
@@ -4928,6 +4947,7 @@ function renderBlock(b, ctx, seg, n){
       return w;
     }
     case "howto": { const d = el("details","howto"); d.innerHTML = `<summary>${b.title}</summary><div class="body">${b.html}</div>`; return d; }
+    case "transcript":
     case "acc": { const d = el("details","acc"); d.innerHTML = `<summary>${b.title}</summary><div class="body">${b.html}</div>`; return d; }
     case "case": return caseBlock(b);
     // Interactive blocks sit on a shaded band, as in Rise.
@@ -4950,12 +4970,6 @@ function renderBlock(b, ctx, seg, n){
       return s;
     }
     // Accordion group: several short items in one box. The first item starts open, so learners see the pattern.
-    case "accs": {
-      const g = el("div","accg");
-      b.items.forEach((it,i) => { const d = el("details","acc"); if(i===0) d.open = true; d.innerHTML = `<summary>${it[0]}</summary><div class="body">${it[1]}</div>`; g.append(d); });
-      if(!b.hint) return g;
-      const w = el("div","stack"); w.append(el("p","tabhint",b.hint), g); return w;
-    }
     case "pq": {
       const practice = shade(pqBlock(b, ctx, seg));
       practice.dataset.listenPractice = "";
