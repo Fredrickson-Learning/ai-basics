@@ -84,7 +84,7 @@ Write the way a colleague talks a learner through the work. Every rule above sti
 
 ## Add a recording for Listen
 
-Listen plays a recorded voice for any Part that has an entry in `LISTEN_FILES` in `preview.html`. The browser voice reads every other Part. Emily decided on Dec 20, 2026 to record every Part in Lessons 1 to 5 in Clipchamp, one lesson at a time. Lesson 1 Parts 2 to 5 are recorded. Lesson 1 Part 1 opens with a narrated video and setup-list Parts are self-directed, so neither has a Listen button or needs a recording.
+Listen plays a recorded voice for any Part that has an entry in `LISTEN_FILES` in `preview.html`. The browser voice reads every other Part. Emily decided on Dec 20, 2026 to record every Part in Lessons 1 to 5 in Clipchamp, one lesson at a time. Lesson 1 Parts 2 to 5 and Lesson 2 Parts 1 to 7 are recorded. Lesson 1 Part 1 opens with a narrated video and setup-list Parts are self-directed, so neither has a Listen button or needs a recording.
 
 Record a lesson only after it is Content locked. A text change after a recording means recording that Part again. The repo is public, so its history keeps every copy of every file. Keep re-recording rare.
 
