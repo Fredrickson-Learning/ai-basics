@@ -2309,7 +2309,7 @@ const LESSONS = [
     {t:"sh", text:"How can I use different models for different steps?"},
     {t:"p", html:`You need a job aid that follows 20 style rules. Which step needs the larger model?`},
     {t:"table", head:["Step","Model","What to check"], rows:[["Draft the steps","Sonnet (everyday)","Can a new user follow each step?"],["Check all 20 rules at once","Opus (larger)","Did it flag steps with two actions or button names that need bold type?"]]},
-    {t:"p", html:`You can also split work between two apps. For example, Copilot, with a paid license, lists the decisions from a Teams meeting. Then Claude turns those decisions into a plan with owners and dates.`},
+    {t:"p", html:`You can also split work between two apps. For example, Copilot, with a paid license, lists the decisions, owners and dates from a Teams meeting. Then Claude turns that list into a project plan.`},
     {t:"note", html:`<ul class="list"><li>Check permissions before copying work into another app.</li><li>Keep Fredrickson and client information out of Gemini.</li></ul>`},
     {t:"sh", text:"How could I use this in my work?"},
     {t:"p", address:true, html:`Which step in your own work would you test with a smaller model first?`},
@@ -2376,10 +2376,10 @@ const LESSONS = [
     {t:"vis", layout:"pair", label:"Two different settings", items:[
       ["model","Change the model","Try a more capable model for subtle differences in tone or meaning.","warm"],
       ["thinking","Adjust thinking time","Give the same model more time to work through connected steps."]]},
-    {t:"p", html:`Two other problems need a different fix.`},
+    {t:"p", html:`Here’s what to try for two other problems.`},
     {t:"table", head:["What went wrong?","What should I try?"], rows:[
       ["The reply leaves out important information.","Check that the app can read the file or email that holds the information."],
-      ["The reply is accurate, but it takes too long or uses too much of your limit.","Lower the thinking time or try a smaller model."]]},
+      ["The reply is accurate, but it takes too long or uses too much of your usage limit.","Lower the thinking time or try a smaller model."]]},
     {t:"pq", title:"Practice: What would you try first?", intro:"Choose one change per situation, then compare the reasons. This practice is unscored.", items:[
       {q:"You ask Sonnet to make a client email warmer while keeping the deadline firm. You give it three examples that strike the right tone. In two drafts, the email either sounds stiff or makes the deadline seem optional. What would you test next?",
         choices:["Increase thinking time.","Try a more capable model.","Ask for an even warmer tone."], correct:1,
