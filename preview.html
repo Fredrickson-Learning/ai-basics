@@ -1855,24 +1855,6 @@ ul.list.l1-tips{padding-left:1.25em;gap:12px}
   .wrap-courses p{grid-column:1/-1}
 }
 /* Lesson 1, Part 3 */
-.l1-review{min-width:0}
-.l1-review [hidden]{display:none!important}
-.l1-review .l1-stage{display:grid;gap:14px;min-width:0}
-.l1-review .l1-stage h3{scroll-margin-top:110px;margin:0}
-.l1-review .l1-stage>button{justify-self:start;white-space:normal}
-.l1-review .l1-source{padding:0 16px 16px}
-.l1-review .l1-source ol,.l1-review .l1-source ul{padding-left:1.4em;margin:0}
-.l1-review .l1-source li+li,.l1-review .l1-source p+p{margin-top:8px}
-.l1-review .l1-prompt{padding:12px 16px;border-left:4px solid var(--brand);background:var(--sky)}
-.l1-review .l1-grid{width:100%;table-layout:fixed;border-collapse:collapse;line-height:1.35}
-.l1-review .l1-grid :is(th,td){padding:10px 6px;text-align:center;vertical-align:middle;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-.l1-review .l1-grid th:first-child{width:40%;text-align:left}
-.l1-review .l1-grid thead th{color:var(--brand-ink);background:var(--sky)}
-.l1-review .l1-grid td{font-weight:700}
-.l1-review .l1-grid td span{color:var(--good);margin-right:4px}
-.l1-review .l1-stage>.kc{box-shadow:none;border:0;padding:0;background:transparent}
-@media(max-width:480px){.l1-review.kc{padding:14px}.l1-review .l1-grid{font-size:14px}.l1-review .l1-grid td span{display:block}}
-.l1-review :focus-visible{outline:3px solid var(--brand-ink);outline-offset:3px}
 
 /* Shared course bands. Keep the reading column aligned with the orientation.
    The shell clips full-width waves at the outer edge of the page. */
@@ -2325,31 +2307,12 @@ const LESSONS = [
         ["Gemini Carbon","The hardest, longest problems and advanced coding, such as a budget forecast with several scenarios.","Only on AI Ultra. Google calls it its strongest model, so save it for the hardest work."]])}`}]},
     {t:"sh", text:"How do I compare two models?"},
     {t:"p", html:`Choose a familiar task that uses no client information. Which model gives you an accurate result with less time spent checking and fixing it?`},
-    {t:"modelReview",
-      method:[
+    {t:"modelSteps", steps:[
         ["Keep the task the same.","Start two new chats. Give each model the same prompt and files. Keep other settings the same when you can."],
         ["Check both replies.","Look for mistakes, missing details and unnecessary changes. Time how long you spend checking and fixing each reply."],
-        ["Try a few more examples.","Repeat the test on two or three similar tasks. If quality and review time are about the same, choose the smaller model to use less of your limit."]],
-      title:"Real-world example",
-      intro:"Dana has 26 job aids to check against a client’s writing rules. She tested the first one in two new chats, one with each model.",
-      prompt:"Find each place where the job aid breaks a rule. Name the rule and suggest a fix that keeps the original meaning.",
-      jobAid:{title:"Submit an expense report", steps:[
-        "You should begin by opening the Expenses menu.",
-        "Click New Report and enter the report name.",
-        "Select <b>Add expense</b>.",
-        "Enter the amount, date and business purpose of the expense in the appropriate fields provided on the form.",
-        "Upload your receipt.",
-        "Click Submit."], warning:"Warning: Once submitted, you cannot edit your report."},
-      rules:["Start each numbered step with an action verb.","Give one action per step.","Bold the names of buttons and menus.","Use “select” instead of “click.”","Place each warning before the action it applies to.","Use fewer than 15 words per step."],
-      results:[["Problems found","5 of 5","5 of 5"],["Problems fixed","5 of 5","5 of 5"],["Unnecessary changes","None","None"]],
-      replyIntro:"Step 4 had more than 15 words. Both models shortened it without losing any required details.",
-      replies:[
-        {name:"Smaller model", model:"Claude Haiku 5.5", fix:"Enter the amount, date and business purpose."},
-        {name:"Larger model", model:"Claude Sonnet 5.5", fix:"Enter the amount, date and business purpose of the expense."}],
-      q:{q:"Both models fixed all five problems. Dana has 25 job aids left. What should she do next?",
-        choices:["Use the smaller model for the rest.","Use the larger model for the rest.","Test both on a few more job aids."], correct:2,
-        others:["The smaller model uses less of Dana’s limit, but she’s tried it on only one job aid.","The larger model didn’t catch anything the smaller one missed.",null],
-        right:"Correct. One job aid can’t tell Dana how the models will handle different writing problems. She should try both models on two or three different job aids and time how long each reply takes to check and fix."}},
+        ["Try a few more examples.","Repeat the test on two or three similar tasks. If quality and review time are about the same, choose the smaller model to use less of your limit."]]},
+    {t:"sh", text:"How could you use this in your work?"},
+    {t:"p", address:true, html:`Think of a task you regularly give AI. What would you look for in a response to decide whether a smaller model could handle it just as well?`},
     {t:"sh", text:"Split one piece of work across models"},
     {t:"p", html:`So far, you chose one model for a task. A larger piece of work often has steps that need different strengths. You can give each step to the app or the model that does that step best.`},
     {t:"p", html:`Here are four pieces of work, each split into steps. Three use different apps. The job aid uses two models in one app.<ul class="list"><li><b>A short video:</b> The Claude app writes the script, and the ChatGPT app makes the pictures. The Gemini app turns the pictures into a video clip. Use Gemini only when the video holds no Fredrickson or client information.</li><li><b>A job aid:</b> In the Claude app, the Sonnet model drafts the steps. Then the Opus model, also in Claude, checks the draft against all 20 rules in the style guide. Three of the rules are “Start each step with a verb,” “Put one action in each step” and “Bold each button name.” Opus returns three flags: step 2 starts with “You should,” step 5 has two actions and step 7 doesn’t bold <b>Save</b>. Checking many rules at once is the hard step, so it gets the larger model. Drafting is simpler work, so the smaller model does it well.</li><li><b>A plan from a meeting:</b> The Copilot app, with a license, lists the decisions from the Teams meeting. The Claude app turns the decisions into a plan with owners and dates.</li><li><b>A market briefing:</b> The ChatGPT app, in its Work mode, searches the web for news about three competitors. The Claude app turns the findings into a two-page briefing.</li></ul>`},
@@ -5131,11 +5094,7 @@ function renderBlock(b, ctx, seg, n){
       d.append(el("summary",null,b.title),body);
       return d;
     }
-    case "modelReview": {
-      const section = document.createDocumentFragment();
-      section.append(lessonOneSteps(b.method), shade(lessonOneModelReview(b)));
-      return section;
-    }
+    case "modelSteps": return lessonOneSteps(b.steps);
     case "taskPlan": return shade(lessonOnePlan(b,ctx,seg));
     case "split": return shade(splitBlock(b, ctx, seg));
     case "sim": return shade(simBlock(b, ctx, seg));
@@ -5568,47 +5527,6 @@ function lessonOneSteps(rows){
     list.append(item);
   });
   return list;
-}
-
-function lessonOneModelReview(b){
-  const w = el("div","kc l1-review");
-  const setup = el("div","l1-stage"), results = el("div","l1-stage");
-  const start = el("h3",null,b.title), end = el("h3",null,"What did the two models find?");
-  start.tabIndex = end.tabIndex = -1;
-  function disclosure(label,html){
-    const d = el("details","acc");
-    d.append(el("summary",null,label),el("div","l1-source",html));
-    return d;
-  }
-  const items = rows => rows.map(row => `<li>${row}</li>`).join("");
-  const show = el("button","btn","Compare the results"), back = el("button","btn ghost","Review Dana’s test");
-  show.type = back.type = "button";
-  setup.append(start,el("p",null,b.intro),el("p","l1-prompt",`<b>Same prompt for both models</b><br>“${b.prompt}”`),
-    disclosure("View the job aid",`<p><b>${b.jobAid.title}</b></p><ol>${items(b.jobAid.steps)}</ol><p>${b.jobAid.warning}</p>`),
-    disclosure("View the client’s writing rules",`<ul>${items(b.rules)}</ul>`),show);
-  const table = el("table","l1-grid");
-  table.innerHTML = `<caption class="vh">Results for the first job aid</caption>
-    <thead><tr><th scope="col">First job aid</th>${b.replies.map(r=>`<th scope="col">${r.name}</th>`).join("")}</tr></thead>
-    <tbody>${b.results.map(([label,...values])=>`<tr><th scope="row">${label}</th>${values.map(v=>`<td><span aria-hidden="true">✓</span>${v}</td>`).join("")}</tr>`).join("")}</tbody>`;
-  results.append(end,table,disclosure("Compare one suggested fix",`<p>${b.replyIntro}</p>
-    <p><b>Original step 4</b><br>${b.jobAid.steps[3]}</p>${b.replies.map(r=>`<p><b>${r.name} (${r.model})</b><br>${r.fix}</p>`).join("")}<p>We tested each model three times on this job aid in December 2026. Both fixed all five problems every time.</p>`));
-  practiceQ(b.q, results, () => {});
-  results.lastElementChild.querySelector(".eyebrow").textContent = "Practice · Ungraded";
-  results.append(back);
-  results.hidden = true;
-  function changeStage(compare){
-    const previous = compare ? setup : results;
-    previous.querySelectorAll("details").forEach(d=>d.open=false);
-    setup.hidden = compare;
-    results.hidden = !compare;
-    const title = compare ? end : start;
-    title.focus({preventScroll:true});
-    title.scrollIntoView({block:"start"});
-  }
-  show.addEventListener("click",()=>changeStage(true));
-  back.addEventListener("click",()=>changeStage(false));
-  w.append(setup,results);
-  return w;
 }
 
 function lessonOnePlan(b,ctx,seg){
