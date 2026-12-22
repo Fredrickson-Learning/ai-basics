@@ -1617,9 +1617,6 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 /* Listen (Dec 20, 2026, Emily, queue item 44). A plain "Listen" button sits under the part title: a play icon in a circle, then the word.
    Once it starts, the button turns into a white player bar. The bar moves to the bottom of the screen when its place scrolls under the top bar. */
 .lesson-spacing.seg > h2 + .listen{margin-top:calc(6px - var(--block-gap))}
-/* "Add to your setup list" parts keep the title inside the shaded band. The band has no row gap, so the title's 24px bottom margin and the missing space under Listen are set here to match the other parts: 6px above the button, 12px below. */
-.lesson-spacing > .ishade > h2 + .listen{margin-top:calc(6px - 24px)} /* 24px is the title's bottom margin, set in ".ishade > h2" */
-.lesson-spacing > .ishade > .listen + *{margin-top:var(--heading-gap)}
 .listen{position:relative;z-index:5;display:flex;align-items:center;min-height:44px}
 .listen.docked{z-index:22}
 .listen-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 8px 0 0;border:0;border-radius:8px;background:none;color:var(--link);font:600 15px/1.2 var(--font-head);cursor:pointer}
@@ -2344,16 +2341,21 @@ const LESSONS = [
 </g></g></svg>`},
     {t:"html", html:`<p>Adjusting thinking changes two things:</p><ul class="list"><li><b>Response time:</b> More thinking makes the reply take longer, from several seconds to a few minutes.</li><li><b>Accuracy:</b> More thinking often helps on difficult tasks, but it doesn’t guarantee a right answer. More thinking can’t add facts. It can only help the model break down what it already knows.</li></ul>`},
     {t:"sh", text:"Find the thinking setting in your app"},
-    {t:"p", html:`Find where to set the thinking level in each app:`},
+    {t:"p", html:`Each app has its own names for thinking levels.`},
     {t:"tabs", hint:"Select an app to see where to set thinking time.", tabs:[
       {title:"Copilot", html:`<p>In Chat, choose Auto, Quick response or Think deeper.</p><p>In Copilot Cowork, <b>reasoning effort</b> offers Light, Medium, High, Extra High or Max.</p>`},
       {title:"ChatGPT", html:`<p>In ChatGPT, the message box has a thinking level that you choose separately from the model. The levels you see depend on the model and your plan, and can include Instant, Light, Medium and higher levels.</p>`},
       {title:"Claude", html:`<p>All four models can think before they answer, and each decides how much. <b>Effort</b> steers that choice: Low, Medium, High, Extra high or Max.</p><p>Each Claude model marks one effort level as Default in the menu. Start with that one.</p>`},
       {title:"Gemini", html:`<p>When you pick a model by hand, you can choose a <b>thinking</b> level: Low, Medium or High. Low is the default. Who can pick by hand depends on your plan or license.</p><p>With Auto on, Gemini chooses the model and the thinking level for you.</p>`}]},
+    {t:"sh", text:"How do I choose a thinking level?"},
+    {t:"p", html:`Consider how many requirements the AI needs to meet at the same time. Even a short task, like writing a course description that fits a 150-character limit, can require more thinking time than summarizing a long document.`},
     {t:"table", head:["The task","What to choose"], rows:[
       ["A short email, a quick rewrite or one simple step repeated many times","Less thinking"],
       ["A summary of one file or a first draft","The app’s default"],
       ["An exact length or count, exact math, or checking a draft against a contract","More thinking. For exact math, also ask the app to run code if it can, as Lesson 2 shows. When a count matters, count it yourself."]]},
+    {t:"sh", text:"What difference does thinking time make?"},
+    {t:"p", html:`In the sample app, you’ll try two tasks with the same model. You’ll ask it to split names into two columns and write a course description in 150 characters or less.`},
+    {t:"p", html:`Select <b>Start</b>. For each task, change the thinking level and compare the replies. When does the extra time improve the result?`},
     {t:"sim", prompt:"Try each task in the sample app. Every reply is real: we sent each task to Claude’s Haiku, a small model, on three thinking levels: Low, Medium and High. Claude calls this setting effort. The model stays the same. Change how long it thinks, and the app answers again.",
       key:"Each app has its own names for its thinking levels. The tabs above list them. In this sample app, less thinking is Low and more thinking is High.",
       settings:[["Less thinking","Low"],["Default","Medium"],["More thinking","High"]], start:1,
@@ -2370,7 +2372,6 @@ const LESSONS = [
             ["Thought for 7 seconds", `<p>Learn the SBI model for giving feedback that lands. Practice in a one-on-one, work through three scenarios, and plan your follow-up. For new managers.</p>`, "Exactly 150 characters. The model counted, then trimmed until the description fit.", "good"],
             ["Thought for 7 seconds", `<p>Give feedback that lands. In 45 minutes, learn the SBI model, how to deliver feedback in a one-on-one, and how to follow up. Practice three scenarios.</p>`, "Also exactly 150 characters. More thinking gave the same result as the default here.", "ok"]],
           why:"On Low, Haiku answered without thinking and ran over the limit. On Medium and High, Haiku thought for 7 seconds, counted and trimmed, and hit 150 exactly. Fitting an exact limit means counting, and thinking time gives the model time to count. In Part 3, a larger model fixed the same task."}]},
-    {t:"p", html:`Judge a task by how many things the AI has to weigh at once, not by how long it is.`},
     {t:"sh", text:"Let the AI help you choose"},
     {t:"p", html:`Use any of these four ways to choose the model and the thinking setting. The first three work in every app.`},
     {t:"table", head:["Way","What to do"], rows:[
@@ -2538,7 +2539,7 @@ const LESSONS = [
     {t:"p",html:`Use custom instructions for your usual preferences. In ChatGPT, project instructions take priority over your general custom instructions inside that project.`},
     {t:"acc",title:"What about memory?",html:`<p>With memory enabled, the app may bring details from earlier chats into a new one. It might remember that you’re an instructional designer or that you prefer tables.</p><p>For an important rule, write it where it belongs and check that the AI followed it.</p>`},
     {t:"sh",text:"What changes when I save a direction?"},
-    {t:"sim",prompt:"Try the same direction in a prompt and in custom instructions. Watch what happens in the second chat.",unit:"Rule",label:"Put the rule in",newChat:"New chat, different task",
+    {t:"sim",prompt:"Select Start to try the same rule in a prompt and in custom instructions. Which version carries over to a new chat?",unit:"Rule",label:"Put the rule in",newChat:"New chat, different task",
       settings:[["Prompt"],["Custom instructions"]], start:0, ruleIn:1, quickDemo:true,
       bestLabel:"Best place for this rule",
       tasks:[
@@ -2585,7 +2586,7 @@ const LESSONS = [
       <dt>Done</dt><dd>The summary and module list are drafted.</dd>
       <dt>Next</dt><dd>Write the budget section.</dd></dl></figure>
       <p>At the end of each session, update the decisions, progress and next steps. Check the changes and replace the old project file.</p>`},
-    {t:"branch",title:"Help Dana fix a client’s terminology",intro:"Choose what Dana does and see how it affects her drafts.",start:"start",nodes:{
+    {t:"branch",title:"Help Dana fix a client’s terminology",intro:"Dana’s draft uses the wrong term for the client’s staff. Help her fix it and keep the right term in future drafts.",start:"start",nodes:{
       start:{say:"Dana is drafting a proposal in her work account with Acme’s approval. Early in a long Claude chat, she explained that Acme calls its staff “associates.” The latest draft says “employees.”",q:"What would you try first?",choices:[["Repeat the rule and ask for a revision","repeat"],["Start a new chat with a checked handoff note","fresh"],["Switch models and send the same request","model"]]},
       repeat:{say:"That fixes the current draft. Dana checks the wording and moves on. Several drafts later, “employees” appears again.",q:"Dana has two more weeks of work across several chats. How can she carry the rule forward?",choices:[["Prepare a handoff note and check it against Acme’s rules","fresh"],["Save the rule in custom instructions for all work","ci"]]},
       model:{end:true,ok:false,say:"The new draft reads smoothly but still says “employees.”",title:"The client’s wording is still missing.",debrief:"Switching models doesn’t tell the AI which term Acme approved. Repeat the rule for this draft or include it in a checked handoff note for a fresh chat."},
@@ -2598,7 +2599,7 @@ const LESSONS = [
     {t:"h",text:"Part 4. How do I explain what I need?",why:""},
     {t:"p",html:`Dana has saved Acme’s standing instructions. Now she needs feedback on one storyboard. What does she still need to tell the AI?`},
     {t:"sh",text:"How does Dana improve her prompt?"},
-    {t:"p",html:`Dana starts with a general request. See how she rewrites the first sentence, then adds details one step at a time. When you write your own prompt, you can skip details your chat or project already covers.`},
+    {t:"p",html:`Dana starts with a general request. Select <b>See Dana’s first revision</b>, then follow along to see what each detail adds. When you write your own prompt, you can skip details your chat or project already covers.`},
     {t:"buildPrompt",base:"Review this storyboard and suggest improvements.",steps:[
       ["Task","Review the attached storyboard for Acme’s expense approval course.","What do I want reviewed? Dana replaces her first sentence with one that names the course and points to the attached draft."],
       ["Audience","The learners are new managers approving expenses for the first time.","Who is the course for? Dana adds the audience. New managers may need steps that experienced managers take for granted."],
@@ -2614,7 +2615,8 @@ const LESSONS = [
       ["Use our format.","Use three headings: Goal, Steps and Check."]]},
     {t:"p",html:`<b>2. Break long tasks into smaller pieces.</b> Ask for one section at a time. Check the first section against your directions before asking for the next.`},
     {t:"p",html:`<b>3. Check the result against your directions.</b> You can ask the AI to flag anything it missed. Then check the draft yourself. If the client requires exact wording, compare the draft with the approved text before you share it.`},
-    {t:"sh",text:"Try a different task"},
+    {t:"sh",text:"How would you write the prompt?"},
+    {t:"p",html:`Use what you learned from Dana’s revisions to write a prompt for a workshop agenda. Then compare your prompt with a model answer.`},
     {t:"write",eyebrow:"Practice",unit:"prompt",rows:6,q:"An HR lead needs to approve a 90-minute workshop where new managers practice giving feedback. You’ve attached last year’s agenda. Write a prompt for a new agenda that keeps the role-play and shows the timing and materials for each activity.",model:"Draft a 90-minute feedback workshop agenda for new managers to practice giving feedback. The HR lead will review it for approval. Use last year’s attached agenda as a starting point and keep the role-play. Give me a table with each activity, its duration and the materials needed. Check that the times add up to 90 minutes.",checks:["Did you say what the managers should practice and who will approve the agenda?","Did you name the attached agenda and specify what to keep?","Did you include the time limit and ask for timing and materials for each activity?"]},
     {t:"statement",text:"Give the AI enough detail to do the task and enough direction to produce something you can use."},
     {t:"gate"},
@@ -2625,7 +2627,7 @@ const LESSONS = [
       {title:"Upload to a chat",html:`<p><b>One review.</b> Dana attaches the storyboard to the chat where she asks for feedback. She checks the file name and version before she sends the prompt.</p><p>If she revises the storyboard, she attaches the new draft and names it in her next request.</p>`},
       {title:"Save in a project",html:`<p><b>Several related chats.</b> Dana uploads Acme’s brand guide to the course project. She can refer to it in a separate chat for each lesson.</p><p>She keeps only the approved guide in the project so older versions won’t conflict with it.</p>`}]},
     {t:"acc",title:"What do different apps call a project?",html:`<p>In Claude and ChatGPT, look for <b>Projects</b>. In Copilot, you may see <b>Projects</b>, <b>Workspaces</b> or <b>Notebooks</b>. In Gemini, look for <b>Notebooks</b>. Check how your app handles files and updates before relying on a saved copy.</p>`},
-    {t:"pq",title:"What if the original changes?",items:[
+    {t:"pq",title:"What if the original changes?",intro:"Dana’s client updated a file she already uploaded. Decide how Dana can make sure the AI uses the latest version.",items:[
       {q:"Dana uploaded Acme’s brand guide to her project last month. Acme just revised the original in SharePoint. Before Dana asks AI to check the storyboard against the new guide, what should she do?",choices:["Start a new chat in the same project.","Replace the project copy and check its version date.","Ask AI to use the latest guide in the project."],correct:1,others:["A new chat still has the old project copy.",null,"The latest copy in the project is still last month’s guide."],right:"The upload is a separate copy. Replacing it gives Dana the revised standards for her review.",wrong:"Changes in SharePoint don’t update an uploaded copy. Replace the old guide and check its date."}]},
     {t:"acc",title:"What if the reply leaves out a detail from my file?",html:`<p>The draft uses an old client term. The AI may have used an outdated guide or missed the relevant passage, especially if the page is a scan.</p><p><b>Try this first.</b> Check the file version. Ask the AI to quote the naming rule and identify the page. Compare both with the original. If the passage is missing or wrong, paste the approved wording into your prompt and check the revised draft.</p>`},
     {t:"frd", kind:"job", html:`${a(L.directions,"Get AI to Follow Your Directions")} shows how to set up projects in Claude, ChatGPT and Copilot.`},
@@ -2647,7 +2649,7 @@ const LESSONS = [
       ["After an edit","Upload the new copy.","Replace the uploaded copy.","Check that the update has synced."],
       ["Can AI change the original?","No","No","Only with edit permissions"],
       ["When to use it","One task","Several related chats","Information that changes often"]]},
-    {t:"sort",goal:"Which option fits each task?",prompt:"Choose the option that fits each task. Assume you have approval to use these materials. Drag a card or select a pile.",piles:["Upload to a chat","Project","Connector"],cards:[
+    {t:"sort",goal:"Which option fits each task?",prompt:"Decide whether to upload a file to a chat, save it in a project or use a connector. Assume you have approval to use these materials. Drag a card or select a pile.",piles:["Upload to a chat","Project","Connector"],cards:[
       ["Summarize a PDF once for tomorrow’s meeting.",0,"Attach the PDF to that conversation."],
       ["Use the same approved learning objectives in separate chats for six lessons.",1,"Save one copy in the course project for all six chats."],
       ["Find an opening on your current Outlook calendar without exporting it.",2,"An approved Outlook connection can look up current availability."],
@@ -2768,7 +2770,7 @@ const LESSONS = [
     {"t":"p","html":"Your brief tells the agent what it <b>should</b> do. The permissions you give it determine what it <b>can</b> do."},
     {"t":"p","html":"For example, telling an agent to use only the Week 46 folder doesn’t prevent it from opening other folders it already has permission to access."},
     {"t":"p","html":"Before you start, check which files, folders and apps the agent can access. Where possible, restrict its access to what the task requires."},
-    {"t":"pq","title":"Choose what the agent can change","items":[{"practiceScenario":"You need to rename 30 project files using a new naming convention. The agent has access to the entire client drive. You need to keep the original files unchanged.","q":"How should you set up the task so the agent can rename the files without changing the originals?","choices":["Give the agent a list of the 30 files and instruct it to create renamed copies in a new folder.","Place copies in a working folder and restrict the agent’s file access to that folder.","Ask the agent to show you its proposed changes and wait for your approval before renaming the files."],"correct":1,"others":["The agent may follow your instructions, but it still has permission to change the originals.",null,"Reviewing proposed changes helps you catch mistakes, but the agent still has access to the original files."],"right":"Put copies in a working folder and limit the agent’s access to that folder. This keeps the originals out of reach. Ask the agent to show you the proposed names. Check for errors and duplicates before you approve the changes to the copies.","wrong":"The agent still has access to the originals. Put copies in a working folder and limit the agent’s access to that folder. Ask the agent to show you the proposed names. Check for errors and duplicates before you approve the changes to the copies."}]},
+    {"t":"pq","title":"Choose what the agent can change","intro":"Choose a setup that lets the agent rename files while protecting the originals.","items":[{"practiceScenario":"You need to rename 30 project files using a new naming convention. The agent has access to the entire client drive. You need to keep the original files unchanged.","q":"How should you set up the task so the agent can rename the files without changing the originals?","choices":["Give the agent a list of the 30 files and instruct it to create renamed copies in a new folder.","Place copies in a working folder and restrict the agent’s file access to that folder.","Ask the agent to show you its proposed changes and wait for your approval before renaming the files."],"correct":1,"others":["The agent may follow your instructions, but it still has permission to change the originals.",null,"Reviewing proposed changes helps you catch mistakes, but the agent still has access to the original files."],"right":"Put copies in a working folder and limit the agent’s access to that folder. This keeps the originals out of reach. Ask the agent to show you the proposed names. Check for errors and duplicates before you approve the changes to the copies.","wrong":"The agent still has access to the originals. Put copies in a working folder and limit the agent’s access to that folder. Ask the agent to show you the proposed names. Check for errors and duplicates before you approve the changes to the copies."}]},
     {"t":"sh","text":"Why should I test a small sample first?"},
     {"t":"p","html":"For larger tasks, try a small sample first. For example, ask the agent to rename three files before giving it all 30. This gives you a chance to catch misunderstandings early and can help conserve your usage limit."},
     {t:"frd",kind:"job",html:`${a(L.limits,"Make Your AI Usage Limits Last Longer")} shows other ways to save usage.`},
@@ -2796,7 +2798,7 @@ const LESSONS = [
     {t:"html", html:`<ul class="list"><li><b>Action.</b> What is the agent about to do?</li><li><b>Information.</b> Which files or data will it use?</li><li><b>Destination.</b> Where will the information go, and who will have access?</li></ul>`},
     {t:"p", html:`If the request goes beyond your brief, deny it. You can always decide later whether to authorize the additional action.`},
     {t:"p", html:`Some actions can happen without an approval prompt. Check the agent’s permissions before you begin.`},
-    {t:"branch", guided:true, title:"Help Dana research vendors", intro:"Dana is preparing a presentation for Acme’s leadership team. She asks an agent to create a table comparing the features and published prices of three learning platforms.", start:"start", nodes:{
+    {t:"branch", guided:true, title:"Help Dana research vendors", intro:"Dana is preparing a presentation for Acme’s leadership team. She asks an agent to create a table comparing the features and published prices of three learning platforms. Decide what the agent can access and when Dana should step in.", start:"start", nodes:{
       start:{say:"Acme’s project folder contains the platform list, interview transcripts, a training needs analysis and a confidential budget. The agent can already browse public websites.",q:"1. How should Dana set up the task?",choices:[
         ["Give the agent access to the Acme folder and ask it to use only the platform list.","brief"],
         ["Copy the three platform names into the brief and give the agent an empty working folder.","limited"],
@@ -2895,7 +2897,7 @@ const LESSONS = [
     {"t":"acc","title":"See the draft and check the result","html":"<p><b>Progress</b><br>12 people signed up for the pilot.</p><p><b>Decisions</b><br>The team extended the pilot by one week.</p><p><b>Next steps</b><br>Update the facilitator guide by Tuesday. <b>Owner needed.</b></p><p>The skill groups an update under Progress, Decisions and Next steps and flags any next step that has no owner. The draft does both. Now check the facts against the notes. For example, 12 people signed up. We don’t know how many attended.</p>"},
     {t:"appPractice",html:`
       <h3>Try the Clear copy skill</h3>
-      <p>The ${a("https://sable-gateway-51d.notion.site/Clear-copy-417417ee1e9b81ab843dd325d051d182?pvs=25","Clear copy")} skill shortens sentences and removes unnecessary words. Try it with this fictional project update.</p>
+      <p>The ${a("https://sable-gateway-51d.notion.site/Clear-copy-417417ee1e9b81ab843dd325d051d182?pvs=25","Clear copy")} skill shortens sentences and removes unnecessary words. Try it on the fictional update below. Check whether the shorter version keeps the approval requirement and the deadline.</p>
       <ol class="list ci-steps">
         <li><b>Open your approved AI app.</b>
           <p>Select the Clear copy skill if it’s available. If you don’t have access, skip to Step 3.</p>
@@ -2975,7 +2977,7 @@ const LESSONS = [
       [`Any of those apps in <b>your own account</b>`,"No. The policy does not approve your own accounts for client content."],
       [`An AI tool that is <b>not approved</b>`,"Not yet. Part 4 shows how to ask for a new tool."]]},
     {t:"note", html:`<b>Easy to mix up.</b> A work email does not make an account a work account. Ask two questions: who set up the account, and does a company contract cover it?`},
-    {t:"sort", praiseByName:true, goal:"Practice using the rule on choices you will meet at work.", prompt:"Drag each choice to the pile it fits, or select a pile.", piles:["Follows the rule","Breaks the rule"],
+    {t:"sort", praiseByName:true, goal:"For each example, decide whether the person is using an approved app with a work account.", prompt:"Drag each choice to the pile it fits, or select a pile.", piles:["Follows the rule","Breaks the rule"],
       cards:[["You sign in to ChatGPT with your work account and add notes from a client call. The client gave permission.",0,"You used an approved app in your work account, and the client gave permission."],
         ["You use Claude in your own paid account to summarize a client’s report.",1,"Your own account is not approved for client content."],
         ["You try a new AI note-taking tool that a friend recommended, on a client project.",1,"The tool is not approved. Part 4 shows how to ask for a new tool."],
@@ -3014,7 +3016,7 @@ const LESSONS = [
     {t:"note", html:`<b>Filled in for one project.</b> Dana built an eLearning course on new-hire onboarding for Acme. She used AI for research and for first drafts, and she added no Acme content. She kept the opening line, two of the four bullets and the last line.<br><br>“Generative AI was used as part of the process of creating this eLearning course, in the following ways:<ul class="list"><li>Gathering and summarizing non-copyrighted data about new-hire onboarding</li><li>Initial drafts of outlines, quiz questions and scenarios for ideation purposes</li></ul>No proprietary content was used in these processes.”`},
     {t:"frd",kind:"kb",html:`The ${a(L.kb,"AI Knowledge Base")} links to Fredrickson’s <b>AI Policy and Guidelines</b> for client permission requirements and sample disclosure wording.`},
     {t:"note", html:`[unconfirmed, needs content: where the wording goes, such as the email that sends the deliverable, the deliverable itself or the handoff document.]`},
-    {t:"branch", title:"You’re Dana again: follow the rules on a client project", intro:"This story is made up. You make Dana’s choices, and each choice changes what happens.", start:"start", nodes:{
+    {t:"branch", title:"You’re Dana again: follow the rules on a client project", intro:"In this fictional project, decide when Dana needs permission to use AI and what she should tell the client. Your choices change what happens.", start:"start", nodes:{
       start:{say:"Acme’s project has started, and Dana has notes from the kickoff call. She wants a first draft of the project outline. A colleague says a new AI tool turns call notes into an outline in seconds.", q:"You’re Dana. Where do you draft the outline?",
         choices:[["In the new tool my colleague recommends","newtool"],["In Claude, in my Fredrickson work account","work"]]},
       work:{say:"Dana opens Claude in her work account, with the kickoff notes ready to paste.", q:"What do you do next?",
@@ -3041,7 +3043,7 @@ const LESSONS = [
     {t:"p", html:`So far, you’ve worked with tools Fredrickson has already approved. What happens when you discover a new tool that could help you do your job?`},
     {t:"sh", text:"What does the approval process involve?"},
     {t:"p", html:`The policy calls this process <b>AI License Management</b>. Luke, the Technology Manager, reviews and approves each AI tool.`},
-    {t:"process", intro:"Follow four steps, in order.", steps:[
+    {t:"process", intro:"Select Start to follow a new AI tool through the four approval steps. Look for what you can check yourself and when to involve Luke.", steps:[
       ["Check the tool’s website","Spend 15 minutes or less. Check that the tool is legitimate and safe, stores data in a secure place, does not use your data to train its model, and does not share your data outside that secure place."],
       ["Test the tool with safe information","If the tool passes, you may test it. Use only information that is unrelated to any confidential Fredrickson data or client data."],
       ["Ask Luke for a full review","Luke reviews the tool and decides how you may use it."],
@@ -3059,7 +3061,7 @@ const LESSONS = [
       ["Full use","Use it with confidential data. Client data still needs the client’s permission."],
       ["Limited use","Use it for ideas, organizing and automation, with no confidential data."],
       ["No use","Do not use the tool for work."]]},
-    {t:"pq", title:"Practice: use a tool at its approval level", intro:"Choose the one task that fits. This question does not count toward your score.", items:[
+    {t:"pq", title:"Practice: use a tool at its approval level", intro:"Use the approval levels above to decide which task Luke’s approval covers. This question does not count toward your score.", items:[
       {q:"Luke approved a new AI whiteboard tool for Limited use. Which task may you do with the tool?", choices:["List possible topics for a public workshop on giving feedback","Organize the notes from Fredrickson’s pricing meeting into a table","Summarize a client’s kickoff call, after the client gives permission"], correct:0,
         others:[null, "Fredrickson’s confidential pricing is now in a tool that allows no confidential data. Organizing alone would fit Limited use.", "The client’s confidential call is now in a tool that allows no confidential data. The client’s permission doesn’t change the tool’s approval level."],
         right:"Correct. Workshop topics hold no confidential data, so they fit Limited use.", wrong:"Not quite. Limited use allows no confidential data. Workshop topics are the only task here with none."}]},
@@ -3806,7 +3808,8 @@ function renderLesson(n){
       if(h2){ h2.textContent = ""; h2.append(el("span","vh",`Part ${pm[1]}. `), document.createTextNode(pm[2]));
         // Lesson 1 opens with a narrated video that has its own playback controls.
         const hasIntroVideo = n === 0 && pm[1] === "1";
-        if(LISTEN_OK && !hasIntroVideo) h2.after(listenSlot(s, listenRecording(listenPart(n, blocks))));
+        const part = LISTEN_OK && !hasIntroVideo && listenPart(n, blocks);
+        if(part) h2.after(listenSlot(s, listenRecording(part)));
       }
     } else if(ownH?.text.startsWith("Knowledge Check: ")){
       const title = s.querySelector("h2");
@@ -4358,7 +4361,7 @@ const LISTEN_RATES = [[0.75,"0.75"],[1,"Normal"],[1.25,"1.25"],[1.5,"1.5"]];
    A Part with a recording plays the file: play and pause, a progress line in seconds, and speed. There is no skip button, because the progress line does that job (Emily, Dec 20, 2026).
    A Part with tabs has one recording, whatever tab is open. Every other Part is read by the browser voice.
    Each entry is keyed "l<lesson>-p<part>" and holds the Part's fingerprint when it was recorded and the file's path, such as
-     "l2-p8": {fp:"0123abcd", src:"audio/lesson-2-part-8.m4a"},
+     "l2-p1": {fp:"0123abcd", src:"audio/lesson-2-part-1.m4a"},
    A recording plays only while the fingerprint still matches the Part, so a file never plays words that changed after it was made. A missing or broken file falls back to the browser voice too.
    To add one, follow CLAUDE.md, "Add a recording for Listen". */
 const LISTEN_FILES = {
@@ -4366,7 +4369,6 @@ const LISTEN_FILES = {
   "l1-p3": {fp:"dc20dded", src:"audio/lesson-1-part-3.mp3?v=77071e53"},
   "l1-p4": {fp:"cc462b2a", src:"audio/lesson-1-part-4.mp3", endAtPractice:true},
   "l1-p5": {fp:"6ec07ba1", src:"audio/lesson-1-part-5.mp3", endAtPractice:true},
-  "l1-p6": {fp:"dccbcef7", src:"audio/lesson-1-part-6.mp3"},
 };
 const LISTEN_MAX_MB = 50; // one file: GitHub warns about a file over 50 MB and refuses one over 100 MB
 const LISTEN_BUDGET_MB = 250; // all recordings together: room to record the course and redo it once, far under the 1 GB that GitHub Pages allows for the site
@@ -4378,6 +4380,8 @@ function lessonSegs(ls){ const segs = [[]]; ls.blocks.forEach(b => { if(b.t === 
 // The Part that a section's blocks hold: its key in LISTEN_FILES, its name and its fingerprint. null for a section with no "Part N." heading, such as a Knowledge Check.
 // The fingerprint covers the Part's whole lesson data, not only what is on screen, so every tab, step and closed accordion counts, whichever one the learner has open.
 function listenPart(n, blocks){
+  // Setup-list activities are self-directed and have no Listen control or recording.
+  if(blocks.some(b => b.t === "ci")) return null;
   const h = blocks.find(b => b.t === "h"), m = h && h.text.match(/^Part (\d+)\. /);
   return m ? {key:`l${n + 1}-p${m[1]}`, name:`Lesson ${n + 1} Part ${m[1]}`, fp:listenFp(JSON.stringify(blocks))} : null;
 }
