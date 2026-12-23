@@ -1947,7 +1947,10 @@ body.in-lesson .course-bands .hero::after{background-image:url("data:image/svg+x
 #name-welcome form{max-width:430px;min-width:0}
 #name-welcome:not([hidden]){grid-template-columns:minmax(0,430px) minmax(0,400px);align-items:center;gap:24px}
 #name-welcome .welcome-art{position:relative;width:100%;max-width:360px;justify-self:center}
-.welcome-art canvas{display:block;width:100%;height:auto}
+.welcome-art canvas{
+  display:block;width:100%;height:auto;
+  background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 288'%3E%3Cpath fill='%23FFE7B2' d='M18 174C16 111 69 71 130 82C180 91 208 42 258 53C311 65 351 117 342 175C330 245 256 287 176 287C95 287 20 243 18 174Z'/%3E%3C/svg%3E")
+}
 .welcome-art button{position:absolute;border:0;border-radius:50%;cursor:pointer;color:var(--brand);background:var(--mint);bottom:0;right:0;margin:0;width:32px;height:32px;padding:0;font-size:15px}
 @media(max-width:760px){
   #name-welcome:not([hidden]){grid-template-columns:minmax(0,430px);gap:16px;padding-block:20px}
@@ -6558,7 +6561,7 @@ function createWelcomeArt(){
   nameScreen.append(art);
 
   // Ten columns of transparent frames sampled at 12 fps. Wave once, then
-  // play the head turns in both directions without jumping back to the wave.
+  // loop just the forward-facing part of the greeting.
   const frames = new Image();
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const compact = matchMedia("(max-width:760px) and (max-height:550px)");
@@ -6568,10 +6571,17 @@ function createWelcomeArt(){
     context.drawImage(frames, (frame % 10) * 360, Math.floor(frame / 10) * 288,
       360, 288, 0, 0, 360, 288);
   }
+  // Keep the slight head tilt and blink. His eyes turn away after frame 50.
+  let hold = 0;
   function advance(){
-    if(frame === 89) direction = -1;
-    if(frame === 45) direction = 1;
+    if(hold > 0){ hold--; return; }
+    if(frame === 50) direction = -1;
+    if(frame === 38) direction = 1;
     frame += direction;
+    // Slow the small movements between blinks, keeping the wave and blink at full speed.
+    if(frame === 38) hold = 5;
+    else if(frame === 45) hold = direction === 1 ? 8 : 3;
+    else if(frame > 38 && frame < 47) hold = 1;
     draw();
   }
   function sync(){
@@ -6580,6 +6590,7 @@ function createWelcomeArt(){
     pause.hidden = reduced.matches || !motionOn;
     if(pause.hidden){
       frame = 45;
+      hold = 0;
       direction = 1;
     }
     draw();
