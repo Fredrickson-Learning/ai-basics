@@ -2036,6 +2036,7 @@ p.lesson-scene img{display:block;width:100%;max-width:440px;height:auto;justify-
 // Change this date whenever the course content changes.
 const UPDATED = "December 22, 2026";
 const L = {
+  feedback: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=aHjVd1lOVUeBeaR0mpsM4Be-tXmp8lNDgUQQss6EqVhUNE9FWlc0UlIzMVhBU09aR0g2RFdZR0xIWC4u", // the course feedback form (Microsoft Forms, Fredrickson staff only)
   kb: "https://sable-gateway-51d.notion.site/AI-Knowledge-Base-416417ee1e9b81db890ac6524a2c85c8",
   date: "https://sable-gateway-51d.notion.site/Get-AI-to-Use-Today-s-Date-416417ee1e9b81bbbd84d2bdd72d52ec",
   directions: "https://sable-gateway-51d.notion.site/Get-AI-to-Follow-Your-Directions-416417ee1e9b81feb5bbe02cf9fd9201",
@@ -2046,7 +2047,8 @@ const L = {
   teams: "https://teams.cloud.microsoft/l/channel/19%3A5cdf03c2d3bf44e384af8531e758435c%40thread.tacv2/Learning%20and%20practicing%20with%20AI%20tools?groupId=2687cae3-e256-4ff6-9286-0e1845d7b0b8"
 };
 const a = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
-const kbLink = (label="Open the AI Knowledge Base") => a(L.kb, label+'<span aria-hidden="true"> ↗</span><span class="vh"> (opens in a new tab)</span>');
+const NEW_TAB = '<span aria-hidden="true"> ↗</span><span class="vh"> (opens in a new tab)</span>';
+const kbLink = (label="Open the AI Knowledge Base") => a(L.kb, label+NEW_TAB);
 
 const copyBox = t => `<div class="copybox"><p class="copytext">${t}</p><button type="button" class="copybtn">Copy</button></div>`;
 // Where to add custom instructions in each app. Available on demand in each lesson.
@@ -4258,7 +4260,7 @@ function buildOutline(n, heads, jump){
   ending.href = "#wrap-up";
   if(n === -5) ending.setAttribute("aria-current","page");
   closing.append(ending); list.append(closing);
-  nav.append(sbox, list, el("div","kb-nav",kbLink("AI Knowledge Base")));
+  nav.append(sbox, list, el("div","kb-nav",`${kbLink("AI Knowledge Base")}<br>${a(L.feedback,"Give feedback on this course"+NEW_TAB)}`));
   return nav;
 }
 
@@ -6506,6 +6508,9 @@ function renderWrapUp(){
         <div><h3>AI Leader</h3><p>Guide how your team uses AI. Choose where to try it, set expectations for reviewing the work and check whether it improves results.</p></div>
       </li>
     </ul>`));
+  wrap.append(el("section","stack",`<h2>What did you think of this course?</h2>
+    <p>Tell us what helped, what was confusing and what’s missing. We’ll use your answers to improve the course.</p>
+    <p>${a(L.feedback,"Give feedback"+NEW_TAB).replace("<a ",'<a class="btn" ')}</p>`));
   wrap.append(el("section","stack",`<h2>Where can I find help?</h2>
     <ul class="list">
       <li><a href="${SETUP_PDF}" download="AI-setup-list.pdf">Download your setup list (PDF)</a> to review the instructions you can save in your app.</li>
