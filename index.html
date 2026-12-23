@@ -1948,29 +1948,39 @@ body.in-lesson .course-bands .hero::after{background-image:url("data:image/svg+x
 #name-welcome .welcome-art{position:relative;width:100%;justify-self:center}
 .welcome-art img,.welcome-art svg{display:block;width:100%;height:auto}
 .welcome-art svg{position:absolute;inset:0;pointer-events:none}
-.welcome-art svg,.welcome-art button{display:none}
+.welcome-art button{display:none}
 .welcome-art button{position:absolute;border:0;border-radius:50%;cursor:pointer;color:var(--brand);background:var(--mint);bottom:0;right:0;margin:0;width:32px;height:32px;padding:0;font-size:15px}
+.welcome-art svg{mask:var(--scene-mask) center / contain no-repeat}
+.welcome-arm{transform-origin:365px 301px;transform:rotate(119deg)}
+.welcome-gaze{--look-x:-3.5px;--look-y:2px;transform:translate(var(--look-x),var(--look-y))}
+.welcome-lids{transform-origin:0 95px;transform:scaleY(0)}
+@media(max-width:760px){
+  .welcome-gaze{--look-x:-1px;--look-y:2.5px}
+}
 @media (prefers-reduced-motion:no-preference){
   html:not(.motion-paused) #name-welcome:not([hidden]) .welcome-art button{display:block}
-  html:not(.motion-paused) #name-welcome:not([hidden]) .welcome-art:not(.still) svg{display:block}
-  .welcome-wave{animation:welcomeOverlay 9s .25s infinite;visibility:hidden}
-  .welcome-hand{transform-origin:385px 188px;animation:welcomeWave 9s .25s ease-in-out infinite}
-  .welcome-lids{transform-origin:0 95px;animation:welcomeBlink 13s ease-in-out infinite}
+  html:not(.motion-paused) .welcome-art:not(.still) .welcome-arm{animation:welcomeLower 2s ease-in-out}
+  html:not(.motion-paused) .welcome-art:not(.still) .welcome-hand{transform-origin:385px 188px;animation:welcomeWave 1.25s ease-in-out}
+  html:not(.motion-paused) .welcome-art:not(.still) .welcome-gaze{animation:welcomeLook 12s ease-in-out infinite}
+  html:not(.motion-paused) .welcome-art:not(.still) .welcome-lids{animation:welcomeBlink 13s ease-in-out infinite}
 }
-@keyframes welcomeOverlay{
-  0%,18.5%{visibility:visible}
-  18.6%,100%{visibility:hidden}
+@keyframes welcomeLower{
+  0%,60%{transform:rotate(0)}
+  100%{transform:rotate(119deg)}
 }
 @keyframes welcomeWave{
-  0%,18.5%,100%{transform:rotate(0)}
-  3%{transform:rotate(-11deg)}
-  7%{transform:rotate(10deg)}
-  11%{transform:rotate(-10deg)}
-  15%{transform:rotate(7deg)}
+  0%,15%,100%{transform:rotate(0)}
+  38%{transform:rotate(-12deg)}
+  69%{transform:rotate(8deg)}
+}
+@keyframes welcomeLook{
+  0%,10%,100%{transform:translate(-1px,1px)}
+  12%,49%,82%,98%{transform:translate(var(--look-x),var(--look-y))}
+  51%,80%{transform:translate(-2px,2.5px)}
 }
 @keyframes welcomeBlink{
-  0%,20%,22%,53%,55%,82%,84%,100%{transform:scaleY(0)}
-  20.8%,21%,53.8%,54%,82.8%,83%{transform:scaleY(1)}
+  0%,10%,12%,45%,47%,78%,80%,100%{transform:scaleY(0)}
+  10.8%,11%,45.8%,46%,78.8%,79%{transform:scaleY(1)}
 }
 @media(max-width:760px){
   #name-welcome:not([hidden]){grid-template-columns:minmax(0,430px);gap:16px;padding-block:20px}
@@ -6575,11 +6585,35 @@ function showNameScreen(){
       <clipPath id="welcome-palm">
         <path d="M367 189 Q353 182 349 163 Q347 152 336 140 C330 130 343 124 352 133 Q357 137 362 151 Q368 146 367 127 L367 107 C367 92 382 90 382 104 L382 132 L390 100 C394 85 408 89 405 101 L397 135 L411 105 C417 92 429 99 424 111 L409 143 L426 122 C434 113 443 123 437 132 L418 155 Q414 181 403 189 Q385 201 367 189Z"/>
       </clipPath>
-      <g class="welcome-wave">
-        <path fill="#ffe7b2" d="M329 122 L358 116 L361 87 L399 86 Q422 96 442 120 L441 143 L420 169 L410 187 L403 189 L398 193 L372 193 L366 189 L345 177Z"/>
+      <defs><image id="welcome-source" width="540" height="360" href="${courseArt.welcome.src}"/></defs>
+      <clipPath id="welcome-sleeve">
+        <path d="M367 187 Q372 215 367 245 Q350 251 351 283 Q352 317 384 330 Q411 320 418 298 Q436 291 429 269 Q434 251 418 243 Q406 208 403 187Z"/>
+      </clipPath>
+      <!-- Restore the yellow backdrop and continue the shirt under the moving sleeve. -->
+      <path fill="#ffe7b2" d="M323 80 H450 V330 H380 L342 250 L357 223 L353 190 L323 162Z"/>
+      <linearGradient id="welcome-shirt" x2=".85" y2=".55">
+        <stop stop-color="#ffb600"/><stop offset="1" stop-color="#eb8c00"/>
+      </linearGradient>
+      <path fill="url(#welcome-shirt)" d="M331 216 Q388 256 394 306 L394 350 H331Z"/>
+      <g class="welcome-arm">
+        <use href="#welcome-source" clip-path="url(#welcome-sleeve)"/>
         <path fill="#ffb582" d="M368 182 H402 L403 194 Q386 191 368 194Z"/>
-        <g class="welcome-hand"><image width="540" height="360" clip-path="url(#welcome-palm)" href="${courseArt.welcome.src}"/></g>
+        <g class="welcome-hand"><use href="#welcome-source" clip-path="url(#welcome-palm)"/></g>
       </g>
+      <clipPath id="welcome-eye-shape">
+        <path d="M219 117 C222 108 235 105 241 113 Q236 125 219 117Z M268 104 Q277 94 287 104 Q283 116 271 112Z"/>
+      </clipPath>
+      <path d="M218 117 C218 104 239 99 243 114 L219 119Z M267 104 C269 94 284 92 289 104 L269 109Z" fill="#ffb782"/>
+      <g clip-path="url(#welcome-eye-shape)">
+        <path fill="#fff5dc" d="M215 95H290V125H215Z"/>
+        <g class="welcome-gaze" fill="#11292c">
+          <ellipse cx="231" cy="114" rx="6" ry="7"/>
+          <ellipse cx="278" cy="106" rx="5.5" ry="7"/>
+          <circle cx="233" cy="111" r="1.5" fill="white"/>
+          <circle cx="280" cy="103" r="1.5" fill="white"/>
+        </g>
+      </g>
+      <path d="M219 117 C222 108 235 105 241 113 M268 104 Q277 94 287 104" stroke="#462e22" stroke-width="1.7" fill="none" stroke-linecap="round"/>
       <g class="welcome-eyes">
         <clipPath id="welcome-blink">
           <rect class="welcome-lids" x="210" y="95" width="86" height="30"/>
@@ -6591,6 +6625,7 @@ function showNameScreen(){
         </g>
       </g>
     </svg>`;
+    art.style.setProperty("--scene-mask", wave.style.getPropertyValue("--scene-mask"));
     art.prepend(wave);
     const pause = document.createElement("button");
     pause.type = "button";
