@@ -732,16 +732,6 @@ html.motion-paused body.in-lesson .shell,html.motion-paused body.in-lesson .outl
 .oparts button[aria-current],.oparts a[aria-current]{color:var(--brand-ink);-webkit-text-stroke:.5px currentColor}
 dialog.drawer{margin:0;inset:0 auto 0 0;height:100%;max-height:none;width:min(340px,88vw);max-width:none;padding:0;border:0;background:var(--surface);color:var(--ink);overflow-y:auto}
 dialog.drawer::backdrop{background:rgba(11,61,69,.5)}
-/* xAPI email box: shown only when xAPI is switched on (see XAPI in the script). */
-dialog.xapi-box{width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 32px);box-sizing:border-box;overflow-y:auto;padding:28px;border:0;border-radius:16px;background:var(--bg);color:var(--ink);box-shadow:0 12px 40px rgba(11,61,69,.3)}
-dialog.xapi-box::backdrop{background:rgba(11,61,69,.5)}
-dialog.xapi-box h2{margin:0 0 14px}
-dialog.xapi-box p{margin:0 0 12px}
-dialog.xapi-box label{display:block;font-weight:700;margin-top:4px}
-dialog.xapi-box input{display:block;width:100%;box-sizing:border-box;padding:11px 14px;margin-top:6px;border:1.5px solid var(--field-line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
-dialog.xapi-box input:focus{outline:3px solid var(--brand-ink);outline-offset:2px}
-dialog.xapi-box .xapi-err{margin:8px 0 0;padding:8px 12px;border-left:4px solid var(--bad);background:var(--bad-soft)}
-dialog.xapi-box .xapi-acts{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 12px}
 .drawer-top{position:sticky;top:0;z-index:1;display:flex;justify-content:flex-start;padding:10px 14px 10px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
 .drawer .onav{padding-top:12px}
 section.seg h2{scroll-margin-top:64px}
@@ -1169,7 +1159,7 @@ details.acc{border-radius:16px}
 .ohead .otitle,.ohead .otitle:hover{margin:0;color:#fff;font-weight:800}
 .ohead .oprog{margin:16px 0 0}
 .ohead .oprog-t{display:flex;justify-content:space-between;color:#fff}
-.ohead .oprog-bar{height:8px;border-radius:999px;background:#fff}
+.ohead .oprog-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.28)}
 .ohead::after{content:"";position:absolute;left:0;right:-14%;bottom:-1px;height:28px;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0,45 C300,115 560,0 880,68 C1140,120 1310,28 1440,54 L1440,120 L0,120 Z' fill='%23fff'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%}
 .olessons{border-top:0;padding:0 12px;display:flex;flex-direction:column;gap:4px}
@@ -1955,13 +1945,39 @@ body.in-lesson .course-bands .hero::after{background-image:url("data:image/svg+x
 #name-welcome:not([hidden]) ~ .shell{display:none}
 #name-welcome form{max-width:430px;min-width:0}
 #name-welcome:not([hidden]){grid-template-columns:minmax(0,430px) minmax(0,400px);align-items:center;gap:24px}
-#name-welcome img{width:100%;height:auto;justify-self:center}
+#name-welcome .welcome-art{position:relative;width:100%;justify-self:center}
+.welcome-art img,.welcome-art svg{display:block;width:100%;height:auto}
+.welcome-art svg{position:absolute;inset:0;pointer-events:none}
+.welcome-art svg,.welcome-art button{display:none}
+.welcome-art button{position:absolute;border:0;border-radius:50%;cursor:pointer;color:var(--brand);background:var(--mint);bottom:0;right:0;margin:0;width:32px;height:32px;padding:0;font-size:15px}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.motion-paused) #name-welcome:not([hidden]) .welcome-art button{display:block}
+  html:not(.motion-paused) #name-welcome:not([hidden]) .welcome-art:not(.still) svg{display:block}
+  .welcome-wave{animation:welcomeOverlay 9s .25s infinite;visibility:hidden}
+  .welcome-hand{transform-origin:385px 188px;animation:welcomeWave 9s .25s ease-in-out infinite}
+  .welcome-lids{transform-origin:0 95px;animation:welcomeBlink 13s ease-in-out infinite}
+}
+@keyframes welcomeOverlay{
+  0%,18.5%{visibility:visible}
+  18.6%,100%{visibility:hidden}
+}
+@keyframes welcomeWave{
+  0%,18.5%,100%{transform:rotate(0)}
+  3%{transform:rotate(-11deg)}
+  7%{transform:rotate(10deg)}
+  11%{transform:rotate(-10deg)}
+  15%{transform:rotate(7deg)}
+}
+@keyframes welcomeBlink{
+  0%,20%,22%,53%,55%,82%,84%,100%{transform:scaleY(0)}
+  20.8%,21%,53.8%,54%,82.8%,83%{transform:scaleY(1)}
+}
 @media(max-width:760px){
   #name-welcome:not([hidden]){grid-template-columns:minmax(0,430px);gap:16px;padding-block:20px}
-  #name-welcome img{grid-row:1;width:min(65%,240px,30svh)}
+  #name-welcome .welcome-art{grid-row:1;width:min(65%,240px,30svh)}
 }
 @media(max-width:760px) and (max-height:550px){
-  #name-welcome img{display:none}
+  #name-welcome .welcome-art{display:none}
 }
 .hero.has-art .hero-art.wrap-scene{max-width:100%;margin-bottom:54px}
 img.course-cutout{
@@ -1973,9 +1989,14 @@ img.course-cutout{
 #name-welcome input{box-sizing:border-box;width:100%;margin:6px 0;padding:10px 14px;
   border:1px solid var(--field-line);border-radius:9px;font:inherit;color:var(--ink);background:var(--bg)}
 #name-welcome p{font-size:16px;margin:6px 0 20px}
+#name-welcome .name-err{margin:8px 0;padding:8px 12px;border-left:4px solid var(--bad);background:var(--bad-soft)}
+#name-welcome .name-sure{font-size:18px;overflow-wrap:anywhere}
 #name-welcome .name-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}
 .name-link{border:0;padding:0;background:none;font:inherit;font-size:16px;text-decoration:underline;cursor:pointer}
 .home h1,.learner-address{overflow-wrap:anywhere}
+
+/* The feedback form on the wrap-up page. Microsoft sets the form's own colors. */
+.feedback-form{display:block;width:100%;height:min(720px,85vh);box-sizing:border-box;border:1px solid var(--line);border-radius:12px;background:#fff}
 
 /* Illustrations beside the explanation, then below it on narrow lesson pages. */
 p.lesson-scene{display:grid;gap:16px;align-items:center;grid-template-columns:minmax(0,1fr)}
@@ -1987,15 +2008,30 @@ p.lesson-scene img{display:block;width:100%;max-width:440px;height:auto;justify-
 }
 </style>
 <main id="name-welcome" hidden>
-  <form>
+  <form novalidate>
     <div class="eyebrow">AI Basics</div>
     <h1>What should we call you?</h1>
-    <label for="preferred-name">First name or nickname (optional)</label>
-    <input id="preferred-name" autocomplete="given-name" maxlength="40" aria-describedby="name-info">
-    <p id="name-info">We’ll use your name in greetings, activities and feedback. This course saves your choice only in this browser.</p>
-    <div class="name-actions">
-      <button class="btn" type="submit">Continue</button>
-      <button class="textlink name-link" type="button">Skip</button>
+    <div class="name-entry">
+      <label for="preferred-name">First name or nickname (optional)</label>
+      <input id="preferred-name" autocomplete="given-name" maxlength="40" aria-describedby="name-info">
+      <p id="name-info">We’ll use your name in greetings, activities and feedback. This course saves your name only in this browser.</p>
+      <div class="name-email" hidden>
+        <label for="learner-email">Your Fredrickson email</label>
+        <input id="learner-email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" aria-required="true" aria-describedby="email-err email-info">
+        <p class="name-err" id="email-err" role="alert" hidden></p>
+        <p id="email-info">The course records your progress and your answers to the Knowledge Checks and Skill Check. Fredrickson can see which results are yours.</p>
+      </div>
+      <div class="name-actions">
+        <button class="btn" type="submit">Continue</button>
+        <button class="textlink name-link name-skip" type="button">Skip</button>
+      </div>
+    </div>
+    <div class="name-confirm" hidden>
+      <p class="name-sure" tabindex="-1"></p>
+      <div class="name-actions">
+        <button class="btn name-yes" type="button">Yes, start</button>
+        <button class="textlink name-link name-change" type="button">Change email</button>
+      </div>
     </div>
   </form>
 </main>
@@ -2011,6 +2047,7 @@ p.lesson-scene img{display:block;width:100%;max-width:440px;height:auto;justify-
 // Change this date whenever the course content changes.
 const UPDATED = "December 22, 2026";
 const L = {
+  feedback: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=aHjVd1lOVUeBeaR0mpsM4Be-tXmp8lNDgUQQss6EqVhUNE9FWlc0UlIzMVhBU09aR0g2RFdZR0xIWC4u", // the course feedback form (Microsoft Forms, Fredrickson staff only)
   kb: "https://sable-gateway-51d.notion.site/AI-Knowledge-Base-416417ee1e9b81db890ac6524a2c85c8",
   date: "https://sable-gateway-51d.notion.site/Get-AI-to-Use-Today-s-Date-416417ee1e9b81bbbd84d2bdd72d52ec",
   directions: "https://sable-gateway-51d.notion.site/Get-AI-to-Follow-Your-Directions-416417ee1e9b81feb5bbe02cf9fd9201",
@@ -2021,7 +2058,8 @@ const L = {
   teams: "https://teams.cloud.microsoft/l/channel/19%3A5cdf03c2d3bf44e384af8531e758435c%40thread.tacv2/Learning%20and%20practicing%20with%20AI%20tools?groupId=2687cae3-e256-4ff6-9286-0e1845d7b0b8"
 };
 const a = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
-const kbLink = (label="Open the AI Knowledge Base") => a(L.kb, label+'<span aria-hidden="true"> ↗</span><span class="vh"> (opens in a new tab)</span>');
+const NEW_TAB = '<span aria-hidden="true"> ↗</span><span class="vh"> (opens in a new tab)</span>';
+const kbLink = (label="Open the AI Knowledge Base") => a(L.kb, label+NEW_TAB);
 
 const copyBox = t => `<div class="copybox"><p class="copytext">${t}</p><button type="button" class="copybtn">Copy</button></div>`;
 // Where to add custom instructions in each app. Available on demand in each lesson.
@@ -2948,11 +2986,11 @@ const LESSONS = [
     {t:"h", text:"Part 3. What do I need to tell clients?", why:""},
     {t:"p", scene:"clients", html:`Getting permission to use client content and telling a client how you used AI are two separate responsibilities. Let’s look at what you need to communicate.`},
     {t:"sh", text:"How should I describe my use of AI?"},
-    {t:"p", html:`Tell each client how you used AI on their project. The policy gives this sample wording. Keep the lines that are true for your project, and replace the words in brackets. If you added client content with the client’s permission, remove the last line: “No proprietary content was used in these processes.”`},
+    {t:"p", html:`Tell each client how you used AI on their project. The policy gives this sample wording. Keep the lines that are true for your project, and replace the words in brackets. If you used AI in other ways, add them to the list. If you added client content with the client’s permission, remove the last line: “No proprietary content was used in these processes.”`},
     {t:"note", html:`“Generative AI was used as part of the process of creating this [eLearning, deliverable], in the following ways:<ul class="list"><li>Gathering and summarizing non-copyrighted data about [topic]</li><li>Reviewing of a writing sample for tone and against a style guide</li><li>Creating initial drafts of content or assets to provide initial sample examples for discussion prior to developing training</li><li>Initial drafts of outlines, quiz questions and scenarios for ideation purposes</li></ul>No proprietary content was used in these processes.”`},
     {t:"note", html:`<b>Filled in for one project.</b> Dana built an eLearning course on new-hire onboarding for a client. She used AI for research and for first drafts, and she added no client content. She kept the opening line, two of the four bullets and the last line.<br><br>“Generative AI was used as part of the process of creating this eLearning course, in the following ways:<ul class="list"><li>Gathering and summarizing non-copyrighted data about new-hire onboarding</li><li>Initial drafts of outlines, quiz questions and scenarios for ideation purposes</li></ul>No proprietary content was used in these processes.”`},
     {t:"frd",kind:"kb",html:`Go to the ${a(L.kb,"AI Knowledge Base")} for a link to the most up-to-date <b>AI Policy and Guidelines</b>. The policy covers client permission and gives the sample wording.`},
-    {t:"note", html:`<b>Still being decided.</b> Fredrickson hasn’t confirmed where this wording goes, such as the email, the deliverable or the handoff document. For now, ask your Engagement Lead where to put it. We’ll update this lesson and let you know when that’s settled.`},
+    {t:"note", html:`<b>Still being decided.</b> Two details aren’t settled yet. We’ll update this lesson and let you know when they are.<ul class="list"><li><b>Who tells the client, and when:</b> Fredrickson hasn’t confirmed whether you or the Engagement Lead tells the client. It also hasn’t confirmed whether that happens at the start of the project, at the end or both. For now, ask your Engagement Lead at the start of each project.</li><li><b>Where the wording goes:</b> It could go in the email, the deliverable or the handoff document. For now, ask your Engagement Lead where to put it.</li></ul>`},
     {t:"branch", title:"You’re Dana again: follow the rules on a client project", intro:"In this fictional project, decide when Dana needs permission to use AI and what she should tell the client. Your choices change what happens.", start:"start", nodes:{
       start:{say:"A new client project has started, and Dana has notes from the kickoff call. She wants a first draft of the project outline. A colleague says a new AI tool turns call notes into an outline in seconds.", q:"You’re Dana. Where do you draft the outline?",
         choices:[["In the new tool my colleague recommends","newtool"],["In Claude, in my Fredrickson work account","work"]]},
@@ -3045,7 +3083,7 @@ const LESSONS = [
     {t:"cards", cards:[
       ["Work account","A login to an AI tool that the company set up for you, under a company contract."],
       ["Client content","Anything that comes from an organization we do work for or describes its business, such as documents, data, names and call notes."]]},
-    {t:"end", html:`<b>You’ve reached the end of Lesson 5.</b> You’ve practiced applying Fredrickson’s AI policy and bringing together the skills from all five lessons. Finish the lesson to review what you’ve accomplished and explore what comes next.`}
+    {t:"end", html:`<b>You’ve reached the end of Lesson 5.</b> You’ve practiced applying Fredrickson’s AI policy and bringing together the skills from all five lessons. Continue to the wrap-up to review what you’ve accomplished and explore what comes next.`}
   ]
 }
 ];
@@ -3064,44 +3102,44 @@ const SETUP = {
 };
 
 /* ---------- storage (per-viewer convenience only) ---------- */
-const KEY = "wwai-done";
-function getDone(){ try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch(e){ return []; } }
+// The lessons whose Knowledge Check the learner passed. Only a pass counts as done, because passing all five completes the course.
+// The old key, "wwai-done", also held lessons finished without a pass, so the course no longer reads it.
+const KEY = "wwai-passed";
+function getDone(){ try { return JSON.parse(localStorage.getItem("" + KEY) || "[]"); } catch(e){ return []; } }
 // The furthest part reached in each lesson, so a learner can pick up where they stopped.
 const PART_KEY = "wwai-part";
 // Part checks: one question at the top of a part. Saves the learner's pick, whether it was the best answer, and whether they skipped the part.
 // Saved by lesson and part, such as "1-2", so the end of the course can add them up into a result later.
-function getParts(){ try { return JSON.parse(localStorage.getItem(PART_KEY) || "{}"); } catch(e){ return {}; } }
-function setPart(n, k){ try { const p = getParts(); if(!(p[n] >= k)){ p[n] = k; localStorage.setItem(PART_KEY, JSON.stringify(p)); } } catch(e){} xapiPartShown(n, k); }
+function getParts(){ try { return JSON.parse(localStorage.getItem("" + PART_KEY) || "{}"); } catch(e){ return {}; } }
+function setPart(n, k){ try { const p = getParts(); if(!(p[n] >= k)){ p[n] = k; localStorage.setItem("" + PART_KEY, JSON.stringify(p)); } } catch(e){} xapiPartShown(n, k); }
 const SETUP_KEY = "wwai-setup";
-function setupDone(){ try { return localStorage.getItem(SETUP_KEY) === "1"; } catch(e){ return false; } }
-function setSetupDone(){ try { localStorage.setItem(SETUP_KEY, "1"); } catch(e){} }
-function setDone(i){ try { const d = getDone(); if(!d.includes(i)){ d.push(i); localStorage.setItem(KEY, JSON.stringify(d)); } } catch(e){} }
+function setupDone(){ try { return localStorage.getItem("" + SETUP_KEY) === "1"; } catch(e){ return false; } }
+function setSetupDone(){ try { localStorage.setItem("" + SETUP_KEY, "1"); } catch(e){} }
+function setDone(i){ try { const d = getDone(); if(!d.includes(i)){ d.push(i); localStorage.setItem("" + KEY, JSON.stringify(d)); } } catch(e){} }
 
 /* ---------- xAPI: learner records sent to a learning record store (LRS) ----------
-   The switch: while XAPI.endpoint is empty, the course shows no email box, saves no records and makes no network calls.
+   The switch: while XAPI.endpoint is empty, the course asks for no email, saves no records and makes no network calls.
    Emily pastes the LRS address, key and secret herself. Claude never types keys.
    preview.html points at the test LRS. The publish step in CLAUDE.md swaps in the live LRS for index.html.
    A learner is named only by mbox_sha1sum: a SHA-1 hash of "mailto:" plus their lowercased work email. The email itself is never saved or sent.
-   Records: lesson opened, part reached, Knowledge Check answer, Knowledge Check score, lesson finished, Skill Check answer, Skill Check finished.
+   Records: lesson opened, part reached, Knowledge Check answer, Knowledge Check score, lesson finished (Knowledge Check passed), Skill Check answer, Skill Check finished.
    Never recorded: anything typed in a text box, practice items (pq, sort and other unscored activities) and anything in review mode (?review).
    Activity IDs are built at runtime from the lesson number, the part and a short hash of the question text, so content edits never need an ID list. */
 const XAPI = {
-  endpoint: "", // the LRS's xAPI endpoint, as Veracity shows it. Empty means switched off.
-  key: "",      // the send-only key's username ("Write xAPI Permission" on, "Read xAPI Permission" off)
-  secret: "",   // the send-only key's password
+  endpoint: "https://ai-basics.lrs.io/xapi/", // the LRS's xAPI endpoint, as Veracity shows it. Empty means switched off.
+  key: "a0c54a54-6fc0-4c08-bf7e-344b17b9edc7",      // the send-only key's username ("Write xAPI Permission" on, "Read xAPI Permission" off)
+  secret: "92445514-81ee-4067-9d28-7bb44744719d",   // the send-only key's password
   version: "2026-12-22", // the course version in every record. The publish step sets it to the publish date, such as "2026-12-21".
-  domain: "fredricksonlearning.com" // the email box accepts only emails at this domain. Empty accepts any email.
+  domain: "fredricksonlearning.com" // the name screen accepts only emails at this domain. Empty accepts any email.
 };
 const XAPI_ON = !!XAPI.endpoint && !new URLSearchParams(location.search).has("review") && !!(window.crypto && crypto.subtle && window.TextEncoder);
 const XAPI_BASE = "https://fredrickson-learning.github.io/ai-basics/xapi/";
 const XAPI_LEARNER_KEY = "wwai-xapi-learner"; // the hash, never the email
-const XAPI_SKIP_KEY = "wwai-xapi-skip";       // "1" when the learner chose not to be recorded
 const XAPI_QUEUE_KEY = "wwai-xapi-queue";     // records not yet accepted by the LRS
 const XAPI_QUEUE_MAX = 500;
-function xapiLearner(){ try { return localStorage.getItem(XAPI_LEARNER_KEY) || ""; } catch(e){ return ""; } }
-function xapiSkipped(){ try { return localStorage.getItem(XAPI_SKIP_KEY) === "1"; } catch(e){ return false; } }
-function xapiQueue(){ try { const q = JSON.parse(localStorage.getItem(XAPI_QUEUE_KEY) || "[]"); return Array.isArray(q) ? q : []; } catch(e){ return []; } }
-function xapiSaveQueue(q){ try { localStorage.setItem(XAPI_QUEUE_KEY, JSON.stringify(q.slice(-XAPI_QUEUE_MAX))); } catch(e){} }
+function xapiLearner(){ try { return localStorage.getItem("" + XAPI_LEARNER_KEY) || ""; } catch(e){ return ""; } }
+function xapiQueue(){ try { const q = JSON.parse(localStorage.getItem("" + XAPI_QUEUE_KEY) || "[]"); return Array.isArray(q) ? q : []; } catch(e){ return []; } }
+function xapiSaveQueue(q){ try { localStorage.setItem("" + XAPI_QUEUE_KEY, JSON.stringify(q.slice(-XAPI_QUEUE_MAX))); } catch(e){} }
 // Plain text from course HTML. DOMParser builds an inert document, so nothing in the HTML loads or runs.
 function xapiText(html){ return new DOMParser().parseFromString(String(html), "text/html").body.textContent.replace(/\s+/g, " ").trim(); }
 // A short, stable hash for activity IDs (FNV-1a, 8 hex digits). Not for privacy: the learner hash uses SHA-1 below.
@@ -3131,10 +3169,10 @@ function xapiQuestion(path, q, choices, correct){
   });
 }
 // Adds one record to the queue, then tries to send the queue. The actor is added at send time, so records made
-// before the learner types their email wait in this browser, and a learner who skips has them deleted.
+// before the learner types their email wait in this browser.
 function xapiRecord(verb, object, parent, result){
   try {
-    if(!XAPI_ON || xapiSkipped()) return;
+    if(!XAPI_ON) return;
     const ctxActs = { grouping: [xapiCourse()] };
     if(parent) ctxActs.parent = [parent];
     const st = {
@@ -3159,7 +3197,7 @@ let xapiSending = false;
 let xapiBatchMax = 50;
 async function xapiFlush(){
   const who = xapiLearner();
-  if(!XAPI_ON || !who || xapiSkipped() || xapiSending) return;
+  if(!XAPI_ON || !who || xapiSending) return;
   const batch = xapiQueue().slice(0, xapiBatchMax);
   if(!batch.length) return;
   xapiSending = true;
@@ -3198,12 +3236,12 @@ function xapiPartShown(n, k){
   if(!XAPI_ON) return;
   try {
     let seen = {};
-    try { seen = JSON.parse(localStorage.getItem(XAPI_PARTS_KEY) || "{}") || {}; } catch(e){}
+    try { seen = JSON.parse(localStorage.getItem("" + XAPI_PARTS_KEY) || "{}") || {}; } catch(e){}
     const list = Array.isArray(seen[n]) ? seen[n] : [];
     if(list.includes(k)) return;
     xapiPartReached(n, k);
     list.push(k); seen[n] = list;
-    localStorage.setItem(XAPI_PARTS_KEY, JSON.stringify(seen));
+    localStorage.setItem("" + XAPI_PARTS_KEY, JSON.stringify(seen));
   } catch(e){}
 }
 // The Knowledge Check heading uses the same activity as its score record, so each activity ID has one type and one name.
@@ -3233,7 +3271,7 @@ function xapiScored(n, right, total, pass){
         extensions: { [XAPI_BASE + "ext/pass-mark"]: pass } });
   } catch(e){}
 }
-// endBlock: the learner selected the button at the end of a lesson.
+// updateScore: the learner passed the lesson's Knowledge Check. Passing is what finishes a lesson.
 function xapiLessonDone(n){ try { if(XAPI_ON) xapiRecord("completed", xapiLesson(n), xapiCourse(), { completion: true }); } catch(e){} }
 // ckStep: the learner submitted a Skill Check answer. A multi question's pick is a bitmask of the boxes, and 0 is "None yet".
 function xapiCheckAnswered(index){
@@ -3258,81 +3296,22 @@ function xapiCheckDone(answers){
   } catch(e){}
 }
 
-// The email box: shown once per page load, the first time a learner opens a lesson or the Skill Check, until they save an email or skip.
-let xapiAsked = false;
-function xapiAsk(){ try { xapiAskBox(); } catch(e){} } // like the hooks above, it never stops a page from loading
-function xapiAskBox(){
-  if(!XAPI_ON || xapiAsked || xapiLearner() || xapiSkipped()) return;
-  xapiAsked = true;
+// The name screen asks for the email (see showNameScreen). The course and its records are required for all staff, so no page opens until the email is saved.
+const xapiNeedsEmail = () => XAPI_ON && !xapiLearner();
+// What is wrong with a typed email, or "" when it is fine.
+function xapiEmailProblem(email){
   const at = XAPI.domain ? "@" + XAPI.domain : "";
-  const d = el("dialog","xapi-box");
-  d.setAttribute("aria-labelledby","xapi-h");
-  d.innerHTML = `<form novalidate>
-    <h2 id="xapi-h">Record your progress in this course</h2>
-    <p>Fredrickson uses these records to see how staff do on each question. To start, type your ${XAPI.domain ? "Fredrickson" : "work"} email. You’ll do this once in each browser you use.</p>
-    <p>The course records the lessons and parts you open, your answers to the Knowledge Check and Skill Check questions, and the lessons you finish. It never records what you type in a text box.</p>
-    <p>Your records show a code, not your email. Fredrickson can match the code to you.</p>
-    <div class="xapi-entry">
-      <label for="xapi-email">Your ${XAPI.domain ? "Fredrickson" : "work"} email</label>
-      <input id="xapi-email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="xapi-err">
-      <p class="xapi-err" id="xapi-err" role="alert" hidden></p>
-      <div class="xapi-acts"><button class="btn" type="submit">Start recording</button><button class="btn ghost xapi-skip" type="button">Skip</button></div>
-      <p>If you select Skip, the course records nothing and doesn’t ask again.</p>
-    </div>
-    <div class="xapi-confirm" hidden>
-      <p class="xapi-sure" tabindex="-1"></p>
-      <div class="xapi-acts"><button class="btn xapi-yes" type="button">Yes, start recording</button><button class="btn ghost xapi-change" type="button">Change email</button></div>
-    </div>
-  </form>`;
-  const form = d.querySelector("form"), inp = d.querySelector("input"), err = d.querySelector(".xapi-err");
-  const entry = d.querySelector(".xapi-entry"), confirm = d.querySelector(".xapi-confirm"), sure = d.querySelector(".xapi-sure");
-  let pending = ""; // the typed email, held only until the learner confirms it. It is never saved.
-  const done = () => { d.close(); };
-  d.addEventListener("close", () => {
-    d.remove();
-    const h1 = app.querySelector("h1"); if(h1){ h1.tabIndex = -1; h1.focus({preventScroll:true}); }
-  });
-  d.querySelector(".xapi-skip").addEventListener("click", () => {
-    try { localStorage.setItem(XAPI_SKIP_KEY, "1"); localStorage.removeItem(XAPI_QUEUE_KEY); } catch(e){}
-    done();
-  });
-  // Step 1: check the email's shape and domain, then ask the learner to confirm it.
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const email = inp.value.trim().toLowerCase();
-    const bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? `Type your full email address, such as name${at || "@example.com"}.`
-      : at && !email.endsWith(at) ? `Your email must end in ${at}. Check it and type it again.` : "";
-    err.textContent = bad; err.hidden = !bad; inp.setAttribute("aria-invalid", bad ? "true" : "false");
-    if(bad){ inp.focus(); return; }
-    pending = email;
-    sure.textContent = `We’ll record as ${email}. Is that right?`;
-    entry.hidden = true; confirm.hidden = false; sure.focus();
-  });
-  d.querySelector(".xapi-change").addEventListener("click", () => {
-    pending = ""; confirm.hidden = true; entry.hidden = false; inp.focus(); inp.select();
-  });
-  // Step 2: turn the confirmed email into the code and save it. The box closes only after the code is saved.
-  d.querySelector(".xapi-yes").addEventListener("click", async () => {
-    let saved = false;
-    try {
-      const buf = await crypto.subtle.digest("SHA-1", new TextEncoder().encode("mailto:" + pending));
-      const hash = [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, "0")).join("");
-      localStorage.setItem(XAPI_LEARNER_KEY, hash);
-      saved = xapiLearner() === hash;
-    } catch(e2){}
-    if(!saved){
-      confirm.hidden = true; entry.hidden = false;
-      err.textContent = "We couldn’t save this in your browser. Select Skip to continue without records."; err.hidden = false;
-      inp.focus();
-      return;
-    }
-    pending = ""; inp.value = "";
-    done();
-    xapiFlush();
-  });
-  document.body.append(d);
-  d.showModal();
-  inp.focus();
+  return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? `Type your full email address, such as name${at || "@example.com"}.`
+    : at && !email.endsWith(at) ? `Your email must end in ${at}. Check it and type it again.` : "";
+}
+// Turns the email into the code and saves only the code. Returns true when this browser kept it.
+async function xapiSaveEmail(email){
+  try {
+    const buf = await crypto.subtle.digest("SHA-1", new TextEncoder().encode("mailto:" + email));
+    const hash = [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, "0")).join("");
+    localStorage.setItem("" + XAPI_LEARNER_KEY, hash);
+    return xapiLearner() === hash;
+  } catch(e){ return false; }
 }
 
 const app = document.getElementById("app");
@@ -3346,7 +3325,7 @@ let nextPointed = false;
 // The menu button opens and closes the course menu. Wide screens: the left column, open unless the learner closed it. Phones: a drawer.
 const OUTLINE_KEY = "wwai-outline-closed";
 const wideMQ = matchMedia("(min-width:1100px)");
-try { if(localStorage.getItem(OUTLINE_KEY) === "1") document.body.classList.add("outline-closed"); } catch(e){}
+try { if(localStorage.getItem("" + OUTLINE_KEY) === "1") document.body.classList.add("outline-closed"); } catch(e){}
 const MENU_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
 const CLOSE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 const CHECK_SVG = `<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
@@ -3429,7 +3408,7 @@ function syncMenuButton(){
 menuBtn.addEventListener("click", () => {
   if(wideMQ.matches){
     const closed = document.body.classList.toggle("outline-closed");
-    try { localStorage.setItem(OUTLINE_KEY, closed ? "1" : "0"); } catch(e){}
+    try { localStorage.setItem("" + OUTLINE_KEY, closed ? "1" : "0"); } catch(e){}
     syncMenuButton();
   } else { drawer.showModal(); const x = drawer.querySelector(".menu-close"); if(x) x.focus({preventScroll:true}); }
 });
@@ -3466,7 +3445,7 @@ function renderHome(){
     <h1>Welcome to the AI Basics Course</h1>
     <p><b>Last updated ${UPDATED}.</b></p>`));
   // The hero has one text link: new learners see all lessons; anyone who took the Skill Check sees their results.
-  const back = !!(getCheck() || ckSkipped() || setupDone() || done.length);
+  const back = !!(getCheck() || ckSkipped() || setupDone() || done.length || Object.keys(getParts()).length);
   if(preferredName){
     wrap.querySelector("h1").textContent = back ? `Welcome back, ${preferredName}!` : `Welcome to AI Basics, ${preferredName}!`;
   }
@@ -3516,7 +3495,7 @@ function renderHome(){
   if(termsNode) guide.append(termsNode);
   wrap.append(guide);
   wrap.append(el("div","stack",`<h2>How the course works</h2>
-    <p>Use the Finish button at the end of each of the five lessons to complete the course. Each Knowledge Check gives you a score to aim for. You can finish the lesson at any score.</p>
+    <p>To complete the course, pass the Knowledge Check in all five lessons. You can take each one as many times as you need.</p>
     <p>This browser saves the lessons you’ve completed. Come back on the same device and browser to see your progress in the course menu.</p>
     ${peekGrid([...PEEKS_LEARN, ...PEEKS_WORK])}`));
   const next = el("div","stack home-next");
@@ -3602,7 +3581,8 @@ function renderLessons(){
 }
 
 /* ---------- lesson ---------- */
-function renderLesson(n){
+// retry: the learner failed the Knowledge Check and wants a fresh one. The lesson is drawn again and opens at the Knowledge Check.
+function renderLesson(n, retry){
   const ls = LESSONS[n];
   document.title = "Lesson "+(n+1)+": "+ls.title;
   const ctx = { interactives: [], checks: [], scoreEls: [], last: n === LESSONS.length - 1 };
@@ -3808,6 +3788,7 @@ function renderLesson(n){
     setPart(n, k);
   };
   ctx.jump = jump;
+  ctx.refreshMenu = () => { mountOutline(n, heads, jump); showWhere(); }; // shows the new check mark right after a pass
   const {where, wlabel} = mountOutline(n, heads, jump);
   const nParts = ls.blocks.filter(b => b.t === "h" && /^Part \d/.test(b.text)).length;
   const lessonLabel = `Lesson ${n+1} of ${LESSONS.length}`;
@@ -3833,9 +3814,9 @@ function renderLesson(n){
   // Nothing is locked: Continue always works, so people can skim a lesson as a reference or skip what they know.
   ctx.update = () => {};
   window.scrollTo(0,0);
+  if(retry){ if(listenNow) listenNow.stop(); jump(heads.length - 1); return; }
   xapiLessonOpened(n);
   const firstPart = heads.findIndex(h => h.si === 0); if(firstPart >= 0) xapiPartShown(n, firstPart); // the first part is showing when the lesson opens
-  xapiAsk();
 }
 
 /* ---------- AI Skill Check ----------
@@ -3913,13 +3894,13 @@ function ckReset(){ ck = { v: CK_VERSION, step: -1, picks: CK_STEPS.map(() => -1
 // Answers to earlier versions refer to different questions.
 function getCheck(){
   try {
-    const c = JSON.parse(localStorage.getItem(CHECK_KEY) || "null");
+    const c = JSON.parse(localStorage.getItem("" + CHECK_KEY) || "null");
     return c?.v === CK_VERSION && ckLoad(c.answers) ? c : null;
   } catch(e){ return null; }
 }
 const CHECK_SKIP_KEY = "wwai-check-skip";
-function ckSkipped(){ try { return localStorage.getItem(CHECK_SKIP_KEY) === "1"; } catch(e){ return false; } }
-function setCkSkipped(){ try { localStorage.setItem(CHECK_SKIP_KEY, "1"); } catch(e){} }
+function ckSkipped(){ try { return localStorage.getItem("" + CHECK_SKIP_KEY) === "1"; } catch(e){ return false; } }
+function setCkSkipped(){ try { localStorage.setItem("" + CHECK_SKIP_KEY, "1"); } catch(e){} }
 function ckRoute(state){
   return CK_Q.map((q,i)=>i);
 }
@@ -3942,7 +3923,7 @@ function ckPlan(a){
 function ckSave(){
   const answers={...ck,step:CK_Q.length,picks:ck.picks.map((p,i)=>ckRoute(ck).includes(i)?p:-1)};
   if(!ckLoad(answers)) return;
-  try { localStorage.setItem(CHECK_KEY, JSON.stringify({v:CK_VERSION,when:new Date().toISOString(),answers})); } catch(e){}
+  try { localStorage.setItem("" + CHECK_KEY, JSON.stringify({v:CK_VERSION,when:new Date().toISOString(),answers})); } catch(e){}
   xapiCheckDone(answers);
 }
 
@@ -3966,7 +3947,6 @@ function renderCheck(){
   app.replaceChildren(where, root);
   if(ck.step<0 || ck.step>=CK_STEPS.length || ck.picks[ck.step]<0) window.scrollTo(0,0);
   autoWhere(where, root.querySelector(".hero"));
-  xapiAsk();
 }
 function ckGo(step){ ck.step = step; renderCheck(); const h = app.querySelector("h1"); if(h){ h.tabIndex = -1; h.focus({preventScroll:true}); } }
 
@@ -4291,7 +4271,7 @@ function buildOutline(n, heads, jump){
   ending.href = "#wrap-up";
   if(n === -5) ending.setAttribute("aria-current","page");
   closing.append(ending); list.append(closing);
-  nav.append(sbox, list, el("div","kb-nav",kbLink("AI Knowledge Base")));
+  nav.append(sbox, list, el("div","kb-nav",`${kbLink("AI Knowledge Base")}<br>${a(L.feedback,"Give feedback on this course"+NEW_TAB)}`));
   return nav;
 }
 
@@ -4415,8 +4395,8 @@ const LI_MORE = `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><
 const LI_STOP = `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`;
 let listenNow = null; // the one Listen bar that is open
 let listenVoice = null, listenHasEn = false;
-function listenRate(){ try { const v = +localStorage.getItem(LISTEN_RATE_KEY); return LISTEN_RATES.some(r => r[0] === v) ? v : 1; } catch(e){ return 1; } }
-function setListenRate(v){ try { localStorage.setItem(LISTEN_RATE_KEY, String(v)); } catch(e){} }
+function listenRate(){ try { const v = +localStorage.getItem("" + LISTEN_RATE_KEY); return LISTEN_RATES.some(r => r[0] === v) ? v : 1; } catch(e){ return 1; } }
+function setListenRate(v){ try { localStorage.setItem("" + LISTEN_RATE_KEY, String(v)); } catch(e){} }
 const listenBad = new Set(); // voices that could not speak during this visit
 const listenVoiceKey = v => v.voiceURI || v.name;
 // Pick the most natural English voice: an online "Natural" voice (Edge) or "Google US English" (Chrome) first, then a voice that runs on the computer.
@@ -5797,8 +5777,8 @@ function fallBlock(terms, upTo){
   const cap = s => String(s)[0].toUpperCase() + String(s).slice(1);
   const span = upTo === 0 ? "Lesson 1" : `Lessons 1 to ${upTo + 1}`;
   const BEST_KEY = "wwai-ft-best-" + upTo;
-  const getBest = () => { try { const v = localStorage.getItem(BEST_KEY); return v === null ? null : +v; } catch(e){ return null; } };
-  const setBest = v => { try { localStorage.setItem(BEST_KEY, String(v)); } catch(e){} };
+  const getBest = () => { try { const v = localStorage.getItem("" + BEST_KEY); return v === null ? null : +v; } catch(e){ return null; } };
+  const setBest = v => { try { localStorage.setItem("" + BEST_KEY, String(v)); } catch(e){} };
   const box = el("div","kc ft");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const lastLesson = upTo === LESSONS.length - 1;
@@ -5991,12 +5971,19 @@ function writeBlock(b, ctx, seg){
 function updateScore(ctx){
   if(!ctx.checks.length || ctx.checks.some(c=>!c.done)) return;
   const right = ctx.checks.filter(c=>c.ok).length, total = ctx.checks.length;
-  if(!ctx.xapiScored && ctx.lesson != null){ ctx.xapiScored = true; xapiScored(ctx.lesson, right, total, ctx.scoreEls[0]?.pass); }
+  if(!ctx.xapiScored && ctx.lesson != null){ ctx.xapiScored = true; xapiScored(ctx.lesson, right, total, ctx.scoreEls[0]?.pass);
+    if(right >= ctx.scoreEls[0]?.pass){ setDone(ctx.lesson); xapiLessonDone(ctx.lesson); ctx.refreshMenu(); }
+  }
   ctx.scoreEls.forEach(({s, pass})=>{
     s.hidden = false;
     s.innerHTML = `<p class="eyebrow">Your score</p><p class="big">${right} of ${total} right</p><p>${right>=pass
-      ? (ctx.last ? "You’ve finished the final Knowledge Check. Take a moment to see what you’ll use on your next project." : "You’ve met the goal. You’re ready for the next lesson.")
-      : `The goal is ${pass} out of ${total}. Before you move on, check the feedback on the questions you missed and revisit those parts of the lesson.`}</p>`;
+      ? (ctx.last ? "You passed the final Knowledge Check. Take a moment to see what you’ll use on your next project." : "You passed. You’re ready for the next lesson.")
+      : `You need ${pass} of ${total} to pass. Check the feedback on the questions you missed and revisit those parts of the lesson. Then try again.`}</p>`;
+    if(right < pass && ctx.lesson != null){
+      const again = el("button","btn","Try the Knowledge Check again"); again.type = "button";
+      again.addEventListener("click", () => renderLesson(ctx.lesson, true));
+      s.append(again);
+    }
   });
 }
 
@@ -6448,8 +6435,8 @@ function endBlock(b, n){
   const f = el("div","finish");
   const nextOpen = LESSONS[n+1] && !LESSONS[n+1].soon;
   const last = n === LESSONS.length - 1;
-  const btn = el("button","btn", nextOpen ? `Finish and start Lesson ${n+2}` : last ? "Finish and view the course wrap-up" : "Finish this lesson"); btn.type="button";
-  btn.addEventListener("click",()=>{ setDone(n); xapiLessonDone(n); location.hash = nextOpen ? "#lesson-"+(n+2) : last ? "#wrap-up" : "#home"; });
+  const btn = el("button","btn", nextOpen ? `Continue to Lesson ${n+2}` : last ? "Continue to the course wrap-up" : "Go to the home page"); btn.type="button";
+  btn.addEventListener("click",()=>{ location.hash = nextOpen ? "#lesson-"+(n+2) : last ? "#wrap-up" : "#home"; });
   f.append(btn);
   w.append(f); return w;
 }
@@ -6532,6 +6519,9 @@ function renderWrapUp(){
         <div><h3>AI Leader</h3><p>Guide how your team uses AI. Choose where to try it, set expectations for reviewing the work and check whether it improves results.</p></div>
       </li>
     </ul>`));
+  wrap.append(el("section","stack",`<h2>What did you think of this course?</h2>
+    <p>Tell us what helped, what was confusing and what’s missing. We’ll use your answers to improve the course. If the form doesn’t load, ${a(L.feedback,"open it in a new tab")}.</p>
+    <iframe class="feedback-form" src="${L.feedback}&embed=true" title="AI Basics course feedback form" loading="lazy"></iframe>`));
   wrap.append(el("section","stack",`<h2>Where can I find help?</h2>
     <ul class="list">
       <li><a href="${SETUP_PDF}" download="AI-setup-list.pdf">Download your setup list (PDF)</a> to review the instructions you can save in your app.</li>
@@ -6552,7 +6542,13 @@ function renderWrapUp(){
 
 const nameScreen = document.getElementById("name-welcome");
 const nameField = document.getElementById("preferred-name");
-const skipName = nameScreen.querySelector('button[type="button"]');
+const skipName = nameScreen.querySelector(".name-skip");
+const emailField = document.getElementById("learner-email");
+const emailErr = document.getElementById("email-err");
+const nameEntry = nameScreen.querySelector(".name-entry");
+const nameConfirm = nameScreen.querySelector(".name-confirm");
+const nameSure = nameScreen.querySelector(".name-sure");
+let typedEmail = ""; // held only until the learner confirms it. It is never saved.
 const nameKey = "preferred-name";
 let preferredName = null;
 try { preferredName = localStorage.getItem(nameKey); } catch(e){}
@@ -6572,13 +6568,55 @@ function showNameScreen(){
   if(!nameScreen.querySelector("img")){
     const wave = document.createElement("img");
     setCourseCutout(wave, courseArt.welcome);
-    nameScreen.append(wave);
+    // Trace the hand in the original 540 x 360 artwork. The rounded wrist overlaps the forearm.
+    const art = document.createElement("div");
+    art.className = "welcome-art";
+    art.innerHTML = `<svg viewBox="0 0 540 360" focusable="false" aria-hidden="true">
+      <clipPath id="welcome-palm">
+        <path d="M367 189 Q353 182 349 163 Q347 152 336 140 C330 130 343 124 352 133 Q357 137 362 151 Q368 146 367 127 L367 107 C367 92 382 90 382 104 L382 132 L390 100 C394 85 408 89 405 101 L397 135 L411 105 C417 92 429 99 424 111 L409 143 L426 122 C434 113 443 123 437 132 L418 155 Q414 181 403 189 Q385 201 367 189Z"/>
+      </clipPath>
+      <g class="welcome-wave">
+        <path fill="#ffe7b2" d="M329 122 L358 116 L361 87 L399 86 Q422 96 442 120 L441 143 L420 169 L410 187 L403 189 L398 193 L372 193 L366 189 L345 177Z"/>
+        <path fill="#ffb582" d="M368 182 H402 L403 194 Q386 191 368 194Z"/>
+        <g class="welcome-hand"><image width="540" height="360" clip-path="url(#welcome-palm)" href="${courseArt.welcome.src}"/></g>
+      </g>
+      <g class="welcome-eyes">
+        <clipPath id="welcome-blink">
+          <rect class="welcome-lids" x="210" y="95" width="86" height="30"/>
+        </clipPath>
+        <g clip-path="url(#welcome-blink)" fill="#ffb782" stroke="#ffb782" stroke-width="2">
+          <path d="M218 118 C218 104 236 100 242 112 Q241 123 224 122Z"/>
+          <path d="M268 103 Q275 91 287 102 Q289 113 273 114Z"/>
+          <path d="M220 114 Q231 121 240 111 M270 105 Q278 113 286 102" stroke="#193636" stroke-linecap="round" fill="none"/>
+        </g>
+      </g>
+    </svg>`;
+    art.prepend(wave);
+    const pause = document.createElement("button");
+    pause.type = "button";
+    pause.className = "welcome-toggle";
+    function labelMotion(still){
+      pause.textContent = still ? "▶" : "Ⅱ";
+      pause.title = still ? "Play animation" : "Pause animation";
+      pause.setAttribute("aria-label", pause.title);
+    }
+    labelMotion(false);
+    pause.addEventListener("click", () => {
+      labelMotion(art.classList.toggle("still"));
+    });
+    art.append(pause);
+    nameScreen.append(art);
   }
   nameField.value = preferredName || "";
   skipName.textContent = preferredName ? "Remove name" : "Skip";
+  const needsEmail = xapiNeedsEmail();
+  nameScreen.querySelector(".name-email").hidden = !needsEmail;
+  skipName.hidden = needsEmail; // the email is required, and an empty name already means no name
+  nameEntry.hidden = false; nameConfirm.hidden = true;
   nameScreen.hidden = false;
   window.scrollTo(0,0);
   const heading = nameScreen.querySelector("h1");
+  heading.textContent = needsEmail ? "Tell us who you are" : "What should we call you?";
   heading.tabIndex = -1;
   heading.focus();
 }
@@ -6596,7 +6634,31 @@ function finishWelcome(value){
 }
 nameScreen.querySelector("form").addEventListener("submit", e => {
   e.preventDefault();
+  if(!xapiNeedsEmail()){ finishWelcome(nameField.value); return; }
+  // Step 1: check the email, then ask the learner to confirm it.
+  const email = emailField.value.trim().toLowerCase();
+  showEmailError(xapiEmailProblem(email));
+  if(!emailErr.hidden) return;
+  typedEmail = email;
+  nameSure.textContent = `We’ll record your progress as ${email}. Is that right?`;
+  nameEntry.hidden = true; nameConfirm.hidden = false; nameSure.focus();
+});
+function showEmailError(text){
+  nameConfirm.hidden = true; nameEntry.hidden = false;
+  emailErr.textContent = text; emailErr.hidden = !text;
+  emailField.setAttribute("aria-invalid", text ? "true" : "false");
+  if(text) emailField.focus();
+}
+nameScreen.querySelector(".name-change").addEventListener("click", () => { showEmailError(""); emailField.focus(); emailField.select(); });
+// Step 2: save the code. The course opens only after this browser has kept it.
+nameScreen.querySelector(".name-yes").addEventListener("click", async () => {
+  if(!await xapiSaveEmail(typedEmail)){
+    showEmailError("This browser can’t save your progress. Open the course in a different browser, and don’t use a private window.");
+    return;
+  }
+  typedEmail = ""; emailField.value = "";
   finishWelcome(nameField.value);
+  xapiFlush();
 });
 skipName.addEventListener("click", () => finishWelcome(""));
 function route(){
@@ -6623,7 +6685,7 @@ document.addEventListener("click", e => {
   navigator.clipboard.writeText(text).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = label, 2000); })
     .catch(() => { b.textContent = "Select the text and copy it"; });
 });
-if(preferredName === null) showNameScreen(); else route();
+if(preferredName === null || xapiNeedsEmail()) showNameScreen(); else route();
 </script>
 <script>
 /* ---------- Review mode ----------
@@ -6640,8 +6702,8 @@ const ICON = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><pat
 const app = document.getElementById("app");
 
 const store = {
-  get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
-  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  get(k, d){ try { const v = localStorage.getItem("" + k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem("" + k, JSON.stringify(v)); } catch(e){} }
 };
 let name = store.get("rv-name", "");
 let mine = store.get("rv-mine", []);   // this reviewer's comments, kept until they appear in the shared file
