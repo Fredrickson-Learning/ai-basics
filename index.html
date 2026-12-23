@@ -1640,7 +1640,8 @@ section.seg.lesson-spacing:not(:first-of-type){margin-top:var(--part-gap)}
 .lb-rates button{display:flex;align-items:center;min-height:40px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer}
 .lb-rates button:hover{background:var(--surface)}
 .lb-rates button[aria-pressed="true"]{background:var(--accent-soft);font-weight:700}
-.lb-menu-note{margin:10px 0 0;font-size:14px;line-height:1.4}
+.listen-msg{margin:0;font-size:15px;line-height:1.4}
+.listen-msg:not(:empty){margin-left:14px}
 /* Docked: the bar is fixed to the bottom of the screen. Its place under the title keeps its height, so the page doesn't jump. Script sets the bar's left edge and width to match the text column. */
 .listen.docked .lbar{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom, 0px));z-index:22}
 @media (max-width:420px){
@@ -2913,7 +2914,7 @@ const LESSONS = [
    Facts come from the AI Knowledge Base home (Nov 15, 2026), Luke's confirmation of the approved apps (Nov 20, 2026),
    and the AI Policy and Guidelines OneNote, read Nov 20, 2026: Scope of Use, Employee Responsibilities, Compliance,
    Using AI with Client Work (sample wording) and AI License Management (steps and approval levels).
-   Each note that starts with "Still being decided" marks a policy detail that Luke and Robin haven't confirmed. Replace the note when they do. */
+   Each note that starts with "Open question" marks a policy detail the AI Governance Committee hasn't settled. Each one is on a committee meeting agenda. Replace the note when the committee decides. */
 {
   title: "Follow the Fredrickson AI rules", min: 14,
   terms: "",
@@ -2954,7 +2955,7 @@ const LESSONS = [
       ["A financial services client","FCRA, a US law on consumer credit reports"],
       ["A client in the European Union","GDPR, the EU law that protects personal data"],
       ["A client that does business in California","CCPA, a California law that protects personal data"]]},
-    {t:"note", html:`<b>Still being decided.</b> Two details aren’t settled yet. We’ll update this lesson and let you know when they are.<ul class="list"><li><b>Skills, connectors and scheduled tasks:</b> Fredrickson hasn’t confirmed how its rules cover these. For now, meet the same two conditions before you let any of them use client content.</li><li><b>Client content in your own account:</b> Fredrickson hasn’t confirmed what to do if you already added some. For now, tell Luke and your Engagement Lead right away.</li></ul>`},
+    {t:"note", html:`<b>Open questions.</b> Two details aren’t settled yet. We’ll update this lesson and let you know when they are.<ul class="list"><li><b>Skills, connectors and scheduled tasks:</b> Fredrickson hasn’t confirmed how its rules cover these. For now, meet the same two conditions before you let any of them use client content.</li><li><b>Client content in your own account:</b> Fredrickson hasn’t confirmed what to do if you already added some. For now, tell Luke and your Engagement Lead right away.</li></ul>`},
     {t:"sort", goal:"Practice deciding when you need the client’s permission first.", prompt:"Drag each task to the pile it fits, or select a pile.", piles:["Needs client permission","No client permission needed"],
       cards:[["You paste a client’s spreadsheet into Claude.",0,"The spreadsheet came from the client."],
         ["You ask ChatGPT for a layout for a project plan, with no client details.",1,"You added no client content."],
@@ -2969,7 +2970,7 @@ const LESSONS = [
     {t:"note", html:`“Generative AI was used as part of the process of creating this [eLearning, deliverable], in the following ways:<ul class="list"><li>Gathering and summarizing non-copyrighted data about [topic]</li><li>Reviewing of a writing sample for tone and against a style guide</li><li>Creating initial drafts of content or assets to provide initial sample examples for discussion prior to developing training</li><li>Initial drafts of outlines, quiz questions and scenarios for ideation purposes</li></ul>No proprietary content was used in these processes.”`},
     {t:"note", html:`<b>Filled in for one project.</b> Dana built an eLearning course on new-hire onboarding for a client. She used AI for research and for first drafts, and she added no client content. She kept the opening line, two of the four bullets and the last line.<br><br>“Generative AI was used as part of the process of creating this eLearning course, in the following ways:<ul class="list"><li>Gathering and summarizing non-copyrighted data about new-hire onboarding</li><li>Initial drafts of outlines, quiz questions and scenarios for ideation purposes</li></ul>No proprietary content was used in these processes.”`},
     {t:"frd",kind:"kb",html:`Go to the ${a(L.kb,"AI Knowledge Base")} for a link to the most up-to-date <b>AI Policy and Guidelines</b>. The policy covers client permission and gives the sample wording.`},
-    {t:"note", html:`<b>Still being decided.</b> Two details aren’t settled yet. We’ll update this lesson and let you know when they are.<ul class="list"><li><b>Who tells the client, and when:</b> Fredrickson hasn’t confirmed whether you or the Engagement Lead tells the client. It also hasn’t confirmed whether that happens at the start of the project, at the end or both. For now, ask your Engagement Lead at the start of each project.</li><li><b>Where the wording goes:</b> It could go in the email, the deliverable or the handoff document. For now, ask your Engagement Lead where to put it.</li></ul>`},
+    {t:"note", html:`<b>Open questions.</b> Two details aren’t settled yet. We’ll update this lesson and let you know when they are.<ul class="list"><li><b>Who tells the client, and when:</b> Fredrickson hasn’t confirmed whether you or the Engagement Lead tells the client. It also hasn’t confirmed whether that happens at the start of the project, at the end or both. For now, ask your Engagement Lead at the start of each project.</li><li><b>Where the wording goes:</b> It could go in the email, the deliverable or the handoff document. For now, ask your Engagement Lead where to put it.</li></ul>`},
     {t:"branch", title:"You’re Dana again: follow the rules on a client project", intro:"In this fictional project, decide when Dana needs permission to use AI and what she should tell the client. Your choices change what happens.", start:"start", nodes:{
       start:{say:"A new client project has started, and Dana has notes from the kickoff call. She wants a first draft of the project outline. A colleague says a new AI tool turns call notes into an outline in seconds.", q:"You’re Dana. Where do you draft the outline?",
         choices:[["In the new tool my colleague recommends","newtool"],["In Claude, in my Fredrickson work account","work"]]},
@@ -3008,14 +3009,14 @@ const LESSONS = [
       ["The company stores your data securely","The Trust or Security page","The page says an outside firm checks the company’s security, such as a SOC 2 audit"],
       ["The company doesn’t train its model on your data","The privacy policy","The policy says the company doesn’t use your data to train its model"],
       ["The company doesn’t share your data","The privacy policy","The policy says the company doesn’t sell or share your data"]]},
-    {t:"note", html:`<b>Still being decided.</b> Fredrickson hasn’t confirmed how to ask for a review, such as an email, a Teams message or a form. For now, contact Luke directly. We’ll update this lesson and let you know when that’s settled.`},
+    {t:"note", html:`<b>Open question.</b> Fredrickson hasn’t confirmed how to ask for a review, such as an email, a Teams message or a form. For now, contact Luke directly. We’ll update this lesson and let you know when that’s settled.`},
     {t:"sh", text:"What does each approval level mean?"},
     {t:"p", html:`Luke approves each tool at one of three levels.`},
     {t:"table", plain:true, head:["Approval level","What you may do with the tool"], rows:[
       ["Full use","Use it with confidential data. Client data still needs the client’s permission."],
       ["Limited use","Use it for ideas, organizing and automation, with no confidential data."],
       ["No use","Do not use the tool for work."]]},
-    {t:"note", html:`<b>Still being decided.</b> Fredrickson hasn’t confirmed which level applies to Claude, ChatGPT and Copilot. For now, ask Luke before you add confidential Fredrickson information, such as pricing, to any of them. We’ll update this lesson and let you know when that’s settled.`},
+    {t:"note", html:`<b>Open question.</b> Fredrickson hasn’t confirmed which level applies to Claude, ChatGPT and Copilot. For now, ask Luke before you add confidential Fredrickson information, such as pricing, to any of them. We’ll update this lesson and let you know when that’s settled.`},
     {t:"pq", title:"Practice: use a tool at its approval level", intro:"Use the approval levels above to decide which task Luke’s approval covers. This question does not count toward your score.", items:[
       {q:"Luke approved a new AI whiteboard tool for Limited use. Which task may you do with the tool?", choices:["List possible topics for a public workshop on giving feedback","Organize the notes from Fredrickson’s pricing meeting into a table","Summarize a client’s kickoff call, after the client gives permission"], correct:0,
         others:[null, "Fredrickson’s confidential pricing is now in a tool that allows no confidential data. Organizing alone would fit Limited use.", "The client’s confidential call is now in a tool that allows no confidential data. The client’s permission doesn’t change the tool’s approval level."],
@@ -3656,7 +3657,7 @@ function renderLesson(n, retry){
         <li><span><b>Disclosure</b> What do I need to tell clients about how I used AI?</span></li>
         <li><span><b>New tools</b> What should I do if I want to use a new AI tool?</span></li>
       </ol>
-      <p>Some details of Fredrickson’s AI rules aren’t settled yet. A note that starts with <b>Still being decided</b> tells you what to do for now. We’ll update this lesson as each decision is made and let you know what changed. For a link to the most up-to-date policy, go to the ${kbLink("AI Knowledge Base")}.</p>
+      <p>Some details of Fredrickson’s AI rules aren’t settled yet. A note that starts with <b>Open question</b> tells you what to do for now. We’ll update this lesson as each decision is made and let you know what changed. For a link to the most up-to-date policy, go to the ${kbLink("AI Knowledge Base")}.</p>
       <p>At the end of this lesson, you’ll choose a task of your own and apply what you’ve learned across all five lessons.</p>
     `));
   }
@@ -3716,8 +3717,8 @@ function renderLesson(n, retry){
       if(h2){ h2.textContent = ""; h2.append(el("span","vh",`Part ${pm[1]}. `), document.createTextNode(pm[2]));
         // Lesson 1 opens with a narrated video that has its own playback controls.
         const hasIntroVideo = n === 0 && pm[1] === "1";
-        const part = LISTEN_OK && !hasIntroVideo && listenPart(n, blocks);
-        if(part) h2.after(listenSlot(s, listenRecording(part)));
+        const rec = hasIntroVideo ? null : listenRecording(listenPart(n, blocks));
+        if(rec) h2.after(listenSlot(s, rec));
       }
     } else if(ownH?.text.startsWith("Knowledge Check: ")){
       const title = s.querySelector("h2");
@@ -4256,21 +4257,18 @@ function buildOutline(n, heads, jump){
 }
 
 /* ---------- Listen (Dec 20, 2026, Emily, queue item 44) ----------
-   A "Listen" button under the title of every Part in Lessons 1 to 5 (not the Knowledge Checks or the Skill Check).
-   The browser reads the part aloud with its own voice (speechSynthesis). The course records nothing and sends no text itself.
-   Listen picks the most natural English voice. That is usually an online voice (some Edge and Chrome voices), so the browser sends the text it reads to the company that runs that voice. If that voice fails, the next voice reads the sentence, ending with the voices that run on the computer.
-   Listen never reads text the learner typed (see LSKIP).
-   Once it starts, the button turns into a player bar: pause or play, skip to the next paragraph, a progress line you can click,
+   A "Listen" button under the title of each recorded Part in Lessons 1 to 5 (not the Knowledge Checks or the Skill Check).
+   Listen plays recordings only. Emily decided on Dec 22, 2026 that no computer voice reads any part of the course, so a Part without a current recording has no Listen button.
+   Once it starts, the button turns into a player bar: pause or play, a progress line you can click,
    a menu for reading speed, and a button that stops and closes the bar. */
-const LISTEN_OK = "speechSynthesis" in window && !!window.SpeechSynthesisUtterance;
 const LISTEN_RATE_KEY = "listen-rate";
 const LISTEN_RATES = [[0.75,"0.75"],[1,"Normal"],[1.25,"1.25"],[1.5,"1.5"]];
 /* Recorded audio for Listen (queue item 56). Emily decided on Dec 20, 2026 to record every Part in Lessons 1 to 5 in Clipchamp, one lesson at a time after it is Content locked.
    A Part with a recording plays the file: play and pause, a progress line in seconds, and speed. There is no skip button, because the progress line does that job (Emily, Dec 20, 2026).
-   A Part with tabs has one recording, whatever tab is open. Every other Part is read by the browser voice.
+   A Part with tabs has one recording, whatever tab is open.
    Each entry is keyed "l<lesson>-p<part>" and holds the Part's fingerprint when it was recorded and the file's path, such as
      "l2-p1": {fp:"0123abcd", src:"audio/lesson-2-part-1.mp3?v=1a2b3c4d"},
-   A recording plays only while the fingerprint still matches the Part, so a file never plays words that changed after it was made. A missing or broken file falls back to the browser voice too.
+   A recording plays only while the fingerprint still matches the Part, so a file never plays words that changed after it was made. Until the Part is recorded again, it has no Listen button. If a file can't load, a short message says so.
    To add one, follow CLAUDE.md, "Add a recording for Listen". */
 const LISTEN_FILES = {
   "l1-p2": {fp:"891aca37", src:"audio/lesson-1-part-2.mp3?v=ba37a10a"},
@@ -4291,9 +4289,9 @@ const LISTEN_FILES = {
   "l4-p1": {fp:"9d7d69a1", src:"audio/lesson-4-part-1.mp3?v=f3ad1095"},
   "l4-p2": {fp:"9b2bc92d", src:"audio/lesson-4-part-2.mp3?v=604e4eff"},
   "l5-p1": {fp:"ecfd2744", src:"audio/lesson-5-part-1.mp3?v=86ed5147"},
-  "l5-p2": {fp:"74d81588", src:"audio/lesson-5-part-2.mp3?v=79b8b071"},
-  "l5-p3": {fp:"d5de5650", src:"audio/lesson-5-part-3.mp3?v=b9039d65"},
-  "l5-p4": {fp:"dcd83733", src:"audio/lesson-5-part-4.mp3?v=86c5641b"},
+  "l5-p2": {fp:"5a391edc", src:"audio/lesson-5-part-2.mp3?v=79b8b071"},
+  "l5-p3": {fp:"fbec8d14", src:"audio/lesson-5-part-3.mp3?v=353eba31"},
+  "l5-p4": {fp:"2e89c12d", src:"audio/lesson-5-part-4.mp3?v=86c5641b"},
   "l5-p6": {fp:"6cd9bbc6", src:"audio/lesson-5-part-6.mp3?v=8fa126c8"},
 };
 const LISTEN_MAX_MB = 50; // one file: GitHub warns about a file over 50 MB and refuses one over 100 MB
@@ -4316,7 +4314,7 @@ const listenWarned = new Set(); // keys already warned about, so the console say
 function listenRecording(part){
   const f = part && LISTEN_FILES[part.key];
   if(!f) return null;
-  if(f.fp !== part.fp){ if(listenWarned.has(part.key)) return null; listenWarned.add(part.key); console.warn(`Listen: ${part.name} changed after it was recorded, so the browser voice reads it. See CLAUDE.md, "Add a recording for Listen".`); return null; }
+  if(f.fp !== part.fp){ if(listenWarned.has(part.key)) return null; listenWarned.add(part.key); console.warn(`Listen: ${part.name} changed after it was recorded, so it has no Listen button until it's recorded again. See CLAUDE.md, "Add a recording for Listen".`); return null; }
   return f;
 }
 // For the session that adds recordings: run listenCheck() in the browser console of the preview.
@@ -4357,122 +4355,18 @@ async function listenCheck(){
   console.table(rows);
   return rows;
 }
-// What Listen skips: buttons (except the answer choices in a scenario), pictures, code and copy-to-paste prompt boxes, closed accordions, hidden panels,
-// the Listen bar itself, the "Part N of M" tab, the Continue button, the sample app's window (its text changes as you click),
-// the hidden "(opens in a new tab)" note on a link, which would break the sentence it sits in,
-// and text the learner typed that the course shows back (Lesson 3, "Compare your instruction"), so typed text is never spoken.
-const LSKIP = "a[target=_blank] > .vh,.brief-response,button:not(.opt),svg,img,picture,video,audio,canvas,iframe,pre,.copybox,input,select,textarea,script,style,template,[hidden],[aria-hidden='true'],details:not([open]),.part-faq,.listen,.pstab,.gate,.simnav,.simbar .simapp,.simsp";
-const LATOM = /^(P|H[1-6]|LI|DT|DD|SUMMARY|LABEL|FIGCAPTION|CAPTION|BLOCKQUOTE|TR)$/;
-const LSTRUCT = "p,ul,ol,dl,table,h1,h2,h3,h4,h5,h6,details,blockquote,figure";
-const LSYM = /[\u2190-\u21FF\u2713-\u2717\u2794-\u27BF\u25A0-\u25FF\u2022*]/g; // arrows, check marks, shapes, bullets and footnote stars aren't read
-const LSEP = /\s+[>\u00B7]\s+/g; // "Settings > Usage" and "Week 46 · Folder activity" are read with a pause, not as "greater than" or "dot"
-const LBREAK = "\u0001";
 // Play and pause in the bar are drawn like the Listen button (a 30px ring with a 14px symbol), so the button and the bar's first control match when the bar opens (Emily, Dec 20, 2026).
 const LI_PLAY = `<span class="listen-ic" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M5.5 3.8v8.4L12 8z" fill="currentColor"/></svg></span>`;
 const LI_PAUSE = `<span class="listen-ic" aria-hidden="true"><svg class="pz" viewBox="0 0 16 16" focusable="false"><rect x="4.4" y="3.6" width="2.6" height="8.8" rx="0.8" fill="currentColor"/><rect x="9" y="3.6" width="2.6" height="8.8" rx="0.8" fill="currentColor"/></svg></span>`;
-const LI_NEXT = `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 4.2v11.6L13 10z" fill="currentColor"/><rect x="13.6" y="4.2" width="2.6" height="11.6" rx="1" fill="currentColor"/></svg>`;
 const LI_MORE = `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="4.5" r="1.8" fill="currentColor"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/><circle cx="10" cy="15.5" r="1.8" fill="currentColor"/></svg>`;
 const LI_STOP = `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`;
 let listenNow = null; // the one Listen bar that is open
-let listenVoice = null, listenHasEn = false;
 function listenRate(){ try { const v = +localStorage.getItem("" + LISTEN_RATE_KEY); return LISTEN_RATES.some(r => r[0] === v) ? v : 1; } catch(e){ return 1; } }
 function setListenRate(v){ try { localStorage.setItem("" + LISTEN_RATE_KEY, String(v)); } catch(e){} }
-const listenBad = new Set(); // voices that could not speak during this visit
-const listenVoiceKey = v => v.voiceURI || v.name;
-// Pick the most natural English voice: an online "Natural" voice (Edge) or "Google US English" (Chrome) first, then a voice that runs on the computer.
-// Emily chose online voices first (Dec 20, 2026). The course is public, so the text the browser sends to Microsoft or Google holds nothing private. Typed text is never read (see LSKIP).
-// A voice that failed earlier in this visit is left out.
-function listenPickVoice(){
-  const en = speechSynthesis.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang));
-  const vs = en.filter(v => !listenBad.has(listenVoiceKey(v)));
-  const us = v => /^en[-_]US/i.test(v.lang);
-  listenHasEn = en.length > 0;
-  const local = vs.filter(v => v.localService), online = vs.filter(v => !v.localService);
-  listenVoice = online.find(v => /natural/i.test(v.name) && us(v)) || online.find(v => /natural/i.test(v.name)) || online.find(v => v.name === "Google US English")
-    || local.find(v => v.default && us(v)) || local.find(us) || local.find(v => v.default) || local[0]
-    || online.find(v => v.default) || online.find(us) || online[0] || null;
-}
-// Set a voice aside after it fails and pick the next one. Returns true when another voice is left to try.
-function listenSetAside(v){ listenBad.add(listenVoiceKey(v)); listenPickVoice(); return !!listenVoice; }
-const LVOICE_ERR = /^(network|synthesis-|voice-unavailable|language-unavailable)/; // errors that are the voice's fault, not the audio device's or the page's
-if(LISTEN_OK){
-  listenPickVoice(); // Chrome lists its voices a moment after the page loads
-  if(speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", listenPickVoice); else speechSynthesis.onvoiceschanged = listenPickVoice;
-  // Stop reading when the learner leaves the page or opens another page of the course.
-  // stop() also resets the bar, so a learner who comes back with the Back button doesn't see a bar stuck on Pause.
-  addEventListener("pagehide", () => { if(listenNow) listenNow.stop(); else speechSynthesis.cancel(); });
-  addEventListener("hashchange", () => { if(listenNow) listenNow.stop(); });
-}
-function listenSkip(e){
-  if(e.matches(LSKIP)) return true;
-  const cs = getComputedStyle(e);
-  return cs.display === "none" || cs.visibility === "hidden";
-}
-// Text that is only hidden from the eye (class "vh") is part of its sentence, even though the browser counts it as a block.
-function listenIsBlock(e){ if(e.classList.contains("vh")) return false; const d = getComputedStyle(e).display; return !/^inline/.test(d) && d !== "contents"; }
-// The text of a node. Each block inside it (a cell, a paragraph) ends with a break that becomes a full stop.
-function listenText(n, top){
-  if(n.nodeType === 3) return n.textContent;
-  if(n.nodeType !== 1 || (!top && listenSkip(n))) return "";
-  if(n.tagName === "BR") return " ";
-  let s = "";
-  n.childNodes.forEach(c => { const t = listenText(c, false); s += c.nodeType === 1 && t && listenIsBlock(c) ? LBREAK + t + LBREAK : t; });
-  return s;
-}
-function listenClean(s){
-  return s.replace(LSYM, " ").replace(LSEP, ", ").split(LBREAK).map(p => p.replace(/\s+/g, " ").trim()).filter(Boolean)
-    .reduce((a, p) => !a ? p : a + (/[.!?:;\u2026]["'\u201D\u2019)\]]*$/.test(a) ? " " : ". ") + p, "");
-}
-// Words that CSS adds before a block, such as the "Key point" label.
-function listenLabel(e){
-  const m = /^"(.*)"$/.exec(getComputedStyle(e, "::before").content || "");
-  return m && /[A-Za-z]{3}/.test(m[1]) ? m[1] : ""; // three letters or more, so an icon letter such as the "i" on a note isn't read
-}
-// The part as a list of units in page order: one per heading, paragraph, list item, table row, open tab panel and so on.
-// It is worked out again before each unit, so a tab or accordion the learner opens while it reads is picked up.
-function listenUnits(sec){
-  const out = [];
-  const add = (node, raw) => { const t = listenClean(raw); if(t) out.push({node, text:t}); };
-  const walk = e => {
-    if(listenSkip(e)) return;
-    // The sample app's window: read only the prompt that a quick demo opens with.
-    if(e.matches(".sim .simwin")){ e.querySelectorAll(".simintro").forEach(p => { if(!listenSkip(p) && p.getClientRects().length) add(p, listenText(p, true)); }); return; }
-    // An open tab panel: read the tab's name first, so the learner hears which app or option the panel is about.
-    if(e.matches("[role=tabpanel]")){ const tab = document.getElementById(e.getAttribute("aria-labelledby") || ""); if(tab) add(tab, listenText(tab, true)); }
-    const label = listenLabel(e);
-    if(e.matches("button.opt") || (LATOM.test(e.tagName) && !e.querySelector(LSTRUCT))){ add(e, (label ? label + LBREAK : "") + listenText(e, true)); return; }
-    if(label) add(e, label);
-    // Text and inline tags next to each other become one unit. Blocks are walked on their own.
-    let run = [];
-    const flush = () => { if(run.length){ add(run[0], run.map(n => listenText(n, false)).join("")); run = []; } };
-    e.childNodes.forEach(c => {
-      if(c.nodeType === 3){ run.push(c); return; }
-      if(c.nodeType !== 1) return;
-      if(listenIsBlock(c) || c.matches(LSTRUCT) || c.matches("button.opt") || c.querySelector(LSTRUCT)){ flush(); walk(c); }
-      else run.push(c);
-    });
-    flush();
-  };
-  walk(sec);
-  return out;
-}
-// One utterance per sentence, because Chrome's online voices can stop after about 15 seconds. A very long sentence is split at a comma.
-function listenSentences(t){
-  const raw = window.Intl && Intl.Segmenter ? [...new Intl.Segmenter("en", {granularity:"sentence"}).segment(t)].map(s => s.segment)
-    : (t.match(/[^.!?]+(?:[.!?]+["'\u201D\u2019)\]]*|$)/g) || [t]);
-  const out = [];
-  raw.forEach(s => {
-    s = s.trim();
-    while(s.length > 220){
-      let cut = Math.max(s.lastIndexOf(", ", 220), s.lastIndexOf("; ", 220));
-      if(cut < 60) cut = s.lastIndexOf(" ", 220);
-      if(cut < 1) break;
-      out.push(s.slice(0, cut + 1).trim()); s = s.slice(cut + 1).trim();
-    }
-    if(s) out.push(s);
-  });
-  return out;
-}
+// Stop the recording when the learner leaves the page or opens another page of the course.
+// stop() also resets the bar, so a learner who comes back with the Back button doesn't see a bar stuck on Pause.
+addEventListener("pagehide", () => { if(listenNow) listenNow.stop(); });
+addEventListener("hashchange", () => { if(listenNow) listenNow.stop(); });
 // Topic labels follow each lesson's overview. Setup and final practice use mint.
 const PART_TOPICS = [
   ["Task", "App", "Model", "Thinking time", "Chat or project", "Your turn"],
@@ -4516,7 +4410,7 @@ function partCurve(k){
   return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'><path d='M0 0H1440V${yr}C${c1x} ${c1y} ${c2x} ${c2y} 0 ${yl}Z'/></svg>`)}")`;
 }
 
-// rec: the Part's recording from LISTEN_FILES, or null for the browser voice.
+// rec: the Part's recording from LISTEN_FILES.
 function listenSlot(sec, rec){
   const id = "lb" + (++uid);
   const slot = el("div","listen");
@@ -4528,7 +4422,6 @@ function listenSlot(sec, rec){
   const bar = el("div","lbar"); bar.hidden = true; bar.setAttribute("role","group"); bar.setAttribute("aria-label","Listen to " + title);
   const mk = (cls, label, icon) => { const b = el("button","lb " + cls, icon); b.type = "button"; b.setAttribute("aria-label", label); b.title = label; return b; };
   const play = mk("lb-play", "Pause", LI_PAUSE);
-  const next = mk("lb-next", "Skip to the next paragraph", LI_NEXT);
   const prog = document.createElement("input");
   prog.type = "range"; prog.className = "lb-prog"; prog.min = "0"; prog.max = "0"; prog.step = "1"; prog.value = "0"; prog.setAttribute("aria-label","Reading position");
   const moreWrap = el("div","lb-more-wrap");
@@ -4539,40 +4432,19 @@ function listenSlot(sec, rec){
   menu.querySelector(".lb-menu-t").id = id + "-t";
   const rates = el("div","lb-rates"); rates.setAttribute("role","group"); rates.setAttribute("aria-labelledby", id + "-t");
   const rateBtns = LISTEN_RATES.map(([v, name]) => { const b = el("button",null,name); b.type = "button"; b.dataset.rate = v; rates.append(b); return b; });
-  // The voice comes from the computer or the browser, so it sounds different from one device and browser to the next.
-  // A recording sounds the same everywhere, so the note is hidden while one plays.
-  const menuNote = el("p","lb-menu-note","The voice depends on your device and browser.");
-  menu.append(rates, menuNote);
+  menu.append(rates);
   moreWrap.append(more, menu);
   const stopBtn = mk("lb-stop", "Stop listening", LI_STOP);
-  bar.append(play, next, prog, moreWrap, stopBtn);
-  slot.append(btn, bar);
+  bar.append(play, prog, moreWrap, stopBtn);
+  const msg = el("p","listen-msg"); msg.setAttribute("role","status"); // says when a recording can't load
+  slot.append(btn, bar, msg);
 
-  let units = [], i = 0, sents = [], si = 0, playing = false, gen = 0, cur = null, io = null, mo = null, wait = 0, startedAt = 0, canDock = true, file = null;
-  const show = () => {
-    prog.max = String(Math.max(0, units.length - 1)); prog.value = String(i);
-    prog.setAttribute("aria-valuetext", `Paragraph ${i + 1} of ${units.length}`);
-    prog.style.setProperty("--p", (units.length > 1 ? i / (units.length - 1) * 100 : 0) + "%");
-  };
-  // Work out the units again and keep the place, even if a block above was opened or closed.
-  const refresh = () => {
-    const key = units[i] && units[i].node;
-    units = listenUnits(sec);
-    const j = key ? units.findIndex(u => u.node === key) : -1;
-    i = Math.max(0, j >= 0 ? j : Math.min(i, units.length - 1));
-    show();
-    return j >= 0; // false when the paragraph that was being read is gone, such as after the learner picks another tab
-  };
+  let playing = false, io = null, mo = null, startedAt = 0, canDock = true, file = null;
   const setPlaying = p => {
     playing = p; play.innerHTML = p ? LI_PAUSE : LI_PLAY;
     const label = p ? "Pause" : "Play"; play.setAttribute("aria-label", label); play.title = label;
   };
-  // Cancel only when something is speaking or waiting. Some phone browsers drop a sentence that is queued right after a cancel() with nothing to cancel.
-  const hush = () => { gen++; clearTimeout(wait); if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); };
-  // Work out the units again before the reader moves or starts, because the learner may have switched a tab or closed an accordion while it was paused.
-  // If the paragraph at the place is gone, the sentences are dropped too, so the unit that took its place is read from its start.
-  const resync = () => { const kept = refresh(); if(!kept){ si = 0; sents = []; } return kept; };
-  // File mode: the bar plays the Part's recording. The progress line counts seconds, and the skip button is hidden.
+  // The progress line counts seconds.
   // The line's top end is the last whole second before the end, because a position at or past the real length ends the recording and closes the bar.
   let held = false; // the learner is dragging the progress line
   const showFile = () => {
@@ -4582,19 +4454,21 @@ function listenSlot(sec, rec){
     prog.setAttribute("aria-valuetext", known ? `${listenTime(t)} of ${listenTime(d)}` : "Loading");
     prog.style.setProperty("--p", (known ? t / d * 100 : 0) + "%");
   };
-  // Drop the recording. The bar goes back to paragraphs, so the browser voice can take over.
   const dropFile = () => {
     const a = file; if(!a) return;
     file = null; held = false;
     a.pause(); a.removeAttribute("src"); a.load();
-    next.hidden = false; menuNote.hidden = false;
-    show();
   };
-  const useVoice = () => { dropFile(); if(playing) speak(); };
+  const fail = () => {
+    const away = slot.classList.contains("docked"); // the learner scrolled on, so bring the message into view
+    stop();
+    if(away) slot.scrollIntoView({block:"center", behavior:"instant"});
+    msg.textContent = "The recording didn’t load. Check your internet connection, then select Listen again.";
+  };
   const playFile = () => {
     const a = file, p = a.play();
-    // A browser that blocks the sound rests on Play. Any other failure hands the Part to the browser voice.
-    if(p && p.catch) p.catch(e => { if(file !== a || e.name === "AbortError") return; if(e.name === "NotAllowedError") setPlaying(false); else useVoice(); });
+    // A browser that blocks the sound rests on Play. Any other failure closes the bar and says so.
+    if(p && p.catch) p.catch(e => { if(file !== a || e.name === "AbortError") return; if(e.name === "NotAllowedError") setPlaying(false); else fail(); });
   };
   const openFile = () => {
     const a = new Audio();
@@ -4613,51 +4487,9 @@ function listenSlot(sec, rec){
       heading.focus({preventScroll:true});
       heading.scrollIntoView({block:"start", behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
     });
-    a.addEventListener("error", () => { if(file === a) useVoice(); }); // a missing or unreadable file: the browser voice reads instead
+    a.addEventListener("error", () => { if(file === a) fail(); }); // a missing or unreadable file
     a.src = rec.src;
-    next.hidden = true; menuNote.hidden = true; // a recording has no paragraphs to skip to: the progress line moves around in it
     showFile();
-  };
-  // Speak the current sentence. Pause cancels the speech and keeps the place, and Play starts that sentence again, because pause() doesn't work in every browser.
-  const speak = retried => {
-    hush();
-    const g = gen;
-    if(!units[i]) return stop();
-    if(!sents.length) sents = listenSentences(units[i].text);
-    const text = sents[si] || "", vc = listenVoice;
-    // The browser has English voices but none is left to try: rest on Play, and Play gives every voice a fresh try.
-    if(!vc && listenHasEn) return setPlaying(false);
-    const u = new SpeechSynthesisUtterance(text);
-    if(vc){ u.voice = vc; u.lang = vc.lang; } else u.lang = "en-US";
-    u.rate = listenRate();
-    // A voice that can't speak (an online voice with no connection, or a firewall in the way) is set aside, and the next voice reads this sentence again.
-    // If that voice fails too, or no voice is left, the bar rests on Play, and Play tries the next voice.
-    const fail = () => {
-      if(g !== gen) return;
-      if(vc && listenSetAside(vc) && !retried){ wait = setTimeout(() => speak(true), 0); return; }
-      setPlaying(false);
-    };
-    // If a sentence "ends" at once with no sound (a voice that doesn't work), treat it as a failed voice instead of racing through the whole part.
-    const t0 = performance.now();
-    u.onend = () => { if(g !== gen) return; if(text.length > 12 && performance.now() - t0 < 80) return fail(); advance(); };
-    u.onerror = e => {
-      if(g !== gen || e.error === "interrupted" || e.error === "canceled") return;
-      if(!e.error || LVOICE_ERR.test(e.error)) fail(); else setPlaying(false);
-    };
-    cur = u; // keep a reference, or some browsers drop the utterance and never send "end"
-    speechSynthesis.speak(u);
-  };
-  const go = k => { i = k; si = 0; sents = []; show(); };
-  // Move to the next paragraph. Returns false at the end of the part.
-  const step = () => {
-    const kept = refresh();
-    const k = kept ? i + 1 : i; // if the paragraph just read is gone, the next one has taken its place
-    if(k >= units.length) return false;
-    go(k); return true;
-  };
-  const advance = () => {
-    if(++si < sents.length) return speak();
-    if(step()) speak(); else stop(); // stop() at the end of the part
   };
   // The docked bar is "position:fixed". A browser that treats the lesson column as a layout container (container-type) would fix it to the column and not to the screen.
   // A test box finds that out: if a fixed box doesn't fill the screen's height, the bar stays under the title and never docks.
@@ -4718,16 +4550,14 @@ function listenSlot(sec, rec){
     if(!bar.hidden) return; // already open: starting again would leave the first recording playing
     if(listenNow && listenNow !== api) listenNow.stop();
     document.querySelectorAll("video[data-narrated]").forEach(video => video.pause());
-    units = listenUnits(sec);
-    if(!units.length) return;
     listenNow = api;
-    go(0); markRate();
+    msg.textContent = ""; markRate();
     bar.style.setProperty("--listen-width", btn.offsetWidth + "px");
     btn.hidden = true; bar.hidden = false;
     startedAt = performance.now();
     canDock = fixedToScreen();
     setPlaying(true);
-    if(rec){ openFile(); playFile(); } else speak(); // inside the click, so iPhones allow the sound
+    openFile(); playFile(); // inside the click, so iPhones allow the sound
     play.focus({preventScroll:true});
     // Stop when the whole part leaves the screen.
     io = new IntersectionObserver(es => es.forEach(e => { if(!e.isIntersecting) stop(); }));
@@ -4736,11 +4566,11 @@ function listenSlot(sec, rec){
     mo = new MutationObserver(follow); mo.observe(document.body, {attributes:true, attributeFilter:["class"]});
     dock();
   };
-  // Stop reading and show the Listen button again. If focus was in the bar, it moves to the button.
+  // Stop the recording and show the Listen button again. If focus was in the bar, it moves to the button.
   function stop(){
-    if(bar.hidden) return; // this bar isn't open, so it has nothing to stop, and it must not silence another bar's speech
+    if(bar.hidden) return; // this bar isn't open, so it has nothing to stop, and it must not stop another bar's recording
     if(listenNow === api) listenNow = null;
-    hush(); cur = null; playing = false; dropFile();
+    playing = false; dropFile();
     if(io){ io.disconnect(); io = null; }
     if(mo){ mo.disconnect(); mo = null; }
     removeEventListener("scroll", dock); removeEventListener("resize", dock);
@@ -4755,17 +4585,8 @@ function listenSlot(sec, rec){
   // The bar opens where the Listen button was, so the second tap of a double-tap lands on Pause. A tap within half a second of the start is ignored.
   play.addEventListener("click", () => {
     if(performance.now() - startedAt < 500) return;
-    if(file){ if(playing){ file.pause(); setPlaying(false); } else { setPlaying(true); playFile(); } return; }
-    if(playing){ hush(); setPlaying(false); } else { listenBad.clear(); listenPickVoice(); setPlaying(true); resync(); speak(); } // Play gives every voice a fresh try
+    if(playing){ file.pause(); setPlaying(false); } else { setPlaying(true); playFile(); }
   });
-  next.addEventListener("click", () => {
-    if(!step()) return stop();
-    if(playing) speak(); else hush();
-  });
-  // Dragging the progress line waits a moment before it reads, so it doesn't start every paragraph it passes.
-  // While paused, the list is worked out again first, so the line matches what is on the page now.
-  const prepProg = () => { if(!file && !playing) resync(); };
-  prog.addEventListener("pointerdown", prepProg); prog.addEventListener("keydown", prepProg);
   // The release can land off the line, so it is caught on the page. When it comes, the thumb goes back to following the recording.
   prog.addEventListener("pointerdown", e => {
     if(e.button !== 0) return; // a right-click opens a menu and may never send the release
@@ -4778,9 +4599,7 @@ function listenSlot(sec, rec){
     document.addEventListener("pointerup", release, true); document.addEventListener("pointercancel", release, true);
   });
   prog.addEventListener("input", () => {
-    if(file){ if(isFinite(file.duration)) file.currentTime = +prog.value; return; } // seconds into the recording
-    go(+prog.value);
-    if(playing){ hush(); wait = setTimeout(speak, 250); }
+    if(file && isFinite(file.duration)) file.currentTime = +prog.value; // seconds into the recording
   });
   more.addEventListener("click", () => {
     if(!menu.hidden) return closeMenu(false);
@@ -4795,7 +4614,6 @@ function listenSlot(sec, rec){
     const b = e.target.closest("button"); if(!b) return;
     setListenRate(+b.dataset.rate); markRate(); closeMenu(true);
     if(file) file.defaultPlaybackRate = file.playbackRate = listenRate(); // a recording changes speed without a restart
-    else if(playing) speak(); // start the sentence again at the new speed
   });
   stopBtn.addEventListener("click", stop);
   return slot;
@@ -6207,8 +6025,7 @@ function simBlock(b, ctx, seg){
   const thread = el("div","simthread"); thread.setAttribute("aria-live","polite");
   const hello = el("div","simhello");
   const go = el("button","btn","Start"); go.type = "button";
-  // A quick demo opens with its own prompt in the app window. The class lets Listen read that prompt, because Listen skips the rest of the window.
-  hello.append(el("span","simlogo","AI"), el("p",b.quickDemo ? "simhi simintro" : "simhi",b.quickDemo ? b.prompt : "What can I help with?"), go);
+  hello.append(el("span","simlogo","AI"), el("p","simhi",b.quickDemo ? b.prompt : "What can I help with?"), go);
   thread.append(hello);
   const box = el("div","siminput"); box.setAttribute("aria-hidden","true");
   const field = el("div","simfield");
