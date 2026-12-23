@@ -3105,8 +3105,8 @@ function setDone(i){ try { const d = getDone(); if(!d.includes(i)){ d.push(i); l
    Activity IDs are built at runtime from the lesson number, the part and a short hash of the question text, so content edits never need an ID list. */
 const XAPI = {
   endpoint: "https://ai-basics-test.lrs.io/xapi/", // the LRS's xAPI endpoint, as Veracity shows it. Empty means switched off.
-  key: "",      // the send-only key's username ("Write xAPI Permission" on, "Read xAPI Permission" off)
-  secret: "",   // the send-only key's password
+  key: "2cf8cd3c-f478-4860-ad68-5b3bba968815",      // the send-only key's username ("Write xAPI Permission" on, "Read xAPI Permission" off)
+  secret: "08cbfb77-592b-4377-97e4-ebe7630ed860",   // the send-only key's password
   version: "preview", // the course version in every record. The publish step sets it to the publish date, such as "2026-12-21".
   domain: "fredricksonlearning.com" // the email box accepts only emails at this domain. Empty accepts any email.
 };
