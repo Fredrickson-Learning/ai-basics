@@ -2026,7 +2026,7 @@ p.lesson-scene img{display:block;width:100%;max-width:440px;height:auto;justify-
 
 <script>
 // Change this date whenever the course content changes.
-const UPDATED = "December 22, 2026";
+const UPDATED = "December 23, 2026";
 const L = {
   feedback: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=aHjVd1lOVUeBeaR0mpsM4Be-tXmp8lNDgUQQss6EqVhUNE9FWlc0UlIzMVhBU09aR0g2RFdZR0xIWC4u", // the course feedback form (Microsoft Forms, Fredrickson staff only)
   kb: "https://sable-gateway-51d.notion.site/AI-Knowledge-Base-416417ee1e9b81db890ac6524a2c85c8",
@@ -2438,7 +2438,7 @@ const LESSONS = [
     {t:"ci", n:1, intro:`<b>Custom instructions</b> tell AI how to respond across chats. Start with your role, audience and preferences.`, test:`Write a two-sentence introduction of me for an email to a new client. Then suggest three ways to open my first call with that client.`, lines:`About me: I work at Fredrickson Learning. My job title is [job title]. My audience is usually [who reads my work].<br>- Write in short paragraphs. Use bullet points only when I ask for a list.<br>- If a task needs a larger model or more thinking time than this setting gives, say so in one line before you answer.`, where:`<p>As of November 2026, here’s where each app keeps custom instructions.</p>${CI_WHERE}<p>In Claude, Fredrickson plans a Starter Pack: shared instructions turned on for every Claude account. Until Fredrickson tells you the Starter Pack is on, review each lesson’s suggestions and add the ones that fit your work.</p>`, look:`Compare the replies. Did the second use your details and follow your formatting preference? Check both introductions for details you didn’t provide.`},
     {t:"gate"},
     {t:"h", text:"Knowledge Check: apply what you learned"},
-    {t:"p", html:`Answer all five questions. You need 4 correct answers to pass. Your score appears after the last question.`},
+    {t:"p", html:`Pass this Knowledge Check to mark the lesson complete. Answer all five questions. You need 4 correct answers to pass. Your score appears after the last question.`},
     {t:"kc", check:true, q:"You ask Claude to summarize a recent client meeting. It produces a detailed summary but misses several decisions documented in a follow-up email. What should you investigate first?",
       choices:["Whether a larger model would recognize which decisions are important.","Whether additional thinking time would help Claude identify what it missed.","Whether Claude had access to the follow-up email and used it in the summary."], correct:2,
       others:["A larger model could help prioritize decisions in the material it sees. First, check whether that material included the email.","More thinking time can help Claude work through the information it has. It can’t supply decisions from an email Claude never saw.",null],
@@ -2653,7 +2653,7 @@ const LESSONS = [
     {t:"ci", n:2, intro:`Choose the directions that would help you across your work. They can make replies easier to check, but the AI can still miss a direction or make a mistake.`, test:`I’m planning a 90-minute client workshop. I want to include a 15-minute introduction, three 20-minute activities, a 10-minute break and a 15-minute discussion. Will this agenda work?`, lines:`- If you’re missing information that could significantly change your answer, ask me before proceeding.<br>- If an answer depends on current information, look for a recent, reliable source and link to it. Tell me if you can’t verify it.<br>- When doing calculations, use a calculation tool if available. Show me the numbers you used and how you calculated the result.<br>- When I ask you to evaluate an idea, point out weaknesses, unsupported assumptions and evidence that challenges it.`, look:`Compare the replies. Did the AI show its calculation and flag the timing problem? Add the times yourself. The agenda takes 100 minutes, so you’ll need to cut 10 minutes or extend the workshop. If the replies look similar, try another familiar task before deciding which instructions to keep.`},
     {t:"gate"},
     {t:"h", text:"Knowledge Check: apply what you learned"},
-    {t:"p", html:`Answer both questions. Your score appears after the second question.`},
+    {t:"p", html:`Pass this Knowledge Check to mark the lesson complete. Answer both questions. You need 2 correct answers to pass. Your score appears after the second question.`},
     {t:"kc", check:true, others:[null, "Examples can help the AI recognize the client’s preferred tone, but the two standing directions still disagree.", "More detail can clarify what formal language looks like, but your general instructions still ask for a conversational tone."],
       q:"You use AI to draft materials for several clients. Your custom instructions say to use a friendly, conversational tone.<br><br>One client requires formal language in all employee communications. You’ve added that requirement to the client’s project instructions, but drafts still occasionally sound too casual.<br><br>You want to keep your usual tone for other clients. What would you change?",
       choices:["Revise your custom instructions to use a conversational tone unless a project specifies a different tone.", "Add several examples of formal employee communications to the client’s project files.", "Expand the project instructions to describe formal language in more detail and include phrases to avoid."], correct:0,
@@ -2804,7 +2804,7 @@ const LESSONS = [
     {"t":"ci","n":3,"intro":"You can use custom instructions to tell an agent when you want it to ask for clarification, which actions require your approval and what you’d like to know when it finishes.<br><br><b>Custom instructions don’t change an agent’s permissions.</b> An agent can still overlook a direction, so check what it can access and review what it changed.","test":"Imagine you’re helping me update a project folder. It contains two files named “Final Storyboard” and “Final Storyboard Revised.” I need you to replace the outdated storyboard with the latest version. Describe how you would handle this task. Don’t access or change any files.","lines":"When taking actions on my behalf:<br>- If you’re unsure which files to use, what to change or where to save the results, ask me before proceeding.<br>- Ask for my approval before sending or sharing information, deleting files or overwriting existing work.<br>- When you finish, summarize the actions you took, what changed and anything you couldn’t complete.","look":"Compare the two replies.<ul><li>How would the AI determine which storyboard is current?</li><li>Would it wait for your approval before replacing either file?</li><li>What would it tell you after completing the task?</li></ul>Your AI may already take these precautions. This test shows how it describes its plan. It doesn’t guarantee the agent will follow your instructions when it has access to files."},
     {t:"gate"},
     {t:"h", text:"Knowledge Check: apply what you learned"},
-    {t:"p", html:`Answer five questions and write one brief. Your score appears after the last question. The brief is not scored. You check it against a model brief.`},
+    {t:"p", html:`Pass this Knowledge Check to mark the lesson complete. Answer five questions and write one brief. You need 4 correct answers to pass. Your score appears after the last question. The brief is not scored. You check it against a model brief.`},
     {t:"kc", check:true, others:["You would paste in 200 notes, then move each file yourself.", "You still move every file yourself. More thinking helps the AI decide where each note goes.", "You still move every file yourself. A project holds files and directions as background. An agent does the opening and moving.", null], q:"You want AI to sort 200 notes into subfolders by client and move the files for you. Which option can carry out the task?",
       choices:["Chat, because you can paste the notes in.", "Chat with more thinking, because 200 notes take careful sorting.", "A project, because all the notes are in one folder.", "An agent, because the AI has to open and move many files itself."], correct:3,
       right:"Correct. An agent with the right access can move the files. Test on copies and check the result before changing the originals.", wrong:"Not quite. The AI has to open and move 200 files, so you need an agent."},
@@ -2895,7 +2895,7 @@ const LESSONS = [
     {t:"ci", n:4, intro:`For recurring work, tell the AI which sources and dates to expect. It can then flag gaps for you to investigate.`, test:`Draft a May 4–8 update here using only these fictional notes. I expect updates from Design and Delivery. Design, May 4: Pilot scheduled. Delivery, April 30: Room confirmed.`, lines:`- Flag missing sources and dates outside the period I requested.`, look:`Compare the replies. Did the AI flag the April 30 note and point out that Delivery has no update for May 4–8? Check both dates yourself.`},
     {t:"gate"},
     {"t":"h","text":"Knowledge Check: use and review recurring work","why":""},
-    {"t":"p","html":"Answer five questions. Then write a short request and compare it with the example. Only the five questions count toward your score."},
+    {"t":"p","html":"Pass this Knowledge Check to mark the lesson complete. Answer five questions. Then write a short request and compare it with the example. Only the five questions count toward your score, and you need 4 correct answers to pass."},
     {"t":"kc","check":true,"q":"You want short paragraphs in every chat. Where does that preference belong?","choices":["A weekly report skill","Custom instructions","Friday’s prompt"],"correct":1,"others":["The skill applies to one task.",null,"That prompt applies to one request."],"right":"Correct. Save your preference for short paragraphs in custom instructions so you don’t have to ask in every chat.","wrong":"Save your preference for short paragraphs in custom instructions so you don’t have to ask in every chat."},
     {"t":"kc","check":true,"q":"The team’s approved skill drafts internal reports. You need a client update. What should you do first?","choices":["Check for a client update skill.","Use the internal report unchanged.","Remove the word “internal.”"],"correct":0,"others":[null,"It could include private staffing notes.","A new label leaves the content unchanged."],"right":"Correct. Look for a skill that writes updates for clients. An internal report might include staffing notes the client shouldn’t see. If no skill fits, write a fresh brief.","wrong":"Look for a skill that writes updates for clients. An internal report might include staffing notes the client shouldn’t see. If no skill fits, write a fresh brief."},
     {"t":"kc","check":true,"q":"Last week’s report has the right layout but old figures. What should you specify?","choices":["Use both weeks as sources.","Use last week’s figures for any gaps.","Use last week for layout and this week for facts."],"correct":2,"others":["That could mix reporting periods.","Missing facts need checking.",null],"right":"Correct. Use last week’s report for the layout and this week’s sources for the figures. That helps keep old numbers out of the new report.","wrong":"Use last week’s report for the layout and this week’s sources for the figures. That helps keep old numbers out of the new report."},
@@ -3044,7 +3044,7 @@ const LESSONS = [
     {t:"statement", text:"Check the rules first, then follow the steps in order."},
     {t:"gate"},
     {t:"h", text:"Knowledge Check: apply the rules"},
-    {t:"p", html:`Answer all five. Your score appears after the last question.`},
+    {t:"p", html:`Pass this Knowledge Check to mark the lesson complete. Answer all five questions. You need 4 correct answers to pass. Your score appears after the last question.`},
     {t:"kc", check:true, others:[null, "The client’s results go into an account that isn’t approved. An account you set up yourself is your own, even with your Fredrickson email.", "The client’s results are now in a tool Fredrickson has not approved. A promise on the tool’s website is not an approval.", "The results may go into an unapproved app. You also need an approved app in your work account."], q:"Your Engagement Lead has the client’s written permission to use AI. You want a summary of the client’s survey results. Where may you add the results?",
       choices:["Claude, in your work account","ChatGPT, in an account you set up yourself with your Fredrickson email","A new AI survey tool that says it never trains on your data","Any of these, because the client gave permission"], correct:0,
       right:"Correct. The client gave permission, and Claude is an approved app in your work account.", wrong:"Not quite. The client’s permission is one of two conditions. You also need an approved app in your work account. An account you set up yourself is your own account, even with your work email. The new tool is not approved yet."},
@@ -3936,8 +3936,9 @@ function ckIntro(root){
   const saved = getCheck();
   const hero = el("div","stack hero");
   hero.append(el("p","eyebrow","Optional"), el("h1",null,"Find your path through the course"),
-    el("p","lede","See where to focus and which lessons you can skim."),
-    el("p",null," Some questions ask what you’ve already used. For the others, choose your answer or select “I’m not sure yet.” Once you submit, you’ll see feedback and can’t change that answer. This check is ungraded."),
+    el("p","lede","This optional check recommends which lessons to focus on and which to skim."),
+    el("p",null,"It doesn’t count toward completing the course. To complete the course, pass the Knowledge Check at the end of each lesson."),
+    el("p",null,"Some questions ask what you’ve already used. For the others, choose your answer or select “I’m not sure yet.” Once you submit, you’ll see feedback and can’t change that answer. This check is ungraded."),
     el("div","ck-facts",'<span class="chip">13 questions</span><span class="chip">About 4–6 minutes</span><span class="chip">Saved in this browser</span>'));
   root.append(hero);
 
@@ -4122,6 +4123,7 @@ function ckResults(root){
   const hero=el("div","stack hero");
   hero.append(el("p","eyebrow","AI Skill Check"),el("h1",null,"Your learning path"),
     el("p","lede",n===5 ? "Start with Lesson 5. You can skim the earlier lessons and slow down anywhere you need practice." : "Start with Lesson "+n+". Complete Lesson 5 for Fredrickson’s rules on client work."),
+    el("p",null,"You can skim a lesson, but you still need to pass its Knowledge Check to complete the course."),
     el("p",null,"You can open any lesson. Retake the full check anytime for a new recommendation."));
   addressLearner(hero.querySelector(".lede"));
   root.append(hero);
@@ -5776,7 +5778,7 @@ function updateScore(ctx){
   ctx.scoreEls.forEach(({s, pass})=>{
     s.hidden = false;
     s.innerHTML = `<p class="eyebrow">Your score</p><p class="big">${right} of ${total} right</p><p>${right>=pass
-      ? (ctx.last ? "You passed the final Knowledge Check. Take a moment to see what you’ll use on your next project." : "You passed. You’re ready for the next lesson.")
+      ? `You passed. Lesson ${ctx.lesson+1} is complete.${LESSONS.every((_, i) => getDone().includes(i)) ? " You’ve completed the course." : ""}${ctx.last ? " Take a moment to see what you’ll use on your next project." : ""}`
       : `You need ${pass} of ${total} to pass. Check the feedback on the questions you missed and revisit those parts of the lesson. Then try again.`}</p>`;
     if(right < pass && ctx.lesson != null){
       const again = el("button","btn","Try the Knowledge Check again"); again.type = "button";
@@ -6252,6 +6254,12 @@ function renderWrapUp(){
   addressLearner(hero.querySelector(".lede"));
   heroArt(hero,"wrap");
   wrap.append(hero);
+  // The wrap-up opens from the menu at any time, so it names the Knowledge Checks the learner still has to pass.
+  if(!complete){
+    const left = LESSONS.map((_, i) => i).filter(i => !done.includes(i)).map(i => `<a href="#lesson-${i+1}" aria-label="Lesson ${i+1}">${i+1}</a>`);
+    const many = left.length > 1, list = many ? left.slice(0,-1).join(", ") + " and " + left[left.length-1] : left[0];
+    wrap.append(el("section","stack",`<div class="note std"><b>You haven’t completed the course yet.</b> You still need to pass the Knowledge Check${many ? "s" : ""} in Lesson${many ? "s" : ""} ${list}. If you used another browser or device, check your progress there.</div>`));
+  }
   wrap.append(el("section","stack",`<h2>What can I do now?</h2>
     <p>At the start of this course, you learned what it means to be an AI Practitioner at Fredrickson. You’ve now practiced five skills you can use in your everyday work.</p>
     <ul class="list">
