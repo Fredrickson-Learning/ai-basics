@@ -3286,16 +3286,14 @@ function xapiAskBox(){
   const d = el("dialog","xapi-box");
   d.setAttribute("aria-labelledby","xapi-h");
   d.innerHTML = `<form novalidate>
-    <h2 id="xapi-h">Record your progress in this course</h2>
-    <p>Fredrickson uses these records to see how staff do on each question. To start, type your ${XAPI.domain ? "Fredrickson" : "work"} email. You’ll do this once in each browser you use.</p>
-    <p>The course records the lessons and parts you open, your answers to the Knowledge Check and Skill Check questions, and the lessons you finish. It never records what you type in a text box.</p>
-    <p>Your records show a code, not your email. Fredrickson can match the code to you.</p>
+    <h2 id="xapi-h">Record your progress</h2>
+    <p>Type your ${XAPI.domain ? "Fredrickson" : "work"} email to record your progress and your answers to the Knowledge Checks and Skill Check. Fredrickson can see which results are yours.</p>
     <div class="xapi-entry">
       <label for="xapi-email">Your ${XAPI.domain ? "Fredrickson" : "work"} email</label>
       <input id="xapi-email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="xapi-err">
       <p class="xapi-err" id="xapi-err" role="alert" hidden></p>
       <div class="xapi-acts"><button class="btn" type="submit">Start recording</button><button class="btn ghost xapi-skip" type="button">Skip</button></div>
-      <p>If you select Skip, the course records nothing and doesn’t ask again.</p>
+      <p>If you select Skip, nothing is recorded.</p>
     </div>
     <div class="xapi-confirm" hidden>
       <p class="xapi-sure" tabindex="-1"></p>
