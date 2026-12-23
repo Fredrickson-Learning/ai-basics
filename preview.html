@@ -1951,7 +1951,7 @@ body.in-lesson .course-bands .hero::after{background-image:url("data:image/svg+x
 .welcome-art svg{position:absolute;inset:0;pointer-events:none}
 .welcome-art button{display:none}
 .welcome-art button{position:absolute;border:0;border-radius:50%;cursor:pointer;color:var(--brand);background:var(--mint);bottom:0;right:0;margin:0;width:32px;height:32px;padding:0;font-size:15px}
-.welcome-art svg{mask:var(--scene-mask) center / contain no-repeat}
+.welcome-art svg{-webkit-mask:var(--scene-mask) center / contain no-repeat;mask:var(--scene-mask) center / contain no-repeat}
 .welcome-arm{transform-origin:365px 301px;transform:rotate(119deg)}
 .welcome-gaze{--look-x:-3.5px;--look-y:2px;transform:translate(var(--look-x),var(--look-y))}
 .welcome-lids{transform-origin:0 95px;transform:scaleY(0)}
@@ -6595,7 +6595,7 @@ function showNameScreen(){
       <linearGradient id="welcome-shirt" x2=".85" y2=".55">
         <stop stop-color="#ffb600"/><stop offset="1" stop-color="#eb8c00"/>
       </linearGradient>
-      <path fill="url(#welcome-shirt)" d="M331 216 Q388 256 394 306 L394 350 H331Z"/>
+      <path fill="url(#welcome-shirt)" d="M327 214 Q388 256 394 306 L394 350 H327Z"/>
       <g class="welcome-arm">
         <use href="#welcome-source" clip-path="url(#welcome-sleeve)"/>
         <path fill="#ffb582" d="M368 182 H402 L403 194 Q386 191 368 194Z"/>
