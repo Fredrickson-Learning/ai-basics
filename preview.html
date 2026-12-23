@@ -3070,7 +3070,7 @@ const LESSONS = [
     {t:"cards", cards:[
       ["Work account","A login to an AI tool that the company set up for you, under a company contract."],
       ["Client content","Anything that comes from an organization we do work for or describes its business, such as documents, data, names and call notes."]]},
-    {t:"end", html:`<b>You’ve reached the end of Lesson 5.</b> You’ve practiced applying Fredrickson’s AI policy and bringing together the skills from all five lessons. Finish the lesson to review what you’ve accomplished and explore what comes next.`}
+    {t:"end", html:`<b>You’ve reached the end of Lesson 5.</b> You’ve practiced applying Fredrickson’s AI policy and bringing together the skills from all five lessons. Continue to the wrap-up to review what you’ve accomplished and explore what comes next.`}
   ]
 }
 ];
@@ -3089,7 +3089,9 @@ const SETUP = {
 };
 
 /* ---------- storage (per-viewer convenience only) ---------- */
-const KEY = "wwai-done";
+// The lessons whose Knowledge Check the learner passed. Only a pass counts as done, because passing all five completes the course.
+// The old key, "wwai-done", also held lessons finished without a pass, so the course no longer reads it.
+const KEY = "wwai-passed";
 function getDone(){ try { return JSON.parse(localStorage.getItem("ai-basics-preview:" + KEY) || "[]"); } catch(e){ return []; } }
 // The furthest part reached in each lesson, so a learner can pick up where they stopped.
 const PART_KEY = "wwai-part";
@@ -3107,7 +3109,7 @@ function setDone(i){ try { const d = getDone(); if(!d.includes(i)){ d.push(i); l
    Emily pastes the LRS address, key and secret herself. Claude never types keys.
    preview.html points at the test LRS. The publish step in CLAUDE.md swaps in the live LRS for index.html.
    A learner is named only by mbox_sha1sum: a SHA-1 hash of "mailto:" plus their lowercased work email. The email itself is never saved or sent.
-   Records: lesson opened, part reached, Knowledge Check answer, Knowledge Check score, lesson finished, Skill Check answer, Skill Check finished.
+   Records: lesson opened, part reached, Knowledge Check answer, Knowledge Check score, lesson finished (Knowledge Check passed), Skill Check answer, Skill Check finished.
    Never recorded: anything typed in a text box, practice items (pq, sort and other unscored activities) and anything in review mode (?review).
    Activity IDs are built at runtime from the lesson number, the part and a short hash of the question text, so content edits never need an ID list. */
 const XAPI = {
@@ -3256,7 +3258,7 @@ function xapiScored(n, right, total, pass){
         extensions: { [XAPI_BASE + "ext/pass-mark"]: pass } });
   } catch(e){}
 }
-// endBlock: the learner selected the button at the end of a lesson.
+// updateScore: the learner passed the lesson's Knowledge Check. Passing is what finishes a lesson.
 function xapiLessonDone(n){ try { if(XAPI_ON) xapiRecord("completed", xapiLesson(n), xapiCourse(), { completion: true }); } catch(e){} }
 // ckStep: the learner submitted a Skill Check answer. A multi question's pick is a bitmask of the boxes, and 0 is "None yet".
 function xapiCheckAnswered(index){
@@ -3430,7 +3432,7 @@ function renderHome(){
     <h1>Welcome to the AI Basics Course</h1>
     <p><b>Last updated ${UPDATED}.</b></p>`));
   // The hero has one text link: new learners see all lessons; anyone who took the Skill Check sees their results.
-  const back = !!(getCheck() || ckSkipped() || setupDone() || done.length);
+  const back = !!(getCheck() || ckSkipped() || setupDone() || done.length || Object.keys(getParts()).length);
   if(preferredName){
     wrap.querySelector("h1").textContent = back ? `Welcome back, ${preferredName}!` : `Welcome to AI Basics, ${preferredName}!`;
   }
@@ -3480,7 +3482,7 @@ function renderHome(){
   if(termsNode) guide.append(termsNode);
   wrap.append(guide);
   wrap.append(el("div","stack",`<h2>How the course works</h2>
-    <p>Use the Finish button at the end of each of the five lessons to complete the course. Each Knowledge Check gives you a score to aim for. You can finish the lesson at any score.</p>
+    <p>To complete the course, pass the Knowledge Check in all five lessons. You can take each one as many times as you need.</p>
     <p>This browser saves the lessons you’ve completed. Come back on the same device and browser to see your progress in the course menu.</p>
     ${peekGrid([...PEEKS_LEARN, ...PEEKS_WORK])}`));
   const next = el("div","stack home-next");
@@ -3566,7 +3568,8 @@ function renderLessons(){
 }
 
 /* ---------- lesson ---------- */
-function renderLesson(n){
+// retry: the learner failed the Knowledge Check and wants a fresh one. The lesson is drawn again and opens at the Knowledge Check.
+function renderLesson(n, retry){
   const ls = LESSONS[n];
   document.title = "Lesson "+(n+1)+": "+ls.title;
   const ctx = { interactives: [], checks: [], scoreEls: [], last: n === LESSONS.length - 1 };
@@ -3772,6 +3775,7 @@ function renderLesson(n){
     setPart(n, k);
   };
   ctx.jump = jump;
+  ctx.refreshMenu = () => { mountOutline(n, heads, jump); showWhere(); }; // shows the new check mark right after a pass
   const {where, wlabel} = mountOutline(n, heads, jump);
   const nParts = ls.blocks.filter(b => b.t === "h" && /^Part \d/.test(b.text)).length;
   const lessonLabel = `Lesson ${n+1} of ${LESSONS.length}`;
@@ -3797,6 +3801,7 @@ function renderLesson(n){
   // Nothing is locked: Continue always works, so people can skim a lesson as a reference or skip what they know.
   ctx.update = () => {};
   window.scrollTo(0,0);
+  if(retry){ jump(heads.length - 1); return; }
   xapiLessonOpened(n);
   const firstPart = heads.findIndex(h => h.si === 0); if(firstPart >= 0) xapiPartShown(n, firstPart); // the first part is showing when the lesson opens
 }
@@ -5953,12 +5958,19 @@ function writeBlock(b, ctx, seg){
 function updateScore(ctx){
   if(!ctx.checks.length || ctx.checks.some(c=>!c.done)) return;
   const right = ctx.checks.filter(c=>c.ok).length, total = ctx.checks.length;
-  if(!ctx.xapiScored && ctx.lesson != null){ ctx.xapiScored = true; xapiScored(ctx.lesson, right, total, ctx.scoreEls[0]?.pass); }
+  if(!ctx.xapiScored && ctx.lesson != null){ ctx.xapiScored = true; xapiScored(ctx.lesson, right, total, ctx.scoreEls[0]?.pass);
+    if(right >= ctx.scoreEls[0]?.pass){ setDone(ctx.lesson); xapiLessonDone(ctx.lesson); ctx.refreshMenu(); }
+  }
   ctx.scoreEls.forEach(({s, pass})=>{
     s.hidden = false;
     s.innerHTML = `<p class="eyebrow">Your score</p><p class="big">${right} of ${total} right</p><p>${right>=pass
-      ? (ctx.last ? "You’ve finished the final Knowledge Check. Take a moment to see what you’ll use on your next project." : "You’ve met the goal. You’re ready for the next lesson.")
-      : `The goal is ${pass} out of ${total}. Before you move on, check the feedback on the questions you missed and revisit those parts of the lesson.`}</p>`;
+      ? (ctx.last ? "You passed the final Knowledge Check. Take a moment to see what you’ll use on your next project." : "You passed. You’re ready for the next lesson.")
+      : `You need ${pass} of ${total} to pass. Check the feedback on the questions you missed and revisit those parts of the lesson. Then try again.`}</p>`;
+    if(right < pass && ctx.lesson != null){
+      const again = el("button","btn","Try the Knowledge Check again"); again.type = "button";
+      again.addEventListener("click", () => renderLesson(ctx.lesson, true));
+      s.append(again);
+    }
   });
 }
 
@@ -6410,8 +6422,8 @@ function endBlock(b, n){
   const f = el("div","finish");
   const nextOpen = LESSONS[n+1] && !LESSONS[n+1].soon;
   const last = n === LESSONS.length - 1;
-  const btn = el("button","btn", nextOpen ? `Finish and start Lesson ${n+2}` : last ? "Finish and view the course wrap-up" : "Finish this lesson"); btn.type="button";
-  btn.addEventListener("click",()=>{ setDone(n); xapiLessonDone(n); location.hash = nextOpen ? "#lesson-"+(n+2) : last ? "#wrap-up" : "#home"; });
+  const btn = el("button","btn", nextOpen ? `Continue to Lesson ${n+2}` : last ? "Continue to the course wrap-up" : "Go to the home page"); btn.type="button";
+  btn.addEventListener("click",()=>{ location.hash = nextOpen ? "#lesson-"+(n+2) : last ? "#wrap-up" : "#home"; });
   f.append(btn);
   w.append(f); return w;
 }
