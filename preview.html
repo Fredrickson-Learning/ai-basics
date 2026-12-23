@@ -4460,7 +4460,12 @@ function listenSlot(sec, rec){
     file = null; held = false;
     a.pause(); a.removeAttribute("src"); a.load();
   };
-  const fail = () => { stop(); msg.textContent = "The recording didn’t load. Check your internet connection, then select Listen again."; };
+  const fail = () => {
+    const away = slot.classList.contains("docked"); // the learner scrolled on, so bring the message into view
+    stop();
+    if(away) slot.scrollIntoView({block:"center", behavior:"instant"});
+    msg.textContent = "The recording didn’t load. Check your internet connection, then select Listen again.";
+  };
   const playFile = () => {
     const a = file, p = a.play();
     // A browser that blocks the sound rests on Play. Any other failure closes the bar and says so.
@@ -6021,8 +6026,7 @@ function simBlock(b, ctx, seg){
   const thread = el("div","simthread"); thread.setAttribute("aria-live","polite");
   const hello = el("div","simhello");
   const go = el("button","btn","Start"); go.type = "button";
-  // A quick demo opens with its own prompt in the app window. The class lets Listen read that prompt, because Listen skips the rest of the window.
-  hello.append(el("span","simlogo","AI"), el("p",b.quickDemo ? "simhi simintro" : "simhi",b.quickDemo ? b.prompt : "What can I help with?"), go);
+  hello.append(el("span","simlogo","AI"), el("p","simhi",b.quickDemo ? b.prompt : "What can I help with?"), go);
   thread.append(hello);
   const box = el("div","siminput"); box.setAttribute("aria-hidden","true");
   const field = el("div","simfield");

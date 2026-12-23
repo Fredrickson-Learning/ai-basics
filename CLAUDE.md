@@ -88,9 +88,9 @@ Write the way a colleague talks a learner through the work. Every rule above sti
 
 ## Add a recording for Listen
 
-Listen plays a recorded voice for any Part that has an entry in `LISTEN_FILES` in `preview.html`. Emily decided on Dec 22, 2026 that no computer voice reads any part of the course, so a Part without a current recording has no Listen button. Never add the browser voice back. Emily decided on Dec 20, 2026 to record every Part in Lessons 1 to 5 in Clipchamp, one lesson at a time. Lesson 1 Parts 2 to 5, Lesson 2 Parts 1 to 7, Lesson 3 Parts 1 to 4, Lesson 4 Parts 1 and 2 and Lesson 5 Parts 1 to 4 and 6 are recorded. Lesson 1 Part 1 opens with a narrated video and setup-list Parts are self-directed, so neither has a Listen button or needs a recording.
+Listen plays a recorded voice for any Part that has an entry in `LISTEN_FILES` in `preview.html`. Emily decided on Dec 22, 2026 that no computer voice reads any part of the course, so a Part without a current recording has no Listen button. Never add the browser voice back. Emily decided on Dec 20, 2026 to record every Part in Lessons 1 to 5 in Clipchamp, one lesson at a time. Lesson 1 Parts 2 to 5, Lesson 2 Parts 1 to 7, Lesson 3 Parts 1 to 4, Lesson 4 Parts 1 and 2 and Lesson 5 Parts 1, 2, 4 and 6 are recorded. Lesson 5 Part 3 changed after it was recorded, so it needs a new recording. Lesson 1 Part 1 opens with a narrated video and setup-list Parts are self-directed, so neither has a Listen button or needs a recording.
 
-Record a lesson only after it is Content locked. A text change after a recording means recording that Part again. The repo is public, so its history keeps every copy of every file. Keep re-recording rare.
+Record a lesson only after it is Content locked. A text change after a recording means recording that Part again, except in the case step 7 describes. The repo is public, so its history keeps every copy of every file. Keep re-recording rare.
 
 1. Open one branch and one pull request for the lesson. Add all of that lesson's recordings in it.
 2. Write a script for each Part from the Part's text, in a spoken style:
