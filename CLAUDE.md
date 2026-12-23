@@ -51,6 +51,10 @@ Publish only when the user says so. Then follow these steps in order:
 5. Commit on its own branch. Put the date you checked the facts in the commit message.
 6. Open a pull request. The user merges it in GitHub.
 
+## Label unsettled details as open questions
+
+Start a note about an unsettled detail with "Open question." or "Open questions." and say what to do for now. Each open question goes on an AI Governance Committee meeting agenda. An open question never blocks the course, so don't list it as waiting on a person.
+
 ## Work on one change at a time
 
 - Make one branch per change. Merging to `main` deploys the live site, so nothing goes to `main` without the user's OK.
@@ -84,7 +88,7 @@ Write the way a colleague talks a learner through the work. Every rule above sti
 
 ## Add a recording for Listen
 
-Listen plays a recorded voice for any Part that has an entry in `LISTEN_FILES` in `preview.html`. The browser voice reads every other Part. Emily decided on Dec 20, 2026 to record every Part in Lessons 1 to 5 in Clipchamp, one lesson at a time. Lesson 1 Parts 2 to 5, Lesson 2 Parts 1 to 7, Lesson 3 Parts 1 to 4, Lesson 4 Parts 1 and 2 and Lesson 5 Parts 1 to 4 and 6 are recorded. Lesson 1 Part 1 opens with a narrated video and setup-list Parts are self-directed, so neither has a Listen button or needs a recording.
+Listen plays a recorded voice for any Part that has an entry in `LISTEN_FILES` in `preview.html`. Emily decided on Dec 22, 2026 that no computer voice reads any part of the course, so a Part without a current recording has no Listen button. Never add the browser voice back. Emily decided on Dec 20, 2026 to record every Part in Lessons 1 to 5 in Clipchamp, one lesson at a time. Lesson 1 Parts 2 to 5, Lesson 2 Parts 1 to 7, Lesson 3 Parts 1 to 4, Lesson 4 Parts 1 and 2 and Lesson 5 Parts 1 to 4 and 6 are recorded. Lesson 1 Part 1 opens with a narrated video and setup-list Parts are self-directed, so neither has a Listen button or needs a recording.
 
 Record a lesson only after it is Content locked. A text change after a recording means recording that Part again. The repo is public, so its history keeps every copy of every file. Keep re-recording rare.
 
@@ -101,7 +105,7 @@ Record a lesson only after it is Content locked. A text change after a recording
    - After `?v=`, put the first 8 characters of `git hash-object audio/lesson-2-part-3.mp3`. Change them each time the file changes, so browsers don't play an old copy.
    - Add `endAtPractice:true` only when the script ends by sending the learner to the practice. When the recording ends, Listen then moves the learner to that practice. It works only for a practice block of type `pq`, so let the recording end in the preview and check the move. Leave it out when the script continues past the practice.
 6. Run `listenCheck()` again. It gives each recording's size, length and bit rate. The last column names any problem: a changed Part, a missing file, a file over the limit or a key that matches no Part. Fix every problem. Then click Listen on each recorded Part. Check that the file plays, the progress line jumps to a new spot and stays there, and the speed menu changes the speed.
-7. If a Part is renumbered, rename its file with `git mv` and change its key and `src` to match. If a Part's text changes, its fingerprint no longer matches, so Listen reads that Part with the browser voice and logs a warning in the console. Record that Part again.
+7. If a Part is renumbered, rename its file with `git mv` and change its key and `src` to match. If a Part's text changes, its fingerprint no longer matches, so the Part loses its Listen button and the console logs a warning. Record that Part again. If the change leaves the spoken words true, such as a new label on a note, ask Emily whether to keep the recording and update the fingerprint.
 
 Preview with the server in `.claude/launch.json`, not with `python -m http.server`. The `launch.json` server (`new-look/range_server.py`) answers range requests, as GitHub Pages does. The built-in server doesn't, so on it a jump in the progress line sends a recording back to 0:00.
 
