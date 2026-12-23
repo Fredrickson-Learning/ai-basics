@@ -1948,21 +1948,30 @@ body.in-lesson .course-bands .hero::after{background-image:url("data:image/svg+x
 #name-welcome:not([hidden]){grid-template-columns:minmax(0,430px) minmax(0,400px);align-items:center;gap:24px}
 #name-welcome .welcome-art{position:relative;width:100%;justify-self:center}
 .welcome-art img,.welcome-art svg{display:block;width:100%;height:auto}
-.welcome-art svg{position:absolute;inset:0;visibility:hidden;pointer-events:none}
+.welcome-art svg{position:absolute;inset:0;pointer-events:none}
+.welcome-art svg,.welcome-art button{display:none}
+.welcome-art button{position:absolute;border:0;border-radius:50%;cursor:pointer;color:var(--brand);background:var(--mint);bottom:0;right:0;margin:0;width:32px;height:32px;padding:0;font-size:15px}
 @media (prefers-reduced-motion:no-preference){
-  html:not(.motion-paused) #name-welcome:not([hidden]) .welcome-art svg{
-    animation:welcomeOverlay 1.65s .25s linear}
-  html:not(.motion-paused) #name-welcome:not([hidden]) .welcome-hand{
-    transform-origin:385px 188px;
-    animation:welcomeWave 1.65s .25s ease-in-out}
+  html:not(.motion-paused) #name-welcome:not([hidden]) .welcome-art button{display:block}
+  html:not(.motion-paused) #name-welcome:not([hidden]) .welcome-art:not(.still) svg{display:block}
+  .welcome-wave{animation:welcomeOverlay 9s .25s infinite;visibility:hidden}
+  .welcome-hand{transform-origin:385px 188px;animation:welcomeWave 9s .25s ease-in-out infinite}
+  .welcome-lids{transform-origin:0 95px;animation:welcomeBlink 13s ease-in-out infinite}
 }
-@keyframes welcomeOverlay{from,to{visibility:visible}}
+@keyframes welcomeOverlay{
+  0%,18.5%{visibility:visible}
+  18.6%,100%{visibility:hidden}
+}
 @keyframes welcomeWave{
-  0%,100%{transform:rotate(0)}
-  17%{transform:rotate(-11deg)}
-  38%{transform:rotate(10deg)}
-  59%{transform:rotate(-10deg)}
-  80%{transform:rotate(7deg)}
+  0%,18.5%,100%{transform:rotate(0)}
+  3%{transform:rotate(-11deg)}
+  7%{transform:rotate(10deg)}
+  11%{transform:rotate(-10deg)}
+  15%{transform:rotate(7deg)}
+}
+@keyframes welcomeBlink{
+  0%,20%,22%,53%,55%,82%,84%,100%{transform:scaleY(0)}
+  20.8%,21%,53.8%,54%,82.8%,83%{transform:scaleY(1)}
 }
 @media(max-width:760px){
   #name-welcome:not([hidden]){grid-template-columns:minmax(0,430px);gap:16px;padding-block:20px}
@@ -6565,16 +6574,40 @@ function showNameScreen(){
     // Trace the hand in the original 540 x 360 artwork. The rounded wrist overlaps the forearm.
     const art = document.createElement("div");
     art.className = "welcome-art";
-    art.setAttribute("aria-hidden", "true");
-    art.innerHTML = `<svg viewBox="0 0 540 360" focusable="false">
+    art.innerHTML = `<svg viewBox="0 0 540 360" focusable="false" aria-hidden="true">
       <clipPath id="welcome-palm">
         <path d="M367 189 Q353 182 349 163 Q347 152 336 140 C330 130 343 124 352 133 Q357 137 362 151 Q368 146 367 127 L367 107 C367 92 382 90 382 104 L382 132 L390 100 C394 85 408 89 405 101 L397 135 L411 105 C417 92 429 99 424 111 L409 143 L426 122 C434 113 443 123 437 132 L418 155 Q414 181 403 189 Q385 201 367 189Z"/>
       </clipPath>
-      <path fill="#ffe7b2" d="M329 122 L358 116 L361 87 L399 86 Q422 96 442 120 L441 143 L420 169 L410 187 L403 189 L398 193 L372 193 L366 189 L345 177Z"/>
-      <path fill="#ffb582" d="M368 182 H402 L403 194 Q386 191 368 194Z"/>
-      <g class="welcome-hand"><image width="540" height="360" clip-path="url(#welcome-palm)" href="${courseArt.welcome.src}"/></g>
+      <g class="welcome-wave">
+        <path fill="#ffe7b2" d="M329 122 L358 116 L361 87 L399 86 Q422 96 442 120 L441 143 L420 169 L410 187 L403 189 L398 193 L372 193 L366 189 L345 177Z"/>
+        <path fill="#ffb582" d="M368 182 H402 L403 194 Q386 191 368 194Z"/>
+        <g class="welcome-hand"><image width="540" height="360" clip-path="url(#welcome-palm)" href="${courseArt.welcome.src}"/></g>
+      </g>
+      <g class="welcome-eyes">
+        <clipPath id="welcome-blink">
+          <rect class="welcome-lids" x="210" y="95" width="86" height="30"/>
+        </clipPath>
+        <g clip-path="url(#welcome-blink)" fill="#ffb782" stroke="#ffb782" stroke-width="2">
+          <path d="M218 118 C218 104 236 100 242 112 Q241 123 224 122Z"/>
+          <path d="M268 103 Q275 91 287 102 Q289 113 273 114Z"/>
+          <path d="M220 114 Q231 121 240 111 M270 105 Q278 113 286 102" stroke="#193636" stroke-linecap="round" fill="none"/>
+        </g>
+      </g>
     </svg>`;
     art.prepend(wave);
+    const pause = document.createElement("button");
+    pause.type = "button";
+    pause.className = "welcome-toggle";
+    function labelMotion(still){
+      pause.textContent = still ? "▶" : "Ⅱ";
+      pause.title = still ? "Play animation" : "Pause animation";
+      pause.setAttribute("aria-label", pause.title);
+    }
+    labelMotion(false);
+    pause.addEventListener("click", () => {
+      labelMotion(art.classList.toggle("still"));
+    });
+    art.append(pause);
     nameScreen.append(art);
   }
   nameField.value = preferredName || "";
