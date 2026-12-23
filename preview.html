@@ -1987,6 +1987,9 @@ img.course-cutout{
 .name-link{border:0;padding:0;background:none;font:inherit;font-size:16px;text-decoration:underline;cursor:pointer}
 .home h1,.learner-address{overflow-wrap:anywhere}
 
+/* The feedback form on the wrap-up page. Microsoft sets the form's own colors. */
+.feedback-form{display:block;width:100%;height:min(720px,85vh);box-sizing:border-box;border:1px solid var(--line);border-radius:12px;background:#fff}
+
 /* Illustrations beside the explanation, then below it on narrow lesson pages. */
 p.lesson-scene{display:grid;gap:16px;align-items:center;grid-template-columns:minmax(0,1fr)}
 p.lesson-scene img{display:block;width:100%;max-width:440px;height:auto;justify-self:center;
@@ -3803,7 +3806,7 @@ function renderLesson(n, retry){
   // Nothing is locked: Continue always works, so people can skim a lesson as a reference or skip what they know.
   ctx.update = () => {};
   window.scrollTo(0,0);
-  if(retry){ jump(heads.length - 1); return; }
+  if(retry){ if(listenNow) listenNow.stop(); jump(heads.length - 1); return; }
   xapiLessonOpened(n);
   const firstPart = heads.findIndex(h => h.si === 0); if(firstPart >= 0) xapiPartShown(n, firstPart); // the first part is showing when the lesson opens
 }
@@ -6510,6 +6513,8 @@ function renderWrapUp(){
     </ul>`));
   wrap.append(el("section","stack",`<h2>What did you think of this course?</h2>
     <p>Tell us what helped, what was confusing and what’s missing. We’ll use your answers to improve the course.</p>
+    <iframe class="feedback-form" src="${L.feedback}&embed=true" title="AI Basics course feedback form" loading="lazy"></iframe>
+    <p>If the form doesn’t load here, select <b>Give feedback</b> to open it in a new tab.</p>
     <p>${a(L.feedback,"Give feedback"+NEW_TAB).replace("<a ",'<a class="btn" ')}</p>`));
   wrap.append(el("section","stack",`<h2>Where can I find help?</h2>
     <ul class="list">
