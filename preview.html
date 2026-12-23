@@ -6512,10 +6512,8 @@ function renderWrapUp(){
       </li>
     </ul>`));
   wrap.append(el("section","stack",`<h2>What did you think of this course?</h2>
-    <p>Tell us what helped, what was confusing and what’s missing. We’ll use your answers to improve the course.</p>
-    <iframe class="feedback-form" src="${L.feedback}&embed=true" title="AI Basics course feedback form" loading="lazy"></iframe>
-    <p>If the form doesn’t load here, select <b>Give feedback</b> to open it in a new tab.</p>
-    <p>${a(L.feedback,"Give feedback"+NEW_TAB).replace("<a ",'<a class="btn" ')}</p>`));
+    <p>Tell us what helped, what was confusing and what’s missing. We’ll use your answers to improve the course. If the form doesn’t load, ${a(L.feedback,"open it in a new tab")}.</p>
+    <iframe class="feedback-form" src="${L.feedback}&embed=true" title="AI Basics course feedback form" loading="lazy"></iframe>`));
   wrap.append(el("section","stack",`<h2>Where can I find help?</h2>
     <ul class="list">
       <li><a href="${SETUP_PDF}" download="AI-setup-list.pdf">Download your setup list (PDF)</a> to review the instructions you can save in your app.</li>
