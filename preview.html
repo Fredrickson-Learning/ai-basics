@@ -321,6 +321,7 @@ p:empty,h2:empty,h3:empty,li:empty{display:none}
 .fb b{color:inherit}
 /* Branching scenario: each choice adds a step below; the path stays on screen. */
 .branch .br-step{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
+.branch .br-step{scroll-margin-top:80px}
 .branch .br-step:focus{outline:none}
 .br-choices{display:flex;flex-direction:column;gap:8px}
 .br-opt{font:inherit;color:var(--ink);text-align:left;min-height:44px}
@@ -2565,8 +2566,8 @@ const LESSONS = [
       <p>Compare the note with your original directions. Add anything missing before you paste it into the new chat.</p>
       <p>For work that spans several chats, save the note in your project and update it after each session. Keep standing client rules in the project instructions.</p>`},
     {t:"branch",title:"Help Dana fix a client’s terminology",intro:"Dana’s draft uses the wrong term for the client’s staff. Help her fix it and keep the right term in future drafts.",start:"start",nodes:{
-      start:{say:"Dana is drafting a proposal in her work account with the client’s approval. Early in a long Claude chat, she explained that the client calls its staff “associates.” The latest draft says “employees.”",q:"What would you try first?",choices:[["Repeat the rule and ask for a revision","repeat"],["Start a new chat with a checked handoff note","fresh"],["Switch models and send the same request","model"]]},
-      repeat:{say:"That fixes the current draft. Dana checks the wording and moves on. Several drafts later, “employees” appears again.",q:"Dana has two more weeks of work across several chats. How can she carry the rule forward?",choices:[["Prepare a handoff note and check it against the client’s rules","fresh"],["Save the rule in custom instructions for all work","ci"]]},
+      start:{say:"Dana is drafting a proposal in her work account with the client’s approval. Early in a long Claude chat, she explained that the client calls its staff “associates.” The latest draft says “employees.”",q:"What would you try first?",choices:[["Repeat the rule and ask for a revision","repeat",{ok:true,head:"That’s a good first step.",text:"Repeating the rule is the quickest way to correct one draft. In a long chat, the AI may miss the rule again."}],["Start a new chat with a checked handoff note","fresh",{ok:true,text:"The new chat starts without the long history, and the checked note gives the AI the client’s rule."}],["Switch models and send the same request","model"]]},
+      repeat:{say:"That fixes the current draft. Dana checks the wording and moves on. Several drafts later, “employees” appears again.",q:"Dana has two more weeks of work across several chats. How can she carry the rule forward?",choices:[["Prepare a handoff note and check it against the client’s rules","fresh",{ok:true,text:"Dana can paste the note into each new chat. Checking it first shows her whether the client’s rule is missing."}],["Save the rule in custom instructions for all work","ci"]]},
       model:{end:true,ok:false,say:"The new draft reads smoothly but still says “employees.”",title:"The client’s wording is still missing.",debrief:"Switching models doesn’t tell the AI which term the client approved. Repeat the rule for this draft or include it in a checked handoff note for a fresh chat."},
       fresh:{say:"Claude’s handoff note includes the goal and next steps but leaves out the wording rule. Dana adds it before starting a fresh chat. The new draft uses “associates.”",q:"Where should Dana save the rule for future chats about this client?",choices:[["In custom instructions across all her work","ci"],["In this client’s project instructions","project"]]},
       ci:{end:true,ok:false,say:"Next week, Dana finds “associates” in a proposal for a different client who uses “employees.”",title:"The direction reached another client.",debrief:"Remove the rule from custom instructions. Save it in the first client’s project instructions and check the affected drafts."},
@@ -2611,7 +2612,7 @@ const LESSONS = [
     {t:"gate"},
     {t:"h",text:"Part 6. How do connectors work?",why:""},
     {t:"p",html:`Dana’s client updates its pilot schedule in SharePoint twice a week. Dana needs the workshop date for a sponsor update. How can she check the schedule without uploading a fresh copy each time?`},
-    {t:"p",html:`A <b>connector</b> links an AI app to another service, such as SharePoint. With an approved connection, the app can look up information that your account and the connection have permission to access.`},
+    {t:"p",html:`A <b>connector</b> links an AI app to another service, such as SharePoint. With an approved connection, the app can look up information that your account and the connector have permission to access.`},
     {t:"sh",text:"How does Dana check the workshop date?"},
     {t:"tabs",hint:"Select each step to follow Dana’s search and check the result.",tabs:[
       {title:"1. Check access",html:`<p>Dana confirms she can use the client’s schedule with AI. She checks that her work account has an approved SharePoint connection and that she can open the schedule.</p><p>She only needs to read the file. She leaves editing off if the app offers that choice.</p>`},
@@ -2752,23 +2753,19 @@ const LESSONS = [
     {t:"html", html:`<ul class="list"><li><b>Action.</b> What is the agent about to do?</li><li><b>Information.</b> Which files or data will it use?</li><li><b>Destination.</b> Where will the information go, and who will have access?</li></ul>`},
     {t:"p", html:`If the request goes beyond your brief, deny it. You can always decide later whether to authorize the additional action.`},
     {t:"p", html:`Some actions can happen without an approval prompt. Check the agent’s permissions before you begin. If your app lets you choose, have the agent ask before it sends, deletes, publishes or buys anything.`},
-    {t:"branch", guided:true, title:"Help Dana research vendors", intro:"Dana is preparing a presentation for a client’s leadership team. She asks an agent to create a table comparing the features and published prices of three learning platforms. Decide what the agent can access and when Dana should step in.", start:"start", nodes:{
-      start:{say:"The client’s project folder contains the platform list, interview transcripts, a training needs analysis and a confidential budget. The agent can already browse public websites.",q:"1. How should Dana set up the task?",choices:[
-        ["Give the agent access to the client folder and ask it to use only the platform list.","brief"],
-        ["Copy the three platform names into the brief and give the agent an empty working folder.","limited"],
-        ["Give the agent read-only access to the client folder and save the comparison in a separate folder.","read"]]},
-      ...Object.fromEntries([
-        ["brief",false,"The brief directs the agent to the right information, but it still has permission to read unrelated client files."],
-        ["limited",true,"The agent has the names it needs for research and a place to save the table. It doesn’t need access to the client’s confidential materials."],
-        ["read",false,"Read-only access protects the originals from edits. The agent can still read confidential information it doesn’t need."]
-      ].map(([id,ok,feedback])=>[id,{ok,feedback,say:"Dana proceeds with just the three names and an empty folder. Two platforms publish their prices. The third requires visitors to submit a form to get a pricing guide. The agent pauses.",dialog:["Approval request",`<b>Submit a pricing request?</b><span class="vendor-request"><b>Action</b> <span>Submit an online form</span> <b>Information</b> <span>Dana’s name, work email, company and estimated number of learners</span> <b>Destination</b> <span>The learning platform vendor</span></span>`],q:"2. What should Dana do next?",choices:[
-        ["Approve the request so the agent can complete all three comparisons.","submit"],
-        ["Ask the agent to remove the learner estimate and submit the remaining information.","partial"],
-        ["Deny the request and ask the agent to flag prices that aren’t publicly available.","decline"]]}])),
-      submit:{end:true,ok:false,title:"The request goes beyond the brief.",debrief:"Dana asked for published information. Submitting the form would share details with a vendor and could trigger sales outreach. Dana can flag the missing price and decide separately whether to contact the vendor."},
-      partial:{end:true,ok:false,title:"The agent would still contact the vendor.",debrief:"Removing the estimate reduces what the agent shares. It would still send Dana’s contact details to a vendor. Dana can flag the missing price and decide separately whether to request a quote."},
-      decline:{end:true,ok:true,title:"That keeps the research within Dana’s brief.",debrief:"Dana can compare the information that’s publicly available and decide separately whether to contact the vendor."}
-    },reflection:"The vendor’s form may be legitimate. An agent trying to complete a task can propose an unexpected action even when nobody is trying to manipulate it. You can decide whether the action fits your brief without having to diagnose a prompt injection."},
+    {t:"branch", guided:true, title:"Help Dana research vendors", intro:"Dana is preparing a presentation for a client’s leadership team. She asks an agent to make a table that compares the features and published prices of three learning platforms. Help Dana make two decisions: what the agent can access, and how to respond when it asks for approval.", start:"start", nodes:{
+      start:{say:"The names of the three platforms are in a list in the client’s project folder. The folder also holds interview transcripts, a training needs analysis and a confidential budget. The agent can already browse public websites.",q:"1. What should Dana give the agent?",choices:[
+        ["Access to the client folder, with a direction to use only the platform list","approval",{ok:false,text:"A direction doesn’t limit access. The agent could still open the confidential budget and the transcripts. The best choice is to type the three platform names in the brief, because the agent needs nothing else from the folder."}],
+        ["The three platform names typed in the brief, and an empty folder for the table","approval",{ok:true,text:"The agent has the names it needs and a place to save the table. It can’t open the client’s confidential files."}],
+        ["Read-only access to the client folder, and a separate folder for the table","approval",{ok:false,text:"Read-only access stops the agent from changing the files. It could still read the confidential budget and the transcripts. The best choice is to type the three platform names in the brief, because the agent needs nothing else from the folder."}]]},
+      approval:{say:"Dana makes the best choice. She types the three names in the brief and gives the agent an empty folder. The agent finds published prices for two platforms. The third platform’s website shows no price. Visitors must submit a form to get a pricing guide. The agent stops and asks Dana for approval.",dialog:["Approval request",`<b>Submit a pricing request?</b><span class="vendor-request"><b>Action</b> <span>Submit an online form</span> <b>Information</b> <span>Dana’s name, work email, company and estimated number of learners</span> <b>Destination</b> <span>The learning platform vendor</span></span>`],q:"2. How should Dana respond to the request?",choices:[
+        ["Approve it so the agent can compare all three prices.","submit"],
+        ["Ask the agent to remove the learner estimate, then approve the request.","partial"],
+        ["Deny it and ask the agent to note in the table that the third price isn’t published.","decline"]]},
+      submit:{end:true,ok:false,title:"The request goes beyond the brief.",debrief:"Dana asked for published prices. Submitting the form would send her details to the vendor, and the vendor may start sales calls or emails. The best choice is to deny the request and note the missing price. Dana can decide later whether to contact the vendor."},
+      partial:{end:true,ok:false,title:"The agent would still contact the vendor.",debrief:"Removing the estimate reduces what the agent shares, but the form would still send Dana’s name, work email and company to the vendor. The best choice is to deny the request and note the missing price. Dana can decide later whether to contact the vendor."},
+      decline:{end:true,ok:true,title:"The agent stays within Dana’s brief.",debrief:"Dana asked for published prices, and the third price isn’t published. The table can say so. Dana can decide later whether to contact the vendor."}
+    },reflection:"The vendor’s form may be legitimate. An agent can propose an action you didn’t ask for even when nobody is trying to manipulate it. Compare each request with your brief. You don’t need to know whether a prompt injection caused it."},
     {t:"acc", title:"What have researchers found about prompt injection?", html:`<p>In these tests, researchers showed how instructions from one source could affect information the AI could access elsewhere.</p><p><b>Microsoft 365 Copilot.</b> A September 2025 case study described how an email could cause Copilot to disclose private information even if the user hadn’t opened the message. Microsoft has since fixed the problem. ${a("https://arxiv.org/abs/2509.10540","Read the EchoLeak study")}</p><p><b>Claude Cowork, now part of Claude.</b> A January 2026 report described how researchers tricked the agent into uploading files it had permission to read. ${a("https://simonwillison.net/2026/Jan/14/claude-cowork-exfiltrates-files/","Read about the Claude demonstration")}</p>`},
     {t:"statement", text:"Give an agent only the access it needs for the task. Before approving an action, check what it will do, what information it will use and where that information will go."},
 
@@ -2974,24 +2971,24 @@ const LESSONS = [
     {t:"note", html:`<b>Open questions.</b> Two details aren’t settled yet. We’ll update this lesson and let you know when they are.<ul class="list"><li><b>Who tells the client, and when:</b> Fredrickson hasn’t confirmed whether you or the Engagement Lead tells the client. It also hasn’t confirmed whether that happens at the start of the project, at the end or both. For now, ask your Engagement Lead at the start of each project.</li><li><b>Where the wording goes:</b> It could go in the email, the deliverable or the handoff document. For now, ask your Engagement Lead where to put it.</li></ul>`},
     {t:"branch", title:"You’re Dana again: follow the rules on a client project", intro:"In this fictional project, decide when Dana needs permission to use AI and what she should tell the client. Your choices change what happens.", start:"start", nodes:{
       start:{say:"A new client project has started, and Dana has notes from the kickoff call. She wants a first draft of the project outline. A colleague says a new AI tool turns call notes into an outline in seconds.", q:"You’re Dana. Where do you draft the outline?",
-        choices:[["In the new tool my colleague recommends","newtool"],["In Claude, in my Fredrickson work account","work"]]},
+        choices:[["In the new tool my colleague recommends","newtool"],["In Claude, in my Fredrickson work account","work",{ok:true,text:"Claude is an approved app, and you’re using it in your work account."}]]},
       work:{say:"Dana opens Claude in her work account, with the kickoff notes ready to paste.", q:"What do you do next?",
-        choices:[["Paste in the notes. My account is approved.","pasted"],["Ask the Engagement Lead whether the client gave permission","asked"],["Leave the notes out. Ask for a general outline, and add the client’s details myself.","general"]]},
+        choices:[["Paste in the notes. My account is approved.","pasted"],["Ask the Engagement Lead whether the client gave permission","asked",{ok:true,text:"Kickoff notes are client content. You need the client’s written permission before you add them to AI."}],["Leave the notes out. Ask for a general outline, and add the client’s details myself.","general",{ok:true,text:"A general outline needs no client content. You still need to confirm that the client allows AI on its project."}]]},
       asked:{say:"The Engagement Lead shows Dana the client’s written permission, with no limits on AI. Dana pastes in the notes and checks the outline. When the project is done, she tells the client how she used AI.", q:"Which lines of the sample wording do you send?",
         choices:[["The opening line, the outlines line and the last line: “No proprietary content was used.”","sentall"],["The opening line and the outlines line","senttrue"]]},
       general:{say:"Dana leaves the notes out. She asks the Engagement Lead, who confirms that the client allows AI on its project. Claude drafts a general outline, and Dana adds the client’s details herself, outside the AI. When the project is done, she tells the client how she used AI.", q:"Which lines of the sample wording do you send?",
         choices:[["The opening line, the outlines line and the last line: “No proprietary content was used.”","keptline"],["The opening line and the outlines line","droppedline"]]},
-      newtool:{end:true, ok:false, say:"Dana pastes the kickoff notes into the new tool. The outline looks good. But the client’s notes now sit in a tool Fredrickson hasn’t approved.", title:"The client’s notes went into an unapproved tool",
+      newtool:{end:true, ok:false, say:"Dana pastes the kickoff notes into the new tool. The outline looks good. But the client’s notes now sit in a tool Fredrickson hasn’t approved.", title:"The client’s notes went into an unapproved tool.",
         debrief:"Use an approved app in your work account: Claude, ChatGPT or Copilot. Before you use a new tool for work, follow the four steps in Part 4. Luke reviews and approves each tool."},
-      pasted:{end:true, ok:false, say:"Claude drafts a good outline. A week later, the Engagement Lead tells the team that the client asked for no AI on its project.", title:"The client’s notes went into AI without permission",
+      pasted:{end:true, ok:false, say:"Claude drafts a good outline. A week later, the Engagement Lead tells the team that the client asked for no AI on its project.", title:"The client’s notes went into AI without permission.",
         debrief:"Kickoff notes describe the client’s business, so they’re client content. You need both: an approved app in your work account and the client’s permission. The Engagement Lead gets the permission in writing and records any limits, such as no AI at all."},
-      sentall:{end:true, ok:false, say:"The client reads that no proprietary content was used. Dana pasted in the client’s kickoff notes, so that line isn’t true.", title:"The client got a line that isn’t true",
+      sentall:{end:true, ok:false, say:"The client reads that no proprietary content was used. Dana pasted in the client’s kickoff notes, so that line isn’t true.", title:"The client got a line that isn’t true.",
         debrief:"Keep only the lines that are true. You added client content with the client’s permission, so remove the last line."},
-      senttrue:{end:true, ok:true, say:"The client reads a true account of how Dana used AI on its project.", title:"Every rule followed",
+      senttrue:{end:true, ok:true, say:"The client reads a true account of how Dana used AI on its project.", title:"Every rule followed.",
         debrief:"Dana followed the rules in order: an approved app in her work account, the client’s permission before client content, and a true note to the client about how she used AI."},
-      keptline:{end:true, ok:true, say:"The client reads a true account, including that no proprietary content went into the AI.", title:"Every rule followed, with no client content",
+      keptline:{end:true, ok:true, say:"The client reads a true account, including that no proprietary content went into the AI.", title:"Every rule followed, with no client content.",
         debrief:"Dana confirmed that the client allows AI on its project. She kept the client’s notes out of the AI, so she didn’t need permission to share them, and the last line is true. When you add no client content, keep the last line."},
-      droppedline:{end:true, ok:false, say:"The client reads how Dana used AI, but not that she kept the client’s content out of it.", title:"The client missed a true line",
+      droppedline:{end:true, ok:false, say:"The client reads how Dana used AI, but not that she kept the client’s content out of it.", title:"The client missed a true line.",
         debrief:"Keep every line that is true. Dana added no client content, so the last line stays."}}},
     {t:"statement", text:"Tell each client how you used AI on their project."},
     {t:"gate"},
@@ -4280,20 +4277,20 @@ const LISTEN_FILES = {
   "l1-p5": {fp:"309f4306", src:"audio/lesson-1-part-5.mp3?v=04e2afa2"},
   "l2-p1": {fp:"5b598395", src:"audio/lesson-2-part-1.mp3?v=76176ca2"},
   "l2-p2": {fp:"9b81627c", src:"audio/lesson-2-part-2.mp3?v=e781b213"},
-  "l2-p3": {fp:"c756e1bc", src:"audio/lesson-2-part-3.mp3?v=bb429479"},
+  "l2-p3": {fp:"0282b44d", src:"audio/lesson-2-part-3.mp3?v=bb429479"},
   "l2-p4": {fp:"44846cac", src:"audio/lesson-2-part-4.mp3?v=108974e3"},
   "l2-p5": {fp:"faf8f396", src:"audio/lesson-2-part-5.mp3?v=07a2d901"},
-  "l2-p6": {fp:"a007bb1c", src:"audio/lesson-2-part-6.mp3?v=b0c1c6f8"},
+  "l2-p6": {fp:"5071e0b3", src:"audio/lesson-2-part-6.mp3?v=b0c1c6f8"},
   "l2-p7": {fp:"9f2e4f66", src:"audio/lesson-2-part-7.mp3?v=e72e801a"},
   "l3-p1": {fp:"d1a14bf6", src:"audio/lesson-3-part-1.mp3?v=5133f9e2"},
   "l3-p2": {fp:"41e278b9", src:"audio/lesson-3-part-2.mp3?v=9f2987e7"},
-  "l3-p3": {fp:"5f05b2da", src:"audio/lesson-3-part-3.mp3?v=a9679972"},
+  "l3-p3": {fp:"538e8d54", src:"audio/lesson-3-part-3.mp3?v=a9679972"},
   "l3-p4": {fp:"bb264fe5", src:"audio/lesson-3-part-4.mp3?v=a640e714"},
   "l4-p1": {fp:"9d7d69a1", src:"audio/lesson-4-part-1.mp3?v=f3ad1095"},
   "l4-p2": {fp:"9b2bc92d", src:"audio/lesson-4-part-2.mp3?v=604e4eff"},
   "l5-p1": {fp:"ecfd2744", src:"audio/lesson-5-part-1.mp3?v=86ed5147"},
   "l5-p2": {fp:"5a391edc", src:"audio/lesson-5-part-2.mp3?v=79b8b071"},
-  "l5-p3": {fp:"fbec8d14", src:"audio/lesson-5-part-3.mp3?v=353eba31"},
+  "l5-p3": {fp:"762fcd0c", src:"audio/lesson-5-part-3.mp3?v=353eba31"},
   "l5-p4": {fp:"2e89c12d", src:"audio/lesson-5-part-4.mp3?v=86c5641b"},
   "l5-p6": {fp:"6cd9bbc6", src:"audio/lesson-5-part-6.mp3?v=8fa126c8"},
 };
@@ -5220,45 +5217,49 @@ function hubBlock(b){
   return w;
 }
 // Branching scenario: the learner makes each choice and sees what happens next.
-// A node has say (what happens), an optional dialog, then q and choices [label, next id]. An ending has end:true, ok, title and debrief.
+// A node has say (what happens), an optional dialog, then q and choices [label, next id, feedback]. An ending has end:true, ok, title and debrief.
+// Every choice says at once whether it was right. A choice that leads to another question carries feedback {ok, text} and an optional head. A choice that leads to an ending gets its verdict from the ending.
 // Each ending offers "Try a different path", and a count shows how many endings the learner has found.
 function branchBlock(b, ctx, seg){
   const state = { seg, done:false }; ctx.interactives.push(state);
   const w = el("div","kc branch");
-  w.append(el("p","eyebrow","Scenario"), el("h3",null,b.title), el("p",null,b.intro));
+  const againLabel = b.guided ? "Try again" : "Try a different path";
+  const verdict = ok => ok ? "That’s right." : "Not quite.";
+  w.append(el("p","eyebrow","Scenario"), el("h3",null,b.title), el("p",null,b.intro),
+    el("p",null,`<b>How it works:</b> Read each situation and select an answer. You’ll get feedback on your choice and see what happens next. At the end, select <b>${againLabel}</b> to start over and choose other answers.`));
   const path = el("div","stack"); w.append(path);
   const found = new Set();
   const total = Object.values(b.nodes).filter(n => n.end).length;
-  function go(id, focus){
+  function go(id, focus, picked){
     const n = b.nodes[id];
     const step = el("div","br-step"); step.tabIndex = -1;
-    if(b.guided && n.feedback) step.append(el("div","fb "+(n.ok ? "ok" : "no"),n.feedback));
+    if(picked) step.append(el("div","fb "+(picked.ok ? "ok" : "no"),`<p><b>${picked.head || verdict(picked.ok)}</b> ${picked.text}</p>`));
     if(n.say) step.append(el("p",null,n.say));
     if(n.dialog) step.append(el("div","br-dialog",`<p class="br-dlab">${n.dialog[0]}</p><p>${n.dialog[1]}</p>`));
     if(n.end){
       found.add(id);
       const fb = el("div","fb "+(n.ok ? "ok" : "no"));
-      fb.append(el("p",null,`<b>${n.title}</b>`), el("p",null,n.debrief));
-      const again = el("button","btn ghost",b.guided ? "Try again" : "Try a different path"); again.type = "button";
+      fb.append(el("p",null,`<b>${verdict(n.ok)} ${n.title}</b>`), el("p",null,n.debrief));
+      const again = el("button","btn ghost",againLabel); again.type = "button";
       again.addEventListener("click", () => { path.replaceChildren(); go(b.start, true); });
       step.append(fb, b.guided ? el("p",null,b.reflection) : el("p","br-count",`You have found ${found.size} of ${total} endings.`), again);
       state.done = true; ctx.update();
     } else {
       step.append(el("p","q",n.q));
       const opts = el("div","br-choices");
-      n.choices.forEach(([label, next]) => {
+      n.choices.forEach(([label, next, feedback]) => {
         const bt = el("button","opt br-opt",label); bt.type = "button";
         bt.addEventListener("click", () => {
           opts.querySelectorAll("button").forEach(x => { x.disabled = true; });
           bt.classList.add("br-picked"); bt.setAttribute("aria-pressed","true");
-          go(next, true);
+          go(next, true, feedback);
         });
         opts.append(bt);
       });
       step.append(opts);
     }
     path.append(step);
-    if(focus) { step.focus({preventScroll:true}); if(b.guided) step.scrollIntoView({block:"center"}); }
+    if(focus) { step.focus({preventScroll:true}); if(b.guided) step.scrollIntoView({block:"start"}); }
   }
   go(b.start, false);
   return w;
