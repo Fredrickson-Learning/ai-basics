@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="utf-8">
 <title>AI Basics Course</title>
@@ -2026,7 +2027,7 @@ p.lesson-scene img{display:block;width:100%;max-width:440px;height:auto;justify-
 
 <script>
 // Change this date whenever the course content changes.
-const UPDATED = "December 27, 2026";
+const UPDATED = "December 23, 2026";
 const L = {
   feedback: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=aHjVd1lOVUeBeaR0mpsM4Be-tXmp8lNDgUQQss6EqVhUNE9FWlc0UlIzMVhBU09aR0g2RFdZR0xIWC4u", // the course feedback form (Microsoft Forms, Fredrickson staff only)
   kb: "https://sable-gateway-51d.notion.site/AI-Knowledge-Base-416417ee1e9b81db890ac6524a2c85c8",
@@ -3082,17 +3083,17 @@ const SETUP = {
 // The lessons whose Knowledge Check the learner passed. Only a pass counts as done, because passing all five completes the course.
 // The old key, "wwai-done", also held lessons finished without a pass, so the course no longer reads it.
 const KEY = "wwai-passed";
-function getDone(){ try { return JSON.parse(localStorage.getItem("" + KEY) || "[]"); } catch(e){ return []; } }
+function getDone(){ try { return JSON.parse(localStorage.getItem("ai-basics-preview:" + KEY) || "[]"); } catch(e){ return []; } }
 // The furthest part reached in each lesson, so a learner can pick up where they stopped.
 const PART_KEY = "wwai-part";
 // Part checks: one question at the top of a part. Saves the learner's pick, whether it was the best answer, and whether they skipped the part.
 // Saved by lesson and part, such as "1-2", so the end of the course can add them up into a result later.
-function getParts(){ try { return JSON.parse(localStorage.getItem("" + PART_KEY) || "{}"); } catch(e){ return {}; } }
-function setPart(n, k){ try { const p = getParts(); if(!(p[n] >= k)){ p[n] = k; localStorage.setItem("" + PART_KEY, JSON.stringify(p)); } } catch(e){} xapiPartShown(n, k); }
+function getParts(){ try { return JSON.parse(localStorage.getItem("ai-basics-preview:" + PART_KEY) || "{}"); } catch(e){ return {}; } }
+function setPart(n, k){ try { const p = getParts(); if(!(p[n] >= k)){ p[n] = k; localStorage.setItem("ai-basics-preview:" + PART_KEY, JSON.stringify(p)); } } catch(e){} xapiPartShown(n, k); }
 const SETUP_KEY = "wwai-setup";
-function setupDone(){ try { return localStorage.getItem("" + SETUP_KEY) === "1"; } catch(e){ return false; } }
-function setSetupDone(){ try { localStorage.setItem("" + SETUP_KEY, "1"); } catch(e){} }
-function setDone(i){ try { const d = getDone(); if(!d.includes(i)){ d.push(i); localStorage.setItem("" + KEY, JSON.stringify(d)); } } catch(e){} }
+function setupDone(){ try { return localStorage.getItem("ai-basics-preview:" + SETUP_KEY) === "1"; } catch(e){ return false; } }
+function setSetupDone(){ try { localStorage.setItem("ai-basics-preview:" + SETUP_KEY, "1"); } catch(e){} }
+function setDone(i){ try { const d = getDone(); if(!d.includes(i)){ d.push(i); localStorage.setItem("ai-basics-preview:" + KEY, JSON.stringify(d)); } } catch(e){} }
 
 /* ---------- xAPI: learner records sent to a learning record store (LRS) ----------
    The switch: while XAPI.endpoint is empty, the course asks for no email, saves no records and makes no network calls.
@@ -3103,10 +3104,10 @@ function setDone(i){ try { const d = getDone(); if(!d.includes(i)){ d.push(i); l
    Never recorded: anything typed in a text box, practice items (pq, sort and other unscored activities) and anything in review mode (?review).
    Activity IDs are built at runtime from the lesson number, the part and a short hash of the question text, so content edits never need an ID list. */
 const XAPI = {
-  endpoint: "https://ai-basics.lrs.io/xapi/", // the LRS's xAPI endpoint, as Veracity shows it. Empty means switched off.
-  key: "a0c54a54-6fc0-4c08-bf7e-344b17b9edc7",      // the send-only key's username ("Write xAPI Permission" on, "Read xAPI Permission" off)
-  secret: "92445514-81ee-4067-9d28-7bb44744719d",   // the send-only key's password
-  version: "2026-12-27", // the course version in every record. The publish step sets it to the publish date, such as "2026-12-21".
+  endpoint: "https://ai-basics-test.lrs.io/xapi/", // the LRS's xAPI endpoint, as Veracity shows it. Empty means switched off.
+  key: "2cf8cd3c-f478-4860-ad68-5b3bba968815",      // the send-only key's username ("Write xAPI Permission" on, "Read xAPI Permission" off)
+  secret: "08cbfb77-592b-4377-97e4-ebe7630ed860",   // the send-only key's password
+  version: "preview", // the course version in every record. The publish step sets it to the publish date, such as "2026-12-21".
   domain: "fredricksonlearning.com" // the name screen accepts only emails at this domain. Empty accepts any email.
 };
 const XAPI_ON = !!XAPI.endpoint && !new URLSearchParams(location.search).has("review") && !!(window.crypto && crypto.subtle && window.TextEncoder);
@@ -3114,9 +3115,9 @@ const XAPI_BASE = "https://fredrickson-learning.github.io/ai-basics/xapi/";
 const XAPI_LEARNER_KEY = "wwai-xapi-learner"; // the hash, never the email
 const XAPI_QUEUE_KEY = "wwai-xapi-queue";     // records not yet accepted by the LRS
 const XAPI_QUEUE_MAX = 500;
-function xapiLearner(){ try { return localStorage.getItem("" + XAPI_LEARNER_KEY) || ""; } catch(e){ return ""; } }
-function xapiQueue(){ try { const q = JSON.parse(localStorage.getItem("" + XAPI_QUEUE_KEY) || "[]"); return Array.isArray(q) ? q : []; } catch(e){ return []; } }
-function xapiSaveQueue(q){ try { localStorage.setItem("" + XAPI_QUEUE_KEY, JSON.stringify(q.slice(-XAPI_QUEUE_MAX))); } catch(e){} }
+function xapiLearner(){ try { return localStorage.getItem("ai-basics-preview:" + XAPI_LEARNER_KEY) || ""; } catch(e){ return ""; } }
+function xapiQueue(){ try { const q = JSON.parse(localStorage.getItem("ai-basics-preview:" + XAPI_QUEUE_KEY) || "[]"); return Array.isArray(q) ? q : []; } catch(e){ return []; } }
+function xapiSaveQueue(q){ try { localStorage.setItem("ai-basics-preview:" + XAPI_QUEUE_KEY, JSON.stringify(q.slice(-XAPI_QUEUE_MAX))); } catch(e){} }
 // Plain text from course HTML. DOMParser builds an inert document, so nothing in the HTML loads or runs.
 function xapiText(html){ return new DOMParser().parseFromString(String(html), "text/html").body.textContent.replace(/\s+/g, " ").trim(); }
 // A short, stable hash for activity IDs (FNV-1a, 8 hex digits). Not for privacy: the learner hash uses SHA-1 below.
@@ -3213,12 +3214,12 @@ function xapiPartShown(n, k){
   if(!XAPI_ON) return;
   try {
     let seen = {};
-    try { seen = JSON.parse(localStorage.getItem("" + XAPI_PARTS_KEY) || "{}") || {}; } catch(e){}
+    try { seen = JSON.parse(localStorage.getItem("ai-basics-preview:" + XAPI_PARTS_KEY) || "{}") || {}; } catch(e){}
     const list = Array.isArray(seen[n]) ? seen[n] : [];
     if(list.includes(k)) return;
     xapiPartReached(n, k);
     list.push(k); seen[n] = list;
-    localStorage.setItem("" + XAPI_PARTS_KEY, JSON.stringify(seen));
+    localStorage.setItem("ai-basics-preview:" + XAPI_PARTS_KEY, JSON.stringify(seen));
   } catch(e){}
 }
 // The Knowledge Check heading uses the same activity as its score record, so each activity ID has one type and one name.
@@ -3286,7 +3287,7 @@ async function xapiSaveEmail(email){
   try {
     const buf = await crypto.subtle.digest("SHA-1", new TextEncoder().encode("mailto:" + email));
     const hash = [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, "0")).join("");
-    localStorage.setItem("" + XAPI_LEARNER_KEY, hash);
+    localStorage.setItem("ai-basics-preview:" + XAPI_LEARNER_KEY, hash);
     return xapiLearner() === hash;
   } catch(e){ return false; }
 }
@@ -3302,7 +3303,7 @@ let nextPointed = false;
 // The menu button opens and closes the course menu. Wide screens: the left column, open unless the learner closed it. Phones: a drawer.
 const OUTLINE_KEY = "wwai-outline-closed";
 const wideMQ = matchMedia("(min-width:1100px)");
-try { if(localStorage.getItem("" + OUTLINE_KEY) === "1") document.body.classList.add("outline-closed"); } catch(e){}
+try { if(localStorage.getItem("ai-basics-preview:" + OUTLINE_KEY) === "1") document.body.classList.add("outline-closed"); } catch(e){}
 const MENU_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
 const CLOSE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 const CHECK_SVG = `<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 6.2l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
@@ -3386,7 +3387,7 @@ function syncMenuButton(){
 menuBtn.addEventListener("click", () => {
   if(wideMQ.matches){
     const closed = document.body.classList.toggle("outline-closed");
-    try { localStorage.setItem("" + OUTLINE_KEY, closed ? "1" : "0"); } catch(e){}
+    try { localStorage.setItem("ai-basics-preview:" + OUTLINE_KEY, closed ? "1" : "0"); } catch(e){}
     syncMenuButton();
   } else { drawer.showModal(); const x = drawer.querySelector(".menu-close"); if(x) x.focus({preventScroll:true}); }
 });
@@ -3872,13 +3873,13 @@ function ckReset(){ ck = { v: CK_VERSION, step: -1, picks: CK_STEPS.map(() => -1
 // Answers to earlier versions refer to different questions.
 function getCheck(){
   try {
-    const c = JSON.parse(localStorage.getItem("" + CHECK_KEY) || "null");
+    const c = JSON.parse(localStorage.getItem("ai-basics-preview:" + CHECK_KEY) || "null");
     return c?.v === CK_VERSION && ckLoad(c.answers) ? c : null;
   } catch(e){ return null; }
 }
 const CHECK_SKIP_KEY = "wwai-check-skip";
-function ckSkipped(){ try { return localStorage.getItem("" + CHECK_SKIP_KEY) === "1"; } catch(e){ return false; } }
-function setCkSkipped(){ try { localStorage.setItem("" + CHECK_SKIP_KEY, "1"); } catch(e){} }
+function ckSkipped(){ try { return localStorage.getItem("ai-basics-preview:" + CHECK_SKIP_KEY) === "1"; } catch(e){ return false; } }
+function setCkSkipped(){ try { localStorage.setItem("ai-basics-preview:" + CHECK_SKIP_KEY, "1"); } catch(e){} }
 function ckRoute(state){
   return CK_Q.map((q,i)=>i);
 }
@@ -3901,7 +3902,7 @@ function ckPlan(a){
 function ckSave(){
   const answers={...ck,step:CK_Q.length,picks:ck.picks.map((p,i)=>ckRoute(ck).includes(i)?p:-1)};
   if(!ckLoad(answers)) return;
-  try { localStorage.setItem("" + CHECK_KEY, JSON.stringify({v:CK_VERSION,when:new Date().toISOString(),answers})); } catch(e){}
+  try { localStorage.setItem("ai-basics-preview:" + CHECK_KEY, JSON.stringify({v:CK_VERSION,when:new Date().toISOString(),answers})); } catch(e){}
   xapiCheckDone(answers);
 }
 
@@ -4360,8 +4361,8 @@ const LI_PAUSE = `<span class="listen-ic" aria-hidden="true"><svg class="pz" vie
 const LI_MORE = `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="4.5" r="1.8" fill="currentColor"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/><circle cx="10" cy="15.5" r="1.8" fill="currentColor"/></svg>`;
 const LI_STOP = `<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`;
 let listenNow = null; // the one Listen bar that is open
-function listenRate(){ try { const v = +localStorage.getItem("" + LISTEN_RATE_KEY); return LISTEN_RATES.some(r => r[0] === v) ? v : 1; } catch(e){ return 1; } }
-function setListenRate(v){ try { localStorage.setItem("" + LISTEN_RATE_KEY, String(v)); } catch(e){} }
+function listenRate(){ try { const v = +localStorage.getItem("ai-basics-preview:" + LISTEN_RATE_KEY); return LISTEN_RATES.some(r => r[0] === v) ? v : 1; } catch(e){ return 1; } }
+function setListenRate(v){ try { localStorage.setItem("ai-basics-preview:" + LISTEN_RATE_KEY, String(v)); } catch(e){} }
 // Stop the recording when the learner leaves the page or opens another page of the course.
 // stop() also resets the bar, so a learner who comes back with the Back button doesn't see a bar stuck on Pause.
 addEventListener("pagehide", () => { if(listenNow) listenNow.stop(); });
@@ -5578,8 +5579,8 @@ function fallBlock(terms, upTo){
   const cap = s => String(s)[0].toUpperCase() + String(s).slice(1);
   const span = upTo === 0 ? "Lesson 1" : `Lessons 1 to ${upTo + 1}`;
   const BEST_KEY = "wwai-ft-best-" + upTo;
-  const getBest = () => { try { const v = localStorage.getItem("" + BEST_KEY); return v === null ? null : +v; } catch(e){ return null; } };
-  const setBest = v => { try { localStorage.setItem("" + BEST_KEY, String(v)); } catch(e){} };
+  const getBest = () => { try { const v = localStorage.getItem("ai-basics-preview:" + BEST_KEY); return v === null ? null : +v; } catch(e){ return null; } };
+  const setBest = v => { try { localStorage.setItem("ai-basics-preview:" + BEST_KEY, String(v)); } catch(e){} };
   const box = el("div","kc ft");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const lastLesson = upTo === LESSONS.length - 1;
@@ -6355,7 +6356,7 @@ const nameEntry = nameScreen.querySelector(".name-entry");
 const nameConfirm = nameScreen.querySelector(".name-confirm");
 const nameSure = nameScreen.querySelector(".name-sure");
 let typedEmail = ""; // held only until the learner confirms it. It is never saved.
-const nameKey = "preferred-name";
+const nameKey = "ai-basics-preview:preferred-name";
 let preferredName = null;
 try { preferredName = localStorage.getItem(nameKey); } catch(e){}
 const courseArt = {
@@ -6537,8 +6538,8 @@ const ICON = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><pat
 const app = document.getElementById("app");
 
 const store = {
-  get(k, d){ try { const v = localStorage.getItem("" + k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
-  set(k, v){ try { localStorage.setItem("" + k, JSON.stringify(v)); } catch(e){} }
+  get(k, d){ try { const v = localStorage.getItem("ai-basics-preview:" + k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem("ai-basics-preview:" + k, JSON.stringify(v)); } catch(e){} }
 };
 let name = store.get("rv-name", "");
 let mine = store.get("rv-mine", []);   // this reviewer's comments, kept until they appear in the shared file
