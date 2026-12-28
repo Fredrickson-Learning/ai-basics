@@ -51,7 +51,7 @@ def find_problems(live, preview):
     add_text(TEST_LRS_HOST, f"the test LRS address ({TEST_LRS_HOST})")
     for name, value in test_lrs_values(preview).items():
         if TEST_LRS_HOST not in value.lower():  # the address is already reported above
-            add_text(value, f"the test LRS {name} from the working copy")
+            add_text(value, f"the same LRS {name} as the working copy, which should hold the test one")
     return sorted(problems)
 
 

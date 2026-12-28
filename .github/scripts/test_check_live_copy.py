@@ -65,10 +65,10 @@ class CheckLiveCopy(unittest.TestCase):
         self.assert_fails(live(endpoint=TEST_LRS["endpoint"]), "test LRS address")
 
     def test_test_key_fails(self):
-        self.assert_fails(live(key=TEST_LRS["key"]), "test LRS key")
+        self.assert_fails(live(key=TEST_LRS["key"]), "same LRS key")
 
     def test_test_secret_fails(self):
-        self.assert_fails(live(secret=TEST_LRS["secret"]), "test LRS secret")
+        self.assert_fails(live(secret=TEST_LRS["secret"]), "same LRS secret")
 
     def test_unreadable_working_copy_does_not_pass(self):
         self.assertEqual(self.run_check(live(), preview="<html></html>")[0], 2)
